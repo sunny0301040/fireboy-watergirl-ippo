@@ -1,0 +1,46 @@
+# Python and editor state
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Local credentials and generated experiment artifacts
+.env
+.env.*
+/.aws/
+/.codex/
+/.agents/
+/checkpoints/
+*.pt
+*.pth
+/ippo_run_*/
+/ippo_evaluation*/
+/env_check_*/
+/map_export_*/
+/mechanism_capture_*/
+/mechanism_watch_*/
+/training-background-*.log
+
+# Historical map capture tools and raw evidence from the development machine
+/add_box2d_geometry.py
+/build_level_map.py
+/capture_mechanisms.py
+/extract_map.py
+/level_runtime_probe.js
+/map_probe.js
+/recover_mechanisms.py
+/watch_mechanisms.py
+/README_Map_Export.md
+/README_Parsed_Map.md
+/README_Runtime_Tools.md
+/offline_validation.json
+/ippo_validation.json
+/parsed_level/*
+!/parsed_level/level_map.json

@@ -1,0 +1,148 @@
+from __future__ import annotations
+from contextlib import contextmanager
+import csv
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import signal
+
+from features import REWARD_V1, ROLES
+
+URL='https://apps.ak-ioi.com/fireboy-and-watergirl/A/dist/gameIndex.html'
+HERE=Path(__file__).resolve().parent
+POOL_CROSSING_OUTCOMES={
+    'fireboy_water_crossing':'fireboy_water_crossed',
+    'watergirl_lava_crossing':'watergirl_lava_crossed',
+    'both_pools_crossing':'both_pools_crossed',
+}
+EPISODE_PROGRESS_FIELDS=tuple(f'{role}_{metric}' for role in ROLES
+    for metric in ('progress_px','first_milestone'))+tuple(POOL_CROSSING_OUTCOMES.values())
+
+
+def new_directory(prefix):
+    path=Path(prefix+'_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'));path.mkdir();return path
+
+
+def save_json_new(path,data):
+    with Path(path).open('x',encoding='utf-8') as stream:
+        json.dump(data,stream,ensure_ascii=False,indent=2,allow_nan=False);stream.write('\n')
+
+
+def environment_fingerprint():
+    names=('controlled_driver.js','features.py','firewater_env.py','firewater_state_reader.js','parsed_level/level_map.json')
+    return {name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in names}
+
+
+def pool_crossing_flags(info):
+    return {flag:bool(info.get(flag,False)) for flag in POOL_CROSSING_OUTCOMES.values()}
+
+
+def episode_progress(info):
+    progress=info['progress_px']
+    milestones=info['milestone_roles']
+    row={flag:int(crossed) for flag,crossed in pool_crossing_flags(info).items()}
+    for role in ROLES:
+        row[f'{role}_progress_px']=progress[role]
+        row[f'{role}_first_milestone']=int(role in milestones)
+    return row
+
+
+def reset_episode(env, *, seed=None, start_near_water=False):
+    kwargs={}
+    if seed is not None:
+        kwargs['seed']=seed
+    if start_near_water:
+        kwargs['options']={'start_near_water':True}
+    observation,info=env.reset(**kwargs)
+    expected_mode='near_water' if start_near_water else 'normal'
+    return observation,info.get('start_mode',expected_mode)
+
+
+class CsvLog:
+    def __init__(self,path,fields):
+        self.stream=Path(path).open('x',encoding='utf-8-sig',newline='')
+        self.writer=csv.DictWriter(self.stream,fieldnames=fields);self.writer.writeheader();self.stream.flush()
+    def write(self,row):self.writer.writerow(row);self.stream.flush()
+    def close(self):self.stream.close()
+    def __enter__(self):return self
+    def __exit__(self,*args):self.close()
+
+
+class StopRequest:
+    def __init__(self):self.requested=False
+    def __enter__(self):
+        self.previous=signal.getsignal(signal.SIGINT)
+        def handler(signum,frame):
+            if self.requested:raise KeyboardInterrupt
+            self.requested=True
+            print('\n將在目前 transition 與模型更新完成後儲存。再次按 Ctrl+C 會立即中止。',flush=True)
+        signal.signal(signal.SIGINT,handler);return self
+    def __exit__(self,*args):signal.signal(signal.SIGINT,self.previous)
+
+
+def diagnostic(page):
+    try:
+        return page.evaluate("""() => {const g=window.Phaser?.GAMES?.find(Boolean);return {
+            driver:window.__fwEnv?.status?.()??null,game_state:g?.state?.current??null,
+            paused:g?.paused??null,physics_paused:g?.physics?.box2d?.paused??null};}""")
+    except Exception as error:return {'diagnostic_error':str(error)}
+
+
+def open_forest_level(page):
+    page.wait_for_function("""() => {
+        const game = window.Phaser?.GAMES?.find(Boolean);
+        return game?.state?.current === 'menu' && !game.state.fading &&
+            typeof game.state.getCurrentState().startTemple === 'function';
+    }""", timeout=60000)
+    page.evaluate("""() => {
+        const game = Phaser.GAMES.find(Boolean);
+        const filename = 'tutorials/levels/forest_01.json';
+        const temple = game.progress.get('temples').find(item =>
+            item.levels.some(level => level.filename === filename));
+        if (!temple) throw new Error('forest_01 is missing from the original level menu.');
+        game.state.getCurrentState().startTemple(temple);
+    }""")
+    page.wait_for_function("""() => {
+        const game = Phaser.GAMES.find(Boolean);
+        return game.state.current === 'levelMenu' && !game.state.fading &&
+            !!game.state.getCurrentState().buttons;
+    }""", timeout=60000)
+    page.evaluate("""() => {
+        const menu = Phaser.GAMES.find(Boolean).state.getCurrentState();
+        const level = menu.templeData.levels.find(item =>
+            item.filename === 'tutorials/levels/forest_01.json');
+        menu.startLevel({data: level});
+    }""")
+
+
+@contextmanager
+def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1):
+    from playwright.sync_api import sync_playwright
+    from firewater_env import FirewaterEnv
+    with sync_playwright() as pw:
+        browser=None;env=None;page=None
+        try:
+            browser=pw.chromium.launch(channel='chrome',headless=headless)
+            page=browser.new_page(viewport={'width':1280,'height':720})
+            page.goto(URL,wait_until='domcontentloaded')
+            if headless:
+                open_forest_level(page)
+            else:
+                input('請進入 forest_01，角色出現後回 Terminal 按 Enter；接著由程式接手操作：')
+                page.bring_to_front()
+            page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean),s=g?.state?.getCurrentState();return g?.state?.current==='level'&&s?.levelStarted&&!g.paused&&!g.state.fading&&g.physics.box2d.paused===false;}",timeout=60000 if headless else 30000)
+            env=FirewaterEnv(page,max_steps=max_steps,action_repeat=action_repeat,reward_condition=reward_condition)
+            yield env
+        except Exception as error:
+            on_error(error,diagnostic(page) if page else None)
+            if browser and not close_on_error and not headless:
+                print('錯誤報告已儲存，Chrome 暫時保留。',flush=True)
+                try:input('回 Terminal 按 Enter 才關閉 Chrome：')
+                except (EOFError,KeyboardInterrupt):pass
+            raise
+        finally:
+            if env:env.close()
+            if browser:
+                try:browser.close()
+                except Exception:pass

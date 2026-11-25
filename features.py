@@ -1,0 +1,264 @@
+"""Fixed-size observations from map pixels, captured geometry and live state."""
+from __future__ import annotations
+import math
+import numpy as np
+
+ROLES = ('fireboy','watergirl')
+DEVICE_IDS = (20,22,25,30,32,33)
+RAY_NAMES = ('right','down_right','down','down_left','left','up_left','up','up_right')
+CHANNELS = ('solid','fire','water','green')
+REWARD_V1 = 'shared_task_reward_v1'
+REWARD_V2 = 'shared_progress_reward_v2'
+REWARD_V3 = 'shared_pool_crossing_reward_v3'
+REWARD_V4 = 'shared_dual_pool_crossing_reward_v4'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4)
+FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
+FIRST_MILESTONE_X = 320.0
+FIRST_MILESTONE_REWARD = 3.0
+WATER_CROSSING_REWARD = 3.0
+LAVA_CROSSING_REWARD = 3.0
+
+
+def cross(a,b): return a[0]*b[1]-a[1]*b[0]
+
+
+def ray_distance(origin, direction, polygon, limit):
+    points=[(p['x'],p['y']) for p in polygon]
+    inside=False;x,y=origin
+    for a,b in zip(points,points[1:]+points[:1]):
+        if (a[1]>y)!=(b[1]>y) and x < (b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]: inside=not inside
+    if inside:return 0.
+    answer=limit
+    for a,b in zip(points,points[1:]+points[:1]):
+        edge=(b[0]-a[0],b[1]-a[1]);denom=cross(direction,edge)
+        if abs(denom)<1e-10:continue
+        delta=(a[0]-x,a[1]-y);t=cross(delta,edge)/denom;u=cross(delta,direction)/denom
+        if t>=0 and -.000001<=u<=1.000001:answer=min(answer,t)
+    return answer
+
+
+def gem_present(gem):
+    if gem.get('ambiguous'):raise ValueError(f"Ambiguous gem binding: {gem['id']}")
+    return bool(gem['present_in_active_root']) and gem.get('exists') is not False
+
+
+class ObservationEncoder:
+    def __init__(self,level,velocity_scale=512.,ray_limit=256.):
+        self.level=level;self.width=level['map']['width_px'];self.height=level['map']['height_px']
+        self.velocity_scale=velocity_scale;self.ray_limit=ray_limit
+        self.entities={e['id']:e for e in level['entities']}
+        self.gem_ids=tuple(sorted(e['id'] for e in level['entities'] if e['type']=='diamond'))
+        self.solids=[p['vertices'] for p in level['physics']['ground_polygons_map_pixels']]
+        self.hazards={color:[] for color in ('fire','water','green')}
+        for pool in level['liquids']:
+            for fixture in pool['collision_fixtures_map_pixels']:
+                if fixture['sensor'] is True and fixture['vertices_map_pixels']:
+                    self.hazards[pool['kind']].append(fixture['vertices_map_pixels'])
+        self.names=[]
+        for who in ('self','partner'):
+            self.names.extend(who+'.'+n for n in ('x','y','vx','vy','alive'))
+        self.names.extend(['self_is_fire','self_is_water','partner_dx','partner_dy'])
+        self.names.extend(who+'.'+n for who in ('own_exit','partner_exit') for n in ('x','y'))
+        self.names.extend(f'device_{i}.{n}' for i in DEVICE_IDS for n in ('x','y','vx','vy','state','angle'))
+        self.names.extend(f'gem_{i}.{n}' for i in self.gem_ids for n in ('x','y','present'))
+        self.names.extend(f'ray_{direction}.{channel}' for direction in RAY_NAMES for channel in CHANNELS)
+        self.names.append('steps_remaining_fraction')
+        self.size=len(self.names)
+
+    def _moving_solids(self,devices):
+        result=[]
+        for i in (30,32,33):
+            entity=self.entities[i];device=devices[i]
+            reference=entity['collision_reference_pose'];current=device['body']
+            angle=current['angle_rad']-reference['angle_rad'];c,s=math.cos(angle),math.sin(angle)
+            rp,cp=reference['position'],current['position']
+            for fixture in entity['collision_fixture_snapshot']:
+                vertices=fixture['vertices_map_pixels']
+                if fixture['sensor'] is not False or not vertices:continue
+                result.append([{'x':cp['x']+c*(p['x']-rp['x'])-s*(p['y']-rp['y']),
+                                'y':cp['y']+s*(p['x']-rp['x'])+c*(p['y']-rp['y'])} for p in vertices])
+        return result
+
+    def encode(self,state,role,remaining):
+        if role not in ROLES:raise ValueError('Unknown role')
+        partner=ROLES[1-ROLES.index(role)];values=[]
+        for who in (role,partner):
+            actor=state['actors'][who];b=actor['body'];p,v=b['position'],b['velocity']
+            alive=actor.get('alive') is True and actor.get('is_dead') is not True
+            values.extend([p['x']/self.width,p['y']/self.height,v['x']/self.velocity_scale,v['y']/self.velocity_scale,float(alive)])
+        own=state['actors'][role]['body']['position'];other=state['actors'][partner]['body']['position']
+        values.extend([float(role=='fireboy'),float(role=='watergirl'),(other['x']-own['x'])/self.width,(other['y']-own['y'])/self.height])
+        for who in (role,partner):
+            entity=next(e for e in self.level['entities'] if e['type']=='door' and e['role']==who)
+            p=entity['goal_anchor'];values.extend([p['x']/self.width,p['y']/self.height])
+        devices={d['id']:d for d in state['devices']}
+        for i in DEVICE_IDS:
+            d=devices[i]
+            if not d['bound'] or not isinstance(d['raw_state'],(int,float)):
+                raise ValueError(f'Device {i} is not readable.')
+            b=d['body'];p,v=b['position'],b['velocity'];angle=b['angle_rad']
+            values.extend([p['x']/self.width,p['y']/self.height,v['x']/self.velocity_scale,v['y']/self.velocity_scale,d['raw_state'],math.atan2(math.sin(angle),math.cos(angle))/math.pi])
+        gems={g['id']:g for g in state['gems']}
+        for i in self.gem_ids:
+            p=self.entities[i]['authored_center'];values.extend([p['x']/self.width,p['y']/self.height,float(gem_present(gems[i]))])
+        polygons={'solid':self.solids+self._moving_solids(devices),**self.hazards}
+        origin=(own['x'],own['y'])
+        for angle in (i*math.pi/4 for i in range(8)):
+            direction=(math.cos(angle),math.sin(angle))
+            for channel in CHANNELS:
+                distance=min((ray_distance(origin,direction,p,self.ray_limit) for p in polygons[channel]),default=self.ray_limit)
+                values.append(distance/self.ray_limit)
+        values.append(remaining)
+        out=np.asarray(values,dtype=np.float32)
+        if out.shape!=(self.size,) or not np.isfinite(out).all():raise ValueError('Invalid observation values.')
+        return np.clip(out,-1.,1.)
+
+
+class SafePoolCrossing:
+    """Recognize a left-to-right jump with a live landing on the lower right bank."""
+
+    # Calibrated against the captured forest_01 lower lane and safe landings.
+    LOWER_LANE_TOP = 740.0
+    BANK_TOP = 850.0
+    BANK_BOTTOM = 872.0
+    BANK_APPROACH_WIDTH = 128.0
+    LANDING_CLEARANCE = 16.0
+    LANDED_VERTICAL_SPEED = 30.0
+
+    def __init__(self, pool):
+        self.left = pool['x']
+        self.right = pool['x'] + pool['width']
+        self.reset()
+
+    def reset(self):
+        self.phase = None
+        self.crossed = False
+
+    def update(self, frames):
+        if self.crossed:
+            return False
+        for actor in frames:
+            if not actor or actor.get('alive') is not True or actor.get('is_dead') is True:
+                self.phase = None
+                continue
+            body = actor.get('body') or {}
+            position = body.get('position') or {}
+            x, y, vy = position.get('x'), position.get('y'), (body.get('velocity') or {}).get('y')
+            if x is None or y is None or vy is None:
+                self.phase = None
+            elif x < self.left - self.BANK_APPROACH_WIDTH or not self.LOWER_LANE_TOP <= y <= self.BANK_BOTTOM:
+                self.phase = None
+            elif x < self.left:
+                if y >= self.BANK_TOP:
+                    self.phase = 'left_bank'
+                elif self.phase == 'over_water':
+                    self.phase = None
+            elif x <= self.right:
+                if y >= self.BANK_TOP:
+                    self.phase = None
+                elif self.phase == 'left_bank':
+                    self.phase = 'over_water'
+            elif self.phase == 'over_water':
+                if (x >= self.right + self.LANDING_CLEARANCE and y >= self.BANK_TOP
+                        and abs(vy) <= self.LANDED_VERTICAL_SPEED):
+                    self.crossed = True
+                    return True
+            else:
+                self.phase = None
+        return False
+
+
+FireboyWaterCrossing = SafePoolCrossing
+
+
+class TeamReward:
+    """Shared task reward with optional starting progress and safe pool crossings."""
+
+    def __init__(self, reward_condition=REWARD_V1, *, level=None):
+        if reward_condition not in REWARD_CONDITIONS:
+            raise ValueError(f'Unknown reward condition: {reward_condition}')
+        self.reward_condition = reward_condition
+        pools = {}
+        if level and level['level_path'] == FOREST_LEVEL_PATH:
+            pools = {liquid['kind']:liquid['tile_extent'] for liquid in level['liquids']}
+        if reward_condition in (REWARD_V3,REWARD_V4) and 'water' not in pools:
+            raise ValueError('The water-crossing reward requires the captured forest_01 water pool.')
+        if reward_condition == REWARD_V4 and 'fire' not in pools:
+            raise ValueError('The lava-crossing reward requires the captured forest_01 lava pool.')
+        self.water_crossing = SafePoolCrossing(pools['water']) if 'water' in pools else None
+        self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
+        self.initial_gems = set()
+        self.collected = set()
+        self.activated = set()
+        self.spawn_x = {}
+        self.progress_px = dict.fromkeys(ROLES, 0.0)
+        self.milestone_roles = set()
+
+    def reset(self, snapshot):
+        self.initial_gems = {gem['id'] for gem in snapshot['gems'] if gem_present(gem)}
+        self.collected.clear()
+        self.activated.clear()
+        actors = snapshot.get('actors', {})
+        self.spawn_x = {role: actors[role]['body']['position']['x'] for role in ROLES if role in actors}
+        self.progress_px = dict.fromkeys(ROLES, 0.0)
+        self.milestone_roles.clear()
+        for role,crossing in zip(ROLES,(self.water_crossing,self.lava_crossing)):
+            if crossing:
+                crossing.reset()
+                crossing.update([actors.get(role)])
+
+    def evaluate(self, snapshot, *, terminated, success, fireboy_frames=(), watergirl_frames=()):
+        current = {gem['id'] for gem in snapshot['gems'] if gem_present(gem)}
+        new_gems = self.initial_gems - current - self.collected
+        self.collected.update(new_gems)
+        new_switches = {d['id'] for d in snapshot['devices'] if d['id'] in (20, 22, 25) and d['raw_state'] == 1} - self.activated
+        self.activated.update(new_switches)
+        progress_reward = 0.0
+        first_milestone_roles = []
+        for role, spawn_x in self.spawn_x.items():
+            actor = snapshot['actors'][role]
+            x = actor['body']['position']['x']
+            previous = self.progress_px[role]
+            progress = max(previous, x - spawn_x)
+            self.progress_px[role] = progress
+            distance = FIRST_MILESTONE_X - spawn_x
+            if terminated or actor.get('is_dead') is True or distance <= 0:
+                continue
+            progress_reward += FIRST_MILESTONE_REWARD * (min(progress, distance) - min(previous, distance)) / distance
+            if x >= FIRST_MILESTONE_X and role not in self.milestone_roles:
+                self.milestone_roles.add(role)
+                first_milestone_roles.append(role)
+
+        new_crossing = self.water_crossing.update(fireboy_frames) if self.water_crossing and not terminated else False
+        new_lava_crossing = self.lava_crossing.update(watergirl_frames) if self.lava_crossing and not terminated else False
+        water_crossed = self.water_crossing.crossed if self.water_crossing else False
+        lava_crossed = self.lava_crossing.crossed if self.lava_crossing else False
+        shaped = self.reward_condition != REWARD_V1
+        parts = {
+            'step': -0.001 if shaped else -0.005,
+            'gems': 0.2 * len(new_gems),
+            'switches': 0.2 * len(new_switches),
+            'terminal': 0.0,
+        }
+        if terminated:
+            parts['terminal'] = 20.0 if success else (-2.0 if shaped else -20.0)
+        if shaped:
+            parts['progress'] = progress_reward
+        if self.reward_condition in (REWARD_V3,REWARD_V4):
+            parts['fireboy_water_crossing'] = WATER_CROSSING_REWARD if new_crossing else 0.0
+        if self.reward_condition == REWARD_V4:
+            parts['watergirl_lava_crossing'] = LAVA_CROSSING_REWARD if new_lava_crossing else 0.0
+        return sum(parts.values()), {
+            'reward_parts': parts,
+            'new_gem_ids': sorted(new_gems),
+            'new_switch_ids': sorted(new_switches),
+            'gems_collected': len(self.collected),
+            'progress_px': self.progress_px.copy(),
+            'first_milestone_roles': first_milestone_roles,
+            'milestone_roles': [role for role in ROLES if role in self.milestone_roles],
+            'new_fireboy_water_crossing': new_crossing,
+            'fireboy_water_crossed': water_crossed,
+            'new_watergirl_lava_crossing': new_lava_crossing,
+            'watergirl_lava_crossed': lava_crossed,
+            'both_pools_crossed': water_crossed and lava_crossed,
+        }

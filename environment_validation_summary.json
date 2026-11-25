@@ -1,0 +1,34 @@
+{
+  "package_version": "1.0.1",
+  "passed": true,
+  "checks": {
+    "observation_space": true,
+    "freeze_without_step": {
+      "passed": true,
+      "maximum_drift": 0.0,
+      "wall_wait_ms": 700
+    },
+    "independent_joint_action": {
+      "passed": true,
+      "dx": {
+        "fireboy": 5.975803400435325,
+        "watergirl": -5.975803400435325
+      },
+      "physics_frames": 8
+    },
+    "fixed_physics_steps": true,
+    "automatic_retries": true
+  },
+  "config": {
+    "episodes": 5,
+    "max_steps": 40,
+    "action_repeat": 8,
+    "seed": 2026,
+    "close_on_error": false
+  },
+  "observation_size": 108,
+  "joint_steps_per_second_excluding_reset": 19.012876909243328,
+  "scope": "Windows Chrome acceptance passed; all five 40-step episodes were truncated and collected zero gems.",
+  "source_file": "env_check.json",
+  "num_completed_episodes": 5
+}

@@ -1,0 +1,6551 @@
+{
+  "schema_version": "firewater.parsed_level.v2",
+  "level_path": "data/tutorials/levels/forest_01.json",
+  "source_capture": "2026-11-24T21:09:47.725Z",
+  "map": {
+    "columns": 39,
+    "rows": 29,
+    "tile_width": 32,
+    "tile_height": 32,
+    "width_px": 1248,
+    "height_px": 928
+  },
+  "coordinates": {
+    "origin": "top-left of the authored level",
+    "x_direction": "right",
+    "y_direction": "down",
+    "units": "map pixels",
+    "screen_transform_snapshot": {
+      "a": 0.7499999975502554,
+      "b": 0,
+      "c": 0,
+      "d": 0.7499999975502554,
+      "tx": 172.00000152864072,
+      "ty": 12.000001136681476
+    },
+    "transform_validation": [
+      {
+        "entity_id": 12,
+        "sprite_id": "S0045",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 13,
+        "sprite_id": "S0046",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 14,
+        "sprite_id": "S0047",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 15,
+        "sprite_id": "S0048",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 16,
+        "sprite_id": "S0049",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 17,
+        "sprite_id": "S0050",
+        "error_pixels": 0.0
+      },
+      {
+        "entity_id": 18,
+        "sprite_id": "S0051",
+        "error_pixels": 0.0
+      }
+    ],
+    "screen_transform_may_change": true
+  },
+  "terrain": {
+    "grid_gids": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        8,
+        8,
+        8,
+        8,
+        8,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1,
+        1,
+        1,
+        6,
+        6,
+        6,
+        6,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "grid_ground_types": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        7,
+        7,
+        7,
+        7,
+        0,
+        0,
+        0,
+        0,
+        2,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0,
+        0,
+        0,
+        5,
+        5,
+        5,
+        5,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "legend": {
+      "null": "empty tile",
+      "0": "normal terrain tile",
+      "1,2,3": "special terrain tiles; see physics ground polygons for actual contours",
+      "5": "water in this asset set",
+      "6": "fire in this asset set",
+      "7": "green liquid in this asset set"
+    },
+    "normal_tile_count": 329,
+    "special_tile_count": 18,
+    "collision_contours_verified": true,
+    "collision_verification_scope": "Captured ground geometry and calibrated coordinates only; no contact tests."
+  },
+  "entities": [
+    {
+      "id": 1,
+      "type": "char",
+      "layer": "Chars",
+      "gid": 16,
+      "tileset": "Chars",
+      "tile_local_id": 0,
+      "authored_bounds": {
+        "x": 64,
+        "y": 832,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 96.0,
+        "y": 864.0
+      },
+      "properties": {
+        "char": "fb"
+      },
+      "tiled_origin": {
+        "x": 64,
+        "y": 896
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "fireboy",
+      "runtime_position_snapshot": {
+        "x": 96,
+        "y": 860.5440014355663
+      },
+      "runtime_source": "state.pers1.sprite"
+    },
+    {
+      "id": 5,
+      "type": "char",
+      "layer": "Chars",
+      "gid": 17,
+      "tileset": "Chars",
+      "tile_local_id": 1,
+      "authored_bounds": {
+        "x": 64,
+        "y": 704,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 96.0,
+        "y": 736.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 64,
+        "y": 768
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "runtime_position_snapshot": {
+        "x": 96,
+        "y": 732.5440014355663
+      },
+      "runtime_source": "state.pers2.sprite"
+    },
+    {
+      "id": 9,
+      "type": "door",
+      "layer": "Chars",
+      "gid": 19,
+      "tileset": "Chars",
+      "tile_local_id": 3,
+      "authored_bounds": {
+        "x": 1136,
+        "y": 128,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 1168.0,
+        "y": 160.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 1136,
+        "y": 192
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "goal_anchor": {
+        "x": 1168,
+        "y": 192
+      },
+      "goal_anchor_source": "state.door2.pos"
+    },
+    {
+      "id": 10,
+      "type": "door",
+      "layer": "Chars",
+      "gid": 18,
+      "tileset": "Chars",
+      "tile_local_id": 2,
+      "authored_bounds": {
+        "x": 1024,
+        "y": 128,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 1056.0,
+        "y": 160.0
+      },
+      "properties": {
+        "char": "fb"
+      },
+      "tiled_origin": {
+        "x": 1024,
+        "y": 192
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "fireboy",
+      "goal_anchor": {
+        "x": 1056,
+        "y": 192
+      },
+      "goal_anchor_source": "state.door1.pos"
+    },
+    {
+      "id": 12,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 21,
+      "tileset": "Chars",
+      "tile_local_id": 5,
+      "authored_bounds": {
+        "x": 720,
+        "y": 432,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 752.0,
+        "y": 464.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 720,
+        "y": 496
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "color": "blue",
+      "runtime_sprite_id_snapshot": "S0045",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[4]"
+    },
+    {
+      "id": 13,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 21,
+      "tileset": "Chars",
+      "tile_local_id": 5,
+      "authored_bounds": {
+        "x": 728,
+        "y": 112,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 760.0,
+        "y": 144.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 728,
+        "y": 176
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "color": "blue",
+      "runtime_sprite_id_snapshot": "S0046",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[5]"
+    },
+    {
+      "id": 14,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 21,
+      "tileset": "Chars",
+      "tile_local_id": 5,
+      "authored_bounds": {
+        "x": 40,
+        "y": 152,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 72.0,
+        "y": 184.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 40,
+        "y": 216
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "color": "blue",
+      "runtime_sprite_id_snapshot": "S0047",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[6]"
+    },
+    {
+      "id": 15,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 20,
+      "tileset": "Chars",
+      "tile_local_id": 4,
+      "authored_bounds": {
+        "x": 338,
+        "y": 48,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 370.0,
+        "y": 80.0
+      },
+      "properties": {
+        "char": "fb"
+      },
+      "tiled_origin": {
+        "x": 338,
+        "y": 112
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "fireboy",
+      "color": "red",
+      "runtime_sprite_id_snapshot": "S0048",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[7]"
+    },
+    {
+      "id": 16,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 20,
+      "tileset": "Chars",
+      "tile_local_id": 4,
+      "authored_bounds": {
+        "x": 208,
+        "y": 392,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 240.0,
+        "y": 424.0
+      },
+      "properties": {
+        "char": "fb"
+      },
+      "tiled_origin": {
+        "x": 208,
+        "y": 456
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "fireboy",
+      "color": "red",
+      "runtime_sprite_id_snapshot": "S0049",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[8]"
+    },
+    {
+      "id": 17,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 20,
+      "tileset": "Chars",
+      "tile_local_id": 4,
+      "authored_bounds": {
+        "x": 624,
+        "y": 816,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 656.0,
+        "y": 848.0
+      },
+      "properties": {
+        "char": "fb"
+      },
+      "tiled_origin": {
+        "x": 624,
+        "y": 880
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "fireboy",
+      "color": "red",
+      "runtime_sprite_id_snapshot": "S0050",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[9]"
+    },
+    {
+      "id": 18,
+      "type": "diamond",
+      "layer": "Chars",
+      "gid": 21,
+      "tileset": "Chars",
+      "tile_local_id": 5,
+      "authored_bounds": {
+        "x": 880,
+        "y": 814,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 912.0,
+        "y": 846.0
+      },
+      "properties": {
+        "char": "wg"
+      },
+      "tiled_origin": {
+        "x": 880,
+        "y": 878
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "role": "watergirl",
+      "color": "blue",
+      "runtime_sprite_id_snapshot": "S0051",
+      "runtime_display_path_snapshot": "world.children[0].children[2].children[10]"
+    },
+    {
+      "id": 20,
+      "type": "pusher",
+      "layer": "Objects",
+      "gid": 24,
+      "tileset": "Objects",
+      "tile_local_id": 0,
+      "authored_bounds": {
+        "x": 960,
+        "y": 320,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 992.0,
+        "y": 352.0
+      },
+      "properties": {
+        "group": 5
+      },
+      "tiled_origin": {
+        "x": 960,
+        "y": 384
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[0]",
+      "runtime_binding_verified": true,
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": "pusher",
+          "vertices_map_pixels": [
+            {
+              "x": 960,
+              "y": 352
+            },
+            {
+              "x": 976,
+              "y": 332.8
+            },
+            {
+              "x": 1008,
+              "y": 332.8
+            },
+            {
+              "x": 1024,
+              "y": 352
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 992,
+          "y": 352
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": 0
+      }
+    },
+    {
+      "id": 22,
+      "type": "pusher",
+      "layer": "Objects",
+      "gid": 24,
+      "tileset": "Objects",
+      "tile_local_id": 0,
+      "authored_bounds": {
+        "x": 320,
+        "y": 448,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 352.0,
+        "y": 480.0
+      },
+      "properties": {
+        "group": 5
+      },
+      "tiled_origin": {
+        "x": 320,
+        "y": 512
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[1]",
+      "runtime_binding_verified": true,
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": "pusher",
+          "vertices_map_pixels": [
+            {
+              "x": 320,
+              "y": 480
+            },
+            {
+              "x": 336,
+              "y": 460.8
+            },
+            {
+              "x": 368,
+              "y": 460.8
+            },
+            {
+              "x": 384,
+              "y": 480
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 352,
+          "y": 480
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": 0
+      }
+    },
+    {
+      "id": 25,
+      "type": "lever",
+      "layer": "Objects",
+      "gid": 26,
+      "tileset": "Objects",
+      "tile_local_id": 2,
+      "authored_bounds": {
+        "x": 272,
+        "y": 608,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 304.0,
+        "y": 640.0
+      },
+      "properties": {
+        "group": 4,
+        "onis": -1,
+        "startPos": 1
+      },
+      "tiled_origin": {
+        "x": 272,
+        "y": 672
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[2]",
+      "runtime_binding_verified": true,
+      "runtime_position_snapshot": {
+        "x": 306.4477586079069,
+        "y": 640.6710197630144
+      },
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 308.12898023698557,
+              "y": 647.247758607907
+            },
+            {
+              "x": 299.87101976301443,
+              "y": 642.3522413920931
+            },
+            {
+              "x": 322.71676677014557,
+              "y": 603.8150925135609
+            },
+            {
+              "x": 330.9747272441167,
+              "y": 608.7106097293748
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 306.4477586079069,
+          "y": 640.6710197630144
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": 0.5351263263783118
+      }
+    },
+    {
+      "id": 30,
+      "type": "platform",
+      "layer": "Objects",
+      "gid": null,
+      "tileset": null,
+      "tile_local_id": null,
+      "authored_bounds": {
+        "x": 1088,
+        "y": 384,
+        "width": 128,
+        "height": 32
+      },
+      "authored_center": {
+        "x": 1152.0,
+        "y": 400.0
+      },
+      "properties": {
+        "dx": 0,
+        "dy": -3,
+        "group": 5
+      },
+      "tiled_origin": {
+        "x": 1088,
+        "y": 384
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[3]",
+      "runtime_binding_verified": true,
+      "runtime_position_snapshot": {
+        "x": 1152,
+        "y": 400
+      },
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "configured_joint_travel_px": 96.0,
+      "configured_travel_tested": true,
+      "observed_travel_description": "Approximately 96 map pixels downward when raw state changes from 0 to 1.",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 1216,
+              "y": 414.08
+            },
+            {
+              "x": 1088,
+              "y": 414.08
+            },
+            {
+              "x": 1088,
+              "y": 385.92
+            },
+            {
+              "x": 1216,
+              "y": 385.92
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 1152,
+          "y": 400
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": 0
+      }
+    },
+    {
+      "id": 32,
+      "type": "box",
+      "layer": "Objects",
+      "gid": 28,
+      "tileset": "Objects",
+      "tile_local_id": 4,
+      "authored_bounds": {
+        "x": 704,
+        "y": 224,
+        "width": 64,
+        "height": 64
+      },
+      "authored_center": {
+        "x": 736.0,
+        "y": 256.0
+      },
+      "properties": {},
+      "tiled_origin": {
+        "x": 704,
+        "y": 288
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[4]",
+      "runtime_binding_verified": true,
+      "runtime_position_snapshot": {
+        "x": 735.9990692363765,
+        "y": 258.10116285787024
+      },
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 0,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [],
+          "circle_center_map_pixels": {
+            "x": 735.9991763735352,
+            "y": 258.10113708784814
+          },
+          "radius_px": 3.2
+        },
+        {
+          "index": 1,
+          "shape_type": 0,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [],
+          "circle_center_map_pixels": {
+            "x": 709.5989800692907,
+            "y": 231.70133339355237
+          },
+          "radius_px": 3.2
+        },
+        {
+          "index": 2,
+          "shape_type": 0,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [],
+          "circle_center_map_pixels": {
+            "x": 762.398980067831,
+            "y": 231.70094078360358
+          },
+          "radius_px": 3.2
+        },
+        {
+          "index": 3,
+          "shape_type": 0,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [],
+          "circle_center_map_pixels": {
+            "x": 709.5993726792394,
+            "y": 284.5013333920927
+          },
+          "radius_px": 3.2
+        },
+        {
+          "index": 4,
+          "shape_type": 0,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [],
+          "circle_center_map_pixels": {
+            "x": 762.3993726777796,
+            "y": 284.5009407821439
+          },
+          "radius_px": 3.2
+        },
+        {
+          "index": 5,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 707.6793631614755,
+              "y": 283.22134766885347
+            },
+            {
+              "x": 707.6789895871607,
+              "y": 232.98134767024237
+            },
+            {
+              "x": 710.8789657925299,
+              "y": 229.78132387578853
+            },
+            {
+              "x": 761.1189657911409,
+              "y": 229.78095030147358
+            },
+            {
+              "x": 764.3189895855949,
+              "y": 232.98092650684282
+            },
+            {
+              "x": 764.3193631599097,
+              "y": 283.2209265054539
+            },
+            {
+              "x": 761.1193869545405,
+              "y": 286.42095029990776
+            },
+            {
+              "x": 710.8793869559295,
+              "y": 286.4213238742227
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 735.9991763735352,
+          "y": 258.10113708784814
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": -7.4357944846421254e-06
+      }
+    },
+    {
+      "id": 33,
+      "type": "platform",
+      "layer": "Objects",
+      "gid": null,
+      "tileset": null,
+      "tile_local_id": null,
+      "authored_bounds": {
+        "x": 32,
+        "y": 480,
+        "width": 128,
+        "height": 32
+      },
+      "authored_center": {
+        "x": 96.0,
+        "y": 496.0
+      },
+      "properties": {
+        "dx": 0,
+        "dy": -3,
+        "group": 4
+      },
+      "tiled_origin": {
+        "x": 32,
+        "y": 480
+      },
+      "source": "cached Tiled map; type decoded from tileset metadata",
+      "runtime_controller_path_candidate": "state.objects[5]",
+      "runtime_binding_verified": true,
+      "runtime_position_snapshot": {
+        "x": 96,
+        "y": 496
+      },
+      "runtime_binding_evidence": "Matched options.type, options.x/y and properties.group in captured runtime.",
+      "runtime_state_snapshot": 0,
+      "runtime_snapshot_at": "2026-11-25T06:20:59.812Z",
+      "configured_joint_travel_px": 96.0,
+      "configured_travel_tested": true,
+      "observed_travel_description": "Approximately 96 map pixels downward when raw state changes from 0 to 1.",
+      "collision_fixture_snapshot": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 160,
+              "y": 510.08
+            },
+            {
+              "x": 32,
+              "y": 510.08
+            },
+            {
+              "x": 32,
+              "y": 481.92
+            },
+            {
+              "x": 160,
+              "y": 481.92
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ],
+      "collision_reference_pose": {
+        "position": {
+          "x": 96,
+          "y": 496
+        },
+        "velocity": {
+          "x": -0.0,
+          "y": -0.0
+        },
+        "angle_rad": 0
+      }
+    }
+  ],
+  "liquids": [
+    {
+      "id": "liquid_1",
+      "kind": "green",
+      "ground_type": 7,
+      "cells": [
+        {
+          "row": 22,
+          "col": 24
+        },
+        {
+          "row": 22,
+          "col": 25
+        },
+        {
+          "row": 22,
+          "col": 26
+        },
+        {
+          "row": 22,
+          "col": 27
+        },
+        {
+          "row": 22,
+          "col": 28
+        }
+      ],
+      "tile_extent": {
+        "x": 768,
+        "y": 704,
+        "width": 160,
+        "height": 32
+      },
+      "geometry_status": "Captured polygon vertices, sensor flags and skin radii in map pixels.",
+      "classification_source": "Ground type IDs cross-checked with GreenBox/FireBox/WaterBox sprites in this forest_01 snapshot",
+      "contact_behavior_verified": false,
+      "collision_fixtures_map_pixels": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 768,
+              "y": 736
+            },
+            {
+              "x": 768,
+              "y": 709.76
+            },
+            {
+              "x": 928,
+              "y": 709.76
+            },
+            {
+              "x": 928,
+              "y": 736
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 1,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 768,
+              "y": 720
+            },
+            {
+              "x": 768,
+              "y": 704
+            },
+            {
+              "x": 928,
+              "y": 704
+            },
+            {
+              "x": 928,
+              "y": 720
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 2,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 768,
+              "y": 720
+            },
+            {
+              "x": 768,
+              "y": 708.8
+            },
+            {
+              "x": 928,
+              "y": 708.8
+            },
+            {
+              "x": 928,
+              "y": 720
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ]
+    },
+    {
+      "id": "liquid_2",
+      "kind": "fire",
+      "ground_type": 6,
+      "cells": [
+        {
+          "row": 28,
+          "col": 18
+        },
+        {
+          "row": 28,
+          "col": 19
+        },
+        {
+          "row": 28,
+          "col": 20
+        },
+        {
+          "row": 28,
+          "col": 21
+        },
+        {
+          "row": 28,
+          "col": 22
+        }
+      ],
+      "tile_extent": {
+        "x": 576,
+        "y": 896,
+        "width": 160,
+        "height": 32
+      },
+      "geometry_status": "Captured polygon vertices, sensor flags and skin radii in map pixels.",
+      "classification_source": "Ground type IDs cross-checked with GreenBox/FireBox/WaterBox sprites in this forest_01 snapshot",
+      "contact_behavior_verified": false,
+      "collision_fixtures_map_pixels": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 576,
+              "y": 928
+            },
+            {
+              "x": 576,
+              "y": 901.76
+            },
+            {
+              "x": 736,
+              "y": 901.76
+            },
+            {
+              "x": 736,
+              "y": 928
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 1,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 576,
+              "y": 912
+            },
+            {
+              "x": 576,
+              "y": 896
+            },
+            {
+              "x": 736,
+              "y": 896
+            },
+            {
+              "x": 736,
+              "y": 912
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 2,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 576,
+              "y": 912
+            },
+            {
+              "x": 576,
+              "y": 900.8
+            },
+            {
+              "x": 736,
+              "y": 900.8
+            },
+            {
+              "x": 736,
+              "y": 912
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ]
+    },
+    {
+      "id": "liquid_3",
+      "kind": "water",
+      "ground_type": 5,
+      "cells": [
+        {
+          "row": 28,
+          "col": 26
+        },
+        {
+          "row": 28,
+          "col": 27
+        },
+        {
+          "row": 28,
+          "col": 28
+        },
+        {
+          "row": 28,
+          "col": 29
+        },
+        {
+          "row": 28,
+          "col": 30
+        }
+      ],
+      "tile_extent": {
+        "x": 832,
+        "y": 896,
+        "width": 160,
+        "height": 32
+      },
+      "geometry_status": "Captured polygon vertices, sensor flags and skin radii in map pixels.",
+      "classification_source": "Ground type IDs cross-checked with GreenBox/FireBox/WaterBox sprites in this forest_01 snapshot",
+      "contact_behavior_verified": false,
+      "collision_fixtures_map_pixels": [
+        {
+          "index": 0,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 832,
+              "y": 928
+            },
+            {
+              "x": 832,
+              "y": 901.76
+            },
+            {
+              "x": 992,
+              "y": 901.76
+            },
+            {
+              "x": 992,
+              "y": 928
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 1,
+          "shape_type": 2,
+          "sensor": false,
+          "sensor_raw": false,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 832,
+              "y": 912
+            },
+            {
+              "x": 832,
+              "y": 896
+            },
+            {
+              "x": 992,
+              "y": 896
+            },
+            {
+              "x": 992,
+              "y": 912
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        },
+        {
+          "index": 2,
+          "shape_type": 2,
+          "sensor": true,
+          "sensor_raw": true,
+          "user_data": null,
+          "vertices_map_pixels": [
+            {
+              "x": 832,
+              "y": 912
+            },
+            {
+              "x": 832,
+              "y": 900.8
+            },
+            {
+              "x": 992,
+              "y": 900.8
+            },
+            {
+              "x": 992,
+              "y": 912
+            }
+          ],
+          "circle_center_map_pixels": null,
+          "radius_px": 0.512
+        }
+      ]
+    }
+  ],
+  "mechanism_groups": [
+    {
+      "group": 4,
+      "controllers": [
+        25
+      ],
+      "platforms": [
+        33
+      ],
+      "relation_source": "matching group properties in the authored map",
+      "activation_logic": "Observed lever 25 state 0->1 with platform 33 state 0->1; platform y approximately 496->592.",
+      "runtime_verified": true,
+      "runtime_verification_scope": "Lever 0-to-1 and associated downward platform motion; reverse transition not observed.",
+      "observed_transitions": [
+        {
+          "at_recorder_s": 29.6,
+          "controller_id": 25,
+          "before": 0,
+          "after": 1,
+          "platform_id": 33,
+          "platform_before": 0,
+          "platform_after": 1
+        }
+      ],
+      "evidence_source": "User-provided console log: mechanism_watch_20261125_144444_781075"
+    },
+    {
+      "group": 5,
+      "controllers": [
+        20,
+        22
+      ],
+      "platforms": [
+        30
+      ],
+      "relation_source": "matching group properties in the authored map",
+      "activation_logic": "OR over states of devices with a signal, confirmed by the current original game MechManager.deviceChanged source.",
+      "runtime_verified": true,
+      "runtime_verification_scope": "Both buttons individually activate the platform, and release restores it. Simultaneous activation untested.",
+      "observed_truth_table": [
+        {
+          "buttons_20_22": [
+            0,
+            0
+          ],
+          "platform_30_state": 0
+        },
+        {
+          "buttons_20_22": [
+            0,
+            1
+          ],
+          "platform_30_state": 1
+        },
+        {
+          "buttons_20_22": [
+            1,
+            0
+          ],
+          "platform_30_state": 1
+        },
+        {
+          "buttons_20_22": [
+            1,
+            1
+          ],
+          "platform_30_state": null,
+          "status": "not tested"
+        }
+      ],
+      "evidence_source": "User-provided console log: mechanism_watch_20261125_144444_781075",
+      "simultaneous_activation_tested_in_browser": false
+    }
+  ],
+  "physics": {
+    "engine": "Box2D",
+    "coordinate_calibration": {
+      "raw_box2d_to_map_scale": -32.0,
+      "paired_components": 12,
+      "maximum_position_residual_px": 0.0,
+      "method": "Least squares through origin, checked against actor and device body positions.",
+      "captured_at": "2026-11-25T06:20:59.812Z"
+    },
+    "ground_fixture_geometry_captured": true,
+    "ground_polygons_map_pixels": [
+      {
+        "fixture_index": 0,
+        "vertices": [
+          {
+            "x": 992.0,
+            "y": 928.0
+          },
+          {
+            "x": 992.0,
+            "y": 896.0
+          },
+          {
+            "x": 1248.0,
+            "y": 896.0
+          },
+          {
+            "x": 1248.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 1,
+        "vertices": [
+          {
+            "x": 864.0,
+            "y": 928.0
+          },
+          {
+            "x": 864.0,
+            "y": 910.4
+          },
+          {
+            "x": 960.0,
+            "y": 910.4
+          },
+          {
+            "x": 960.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 2,
+        "vertices": [
+          {
+            "x": 950.4,
+            "y": 928.0
+          },
+          {
+            "x": 950.4,
+            "y": 912.0
+          },
+          {
+            "x": 992.0,
+            "y": 896.0
+          },
+          {
+            "x": 992.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 3,
+        "vertices": [
+          {
+            "x": 832.0,
+            "y": 928.0
+          },
+          {
+            "x": 832.0,
+            "y": 896.0
+          },
+          {
+            "x": 873.6,
+            "y": 912.0
+          },
+          {
+            "x": 873.6,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 4,
+        "vertices": [
+          {
+            "x": 736.0,
+            "y": 928.0
+          },
+          {
+            "x": 736.0,
+            "y": 896.0
+          },
+          {
+            "x": 832.0,
+            "y": 896.0
+          },
+          {
+            "x": 832.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 5,
+        "vertices": [
+          {
+            "x": 608.0,
+            "y": 928.0
+          },
+          {
+            "x": 608.0,
+            "y": 910.4
+          },
+          {
+            "x": 704.0,
+            "y": 910.4
+          },
+          {
+            "x": 704.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 6,
+        "vertices": [
+          {
+            "x": 694.4,
+            "y": 928.0
+          },
+          {
+            "x": 694.4,
+            "y": 912.0
+          },
+          {
+            "x": 736.0,
+            "y": 896.0
+          },
+          {
+            "x": 736.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 7,
+        "vertices": [
+          {
+            "x": 576.0,
+            "y": 928.0
+          },
+          {
+            "x": 576.0,
+            "y": 896.0
+          },
+          {
+            "x": 617.6,
+            "y": 912.0
+          },
+          {
+            "x": 617.6,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 8,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 928.0
+          },
+          {
+            "x": -0.0,
+            "y": 896.0
+          },
+          {
+            "x": 576.0,
+            "y": 896.0
+          },
+          {
+            "x": 576.0,
+            "y": 928.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 9,
+        "vertices": [
+          {
+            "x": 1120.0,
+            "y": 896.0
+          },
+          {
+            "x": 1120.0,
+            "y": 864.0
+          },
+          {
+            "x": 1248.0,
+            "y": 864.0
+          },
+          {
+            "x": 1248.0,
+            "y": 896.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 10,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 896.0
+          },
+          {
+            "x": -0.0,
+            "y": 864.0
+          },
+          {
+            "x": 32.0,
+            "y": 864.0
+          },
+          {
+            "x": 32.0,
+            "y": 896.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 11,
+        "vertices": [
+          {
+            "x": 1120.0,
+            "y": 864.0
+          },
+          {
+            "x": 1120.0,
+            "y": 832.0
+          },
+          {
+            "x": 1248.0,
+            "y": 832.0
+          },
+          {
+            "x": 1248.0,
+            "y": 864.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 12,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 864.0
+          },
+          {
+            "x": -0.0,
+            "y": 832.0
+          },
+          {
+            "x": 32.0,
+            "y": 832.0
+          },
+          {
+            "x": 32.0,
+            "y": 864.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 13,
+        "vertices": [
+          {
+            "x": 1152.0,
+            "y": 832.0
+          },
+          {
+            "x": 1152.0,
+            "y": 800.0
+          },
+          {
+            "x": 1248.0,
+            "y": 800.0
+          },
+          {
+            "x": 1248.0,
+            "y": 832.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 14,
+        "vertices": [
+          {
+            "x": 1120.0,
+            "y": 832.0
+          },
+          {
+            "x": 1152.0,
+            "y": 800.0
+          },
+          {
+            "x": 1152.0,
+            "y": 832.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 15,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 832.0
+          },
+          {
+            "x": -0.0,
+            "y": 800.0
+          },
+          {
+            "x": 32.0,
+            "y": 800.0
+          },
+          {
+            "x": 32.0,
+            "y": 832.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 16,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 800.0
+          },
+          {
+            "x": 1216.0,
+            "y": 768.0
+          },
+          {
+            "x": 1248.0,
+            "y": 768.0
+          },
+          {
+            "x": 1248.0,
+            "y": 800.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 17,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 800.0
+          },
+          {
+            "x": -0.0,
+            "y": 768.0
+          },
+          {
+            "x": 416.0,
+            "y": 768.0
+          },
+          {
+            "x": 416.0,
+            "y": 800.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 18,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 768.0
+          },
+          {
+            "x": 1216.0,
+            "y": 736.0
+          },
+          {
+            "x": 1248.0,
+            "y": 736.0
+          },
+          {
+            "x": 1248.0,
+            "y": 768.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 19,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 768.0
+          },
+          {
+            "x": -0.0,
+            "y": 736.0
+          },
+          {
+            "x": 32.0,
+            "y": 736.0
+          },
+          {
+            "x": 32.0,
+            "y": 768.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 20,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 736.0
+          },
+          {
+            "x": 1216.0,
+            "y": 704.0
+          },
+          {
+            "x": 1248.0,
+            "y": 704.0
+          },
+          {
+            "x": 1248.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 21,
+        "vertices": [
+          {
+            "x": 1056.0,
+            "y": 736.0
+          },
+          {
+            "x": 1056.0,
+            "y": 704.0
+          },
+          {
+            "x": 1088.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 22,
+        "vertices": [
+          {
+            "x": 928.0,
+            "y": 736.0
+          },
+          {
+            "x": 928.0,
+            "y": 704.0
+          },
+          {
+            "x": 1056.0,
+            "y": 704.0
+          },
+          {
+            "x": 1056.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 23,
+        "vertices": [
+          {
+            "x": 800.0,
+            "y": 736.0
+          },
+          {
+            "x": 800.0,
+            "y": 718.4
+          },
+          {
+            "x": 896.0,
+            "y": 718.4
+          },
+          {
+            "x": 896.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 24,
+        "vertices": [
+          {
+            "x": 886.4,
+            "y": 736.0
+          },
+          {
+            "x": 886.4,
+            "y": 720.0
+          },
+          {
+            "x": 928.0,
+            "y": 704.0
+          },
+          {
+            "x": 928.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 25,
+        "vertices": [
+          {
+            "x": 768.0,
+            "y": 736.0
+          },
+          {
+            "x": 768.0,
+            "y": 704.0
+          },
+          {
+            "x": 809.6,
+            "y": 720.0
+          },
+          {
+            "x": 809.6,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 26,
+        "vertices": [
+          {
+            "x": 544.0,
+            "y": 736.0
+          },
+          {
+            "x": 544.0,
+            "y": 704.0
+          },
+          {
+            "x": 768.0,
+            "y": 704.0
+          },
+          {
+            "x": 768.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 27,
+        "vertices": [
+          {
+            "x": 512.0,
+            "y": 704.0
+          },
+          {
+            "x": 544.0,
+            "y": 704.0
+          },
+          {
+            "x": 544.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 28,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 736.0
+          },
+          {
+            "x": -0.0,
+            "y": 704.0
+          },
+          {
+            "x": 32.0,
+            "y": 704.0
+          },
+          {
+            "x": 32.0,
+            "y": 736.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 29,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 704.0
+          },
+          {
+            "x": 1216.0,
+            "y": 672.0
+          },
+          {
+            "x": 1248.0,
+            "y": 672.0
+          },
+          {
+            "x": 1248.0,
+            "y": 704.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 30,
+        "vertices": [
+          {
+            "x": 576.0,
+            "y": 704.0
+          },
+          {
+            "x": 576.0,
+            "y": 672.0
+          },
+          {
+            "x": 608.0,
+            "y": 704.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 31,
+        "vertices": [
+          {
+            "x": 512.0,
+            "y": 704.0
+          },
+          {
+            "x": 512.0,
+            "y": 672.0
+          },
+          {
+            "x": 576.0,
+            "y": 672.0
+          },
+          {
+            "x": 576.0,
+            "y": 704.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 32,
+        "vertices": [
+          {
+            "x": 480.0,
+            "y": 672.0
+          },
+          {
+            "x": 512.0,
+            "y": 672.0
+          },
+          {
+            "x": 512.0,
+            "y": 704.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 33,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 704.0
+          },
+          {
+            "x": -0.0,
+            "y": 672.0
+          },
+          {
+            "x": 32.0,
+            "y": 672.0
+          },
+          {
+            "x": 32.0,
+            "y": 704.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 34,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 672.0
+          },
+          {
+            "x": 1216.0,
+            "y": 640.0
+          },
+          {
+            "x": 1248.0,
+            "y": 640.0
+          },
+          {
+            "x": 1248.0,
+            "y": 672.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 35,
+        "vertices": [
+          {
+            "x": 544.0,
+            "y": 672.0
+          },
+          {
+            "x": 544.0,
+            "y": 640.0
+          },
+          {
+            "x": 576.0,
+            "y": 672.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 36,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 672.0
+          },
+          {
+            "x": -0.0,
+            "y": 640.0
+          },
+          {
+            "x": 544.0,
+            "y": 640.0
+          },
+          {
+            "x": 544.0,
+            "y": 672.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 37,
+        "vertices": [
+          {
+            "x": 1152.0,
+            "y": 640.0
+          },
+          {
+            "x": 1152.0,
+            "y": 608.0
+          },
+          {
+            "x": 1248.0,
+            "y": 608.0
+          },
+          {
+            "x": 1248.0,
+            "y": 640.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 38,
+        "vertices": [
+          {
+            "x": 1120.0,
+            "y": 608.0
+          },
+          {
+            "x": 1152.0,
+            "y": 608.0
+          },
+          {
+            "x": 1152.0,
+            "y": 640.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 39,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 640.0
+          },
+          {
+            "x": -0.0,
+            "y": 608.0
+          },
+          {
+            "x": 32.0,
+            "y": 608.0
+          },
+          {
+            "x": 32.0,
+            "y": 640.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 40,
+        "vertices": [
+          {
+            "x": 1120.0,
+            "y": 608.0
+          },
+          {
+            "x": 1120.0,
+            "y": 576.0
+          },
+          {
+            "x": 1248.0,
+            "y": 576.0
+          },
+          {
+            "x": 1248.0,
+            "y": 608.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 41,
+        "vertices": [
+          {
+            "x": 1088.0,
+            "y": 576.0
+          },
+          {
+            "x": 1120.0,
+            "y": 576.0
+          },
+          {
+            "x": 1120.0,
+            "y": 608.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 42,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 608.0
+          },
+          {
+            "x": -0.0,
+            "y": 576.0
+          },
+          {
+            "x": 32.0,
+            "y": 576.0
+          },
+          {
+            "x": 32.0,
+            "y": 608.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 43,
+        "vertices": [
+          {
+            "x": 1056.0,
+            "y": 576.0
+          },
+          {
+            "x": 1056.0,
+            "y": 544.0
+          },
+          {
+            "x": 1248.0,
+            "y": 544.0
+          },
+          {
+            "x": 1248.0,
+            "y": 576.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 44,
+        "vertices": [
+          {
+            "x": 1024.0,
+            "y": 544.0
+          },
+          {
+            "x": 1056.0,
+            "y": 544.0
+          },
+          {
+            "x": 1056.0,
+            "y": 576.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 45,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 576.0
+          },
+          {
+            "x": -0.0,
+            "y": 544.0
+          },
+          {
+            "x": 32.0,
+            "y": 544.0
+          },
+          {
+            "x": 32.0,
+            "y": 576.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 46,
+        "vertices": [
+          {
+            "x": 608.0,
+            "y": 544.0
+          },
+          {
+            "x": 608.0,
+            "y": 512.0
+          },
+          {
+            "x": 1248.0,
+            "y": 512.0
+          },
+          {
+            "x": 1248.0,
+            "y": 544.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 47,
+        "vertices": [
+          {
+            "x": 576.0,
+            "y": 512.0
+          },
+          {
+            "x": 608.0,
+            "y": 512.0
+          },
+          {
+            "x": 608.0,
+            "y": 544.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 48,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 544.0
+          },
+          {
+            "x": -0.0,
+            "y": 512.0
+          },
+          {
+            "x": 32.0,
+            "y": 512.0
+          },
+          {
+            "x": 32.0,
+            "y": 544.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 49,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 512.0
+          },
+          {
+            "x": 1216.0,
+            "y": 480.0
+          },
+          {
+            "x": 1248.0,
+            "y": 480.0
+          },
+          {
+            "x": 1248.0,
+            "y": 512.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 50,
+        "vertices": [
+          {
+            "x": 640.0,
+            "y": 512.0
+          },
+          {
+            "x": 640.0,
+            "y": 480.0
+          },
+          {
+            "x": 672.0,
+            "y": 512.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 51,
+        "vertices": [
+          {
+            "x": 160.0,
+            "y": 512.0
+          },
+          {
+            "x": 160.0,
+            "y": 480.0
+          },
+          {
+            "x": 640.0,
+            "y": 480.0
+          },
+          {
+            "x": 640.0,
+            "y": 512.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 52,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 512.0
+          },
+          {
+            "x": -0.0,
+            "y": 480.0
+          },
+          {
+            "x": 32.0,
+            "y": 480.0
+          },
+          {
+            "x": 32.0,
+            "y": 512.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 53,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 480.0
+          },
+          {
+            "x": 1216.0,
+            "y": 448.0
+          },
+          {
+            "x": 1248.0,
+            "y": 448.0
+          },
+          {
+            "x": 1248.0,
+            "y": 480.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 54,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 480.0
+          },
+          {
+            "x": -0.0,
+            "y": 448.0
+          },
+          {
+            "x": 32.0,
+            "y": 448.0
+          },
+          {
+            "x": 32.0,
+            "y": 480.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 55,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 448.0
+          },
+          {
+            "x": 1216.0,
+            "y": 416.0
+          },
+          {
+            "x": 1248.0,
+            "y": 416.0
+          },
+          {
+            "x": 1248.0,
+            "y": 448.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 56,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 448.0
+          },
+          {
+            "x": -0.0,
+            "y": 416.0
+          },
+          {
+            "x": 32.0,
+            "y": 416.0
+          },
+          {
+            "x": 32.0,
+            "y": 448.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 57,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 416.0
+          },
+          {
+            "x": 1216.0,
+            "y": 384.0
+          },
+          {
+            "x": 1248.0,
+            "y": 384.0
+          },
+          {
+            "x": 1248.0,
+            "y": 416.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 58,
+        "vertices": [
+          {
+            "x": 928.0,
+            "y": 416.0
+          },
+          {
+            "x": 928.0,
+            "y": 384.0
+          },
+          {
+            "x": 1088.0,
+            "y": 384.0
+          },
+          {
+            "x": 1088.0,
+            "y": 416.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 59,
+        "vertices": [
+          {
+            "x": 896.0,
+            "y": 384.0
+          },
+          {
+            "x": 928.0,
+            "y": 384.0
+          },
+          {
+            "x": 928.0,
+            "y": 416.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 60,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 416.0
+          },
+          {
+            "x": -0.0,
+            "y": 384.0
+          },
+          {
+            "x": 32.0,
+            "y": 384.0
+          },
+          {
+            "x": 32.0,
+            "y": 416.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 61,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 384.0
+          },
+          {
+            "x": 1216.0,
+            "y": 352.0
+          },
+          {
+            "x": 1248.0,
+            "y": 352.0
+          },
+          {
+            "x": 1248.0,
+            "y": 384.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 62,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 384.0
+          },
+          {
+            "x": -0.0,
+            "y": 352.0
+          },
+          {
+            "x": 1088.0,
+            "y": 352.0
+          },
+          {
+            "x": 1088.0,
+            "y": 384.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 63,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 352.0
+          },
+          {
+            "x": 1216.0,
+            "y": 320.0
+          },
+          {
+            "x": 1248.0,
+            "y": 320.0
+          },
+          {
+            "x": 1248.0,
+            "y": 352.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 64,
+        "vertices": [
+          {
+            "x": 896.0,
+            "y": 352.0
+          },
+          {
+            "x": 896.0,
+            "y": 320.0
+          },
+          {
+            "x": 928.0,
+            "y": 352.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 65,
+        "vertices": [
+          {
+            "x": 640.0,
+            "y": 352.0
+          },
+          {
+            "x": 640.0,
+            "y": 320.0
+          },
+          {
+            "x": 896.0,
+            "y": 320.0
+          },
+          {
+            "x": 896.0,
+            "y": 352.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 66,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 352.0
+          },
+          {
+            "x": -0.0,
+            "y": 320.0
+          },
+          {
+            "x": 192.0,
+            "y": 320.0
+          },
+          {
+            "x": 192.0,
+            "y": 352.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 67,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 320.0
+          },
+          {
+            "x": 1216.0,
+            "y": 288.0
+          },
+          {
+            "x": 1248.0,
+            "y": 288.0
+          },
+          {
+            "x": 1248.0,
+            "y": 320.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 68,
+        "vertices": [
+          {
+            "x": 864.0,
+            "y": 320.0
+          },
+          {
+            "x": 864.0,
+            "y": 288.0
+          },
+          {
+            "x": 896.0,
+            "y": 320.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 69,
+        "vertices": [
+          {
+            "x": 640.0,
+            "y": 320.0
+          },
+          {
+            "x": 640.0,
+            "y": 288.0
+          },
+          {
+            "x": 864.0,
+            "y": 288.0
+          },
+          {
+            "x": 864.0,
+            "y": 320.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 70,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 320.0
+          },
+          {
+            "x": -0.0,
+            "y": 288.0
+          },
+          {
+            "x": 192.0,
+            "y": 288.0
+          },
+          {
+            "x": 192.0,
+            "y": 320.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 71,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 288.0
+          },
+          {
+            "x": 1216.0,
+            "y": 256.0
+          },
+          {
+            "x": 1248.0,
+            "y": 256.0
+          },
+          {
+            "x": 1248.0,
+            "y": 288.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 72,
+        "vertices": [
+          {
+            "x": 384.0,
+            "y": 288.0
+          },
+          {
+            "x": 384.0,
+            "y": 256.0
+          },
+          {
+            "x": 544.0,
+            "y": 256.0
+          },
+          {
+            "x": 544.0,
+            "y": 288.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 73,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 288.0
+          },
+          {
+            "x": -0.0,
+            "y": 256.0
+          },
+          {
+            "x": 192.0,
+            "y": 256.0
+          },
+          {
+            "x": 192.0,
+            "y": 288.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 74,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 256.0
+          },
+          {
+            "x": 1216.0,
+            "y": 224.0
+          },
+          {
+            "x": 1248.0,
+            "y": 224.0
+          },
+          {
+            "x": 1248.0,
+            "y": 256.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 75,
+        "vertices": [
+          {
+            "x": 384.0,
+            "y": 256.0
+          },
+          {
+            "x": 384.0,
+            "y": 224.0
+          },
+          {
+            "x": 544.0,
+            "y": 224.0
+          },
+          {
+            "x": 544.0,
+            "y": 256.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 76,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 256.0
+          },
+          {
+            "x": -0.0,
+            "y": 224.0
+          },
+          {
+            "x": 192.0,
+            "y": 224.0
+          },
+          {
+            "x": 192.0,
+            "y": 256.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 77,
+        "vertices": [
+          {
+            "x": 384.0,
+            "y": 224.0
+          },
+          {
+            "x": 384.0,
+            "y": 192.0
+          },
+          {
+            "x": 1248.0,
+            "y": 192.0
+          },
+          {
+            "x": 1248.0,
+            "y": 224.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 78,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 224.0
+          },
+          {
+            "x": -0.0,
+            "y": 192.0
+          },
+          {
+            "x": 32.0,
+            "y": 192.0
+          },
+          {
+            "x": 32.0,
+            "y": 224.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 79,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 192.0
+          },
+          {
+            "x": 1216.0,
+            "y": 160.0
+          },
+          {
+            "x": 1248.0,
+            "y": 160.0
+          },
+          {
+            "x": 1248.0,
+            "y": 192.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 80,
+        "vertices": [
+          {
+            "x": 480.0,
+            "y": 192.0
+          },
+          {
+            "x": 480.0,
+            "y": 160.0
+          },
+          {
+            "x": 512.0,
+            "y": 192.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 81,
+        "vertices": [
+          {
+            "x": 384.0,
+            "y": 192.0
+          },
+          {
+            "x": 384.0,
+            "y": 160.0
+          },
+          {
+            "x": 480.0,
+            "y": 160.0
+          },
+          {
+            "x": 480.0,
+            "y": 192.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 82,
+        "vertices": [
+          {
+            "x": 352.0,
+            "y": 160.0
+          },
+          {
+            "x": 384.0,
+            "y": 160.0
+          },
+          {
+            "x": 384.0,
+            "y": 192.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 83,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 192.0
+          },
+          {
+            "x": -0.0,
+            "y": 160.0
+          },
+          {
+            "x": 32.0,
+            "y": 160.0
+          },
+          {
+            "x": 32.0,
+            "y": 192.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 84,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 160.0
+          },
+          {
+            "x": 1216.0,
+            "y": 128.0
+          },
+          {
+            "x": 1248.0,
+            "y": 128.0
+          },
+          {
+            "x": 1248.0,
+            "y": 160.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 85,
+        "vertices": [
+          {
+            "x": 416.0,
+            "y": 160.0
+          },
+          {
+            "x": 416.0,
+            "y": 128.0
+          },
+          {
+            "x": 448.0,
+            "y": 160.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 86,
+        "vertices": [
+          {
+            "x": 352.0,
+            "y": 160.0
+          },
+          {
+            "x": 352.0,
+            "y": 128.0
+          },
+          {
+            "x": 416.0,
+            "y": 128.0
+          },
+          {
+            "x": 416.0,
+            "y": 160.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 87,
+        "vertices": [
+          {
+            "x": 320.0,
+            "y": 160.0
+          },
+          {
+            "x": 352.0,
+            "y": 128.0
+          },
+          {
+            "x": 352.0,
+            "y": 160.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 88,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 160.0
+          },
+          {
+            "x": -0.0,
+            "y": 128.0
+          },
+          {
+            "x": 32.0,
+            "y": 128.0
+          },
+          {
+            "x": 32.0,
+            "y": 160.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 89,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 128.0
+          },
+          {
+            "x": 1216.0,
+            "y": 96.0
+          },
+          {
+            "x": 1248.0,
+            "y": 96.0
+          },
+          {
+            "x": 1248.0,
+            "y": 128.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 90,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 128.0
+          },
+          {
+            "x": -0.0,
+            "y": 96.0
+          },
+          {
+            "x": 32.0,
+            "y": 96.0
+          },
+          {
+            "x": 32.0,
+            "y": 128.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 91,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 96.0
+          },
+          {
+            "x": 1216.0,
+            "y": 64.0
+          },
+          {
+            "x": 1248.0,
+            "y": 64.0
+          },
+          {
+            "x": 1248.0,
+            "y": 96.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 92,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 96.0
+          },
+          {
+            "x": -0.0,
+            "y": 64.0
+          },
+          {
+            "x": 32.0,
+            "y": 64.0
+          },
+          {
+            "x": 32.0,
+            "y": 96.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 93,
+        "vertices": [
+          {
+            "x": 1216.0,
+            "y": 64.0
+          },
+          {
+            "x": 1216.0,
+            "y": 32.0
+          },
+          {
+            "x": 1248.0,
+            "y": 32.0
+          },
+          {
+            "x": 1248.0,
+            "y": 64.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 94,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 64.0
+          },
+          {
+            "x": -0.0,
+            "y": 32.0
+          },
+          {
+            "x": 32.0,
+            "y": 32.0
+          },
+          {
+            "x": 32.0,
+            "y": 64.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      },
+      {
+        "fixture_index": 95,
+        "vertices": [
+          {
+            "x": -0.0,
+            "y": 32.0
+          },
+          {
+            "x": -0.0,
+            "y": -0.0
+          },
+          {
+            "x": 1248.0,
+            "y": -0.0
+          },
+          {
+            "x": 1248.0,
+            "y": 32.0
+          }
+        ],
+        "skin_radius_px": 0.512,
+        "sensor": null,
+        "filter": {
+          "categoryBits": 1,
+          "maskBits": 4369,
+          "groupIndex": 0
+        },
+        "source": "Captured groundBody world vertices, transformed to map pixels."
+      }
+    ],
+    "ground_polygon_vertex_counts": {
+      "4": 78,
+      "3": 18
+    },
+    "ground_contact_behavior_tested": false,
+    "sensor_flag_note": "The older probe returned null for numeric sensor flags. Null means unknown.",
+    "geometry_note": "Vertices include real slope contours. Skin radius is separate. Terrain tile extents are not collision polygons."
+  },
+  "verification": {
+    "static_types_from_assets": true,
+    "gems_cross_checked_with_runtime": 7,
+    "mechanism_activation_tested": true,
+    "hazard_contacts_tested": false,
+    "runtime_devices_bound": [
+      20,
+      22,
+      25,
+      30,
+      32,
+      33
+    ],
+    "ground_geometry_captured_at": "2026-11-25T06:20:59.812Z",
+    "snapshot_count_for_this_update": 1,
+    "manual_run_evidence": {
+      "source": "User-provided console log: mechanism_watch_20261125_144444_781075",
+      "game_state_transition": {
+        "elapsed_s": 99.7,
+        "before": "level",
+        "after": "endGame",
+        "success": true
+      },
+      "gem_ids_observed_disappearing": [
+        17,
+        18,
+        16,
+        12,
+        14,
+        15,
+        13
+      ],
+      "diamond_count_change_events_seen": false,
+      "yellow_lever_reverse_transition_tested": false,
+      "both_purple_buttons_active_tested": false
+    },
+    "recovered_run": {
+      "samples": 675,
+      "events": 67,
+      "skipped_lines": 0,
+      "last_snapshot": {
+        "game_state": "endGame",
+        "success": true,
+        "recorder_elapsed_s": 104.6859
+      },
+      "first_success_event_s": 99.7222
+    },
+    "runtime_geometry_source_files": [
+      "mechanism_metadata.json",
+      "mechanism_events_recovered_20261125_150147_237650.json"
+    ]
+  }
+}
