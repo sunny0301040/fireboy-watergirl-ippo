@@ -17,9 +17,13 @@ Thumbs.db
 /.aws/
 /.codex/
 /.agents/
-/checkpoints/
+/checkpoints/*
 *.pt
 *.pth
+# Curated checkpoints for team handoff.
+!/checkpoints/shared/
+/checkpoints/shared/*
+!/checkpoints/shared/*.pt
 /ippo_run_*/
 /ippo_evaluation*/
 /env_check_*/

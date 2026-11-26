@@ -36,7 +36,7 @@
 
    以下範例都使用 `$python`。每次開新的 PowerShell 可重新貼上 `$python = '.\.venv\Scripts\python.exe'`。
 
-3. 各自開分支，以 Pull Request 合併程式改動。共用程式、依賴、文件、觀測規格和 `parsed_level/level_map.json`。虛擬環境、快取和各輪輸出留在本機。要分享模型時，可將選定的 `.pt`、`effective_config.json`、摘要與圖表附在同一 Git commit 的 Release，並在說明標明訓練方法及來源 checkpoint。[GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+3. 各自開分支，以 Pull Request 合併改動。程式、依賴、文件、觀測規格、關卡地圖與選定的共用 checkpoint 隨 Git 交接。虛擬環境、快取和訓練時自動產生的輸出留在本機。[保存並分享最終 checkpoint](#保存並分享最終-checkpoint)
 
    ```powershell
    git switch main
@@ -83,35 +83,77 @@ Get-Content -LiteralPath $trainingLog -Tail 20
 
 ## 從隊友的 checkpoint 開始
 
-將隊友提供的 `.pt` 放在本機，並將下列變數改成實際路徑。這兩個範例以 **BC＋RL** 的 V4 模型為來源。
-
-```powershell
-$checkpoint = '.\checkpoints\team_bc_rl_v4.pt'
-```
+取得包含模型檔的分支或提交後，在專案根目錄選擇 `checkpoints/shared/` 裡的 `.pt`。每份檔案同時包含火人與水人的模型。兩種接法用於不同的訓練目標。[查找 checkpoint](#查找-checkpoint)
 
 | 選項 | 保存的訓練狀態 | `--total-steps` 的意義 |
 |---|---|---|
-| `--resume` | 恢復兩個模型、optimizer、亂數狀態與累計步數，從新遊戲回合繼續。沿用 checkpoint 的獎勵版本，保持相同的 `--max-steps` 和 `--action-repeat`。 | 包含既有步數的目標。例如從 1,024 步續訓到 4,096，會再跑 3,072 步。 |
-| `--init-weights-from` | 複製兩個模型的權重，以初始狀態的 optimizer 開一個新實驗。可選擇新的獎勵版本，也可加入示範。 | 這個新實驗從第 0 步開始累積。 |
+| `--resume` | 恢復兩個模型、optimizer、Python 與 PyTorch 亂數狀態、累計步數和更新次數，從新遊戲回合繼續。保留原獎勵版本，`--max-steps` 和 `--action-repeat` 須與原輪相同。 | 累計目標，須大於存檔步數。從 1,024 步續訓到 4,096，會再跑 3,072 步。 |
+| `--init-weights-from` | 用兩個模型的權重和 PPO 設定開新實驗，建立新的 optimizer 和步數計數。可改用另一版獎勵，也可加入示範。 | 這一輪從第 0 步開始累積。 |
+
+### 沿用原設定續訓
+
+以下從 V4 **BC＋RL** 的 1,024 步繼續到 4,096 步。`--resume` 會從 `.pt` 讀取 V4 獎勵，兩份模型的分類仍為 BC＋RL。共用表中的模型都使用每局 1,200 步、每次動作重複 8 幀。自訂 checkpoint 請以隊友提供的 `effective_config.json` 核對設定；若要維持原更新節奏，也沿用 `--rollout`。
 
 ```powershell
-# BC＋RL，從已完成 1,024 步的 V4 模型續訓
-& $python train_ippo.py --total-steps 4096 --headless --resume $checkpoint
-
-# BC＋RL，用隊友權重初始化新的 V4 實驗
-& $python train_ippo.py --total-steps 2048 --headless --reward-condition shared_dual_pool_crossing_reward_v4 --init-weights-from $checkpoint
+$checkpoint = '.\checkpoints\shared\v4_bc_rl_step1024_final.pt'
+& $python train_ippo.py --headless --resume $checkpoint --total-steps 4096 --max-steps 1200 --action-repeat 8 --rollout 512
 ```
 
-純 RL 組也可用 `--resume` 續訓。將 `$checkpoint` 指向確認只用純 RL 訓練、且全程從原版出生點開始的模型，再把 `--total-steps` 設為這組實驗的累計目標。
+純 RL 接法相同。例如將 `$checkpoint` 改為 `.\checkpoints\shared\v2_pure_rl_step4096_final.pt`，並把 `--total-steps` 改成 `8192`，可接著跑 4,096 步的 V2 純 RL。每次續訓會建立新的 `ippo_run_*`，預設沿用原模型的池前課程步數門檻。較早版本的 checkpoint 若使用舊版環境程式，摘要的 `environment_matches_checkpoint` 會記為 `false`。重現舊實驗時請使用原訓練對應的程式版本。
+
+### 沿用權重開新實驗
+
+下面範例從 V3 **純 RL** 權重開始，換成 V4 獎勵，這輪再跑 2,048 步。若來源曾做過 BC，重設 optimizer 與步數後仍要標記 **BC＋RL**。
+
+```powershell
+$checkpoint = '.\checkpoints\shared\v3_pure_rl_step4096_final.pt'
+& $python train_ippo.py --headless --init-weights-from $checkpoint --reward-condition shared_dual_pool_crossing_reward_v4 --total-steps 2048
+```
+
+## 保存並分享最終 checkpoint
+
+訓練到達目標步數時會自動寫出 `*_final.pt`，終端機的 `Summary:` 會顯示當輪 `training_summary.json`。按一次 Ctrl+C 正常停下也會存 `*_final.pt`，此時摘要為 `stopped`，應記錄實際步數。若跑到錯誤或強制中斷，可從已寫好的存檔接續，分享時請註明它是中途存檔。
+
+確認摘要的 `checkpoint_step` 是要交付的步數。在專案根目錄執行下列 PowerShell，把 `$run` 換成此次訓練資料夾，把 `$methodTag` 換成與獎勵版本及訓練方法相符的標記，例如 `v2_pure_rl`、`v3_pure_rl_pool_practice` 或 `v4_bc_rl`。
+
+```powershell
+$run = '.\ippo_run_日期時間'
+$methodTag = 'v4_bc_rl'
+$summary = Get-Content -LiteralPath "$run\training_summary.json" -Raw | ConvertFrom-Json
+
+if ($summary.status -notin @('complete', 'stopped') -or $summary.latest_checkpoint -notlike '*_final.pt') {
+    throw '找不到正常收尾的最終 checkpoint。請先檢查訓練摘要。'
+}
+
+$runId = Split-Path -Leaf $run
+$final = Join-Path "$run\checkpoints" (Split-Path -Leaf $summary.latest_checkpoint)
+$checkpointName = "${methodTag}_${runId}_step$($summary.checkpoint_step)_final.pt"
+$teamCheckpoint = Join-Path '.\checkpoints\shared' $checkpointName
+New-Item -ItemType Directory -Path '.\checkpoints\shared' -Force | Out-Null
+if (Test-Path -LiteralPath $teamCheckpoint) { throw "共用檔案已存在：$teamCheckpoint" }
+Copy-Item -LiteralPath $final -Destination $teamCheckpoint -ErrorAction Stop
+Get-FileHash -LiteralPath $teamCheckpoint -Algorithm SHA256
+```
+
+在自己的實驗分支只加入這份共用 `.pt`，提交並推送後開 Pull Request。`checkpoints/shared/` 的 `.pt` 可以由 Git 追蹤，`ippo_run_*` 的自動存檔仍留在本機。
+
+```powershell
+git add -- $teamCheckpoint
+git diff --cached --stat
+git commit -m "Share $checkpointName" -- $teamCheckpoint
+git push -u origin HEAD
+```
+
+在 Pull Request 記下共用路徑、訓練方法、獎勵版本、來源 checkpoint、訓練用的 Git commit、seed、實際 PPO 步數、示範資料數和 SHA-256。把 `effective_config.json` 與 `training_summary.json` 一併交給隊友，方便查設定與結果。合併後，隊友在 `main` 執行 `git pull --ff-only` 取得共用檔，再把 `--resume` 或 `--init-weights-from` 指到該 `.pt`。
 
 ## BC＋RL 過池訓練
 
 - `--pool-demo-episodes 10` 在 PPO 開始前以 10 個成功示範為收集目標，再以行為模仿更新指定角色的 actor。示範動作、模仿更新和 PPO 步數各自記錄。預設角色是火人，加 `--pool-demo-role watergirl` 則改為水人。收集時從原始起點出發，另一個角色由其模型控制。示範使用 `--action-repeat 8`，回合上限至少 36 步。
-- 下列指令適用於已有會過藍色水池的火人 checkpoint。先把 `$fireboyCheckpoint` 改成該檔案的實際路徑。水人模仿完成後輸出 `_demo_pretrained.pt`，接著跑 1,024 個 PPO 聯合步並輸出 `_final.pt`。
+- 下列指令以已會過藍色水池的 V3 火人 BC＋RL checkpoint 初始化兩個模型。水人模仿完成後輸出 `_demo_pretrained.pt`，接著跑 1,024 個 PPO 聯合步並輸出 `_final.pt`。
 
   ```powershell
   # BC＋RL，水人先做行為模仿，再讓兩人做 IPPO
-  $fireboyCheckpoint = '.\checkpoints\team_fireboy_v3.pt'
+  $fireboyCheckpoint = '.\checkpoints\shared\v3_bc_rl_fireboy_step1024_final.pt'
   & $python train_ippo.py --total-steps 1024 --headless --init-weights-from $fireboyCheckpoint --reward-condition shared_dual_pool_crossing_reward_v4 --pool-demo-role watergirl --pool-demo-episodes 10
   ```
 
@@ -145,24 +187,24 @@ $checkpoint = '.\checkpoints\team_bc_rl_v4.pt'
 
 ## 查找 checkpoint
 
-下表列出已核對的本機最終 checkpoint，路徑以專案根目錄為基準。每個 `.pt` 同時保存火人和水人的模型。檔名標示步數、更新次數與存檔階段，核對時須連同 `ippo_run_*` 資料夾一起看。
+V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專案相對路徑，可直接用於 `--resume`、`--init-weights-from` 或 `evaluate_ippo.py --checkpoint`。表中的步數是該 `.pt` 記錄的步數。V3、V4 的 BC＋RL 另有較早階段的訓練，詳見下方實測紀錄。
 
 | 獎勵版本 | 訓練方法 | `.pt` 相對路徑 |
 |---|---|---|
-| V1 | 純 RL，2,048 步短跑 | `ippo_run_20261125_212919_696417/checkpoints/step_000002048_u00004_final.pt` |
-| V1 | 純 RL，4,096 步 | `ippo_run_20261125_231340_964311/checkpoints/step_000004096_u00008_final.pt` |
-| V1 | 純 RL，續訓至 20,000 步 | `ippo_run_20261125_220108_572891/checkpoints/step_000020000_u00040_final.pt` |
-| V2 | 純 RL，4,096 步 | `ippo_run_20261125_224325_788698/checkpoints/step_000004096_u00008_final.pt` |
-| V2 | 純 RL，續訓至 20,000 步 | `ippo_run_20261125_233257_937707/checkpoints/step_000020000_u00040_final.pt` |
-| V3 | 純 RL，原版起點，4,096 步 | `ippo_run_20261126_004519_207098/checkpoints/step_000004096_u00008_final.pt` |
-| V3 | 純 RL＋池前課程，4,096 步 | `ippo_run_20261126_010544_051074/checkpoints/step_000004096_u00008_final.pt` |
-| V3 | BC＋RL，火人示範後再跑 1,024 步 | `ippo_run_20261126_023935_294075/checkpoints/step_000001024_u00002_final.pt` |
-| V4 | BC＋RL，沿用火人 BC＋RL 權重，再加入水人示範和 1,024 步 PPO | `ippo_run_20261126_033257_312960/checkpoints/step_000001024_u00002_final.pt` |
+| V1 | 純 RL，2,048 步短跑 | [v1_pure_rl_step2048_final.pt](checkpoints/shared/v1_pure_rl_step2048_final.pt) |
+| V1 | 純 RL，4,096 步 | [v1_pure_rl_step4096_final.pt](checkpoints/shared/v1_pure_rl_step4096_final.pt) |
+| V1 | 純 RL，續訓至 20,000 步 | [v1_pure_rl_step20000_final.pt](checkpoints/shared/v1_pure_rl_step20000_final.pt) |
+| V2 | 純 RL，4,096 步 | [v2_pure_rl_step4096_final.pt](checkpoints/shared/v2_pure_rl_step4096_final.pt) |
+| V2 | 純 RL，續訓至 20,000 步 | [v2_pure_rl_step20000_final.pt](checkpoints/shared/v2_pure_rl_step20000_final.pt) |
+| V3 | 純 RL，原版起點，4,096 步 | [v3_pure_rl_step4096_final.pt](checkpoints/shared/v3_pure_rl_step4096_final.pt) |
+| V3 | 純 RL＋池前課程，4,096 步 | [v3_pure_rl_pool_practice_step4096_final.pt](checkpoints/shared/v3_pure_rl_pool_practice_step4096_final.pt) |
+| V3 | BC＋RL，火人示範後再跑 1,024 步 | [v3_bc_rl_fireboy_step1024_final.pt](checkpoints/shared/v3_bc_rl_fireboy_step1024_final.pt) |
+| V4 | BC＋RL，沿用火人 BC＋RL 權重，再加入水人示範和 1,024 步 PPO | [v4_bc_rl_step1024_final.pt](checkpoints/shared/v4_bc_rl_step1024_final.pt) |
 
-要查其他訓練輪次，在專案根目錄執行下列指令並替換 `$run`。範例會印出 V2 的獎勵名稱與 checkpoint 完整路徑，並把 `$checkpoint` 設好供評估使用。
+要查自己剛跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
 
 ```powershell
-$run = '.\ippo_run_20261125_224325_788698'
+$run = '.\ippo_run_日期時間'
 $config = Get-Content -LiteralPath "$run\effective_config.json" -Raw | ConvertFrom-Json
 $summary = Get-Content -LiteralPath "$run\training_summary.json" -Raw | ConvertFrom-Json
 $config.reward_condition
@@ -170,7 +212,7 @@ $checkpoint = Join-Path "$run\checkpoints" (Split-Path -Leaf $summary.latest_che
 (Get-Item -LiteralPath $checkpoint).FullName
 ```
 
-`effective_config.json` 的 `reward_condition` 對應上方的 V1～V4。`training_summary.json` 的 `latest_checkpoint` 記錄最新存檔。用 `demonstration_pretraining` 查當輪是否做過 BC，再沿 `init_weights_from` 或 `resume` 回查來源的訓練記錄。只要權重曾用示範訓練，後續模型仍標為 **BC＋RL**。GitHub clone 會取得程式與文件，表內的本機 checkpoint 請向執行者取得，並把 `$checkpoint` 指向下載後的位置。
+`effective_config.json` 的 `reward_condition` 對應 V1～V4。`training_summary.json` 的 `latest_checkpoint` 記錄最新存檔。用 `demonstration_pretraining` 查當輪是否做過 BC，再沿 `init_weights_from` 或 `resume` 回查來源的訓練記錄。若摘要記的是另一台電腦的絕對路徑，請用你電腦上實際取得的 `.pt` 路徑。
 
 ## 看模型玩與評估
 
@@ -181,6 +223,7 @@ $checkpoint = Join-Path "$run\checkpoints" (Split-Path -Leaf $summary.latest_che
 & $python evaluate_ippo.py --checkpoint $checkpoint --episodes 1 --both-crossing-check
 
 # 重現下表 BC＋RL 結果時，請指定該輪 V4 checkpoint
+$checkpoint = '.\checkpoints\shared\v4_bc_rl_step1024_final.pt'
 & $python evaluate_ippo.py --checkpoint $checkpoint --headless --episodes 20 --seed 13026 --stochastic --both-crossing-check
 
 # 完整關卡評估
@@ -229,7 +272,7 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | Random（無訓練） | 0/20 | 0/20 | 0/20 |
 | **BC＋RL（V4）** | 19/20 | 17/20 | **16/20** |
 
-原始工作區的本機輸出名稱為 `ippo_run_20261126_033257_312960` 和 `ippo_evaluation_20261126_034723_248281`。要重跑表格中的同一個模型，請向執行者取得這輪的 `step_000001024_u00002_final.pt`，再把 `$checkpoint` 指向下載位置。
+這輪原始訓練輸出為 `ippo_run_20261126_033257_312960`，評估紀錄為 `ippo_evaluation_20261126_034723_248281`。重跑表格的評估可直接使用[共用的 V4 checkpoint](checkpoints/shared/v4_bc_rl_step1024_final.pt)。
 
 ## 檔案與輸出
 
