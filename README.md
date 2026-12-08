@@ -200,6 +200,7 @@ V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專�
 | V3 | 純 RL＋池前課程，4,096 步 | [v3_pure_rl_pool_practice_step4096_final.pt](checkpoints/shared/v3_pure_rl_pool_practice_step4096_final.pt) |
 | V3 | BC＋RL，火人示範後再跑 1,024 步 | [v3_bc_rl_fireboy_step1024_final.pt](checkpoints/shared/v3_bc_rl_fireboy_step1024_final.pt) |
 | V4 | BC＋RL，沿用火人 BC＋RL 權重，再加入水人示範和 1,024 步 PPO | [v4_bc_rl_step1024_final.pt](checkpoints/shared/v4_bc_rl_step1024_final.pt) |
+| V4 | BC＋RL，從 1,024 步 `--resume` 續訓至 4,096 步 | [v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt](checkpoints/shared/v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt) |
 
 要查自己剛跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
 
@@ -249,6 +250,7 @@ V1、V2 以角色向右到達第一個里程碑 **x=320** 作為離開起點區�
 | V3 純 RL＋池前課程，4,096 步 | 原始起點／池前 | 火人過藍色水池 **0/5／1/5**。訓練期間曾從池前成功 **1 次**。 |
 | V3 BC＋RL，火人先做 BC | 原始起點 | 火人過藍色水池 **5/5**。完整回合評估的通關為 **0/5**。 |
 | V4 BC＋RL，兩個角色皆做過 BC | 原始起點 | 火人過藍色水池 **19/20**，水人過紅色岩漿池 **17/20**，同局兩人過池 **16/20**。 |
+| V4 BC＋RL，續訓至 4,096 步 | 原始起點 | 雙過池與 1,024 步相同：火人 **19/20**、水人 **17/20**、同局兩人 **16/20**。完整回合通關 **0/20**，機關啟動平均 0 個，80% 的回合到達 1,200 步上限。 |
 
 V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026–12030`，每局上限 1,200 步。V3 純 RL 的原始起點評估沿用這套設定，池前評估使用 V3 獎勵。V4 採用 160 步雙過池檢查，完整通關、機關合作和 V4 純 RL 對照待測。
 
@@ -260,6 +262,7 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 - V3 純 RL＋池前課程：`ippo_evaluation_20261126_012042_545854`（原始起點）、`ippo_evaluation_20261126_012042_541015`（池前）。
 - V3 BC＋RL：`ippo_evaluation_20261126_025503_818914`（完整回合）。
 - V4 BC＋RL：`ippo_evaluation_20261126_034723_248281`（雙過池）。
+- V4 BC＋RL 續訓至 4,096 步：訓練 `ippo_run_20261208_234607_094063`（seed 2026，從 `v4_bc_rl_step1024_final.pt` 續訓 3,072 個 PPO 聯合步、6 次成對更新，無新示範），評估 `ippo_evaluation_20261208_234850_027888`（雙過池）、`ippo_evaluation_20261208_235256_801747`（完整回合）。兩者皆用種子 `13026–13045`、`--stochastic`。checkpoint SHA-256 `AA44EF115CDBB564887B1F209E2A23739E88A67A0D451049D8EF656C71448946`。
 
 ### BC＋RL（V4）雙人過池結果
 
