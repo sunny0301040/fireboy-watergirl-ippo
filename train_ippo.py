@@ -52,6 +52,11 @@ def main():
         help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
     parser.add_argument('--lift-demos',type=Path,nargs='+',
         help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
+    parser.add_argument('--death-penalty',type=float,
+        help='Shaped rewards only: penalty when an episode ends without success (default 2).')
+    parser.add_argument('--start-curriculum',action='store_true',
+        help='With a lift_demonstrations.py starts file: begin with the starts nearest the end of their demonstration and '
+             'unlock earlier ones linearly until 75%% of --total-steps.')
     parser.add_argument('--novelty-beta',type=float,
         help='V6 only: novelty bonus per visit, beta/sqrt(visits) (default 0.05).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
@@ -148,6 +153,18 @@ def main():
             explored_starts+=[(s['fireboy'],s['watergirl']) for s in practice_starts(args.lift_demos)]
         run_config['explored_starts']=explored_starts
         summary['explored_start_count']=len(explored_starts)
+        curriculum=None
+        if args.start_curriculum:
+            if not args.explore_archive or not args.explore_start_prob:parser.error('--start-curriculum needs --explore-archive and --explore-start-prob.')
+            from lift_demonstrations import load_demo
+            raw=json.loads(args.explore_archive.read_text(encoding='utf-8'))['starts']
+            if not all('demo' in s and 'steps' in s for s in raw):parser.error('--start-curriculum needs a lift_demonstrations.py starts file.')
+            lengths={d:len(load_demo(d)['fireboy']) for d in {s['demo'] for s in raw}}
+            curriculum=sorted(((lengths[s['demo']]-s['steps'],(s['fireboy'],s['watergirl'])) for s in raw),key=lambda c:c[0])
+            run_config['start_curriculum']=summary['start_curriculum']={'remaining_steps':[c[0] for c in curriculum],'unlock_fraction':0.75}
+        if args.death_penalty is not None:
+            if reward_condition==REWARD_V1 or args.death_penalty<0:parser.error('--death-penalty needs a shaped reward and a non-negative value.')
+            run_config['death_penalty']=summary['death_penalty']=args.death_penalty
         if args.novelty_beta is not None:
             if reward_condition!=REWARD_V6 or args.novelty_beta<0:parser.error('--novelty-beta needs the V6 reward and a non-negative value.')
             run_config['novelty_beta']=summary['novelty_beta']=args.novelty_beta
@@ -158,6 +175,11 @@ def main():
             draw=start_rng.random()
             if draw<stair_start_prob:return reset_episode(env,start_on_stairs=True,**kwargs)
             if draw<stair_start_prob+args.explore_start_prob:
+                if curriculum:
+                    nearest,farthest=curriculum[0][0],curriculum[-1][0]
+                    limit=nearest+(farthest-nearest)*min(1.,summary['env_steps']/(0.75*args.total_steps))
+                    summary['curriculum_remaining_limit']=limit
+                    return reset_episode(env,start_actions=start_rng.choice([c[1] for c in curriculum if c[0]<=limit]),**kwargs)
                 return reset_episode(env,start_actions=start_rng.choice(explored_starts),**kwargs)
             return reset_episode(env,**kwargs)
         save_json_new(out/'config.json',run_config)
@@ -165,6 +187,7 @@ def main():
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,
                 close_on_error=args.close_on_error,headless=args.headless,reward_condition=reward_condition) as env:
                 if args.novelty_beta is not None:env.rewards.novelty.beta=args.novelty_beta
+                if args.death_penalty is not None:env.rewards.death_penalty=args.death_penalty
                 if args.resume:
                     if pair.feature_names!=env.encoder.names:raise ValueError('Checkpoint observation schema differs.')
                     run_config['policy_seed_origin']=old.get('policy_seed_origin',old.get('seed'))

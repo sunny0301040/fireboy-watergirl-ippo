@@ -279,6 +279,8 @@ class TeamReward:
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition == REWARD_V5 else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
+        # Shaped rewards (V2 and later) end a failed episode with -death_penalty.
+        self.death_penalty = 2.0
         self.initial_gems = set()
         self.collected = set()
         self.activated = set()
@@ -335,7 +337,7 @@ class TeamReward:
             'terminal': 0.0,
         }
         if terminated:
-            parts['terminal'] = 20.0 if success else (-2.0 if shaped else -20.0)
+            parts['terminal'] = 20.0 if success else (-self.death_penalty if shaped else -20.0)
         if shaped:
             parts['progress'] = progress_reward
         if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6):
