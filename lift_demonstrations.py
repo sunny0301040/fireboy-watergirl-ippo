@@ -70,8 +70,8 @@ def collect(env, demo):
     return transitions
 
 
-def pretrain_lift(pair, env, demo_paths):
-    """Clone both roles' actions from every demonstration."""
+def pretrain_lift(pair, env, demo_paths, goo_path=None):
+    """Clone both roles' actions from every demonstration, plus goo_demonstrations.py jumps when goo_path is given."""
     started = time.perf_counter()
     pooled = {role: [] for role in ROLES}
     demos = []
@@ -82,12 +82,19 @@ def pretrain_lift(pair, env, demo_paths):
             pooled[role].extend(transitions[role])
         demos.append({'path': str(path), 'operator': demo['operator'], 'rider': demo['rider'], 'steps': len(demo['fireboy']),
                       'transitions': {role: len(transitions[role]) for role in ROLES}})
+    goo = None
+    if goo_path:
+        from goo_demonstrations import goo_transitions
+        transitions = goo_transitions(env, goo_path)
+        for role in ROLES:
+            pooled[role].extend(transitions[role])
+        goo = {'path': str(goo_path), 'transitions': {role: len(transitions[role]) for role in ROLES}}
     fitting_started = time.perf_counter()
     metrics = {}
     for role in ROLES:
         print(f'{role} lift demonstrations: fitting {len(pooled[role])} actions.', flush=True)
         metrics[role] = fit_crossing_actions(pair, pooled[role], role=role)
-    return {'method': 'behavior_cloning', 'task': 'lift_lever_25', 'demonstrations': demos,
+    return {'method': 'behavior_cloning', 'task': 'lift_lever_25', 'demonstrations': demos, 'goo_demonstrations': goo,
             'collection_seconds': fitting_started - started, 'fitting_seconds': time.perf_counter() - fitting_started,
             'metrics': metrics}
 

@@ -46,12 +46,14 @@ def main():
         help='Start near the pool until this cumulative step, then switch at the next episode. Defaults to the checkpoint setting or zero.')
     parser.add_argument('--stair-start-prob',type=float,
         help='Chance that an episode starts on the right-hand stairs after both pool crossings (at most 400 steps). Defaults to the checkpoint setting or zero.')
-    parser.add_argument('--explore-archive',type=Path,
-        help='A go_explore.py archive.json whose selected starts are replayed for explored-start episodes.')
+    parser.add_argument('--explore-archive',type=Path,nargs='+',
+        help='go_explore.py archive.json or starts files whose selected starts are replayed for explored-start episodes.')
     parser.add_argument('--explore-start-prob',type=float,default=0.,
         help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
     parser.add_argument('--lift-demos',type=Path,nargs='+',
         help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
+    parser.add_argument('--goo-demos',type=Path,
+        help='With --lift-demos: a goo_demonstrations.py file whose green-goo jumps are cloned together with the lift demonstrations.')
     parser.add_argument('--death-penalty',type=float,
         help='Shaped rewards only: penalty when an episode ends without success (default 2).')
     parser.add_argument('--start-curriculum',action='store_true',
@@ -81,6 +83,7 @@ def main():
         parser.error('Explored starts require --explore-archive or --lift-demos, and --action-repeat 8.')
     if args.lift_demos and (args.resume or args.pool_demo_episodes or args.action_repeat!=8):
         parser.error('Lift demonstrations need a fresh run without pool demonstrations and --action-repeat 8.')
+    if args.goo_demos and not args.lift_demos:parser.error('--goo-demos needs --lift-demos.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -147,7 +150,7 @@ def main():
         summary['reward_condition']=reward_condition
         summary['pool_practice_steps']=pool_practice_steps
         summary['stair_start_prob']=stair_start_prob
-        explored_starts=load_explored_starts(args.explore_archive) if args.explore_start_prob and args.explore_archive else []
+        explored_starts=[s for path in (args.explore_archive or []) for s in load_explored_starts(path)] if args.explore_start_prob else []
         if args.lift_demos:
             from lift_demonstrations import practice_starts
             explored_starts+=[(s['fireboy'],s['watergirl']) for s in practice_starts(args.lift_demos)]
@@ -157,7 +160,7 @@ def main():
         if args.start_curriculum:
             if not args.explore_archive or not args.explore_start_prob:parser.error('--start-curriculum needs --explore-archive and --explore-start-prob.')
             from lift_demonstrations import load_demo
-            raw=json.loads(args.explore_archive.read_text(encoding='utf-8'))['starts']
+            raw=[s for path in args.explore_archive for s in json.loads(path.read_text(encoding='utf-8'))['starts']]
             if not all('demo' in s and 'steps' in s for s in raw):parser.error('--start-curriculum needs a lift_demonstrations.py starts file.')
             lengths={d:len(load_demo(d)['fireboy']) for d in {s['demo'] for s in raw}}
             curriculum=sorted(((lengths[s['demo']]-s['steps'],(s['fireboy'],s['watergirl'])) for s in raw),key=lambda c:c[0])
@@ -225,7 +228,7 @@ def main():
                 if args.lift_demos:
                     from lift_demonstrations import pretrain_lift
                     checkpoint('initial')
-                    pretraining=pretrain_lift(pair,env,args.lift_demos)
+                    pretraining=pretrain_lift(pair,env,args.lift_demos,goo_path=args.goo_demos)
                     summary['lift_demonstration_pretraining']=pretraining
                     run_config['lift_demonstration_pretraining']=pretraining
                     print('Lift demonstration pretraining:',pretraining['metrics'],flush=True)

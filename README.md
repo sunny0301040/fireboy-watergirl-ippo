@@ -188,7 +188,23 @@ git push -u origin HEAD
 .\.venv\Scripts\python.exe go_explore.py --root-demo demonstrations\lift_fireboy_operator.json --start-max-y 620 --minutes 60
 ```
 
-訓練加 `--lift-demos demonstrations\lift_fireboy_operator.json demonstrations\lift_watergirl_operator.json` 會在 PPO 前對兩個角色做 BC：從原始起點重播示範，收錄樓梯起點前的兩人動作、之後每段正在動的角色動作，以及最後一段坐平台者在平台上等待的動作（推拉桿者在拉桿旁空等的部分不收）。同時把每段示範的分段點（推拉桿者到拉桿旁、坐平台者站上降下的平台）加入探索起點，搭配 `--explore-start-prob` 使用。評估加 `--lift-demos` 從這 4 個起點開始。`python lift_demonstrations.py 示範... --every 24 --out 起點.json` 另外沿路每 24 步切出中途起點、驗證後寫成可給 `--explore-archive` 使用的起點檔；訓練再加 `--start-curriculum` 時，先只抽離示範終點最近的起點，到 75% 訓練步數時線性開放全部起點。`--death-penalty` 可調整成形獎勵失敗時的懲罰（預設 2）。`evaluate_lift.py CHECKPOINT 5 輸出.json` 另外統計坐平台的人是否被送上 480 層。
+訓練加 `--lift-demos demonstrations\lift_fireboy_operator.json demonstrations\lift_watergirl_operator.json` 會在 PPO 前對兩個角色做 BC：從原始起點重播示範，收錄樓梯起點前的兩人動作、之後每段正在動的角色動作，以及最後一段坐平台者在平台上等待的動作（推拉桿者在拉桿旁空等的部分不收）。同時把每段示範的分段點（推拉桿者到拉桿旁、坐平台者站上降下的平台）加入探索起點，搭配 `--explore-start-prob` 使用。評估加 `--lift-demos` 從這 4 個起點開始。`python lift_demonstrations.py 示範... --every 24 --out 起點.json` 另外沿路每 24 步切出中途起點、驗證後寫成可給 `--explore-archive` 使用的起點檔；訓練再加 `--start-curriculum` 時，先只抽離示範終點最近的起點，到 75% 訓練步數時線性開放全部起點。`--death-penalty` 可調整成形獎勵失敗時的懲罰（預設 2）。`evaluate_lift.py CHECKPOINT 20 輸出.json` 另外統計坐平台的人是否被送上 480 層（每個起點 20 局；較早的紀錄每個起點只有 5 局）。`--explore-archive` 可給多個起點檔，起點會合併。
+
+### 跳過綠色毒液示範
+
+704 通道的綠色毒液（x 768–928）兩人碰到都會死。`goo_demonstrations.py` 從升降梯示範中，某角色正在移動、第一次站上毒液右側通道的那一步開始重播，把該角色走到隨機位置（x 985–1045，再往右會滑下樓梯），一半的情況先停 1–4 步，再用固定規則跨越：往左走，到隨機的起跳點（x 935–985）往左跳，空中繼續往左，另一人原地等。只保留安全落在毒液左側的樣本。輸出的每個樣本含完整聯合動作字串、跨越開始的步數與跨越的角色，另可寫出跨越前的狀態當練習起點。訓練加 `--goo-demos`（需搭配 `--lift-demos`）會把跨越動作與升降梯示範一起做 BC。
+
+```powershell
+.\.venv\Scripts\python.exe goo_demonstrations.py demonstrations\lift_fireboy_operator.json demonstrations\lift_watergirl_operator.json --per-point 16 --out demonstrations\goo_jumps.json --starts-out demonstrations\goo_practice_starts.json
+```
+
+### 推桿 22／平台 30 示範搜尋
+
+推桿 20、22 任一被壓住時，右側平台 30（x 1088–1216，頂端 y 384）會降到 512 樓層。`pusher_demo.py` 一次只讓一個角色動：壓推桿的人先在推桿 22 中央站穩到平台 30 完全降下（archive 的狀態常帶著滑動，會滑離推桿），坐平台的人再站上降下的平台 30，壓推桿 22 的人再離開推桿讓平台升到 384 層，最後坐平台的人去壓推桿 20。起點取 Go-Explore archive 中壓推桿的人站在推桿 22 上、另一人在 512 樓層、平台 30 左邊（x 1000–1085）的最短 cell（站在平台正下方的人會擋住平台、被壓住動不了），每段用和 `lift_demo.py` 相同的貪婪搜尋，輸出 `pusher_demo_日期時間/demo.json`（不進版控）。
+
+```powershell
+.\.venv\Scripts\python.exe pusher_demo.py --archive go_explore_日期時間\archive.json --minutes 30
+```
 
 ## 動作、觀測與獎勵
 
@@ -289,6 +305,7 @@ V1、V2 以角色向右到達第一個里程碑 **x=320** 作為離開起點區�
 | V5 BC＋RL＋升降梯示範（兩種分工），沿用上列 V6 0.02 權重再跑 16,384 步 | 升降梯起點／原始起點 | 坐平台的人已站在降下的平台上時，推拉桿的人把平台推回、讓隊友站上 480 層：Fireboy 幫 Watergirl **1/5**、Watergirl 幫 Fireboy **4/5**（只做 BC 時為 3/5、1/5）。坐平台的人還在樓梯頂時 **0/10**，途中有人死亡。原始起點：火人 **20/20**、水人 **16/20**、同局兩人 **16/20**，通關 **0/20**，1 局自己拉下拉桿 25。 |
 | V5＋升降梯中途練習起點，沿用上列權重再跑 32,768 步 | 升降梯起點／原始起點 | 坐平台的人已在降下的平台上：Fireboy 幫 Watergirl **1/5**、Watergirl 幫 Fireboy **5/5**（0 死亡）。坐平台的人還在樓梯頂時仍 **0/10**，但死亡從 10/10 降到 5/10，有人走到 640 樓層附近。原始起點：火人 **18/20**、水人 **16/20**、同局兩人 **16/20**，通關 **0/20**，機關 0，90% 的回合以死亡結束。 |
 | V5＋由近到遠課程＋死亡懲罰 5，沿用上列權重再跑 32,768 步 | 升降梯起點／原始起點 | 坐平台的人已在平台上：Fireboy 幫 Watergirl **0/5**、Watergirl 幫 Fireboy **3/5**（上列為 1/5、5/5），10 局中 8 局有人死亡。從樓梯頂仍 **0/10**。原始起點：火人 **20/20**、水人 **13/20**、同局兩人 **13/20**，通關 **0/20**。死在綠色毒液從 13 次降到 5 次，但 Fireboy 掉進藍色水池從 2 次增加到 8 次。 |
+| V5 BC＋RL＋升降梯與跳過綠色毒液示範，沿用中途起點權重再跑 32,768 步 | 原始起點／綠色毒液起點／升降梯起點 | 原始起點：同局兩人過池 **19/20**（中途起點權重為 16/20），20 局全部撐到時間上限，死亡診斷 20 局只死 **2** 局（原為 18 局），通關 **0/20**。48 個綠色毒液前起點撐過 400 步 **29/48**（中途起點權重為 **0/48**，全部死亡）。但升降梯能力消失：4 個起點各 20 局共 **0/80**，多數是推拉桿的人死亡；中途起點權重同樣每組 20 局重測，Watergirl 幫 Fireboy **19/20**、Fireboy 幫 Watergirl 1/20、從樓梯頂 0/40。 |
 
 V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026–12030`，每局上限 1,200 步。V3 純 RL 的原始起點評估沿用這套設定，池前評估使用 V3 獎勵。V4 採用 160 步雙過池檢查，完整通關、機關合作和 V4 純 RL 對照待測。
 
@@ -313,6 +330,9 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 - 死亡診斷 `diagnose_deaths.py`：上列中途起點 checkpoint 從原始起點 20 局死亡 18 局、從 36 個中途起點 36 局死亡 20 局。38 次死亡中 26 次在 704 通道的綠色毒液（x≈808–910，幾乎都是直接往左走進去，示範則是往左跳過），10 次是 Watergirl 走回紅色岩漿池，2 次是 Fireboy 掉進藍色水池。紀錄存於該訓練資料夾 `death_diagnosis_normal.json`、`death_diagnosis_mid.json`。
 - V5＋由近到遠課程：起點檔 [demonstrations/lift_practice_starts_dense.json](demonstrations/lift_practice_starts_dense.json)（`--every 8`，101 個全部通過）。訓練 `ippo_run_20261211_234840_316844`（seed 2026，`--init-weights-from` 上列中途起點 checkpoint，V5，`--death-penalty 5 --start-curriculum --explore-start-prob 0.5`，32,768 個 PPO 聯合步、64 次成對更新，122 局），升降梯評估與死亡診斷存於該訓練資料夾，完整回合評估 `ippo_evaluation_20261212_002019_731477`，種子與抽樣方式同上。
 - 越過升降梯的 Go-Explore：`go_explore_20261211_233409_695934`（從上列 `go_explore_20261211_201154_288154` 續跑，`--root-demo demonstrations/lift_fireboy_operator.json --start-max-y 620 --starts 12`，120 分鐘、476 輪，cell 從 3,073 增至 9,627，12 個起點全部通過存活檢查，沒有通關）。新增的 cell 幾乎都在既有樓層內：兩人最高站立仍是 480 層（y≈444），推桿 22 的 cell 從 190 增至 668，平台 30 有下降狀態，但推桿 20 與箱子 32 仍未動到，沒有找到更高樓層或出口。
+- 跳過綠色毒液示範：[demonstrations/goo_jumps.json](demonstrations/goo_jumps.json)（seed 2026，97 次嘗試保留 48 個，Fireboy 16、Watergirl 32；Watergirl 推拉桿那份示範中 Fireboy 第一次站上通道時已在 x≈980，低於隨機走動範圍，所以少一組）與跨越前起點 [demonstrations/goo_practice_starts.json](demonstrations/goo_practice_starts.json)。訓練 `ippo_run_20261212_021244_601471`（seed 2026，`--init-weights-from` 中途起點 checkpoint `ippo_run_20261211_224042_017590`，V5，`--lift-demos` 兩段示範 `--goo-demos demonstrations/goo_jumps.json --explore-archive demonstrations/lift_practice_starts.json demonstrations/goo_practice_starts.json --explore-start-prob 0.5`；BC 動作 Fireboy 700、Watergirl 846，準確率 94%／93%；32,768 個 PPO 聯合步、64 次成對更新，107 局）。升降梯評估與死亡診斷存於該訓練資料夾（`lift_evaluation_final.json` 每組 20 局），完整回合評估 `ippo_evaluation_20261212_024730_964451`，綠色毒液起點評估 `ippo_evaluation_20261212_030747_567804`（中途起點權重對照 `ippo_evaluation_20261212_033126_473757`），中途起點權重的 20 局升降梯重測存於 `ippo_run_20261211_224042_017590/lift_evaluation_final_20.json`，種子與抽樣方式同上。
+- 推桿 22／平台 30 示範：[demonstrations/pusher_fireboy_operator.json](demonstrations/pusher_fireboy_operator.json)（`pusher_demo_20261212_030529_464616`，seed 2026，起點取自 `go_explore_20261211_233409_695934`，共 705 步，重播兩次結果相同）。Fireboy 在推桿 22 中央站穩到平台 30 降下，Watergirl 跳上平台，Fireboy 離開推桿讓平台把 Watergirl 送上 384 層（y≈350），Watergirl 再壓下推桿 20，這是推桿 20 第一次被觸發。前兩次搜尋失敗：Watergirl 站在平台正下方時平台降到 y≈440 就停住並壓住她；archive 狀態重播後 Fireboy 仍在滑動、會滑離推桿 22。
+- 從推桿示範結尾的 Go-Explore：`go_explore_20261212_031349_755804`（`--root-demo demonstrations/pusher_fireboy_operator.json --start-max-y 400`，60 分鐘、170 輪、4,322 個 cell，沒有通關）。箱子 32 第一次被推動（x cell 從 22 推到 6），推桿 20 的 cell 共 267 個。Watergirl 最高站上左上方頂層（y≈188，x 0–256），也走遍 224–320 各層，但還沒到右上方的門（x 1136）；Fireboy 一直留在下方（最高 y≈444），所以沒有選出 y ≤ 400 的起點。
 
 ### BC＋RL（V4）雙人過池結果
 

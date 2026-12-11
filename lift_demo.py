@@ -57,15 +57,17 @@ def stage_spec(stage, operator):
     return operator, potential, goal
 
 
-def search(env, route, rng, stage, operator, seeds, minutes, steps):
-    role, potential, goal = stage_spec(stage, operator)
+def search(env, route, rng, stage, operator, seeds, minutes, steps, spec=None, state_fn=None):
+    """Greedy best-first search for a stage; spec=(role, potential, goal) and state_fn override lift stages."""
+    role, potential, goal = spec or stage_spec(stage, operator)
+    state_of = state_fn or state
     mover = ROLES.index(role)
     frontier = {}
     for actions in seeds:
         snapshot, ended, _ = play(env, actions)
         if ended or not safe(snapshot, route):
             continue
-        s = state(snapshot, route)
+        s = state_of(snapshot, route)
         if goal(s):
             return actions, s
         frontier[tuple(actions)] = {'actions': actions, 'score': potential(s), 'chosen': 0}
@@ -90,7 +92,7 @@ def search(env, route, rng, stage, operator, seeds, minutes, steps):
             snapshot, ended, _ = fast_step(env, tuple(joint))
             if ended or not safe(snapshot, route):
                 break
-            s = state(snapshot, route)
+            s = state_of(snapshot, route)
             if goal(s):
                 print(f'Stage {stage} reached after {rounds} rounds: {s}', flush=True)
                 return actions, s
