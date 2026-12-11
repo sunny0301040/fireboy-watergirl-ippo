@@ -12,7 +12,7 @@ import traceback
 import numpy as np
 import torch
 
-from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4
+from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
@@ -50,6 +50,10 @@ def main():
         help='A go_explore.py archive.json whose selected starts are replayed for explored-start episodes.')
     parser.add_argument('--explore-start-prob',type=float,default=0.,
         help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
+    parser.add_argument('--lift-demos',type=Path,nargs='+',
+        help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
+    parser.add_argument('--novelty-beta',type=float,
+        help='V6 only: novelty bonus per visit, beta/sqrt(visits) (default 0.05).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
@@ -68,8 +72,10 @@ def main():
         if args.stair_start_prob and args.action_repeat!=8:parser.error('Stair starts require --action-repeat 8.')
     if not 0<=args.explore_start_prob<=1 or (args.stair_start_prob or 0)+args.explore_start_prob>1:
         parser.error('--explore-start-prob must be between 0 and 1, and at most 1 together with --stair-start-prob.')
-    if args.explore_start_prob and (not args.explore_archive or args.action_repeat!=8):
-        parser.error('Explored starts require --explore-archive and --action-repeat 8.')
+    if args.explore_start_prob and (not (args.explore_archive or args.lift_demos) or args.action_repeat!=8):
+        parser.error('Explored starts require --explore-archive or --lift-demos, and --action-repeat 8.')
+    if args.lift_demos and (args.resume or args.pool_demo_episodes or args.action_repeat!=8):
+        parser.error('Lift demonstrations need a fresh run without pool demonstrations and --action-repeat 8.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -136,9 +142,15 @@ def main():
         summary['reward_condition']=reward_condition
         summary['pool_practice_steps']=pool_practice_steps
         summary['stair_start_prob']=stair_start_prob
-        explored_starts=load_explored_starts(args.explore_archive) if args.explore_start_prob else []
+        explored_starts=load_explored_starts(args.explore_archive) if args.explore_start_prob and args.explore_archive else []
+        if args.lift_demos:
+            from lift_demonstrations import practice_starts
+            explored_starts+=[(s['fireboy'],s['watergirl']) for s in practice_starts(args.lift_demos)]
         run_config['explored_starts']=explored_starts
         summary['explored_start_count']=len(explored_starts)
+        if args.novelty_beta is not None:
+            if reward_condition!=REWARD_V6 or args.novelty_beta<0:parser.error('--novelty-beta needs the V6 reward and a non-negative value.')
+            run_config['novelty_beta']=summary['novelty_beta']=args.novelty_beta
         # A separate stream keeps start choices from shifting the seeded policy sampling.
         start_rng=random.Random(args.seed+1)
         def next_episode(**kwargs):
@@ -152,6 +164,7 @@ def main():
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log:
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,
                 close_on_error=args.close_on_error,headless=args.headless,reward_condition=reward_condition) as env:
+                if args.novelty_beta is not None:env.rewards.novelty.beta=args.novelty_beta
                 if args.resume:
                     if pair.feature_names!=env.encoder.names:raise ValueError('Checkpoint observation schema differs.')
                     run_config['policy_seed_origin']=old.get('policy_seed_origin',old.get('seed'))
@@ -186,10 +199,18 @@ def main():
                     run_config['demonstration_pretraining']=pretraining
                     print(f'{args.pool_demo_role} demonstration pretraining:',pretraining,flush=True)
                     checkpoint('demo_pretrained')
+                if args.lift_demos:
+                    from lift_demonstrations import pretrain_lift
+                    checkpoint('initial')
+                    pretraining=pretrain_lift(pair,env,args.lift_demos)
+                    summary['lift_demonstration_pretraining']=pretraining
+                    run_config['lift_demonstration_pretraining']=pretraining
+                    print('Lift demonstration pretraining:',pretraining['metrics'],flush=True)
+                    checkpoint('lift_demo_pretrained')
                 save_json_new(out/'effective_config.json',run_config)
                 obs,start_mode=next_episode(seed=args.seed)
                 summary['status']='running'
-                if not args.pool_demo_episodes:checkpoint('initial')
+                if not args.pool_demo_episodes and not args.lift_demos:checkpoint('initial')
                 updates_at_start=summary['updates_completed']
                 episode_return=0.;episode_started=time.perf_counter();recent_returns=[];training_started=time.perf_counter();session_steps=0
                 both_pools_crossed=False

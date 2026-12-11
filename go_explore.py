@@ -23,6 +23,8 @@ DEADLY = {'fireboy': ('water', 'green'), 'watergirl': ('fire', 'green')}
 HEIGHT_PREFERENCE = 1.0
 # A switch state difference counts like this many pixels when spreading the starts.
 SWITCH_DISTANCE = 400.
+# Weight of a cell's rarely seen device state (switches, moving platforms, box) when choosing where to explore.
+DEVICE_PREFERENCE = 3.0
 
 
 def fast_step(env, actions):
@@ -120,6 +122,9 @@ def main():
     parser.add_argument('--explore-steps', type=int, default=40)
     parser.add_argument('--starts', type=int, default=8, help='How many diverse start cells to select.')
     parser.add_argument('--seed', type=int, default=2026)
+    parser.add_argument('--resume', type=Path, help='Continue exploring from the cells of an existing archive.')
+    parser.add_argument('--root-demo', type=Path, help='Start exploring from the end of a lift_demo.py demo.json instead of the stair start.')
+    parser.add_argument('--start-max-y', type=float, default=780., help='Starts need both roles standing at y <= this.')
     parser.add_argument('--reselect', type=Path, help='Only re-pick and verify the starts of an existing archive, in place.')
     args = parser.parse_args()
     rng = random.Random(args.seed)
@@ -129,7 +134,7 @@ def main():
         data = json.loads(args.reselect.read_text(encoding='utf-8'))
         cells = {c['cell']: c for c in data['archive']}
         with game_environment(max_steps=10**6, action_repeat=8, on_error=lambda e, d: None, headless=True) as env:
-            starts = pick_starts(cells, args.starts, verify=lambda c: survives(env, c, route))
+            starts = pick_starts(cells, args.starts, max_y=args.start_max_y, verify=lambda c: survives(env, c, route))
         data['starts'] = [{'cell': c['cell'], 'steps': len(c['fireboy']), 'info': c['info'],
                            'fireboy': c['fireboy'], 'watergirl': c['watergirl']} for c in starts]
         data['starts_verified'] = True
@@ -138,9 +143,22 @@ def main():
         return
     out = new_directory('go_explore');path = out/'archive.json'
     door_y = {e['role']: float(e['goal_anchor']['y']) - 32. for e in level['entities'] if e['type'] == 'door'}
-    root = [tuple(int(a) for a in pair) for pair in zip(*STAIR_APPROACH_ACTIONS)]
+    if args.root_demo:
+        demo = json.loads(args.root_demo.read_text(encoding='utf-8'))
+        root = [(int(a), int(b)) for a, b in zip(demo['fireboy'], demo['watergirl'])];root_name = str(args.root_demo)
+    else:
+        root = [tuple(int(a) for a in pair) for pair in zip(*STAIR_APPROACH_ACTIONS)];root_name = 'stair_start'
     cells, log = {}, []
     role_seen = {role: {} for role in ROLES}
+    device_seen = {}
+    device_key = lambda cell: tuple(cell['cell'].split(',')[4:])
+    if args.resume:
+        for cell in json.loads(args.resume.read_text(encoding='utf-8'))['archive']:
+            cells[cell['cell']] = cell
+            for role in ROLES:
+                position = tuple(cell['info'][role]['cell'])
+                role_seen[role][position] = role_seen[role].get(position, 0) + cell['seen']
+            device_seen[device_key(cell)] = device_seen.get(device_key(cell), 0) + cell['seen']
     bottom_y = None
 
     def weight(cell):
@@ -150,14 +168,15 @@ def main():
             novelty += 1 / math.sqrt(role_seen[role].get(tuple(cell['info'][role]['cell']), 0) + 1)
             span = bottom_y[role] - door_y[role]
             height += max(0., min(1., (bottom_y[role] - cell['info'][role]['y']) / span)) / len(ROLES)
+        novelty += DEVICE_PREFERENCE / math.sqrt(device_seen.get(device_key(cell), 0) + 1)
         return novelty * (1 + HEIGHT_PREFERENCE * height)
     started = time.perf_counter();iterations = 0;successes = []
 
     def save(final=False, env=None):
         verify = (lambda c: survives(env, c, route)) if env is not None else None
-        starts = pick_starts(cells, args.starts, verify=verify)
+        starts = pick_starts(cells, args.starts, max_y=args.start_max_y, verify=verify)
         data = {'schema_version': 'firewater.go_explore.v1', 'seed': args.seed, 'cell_px': CELL_PX,
-                'root': 'stair_start', 'iterations': iterations, 'elapsed_seconds': time.perf_counter() - started,
+                'root': root_name, 'iterations': iterations, 'elapsed_seconds': time.perf_counter() - started,
                 'cells': len(cells), 'successes': successes, 'discoveries': log,
                 'starts': [{'cell': c['cell'], 'steps': len(c['fireboy']), 'info': c['info'],
                             'fireboy': c['fireboy'], 'watergirl': c['watergirl']} for c in starts],
@@ -168,6 +187,8 @@ def main():
         if not safe(snapshot, route):
             return False
         key, info = describe(snapshot, route)
+        device = tuple(key.split(',')[4:])
+        device_seen[device] = device_seen.get(device, 0) + 1
         for role in ROLES:
             position = tuple(info[role]['cell'])
             role_seen[role][position] = role_seen[role].get(position, 0) + 1
@@ -184,7 +205,7 @@ def main():
     with game_environment(max_steps=10**6, action_repeat=8, on_error=lambda e, d: None, headless=True) as env:
         snapshot, ended, _ = play(env, root)
         if ended or not safe(snapshot, route):
-            raise RuntimeError('The stair start ended the episode.')
+            raise RuntimeError('The root action string ended the episode.')
         add(root, snapshot)
         # Heights are measured from the lower lane both roles share after their pools.
         bottom_y = {role: 864. for role in ROLES}

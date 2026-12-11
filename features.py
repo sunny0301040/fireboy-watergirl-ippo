@@ -235,13 +235,14 @@ class ExitRoute:
 
 
 class PositionNovelty:
-    """V6 count-based exploration bonus: NOVELTY_BETA / sqrt(visits) for each role's 32 px cell.
+    """V6 count-based exploration bonus: beta / sqrt(visits) for each role's 32 px cell (beta defaults to NOVELTY_BETA).
 
     Counts persist across episodes for the life of the environment (they are not saved in
     checkpoints), and a role earns the bonus only while alive and after crossing its pool.
     """
 
-    def __init__(self):
+    def __init__(self, beta=NOVELTY_BETA):
+        self.beta = beta
         self.counts = {role: {} for role in ROLES}
 
     def evaluate(self, snapshot, crossed):
@@ -253,7 +254,7 @@ class PositionNovelty:
             p = actor['body']['position']
             cell = (int(p['x'] // NOVELTY_CELL_PX), int(p['y'] // NOVELTY_CELL_PX))
             visits = self.counts[role][cell] = self.counts[role].get(cell, 0) + 1
-            bonus += NOVELTY_BETA / math.sqrt(visits)
+            bonus += self.beta / math.sqrt(visits)
         return bonus
 
     def cells_visited(self):

@@ -81,6 +81,8 @@ def main():
         help='Evaluate both policies from the right-hand stairs after both pool crossings (at most 400 steps).')
     starts.add_argument('--explore-archive',type=Path,
         help='Evaluate from a go_explore.py archive\'s selected starts, episode i using start i mod count (at most 400 steps).')
+    starts.add_argument('--lift-demos',type=Path,nargs='+',
+        help='Evaluate from the lever/lift practice starts of lift_demo.py demonstrations, episode i using start i mod count (at most 400 steps).')
     crossing_checks=parser.add_mutually_exclusive_group()
     crossing_checks.add_argument('--water-crossing-check',action='store_true',
         help='Stop each trial at the first safe pool landing or after 160 policy steps.')
@@ -90,9 +92,12 @@ def main():
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
     if args.episodes<1 or args.max_steps<1:parser.error('Positive episode/horizon counts required.')
-    if (args.start_on_stairs or args.explore_archive) and (args.water_crossing_check or args.both_crossing_check or args.action_repeat!=8):
+    if (args.start_on_stairs or args.explore_archive or args.lift_demos) and (args.water_crossing_check or args.both_crossing_check or args.action_repeat!=8):
         parser.error('Stair and explored starts already include both crossings and require --action-repeat 8.')
     explored_starts=load_explored_starts(args.explore_archive) if args.explore_archive else []
+    if args.lift_demos:
+        from lift_demonstrations import practice_starts
+        explored_starts=[(s['fireboy'],s['watergirl']) for s in practice_starts(args.lift_demos)]
     evaluation_scope='full_episode'
     crossing_target=None
     if args.water_crossing_check:
