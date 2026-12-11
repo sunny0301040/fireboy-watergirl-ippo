@@ -48,7 +48,7 @@ def episode_progress(info):
     return row
 
 
-def reset_episode(env, *, seed=None, start_near_water=False, start_on_stairs=False):
+def reset_episode(env, *, seed=None, start_near_water=False, start_on_stairs=False, start_actions=None):
     kwargs={}
     if seed is not None:
         kwargs['seed']=seed
@@ -56,9 +56,19 @@ def reset_episode(env, *, seed=None, start_near_water=False, start_on_stairs=Fal
         kwargs['options']={'start_near_water':True}
     elif start_on_stairs:
         kwargs['options']={'start_on_stairs':True}
+    elif start_actions:
+        kwargs['options']={'start_actions':start_actions}
     observation,info=env.reset(**kwargs)
-    expected_mode='near_water' if start_near_water else 'stairs' if start_on_stairs else 'normal'
+    expected_mode='near_water' if start_near_water else 'stairs' if start_on_stairs else 'explored' if start_actions else 'normal'
     return observation,info.get('start_mode',expected_mode)
+
+
+def load_explored_starts(path):
+    """Return the (fireboy, watergirl) action strings of the starts a go_explore.py archive selected."""
+    data=json.loads(Path(path).read_text(encoding='utf-8'))
+    if data.get('schema_version')!='firewater.go_explore.v1' or not data.get('starts'):
+        raise ValueError(f'{path} is not a Go-Explore archive with selected starts.')
+    return [(start['fireboy'],start['watergirl']) for start in data['starts']]
 
 
 class CsvLog:

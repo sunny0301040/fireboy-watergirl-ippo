@@ -12,7 +12,8 @@ REWARD_V2 = 'shared_progress_reward_v2'
 REWARD_V3 = 'shared_pool_crossing_reward_v3'
 REWARD_V4 = 'shared_dual_pool_crossing_reward_v4'
 REWARD_V5 = 'shared_switch_exit_route_reward_v5'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5)
+REWARD_V6 = 'shared_novelty_explore_reward_v6'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6)
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
 FIRST_MILESTONE_REWARD = 3.0
@@ -27,6 +28,8 @@ CLIMB_REWARD = 4.0
 EXIT_REWARD = 2.0
 EXIT_SPAN_X = 640.0
 STAND_CLEARANCE = 36.0
+NOVELTY_CELL_PX = 32.0
+NOVELTY_BETA = 0.05
 
 
 def cross(a,b): return a[0]*b[1]-a[1]*b[0]
@@ -231,8 +234,34 @@ class ExitRoute:
         return climb, exit_
 
 
+class PositionNovelty:
+    """V6 count-based exploration bonus: NOVELTY_BETA / sqrt(visits) for each role's 32 px cell.
+
+    Counts persist across episodes for the life of the environment (they are not saved in
+    checkpoints), and a role earns the bonus only while alive and after crossing its pool.
+    """
+
+    def __init__(self):
+        self.counts = {role: {} for role in ROLES}
+
+    def evaluate(self, snapshot, crossed):
+        bonus = 0.0
+        for role in ROLES:
+            actor = snapshot['actors'][role]
+            if not crossed[role] or actor.get('alive') is not True or actor.get('is_dead') is True:
+                continue
+            p = actor['body']['position']
+            cell = (int(p['x'] // NOVELTY_CELL_PX), int(p['y'] // NOVELTY_CELL_PX))
+            visits = self.counts[role][cell] = self.counts[role].get(cell, 0) + 1
+            bonus += NOVELTY_BETA / math.sqrt(visits)
+        return bonus
+
+    def cells_visited(self):
+        return {role: len(cells) for role, cells in self.counts.items()}
+
+
 class TeamReward:
-    """Shared task reward with optional starting progress, safe pool crossings and exit route."""
+    """Shared task reward with optional starting progress, safe pool crossings, exit route or novelty."""
 
     def __init__(self, reward_condition=REWARD_V1, *, level=None):
         if reward_condition not in REWARD_CONDITIONS:
@@ -241,13 +270,14 @@ class TeamReward:
         pools = {}
         if level and level['level_path'] == FOREST_LEVEL_PATH:
             pools = {liquid['kind']:liquid['tile_extent'] for liquid in level['liquids']}
-        if reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5) and 'water' not in pools:
+        if reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6) and 'water' not in pools:
             raise ValueError('The water-crossing reward requires the captured forest_01 water pool.')
-        if reward_condition in (REWARD_V4,REWARD_V5) and 'fire' not in pools:
+        if reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6) and 'fire' not in pools:
             raise ValueError('The lava-crossing reward requires the captured forest_01 lava pool.')
         self.water_crossing = SafePoolCrossing(pools['water']) if 'water' in pools else None
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition == REWARD_V5 else None
+        self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
         self.initial_gems = set()
         self.collected = set()
         self.activated = set()
@@ -300,20 +330,22 @@ class TeamReward:
         parts = {
             'step': -0.001 if shaped else -0.005,
             'gems': 0.2 * len(new_gems),
-            'switches': (V5_SWITCH_REWARD if self.route else SWITCH_REWARD) * len(new_switches),
+            'switches': (V5_SWITCH_REWARD if self.route or self.novelty else SWITCH_REWARD) * len(new_switches),
             'terminal': 0.0,
         }
         if terminated:
             parts['terminal'] = 20.0 if success else (-2.0 if shaped else -20.0)
         if shaped:
             parts['progress'] = progress_reward
-        if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5):
+        if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6):
             parts['fireboy_water_crossing'] = WATER_CROSSING_REWARD if new_crossing else 0.0
-        if self.reward_condition in (REWARD_V4,REWARD_V5):
+        if self.reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6):
             parts['watergirl_lava_crossing'] = LAVA_CROSSING_REWARD if new_lava_crossing else 0.0
         if self.route and not terminated:
             parts['climb'], parts['exit'] = self.route.evaluate(
                 snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
+        if self.novelty and not terminated:
+            parts['novelty'] = self.novelty.evaluate(snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
         return sum(parts.values()), {
             'reward_parts': parts,
             'new_gem_ids': sorted(new_gems),

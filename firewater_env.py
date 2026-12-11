@@ -82,15 +82,24 @@ class FirewaterEnv(gym.Env):
             raise RuntimeError(f'Unexpected pool practice start: {position}, velocity={velocity}.')
         return snapshot
 
-    def _approach_stairs(self):
+    def _replay_start(self,joint_actions,label):
+        """Replay recorded (fireboy, watergirl) action strings through step() so rewards see the path."""
         if self.level['level_path']!=FOREST_LEVEL_PATH or self.action_repeat!=8:
-            raise ValueError('Stair practice is recorded for forest_01 with action_repeat=8.')
-        # Replay through step() so the pool-crossing detectors register both crossings.
-        self._episode_step_limit=len(STAIR_APPROACH_ACTIONS[0])+1
+            raise ValueError(f'{label} starts are recorded for forest_01 with action_repeat=8.')
+        fireboy,watergirl=joint_actions
+        if len(fireboy)!=len(watergirl) or not fireboy:raise ValueError(f'Invalid {label} start actions.')
+        self._episode_step_limit=len(fireboy)+1
         self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
-        for actions in zip(*STAIR_APPROACH_ACTIONS):
+        for actions in zip(fireboy,watergirl):
             _,_,terminated,truncated,info=self.step(tuple(int(a) for a in actions))
-            if terminated or truncated:raise RuntimeError('The stair approach ended the episode.')
+            if terminated or truncated:raise RuntimeError(f'The {label} start replay ended the episode.')
+        for role in ROLES:
+            actor=info['snapshot']['actors'][role]
+            if actor['alive'] is not True or actor['is_dead'] is True:raise RuntimeError(f'{role} is not alive at the {label} start.')
+        return info
+
+    def _approach_stairs(self):
+        info=self._replay_start(STAIR_APPROACH_ACTIONS,'stair')
         snapshot=info['snapshot']
         for role in ROLES:
             actor=snapshot['actors'][role];position=actor['body']['position']
@@ -116,16 +125,20 @@ class FirewaterEnv(gym.Env):
         if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh forest_01 episode.')
         near_water=bool(options and options.get('start_near_water'))
         on_stairs=bool(options and options.get('start_on_stairs'))
-        if near_water and on_stairs:raise ValueError('Choose one practice start.')
-        self.start_mode='near_water' if near_water else 'stairs' if on_stairs else 'normal'
+        explored=options.get('start_actions') if options else None
+        if near_water+on_stairs+bool(explored)>1:raise ValueError('Choose one practice start.')
+        self.start_mode='near_water' if near_water else 'stairs' if on_stairs else 'explored' if explored else 'normal'
         if near_water:
             snapshot=self._approach_water_pool()
             self.rewards.reset(snapshot)
         elif on_stairs:
             self._needs_reset=False
             snapshot=self._approach_stairs()
+        elif explored:
+            self._needs_reset=False
+            snapshot=self._replay_start(explored,'explored')['snapshot']
         self._episode_step_limit=(min(self.max_steps,POOL_PRACTICE_MAX_STEPS) if near_water else
-            min(self.max_steps,STAIR_PRACTICE_MAX_STEPS) if on_stairs else self.max_steps)
+            min(self.max_steps,STAIR_PRACTICE_MAX_STEPS) if on_stairs or explored else self.max_steps)
         self._last_live=snapshot;self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
         self._needs_reset=False
         return self._observations(snapshot),{'snapshot':snapshot,'driver':self.page.evaluate('() => window.__fwEnv.status()'),

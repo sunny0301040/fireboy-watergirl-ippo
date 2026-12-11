@@ -16,7 +16,7 @@ from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
-    reset_episode, save_json_new)
+    load_explored_starts, reset_episode, save_json_new)
 
 EPISODE_FIELDS=('episode','env_steps','episode_steps','team_return','terminated','truncated','success',
     'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode')
@@ -46,6 +46,10 @@ def main():
         help='Start near the pool until this cumulative step, then switch at the next episode. Defaults to the checkpoint setting or zero.')
     parser.add_argument('--stair-start-prob',type=float,
         help='Chance that an episode starts on the right-hand stairs after both pool crossings (at most 400 steps). Defaults to the checkpoint setting or zero.')
+    parser.add_argument('--explore-archive',type=Path,
+        help='A go_explore.py archive.json whose selected starts are replayed for explored-start episodes.')
+    parser.add_argument('--explore-start-prob',type=float,default=0.,
+        help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
@@ -62,6 +66,10 @@ def main():
     if args.stair_start_prob is not None:
         if not 0<=args.stair_start_prob<=1:parser.error('--stair-start-prob must be between 0 and 1.')
         if args.stair_start_prob and args.action_repeat!=8:parser.error('Stair starts require --action-repeat 8.')
+    if not 0<=args.explore_start_prob<=1 or (args.stair_start_prob or 0)+args.explore_start_prob>1:
+        parser.error('--explore-start-prob must be between 0 and 1, and at most 1 together with --stair-start-prob.')
+    if args.explore_start_prob and (not args.explore_archive or args.action_repeat!=8):
+        parser.error('Explored starts require --explore-archive and --action-repeat 8.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -79,7 +87,7 @@ def main():
         'completed_episode_milestone_counts':dict.fromkeys((*ROLES,'both'),0),
         'completed_episode_milestone_rates':dict.fromkeys((*ROLES,'both'),None),
     }
-    start_modes={mode:{'steps':0,'episodes_completed':0} for mode in ('near_water','stairs','normal')}
+    start_modes={mode:{'steps':0,'episodes_completed':0} for mode in ('near_water','stairs','explored','normal')}
     for event in POOL_CROSSING_OUTCOMES:
         summary[f'new_{event}_events']=0
         progress_summary[f'completed_episode_{event}_count']=0
@@ -128,11 +136,18 @@ def main():
         summary['reward_condition']=reward_condition
         summary['pool_practice_steps']=pool_practice_steps
         summary['stair_start_prob']=stair_start_prob
+        explored_starts=load_explored_starts(args.explore_archive) if args.explore_start_prob else []
+        run_config['explored_starts']=explored_starts
+        summary['explored_start_count']=len(explored_starts)
         # A separate stream keeps start choices from shifting the seeded policy sampling.
         start_rng=random.Random(args.seed+1)
         def next_episode(**kwargs):
             if summary['env_steps']<pool_practice_steps:return reset_episode(env,start_near_water=True,**kwargs)
-            return reset_episode(env,start_on_stairs=start_rng.random()<stair_start_prob,**kwargs)
+            draw=start_rng.random()
+            if draw<stair_start_prob:return reset_episode(env,start_on_stairs=True,**kwargs)
+            if draw<stair_start_prob+args.explore_start_prob:
+                return reset_episode(env,start_actions=start_rng.choice(explored_starts),**kwargs)
+            return reset_episode(env,**kwargs)
         save_json_new(out/'config.json',run_config)
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log:
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,

@@ -14,7 +14,7 @@ from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, ROLES
 from ippo_core import IndependentPPO
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
-    reset_episode, save_json_new)
+    load_explored_starts, reset_episode, save_json_new)
 
 WATER_CROSSING_POLICY_LIMIT = 160
 
@@ -79,6 +79,8 @@ def main():
         help='Evaluate both policies in the short water-pool practice episode.')
     starts.add_argument('--start-on-stairs',action='store_true',
         help='Evaluate both policies from the right-hand stairs after both pool crossings (at most 400 steps).')
+    starts.add_argument('--explore-archive',type=Path,
+        help='Evaluate from a go_explore.py archive\'s selected starts, episode i using start i mod count (at most 400 steps).')
     crossing_checks=parser.add_mutually_exclusive_group()
     crossing_checks.add_argument('--water-crossing-check',action='store_true',
         help='Stop each trial at the first safe pool landing or after 160 policy steps.')
@@ -88,8 +90,9 @@ def main():
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
     if args.episodes<1 or args.max_steps<1:parser.error('Positive episode/horizon counts required.')
-    if args.start_on_stairs and (args.water_crossing_check or args.both_crossing_check or args.action_repeat!=8):
-        parser.error('Stair starts already include both crossings and require --action-repeat 8.')
+    if (args.start_on_stairs or args.explore_archive) and (args.water_crossing_check or args.both_crossing_check or args.action_repeat!=8):
+        parser.error('Stair and explored starts already include both crossings and require --action-repeat 8.')
+    explored_starts=load_explored_starts(args.explore_archive) if args.explore_archive else []
     evaluation_scope='full_episode'
     crossing_target=None
     if args.water_crossing_check:
@@ -104,7 +107,8 @@ def main():
         'config':json.loads(json.dumps(vars(args),default=str)),'environment_fingerprint':environment_fingerprint(),
         'learned_action_selection':'sample' if args.stochastic else 'argmax',
         'cooperation_note':'Switch activation is measured; causal cooperation is not measured by this evaluation.',
-        'start_mode':'near_water' if args.start_near_water else 'stairs' if args.start_on_stairs else 'normal',
+        'start_mode':('near_water' if args.start_near_water else 'stairs' if args.start_on_stairs else
+            'explored' if explored_starts else 'normal'),
         'evaluation_scope':evaluation_scope,
         'policy_step_limit':WATER_CROSSING_POLICY_LIMIT if crossing_target else None,
         'episode_in_progress':None}
@@ -143,7 +147,8 @@ def main():
                     for episode in range(args.episodes):
                         seed=args.seed+episode;torch.manual_seed(seed)
                         obs,start_mode=reset_episode(env,seed=seed,start_near_water=args.start_near_water,
-                            start_on_stairs=args.start_on_stairs)
+                            start_on_stairs=args.start_on_stairs,
+                            start_actions=explored_starts[episode%len(explored_starts)] if explored_starts else None)
                         team_return=0.;cutoff=None
                         while True:
                             actions=env.action_space.sample() if mode=='random' else pair.act(obs,deterministic=not args.stochastic)[0]
