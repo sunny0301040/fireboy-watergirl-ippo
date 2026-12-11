@@ -92,13 +92,51 @@ def pretrain_lift(pair, env, demo_paths):
             'metrics': metrics}
 
 
-def practice_starts(demo_paths):
-    """Starts at each block boundary after the stair approach: operator at the lever, rider on the lowered lift."""
+def practice_starts(demo_paths, every=None):
+    """Starts at each block boundary after the stair approach (operator at the lever, rider on the lowered
+    lift); with every, also every that many steps along the route (mid-route starts)."""
     starts = []
     for path in demo_paths:
         demo = load_demo(path)
         movers = blocks(demo)
-        cuts = [i for i in range(STAIR_STEPS + 1, len(movers)) if movers[i] != movers[i - 1]]
-        for cut in cuts:
+        cuts = {i for i in range(STAIR_STEPS + 1, len(movers)) if movers[i] != movers[i - 1]}
+        if every:
+            cuts |= set(range(STAIR_STEPS + every, len(movers) - 1, every))
+        for cut in sorted(cuts):
             starts.append({'demo': str(path), 'steps': cut, 'fireboy': demo['fireboy'][:cut], 'watergirl': demo['watergirl'][:cut]})
     return starts
+
+
+def main():
+    """Write verified mid-route practice starts as a Go-Explore-style starts file for --explore-archive."""
+    import argparse
+    from features import ExitRoute
+    from go_explore import fast_step, play, safe
+    from workflow_utils import game_environment
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument('demos', type=Path, nargs='+')
+    parser.add_argument('--every', type=int, default=24, help='Steps between mid-route starts.')
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    level = json.loads((Path(__file__).resolve().parent/'parsed_level'/'level_map.json').read_text(encoding='utf-8'))
+    route = ExitRoute(level)
+    kept = []
+    with game_environment(max_steps=10**6, action_repeat=8, on_error=lambda e, d: None, headless=True) as env:
+        for start in practice_starts(args.demos, args.every):
+            snapshot, ended, _ = play(env, [(int(a), int(b)) for a, b in zip(start['fireboy'], start['watergirl'])])
+            for _ in range(10):
+                if ended or not safe(snapshot, route):
+                    break
+                snapshot, ended, _ = fast_step(env, (IDLE, IDLE))
+            ok = not ended and safe(snapshot, route)
+            positions = {role: [round(snapshot['actors'][role]['body']['position'][k], 1) for k in ('x', 'y')] for role in ROLES}
+            print(start['demo'], start['steps'], 'kept' if ok else 'dropped', positions, flush=True)
+            if ok:
+                kept.append({**start, 'info': positions})
+    args.out.write_text(json.dumps({'schema_version': 'firewater.go_explore.v1', 'source': 'lift_demonstrations',
+        'every': args.every, 'demos': [str(d) for d in args.demos], 'starts': kept}, indent=1), encoding='utf-8')
+    print('Starts:', len(kept), args.out.resolve(), flush=True)
+
+
+if __name__ == '__main__':
+    main()

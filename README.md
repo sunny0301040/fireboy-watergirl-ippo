@@ -188,7 +188,7 @@ git push -u origin HEAD
 .\.venv\Scripts\python.exe go_explore.py --root-demo demonstrations\lift_fireboy_operator.json --start-max-y 620 --minutes 60
 ```
 
-訓練加 `--lift-demos demonstrations\lift_fireboy_operator.json demonstrations\lift_watergirl_operator.json` 會在 PPO 前對兩個角色做 BC：從原始起點重播示範，收錄樓梯起點前的兩人動作、之後每段正在動的角色動作，以及最後一段坐平台者在平台上等待的動作（推拉桿者在拉桿旁空等的部分不收）。同時把每段示範的分段點（推拉桿者到拉桿旁、坐平台者站上降下的平台）加入探索起點，搭配 `--explore-start-prob` 使用。評估加 `--lift-demos` 從這 4 個起點開始；`evaluate_lift.py CHECKPOINT 5 輸出.json` 另外統計坐平台的人是否被送上 480 層。
+訓練加 `--lift-demos demonstrations\lift_fireboy_operator.json demonstrations\lift_watergirl_operator.json` 會在 PPO 前對兩個角色做 BC：從原始起點重播示範，收錄樓梯起點前的兩人動作、之後每段正在動的角色動作，以及最後一段坐平台者在平台上等待的動作（推拉桿者在拉桿旁空等的部分不收）。同時把每段示範的分段點（推拉桿者到拉桿旁、坐平台者站上降下的平台）加入探索起點，搭配 `--explore-start-prob` 使用。評估加 `--lift-demos` 從這 4 個起點開始。`python lift_demonstrations.py 示範... --every 24 --out 起點.json` 另外沿路每 24 步切出中途起點、驗證後寫成可給 `--explore-archive` 使用的起點檔；`evaluate_lift.py CHECKPOINT 5 輸出.json` 另外統計坐平台的人是否被送上 480 層。
 
 ## 動作、觀測與獎勵
 
@@ -287,6 +287,7 @@ V1、V2 以角色向右到達第一個里程碑 **x=320** 作為離開起點區�
 | V6 BC＋RL＋自動探索起點 60%＋樓梯起點 20%，沿用上列樓梯起點權重再跑 16,384 步 | 探索起點／原始起點 | 探索起點（12 個，各 2 局）：通關 **0/24**，機關平均 0.08 個（僅來自機關 25 已啟動的那個起點，不是 agent 觸發的），42% 的回合中途死亡。原始起點：火人 **15/20**、水人 **8/20**、同局兩人 **4/20**，通關 **0/20**，比上列 15/20 雙過池明顯退步。 |
 | V6 BC＋RL，原始起點 50%＋探索起點 30%＋樓梯起點 20%，`--novelty-beta 0.02` | 探索起點／原始起點 | 探索起點：通關 **0/24**，機關平均 0.08 個（同樣只來自起點已啟動的機關 25），46% 的回合中途死亡。原始起點：火人 **20/20**、水人 **17/20**、同局兩人 **17/20**，通關 **0/20**，雙過池回到 V5 水準。 |
 | V5 BC＋RL＋升降梯示範（兩種分工），沿用上列 V6 0.02 權重再跑 16,384 步 | 升降梯起點／原始起點 | 坐平台的人已站在降下的平台上時，推拉桿的人把平台推回、讓隊友站上 480 層：Fireboy 幫 Watergirl **1/5**、Watergirl 幫 Fireboy **4/5**（只做 BC 時為 3/5、1/5）。坐平台的人還在樓梯頂時 **0/10**，途中有人死亡。原始起點：火人 **20/20**、水人 **16/20**、同局兩人 **16/20**，通關 **0/20**，1 局自己拉下拉桿 25。 |
+| V5＋升降梯中途練習起點，沿用上列權重再跑 32,768 步 | 升降梯起點／原始起點 | 坐平台的人已在降下的平台上：Fireboy 幫 Watergirl **1/5**、Watergirl 幫 Fireboy **5/5**（0 死亡）。坐平台的人還在樓梯頂時仍 **0/10**，但死亡從 10/10 降到 5/10，有人走到 640 樓層附近。原始起點：火人 **18/20**、水人 **16/20**、同局兩人 **16/20**，通關 **0/20**，機關 0，90% 的回合以死亡結束。 |
 
 V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026–12030`，每局上限 1,200 步。V3 純 RL 的原始起點評估沿用這套設定，池前評估使用 V3 獎勵。V4 採用 160 步雙過池檢查，完整通關、機關合作和 V4 純 RL 對照待測。
 
@@ -307,6 +308,7 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 - 升降梯示範：`lift_demo_20261211_200735_885564`（seed 2026，第一、二段由上列 archive 的 Watergirl 路線組成，第三段搜尋 4 輪找到；結束時拉桿 25 復位，Watergirl 站在升起的平台上 y≈446，Fireboy 在 640 樓層）。從示範結尾的 Go-Explore：`go_explore_20261211_201154_288154`（60 分鐘、155 輪、3,073 個 cell，沒有通關）。兩人都站上 480 層（y≈444），水人走到 512 樓層（y≈476，最右到 x≈1200）；推桿 22 首次被觸發（190 個 cell），平台 30 隨之移動；推桿 20 與箱子 32 尚未動到。
 - 反向升降梯示範：`lift_demo_20261211_212153_193101`（`--operator watergirl`，seed 2026，第三段搜尋 4 輪找到，453 步；結束時拉桿 25 復位，Fireboy 站在升起的平台上 y≈446，Watergirl 在 640 樓層）。
 - V5 BC＋RL＋升降梯示範：訓練 `ippo_run_20261211_213307_482687`（seed 2026，`--init-weights-from` 上列 V6 0.02 checkpoint，`--reward-condition shared_switch_exit_route_reward_v5 --lift-demos` 兩段示範 `--explore-start-prob 0.5`，先對兩個角色各 546 個動作做 BC，準確率 92%／91%，再跑 16,384 個 PPO 聯合步、32 次成對更新，82 局，其中原始起點 3 局拉下拉桿 25）。升降梯評估 `evaluate_lift.py`（4 個起點各 5 局，結果存於該訓練資料夾 `lift_evaluation_bc.json`、`lift_evaluation_final.json`），完整回合評估 `ippo_evaluation_20261211_214851_161273`，種子與抽樣方式同上。
+- V5＋升降梯中途練習起點：起點檔 [demonstrations/lift_practice_starts.json](demonstrations/lift_practice_starts.json)（`python lift_demonstrations.py 兩段示範 --every 24 --out ...`，兩段示範每 24 步切一個起點並保留分段點，回放後原地 10 步仍存活才收錄，36 個全部通過）。訓練 `ippo_run_20261211_224042_017590`（seed 2026，`--init-weights-from` 上列升降梯 checkpoint，V5，`--explore-archive` 起點檔 `--explore-start-prob 0.5`，32,768 個 PPO 聯合步、64 次成對更新，120 局），升降梯評估存於該訓練資料夾 `lift_evaluation_final.json`，完整回合評估 `ippo_evaluation_20261211_230423_543307`，種子與抽樣方式同上。
 
 ### BC＋RL（V4）雙人過池結果
 
