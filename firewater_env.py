@@ -16,6 +16,11 @@ ACTION_KEYS=((),(0,),(1,),(2,),(0,2),(1,2))
 POOL_PRACTICE_MAX_STEPS=48
 # 168 frames of ordinary right input reach the takeoff approach at x≈792.
 POOL_APPROACH_FRAME_BATCHES=(120,48)
+STAIR_PRACTICE_MAX_STEPS=400
+# Recorded V5 joint actions (fireboy, watergirl) at action_repeat=8: both roles cross their pools and
+# stand on the top of the right-hand stairs (x≈1200, y≈764.5). Replay is deterministic.
+STAIR_APPROACH_ACTIONS=('222222222222222222222555555552542555455555222225255554555552',
+                        '222222222220000222255555552252555520052222525550555525552220')
 
 
 class FirewaterEnv(gym.Env):
@@ -77,6 +82,23 @@ class FirewaterEnv(gym.Env):
             raise RuntimeError(f'Unexpected pool practice start: {position}, velocity={velocity}.')
         return snapshot
 
+    def _approach_stairs(self):
+        if self.level['level_path']!=FOREST_LEVEL_PATH or self.action_repeat!=8:
+            raise ValueError('Stair practice is recorded for forest_01 with action_repeat=8.')
+        # Replay through step() so the pool-crossing detectors register both crossings.
+        self._episode_step_limit=len(STAIR_APPROACH_ACTIONS[0])+1
+        self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
+        for actions in zip(*STAIR_APPROACH_ACTIONS):
+            _,_,terminated,truncated,info=self.step(tuple(int(a) for a in actions))
+            if terminated or truncated:raise RuntimeError('The stair approach ended the episode.')
+        snapshot=info['snapshot']
+        for role in ROLES:
+            actor=snapshot['actors'][role];position=actor['body']['position']
+            if actor['alive'] is not True or not 1150<=position['x']<=1216 or not 750<=position['y']<=780:
+                raise RuntimeError(f'Unexpected stair practice start for {role}: {position}.')
+        if not info['both_pools_crossed']:raise RuntimeError('The stair approach did not register both pool crossings.')
+        return snapshot
+
     def reset(self,*,seed=None,options=None):
         super().reset(seed=seed)
         if seed is not None:self.action_space.seed(seed)
@@ -93,11 +115,17 @@ class FirewaterEnv(gym.Env):
         expected={e['id'] for e in self.level['entities'] if e['type']=='diamond'}
         if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh forest_01 episode.')
         near_water=bool(options and options.get('start_near_water'))
-        self.start_mode='near_water' if near_water else 'normal'
-        self._episode_step_limit=min(self.max_steps,POOL_PRACTICE_MAX_STEPS) if near_water else self.max_steps
+        on_stairs=bool(options and options.get('start_on_stairs'))
+        if near_water and on_stairs:raise ValueError('Choose one practice start.')
+        self.start_mode='near_water' if near_water else 'stairs' if on_stairs else 'normal'
         if near_water:
             snapshot=self._approach_water_pool()
             self.rewards.reset(snapshot)
+        elif on_stairs:
+            self._needs_reset=False
+            snapshot=self._approach_stairs()
+        self._episode_step_limit=(min(self.max_steps,POOL_PRACTICE_MAX_STEPS) if near_water else
+            min(self.max_steps,STAIR_PRACTICE_MAX_STEPS) if on_stairs else self.max_steps)
         self._last_live=snapshot;self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
         self._needs_reset=False
         return self._observations(snapshot),{'snapshot':snapshot,'driver':self.page.evaluate('() => window.__fwEnv.status()'),

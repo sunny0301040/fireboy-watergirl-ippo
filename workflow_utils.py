@@ -48,14 +48,16 @@ def episode_progress(info):
     return row
 
 
-def reset_episode(env, *, seed=None, start_near_water=False):
+def reset_episode(env, *, seed=None, start_near_water=False, start_on_stairs=False):
     kwargs={}
     if seed is not None:
         kwargs['seed']=seed
     if start_near_water:
         kwargs['options']={'start_near_water':True}
+    elif start_on_stairs:
+        kwargs['options']={'start_on_stairs':True}
     observation,info=env.reset(**kwargs)
-    expected_mode='near_water' if start_near_water else 'normal'
+    expected_mode='near_water' if start_near_water else 'stairs' if start_on_stairs else 'normal'
     return observation,info.get('start_mode',expected_mode)
 
 

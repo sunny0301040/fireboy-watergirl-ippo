@@ -44,6 +44,8 @@ def main():
         help='Defaults to the checkpoint reward when resuming, or the progress reward for fresh training.')
     parser.add_argument('--pool-practice-steps',type=int,
         help='Start near the pool until this cumulative step, then switch at the next episode. Defaults to the checkpoint setting or zero.')
+    parser.add_argument('--stair-start-prob',type=float,
+        help='Chance that an episode starts on the right-hand stairs after both pool crossings (at most 400 steps). Defaults to the checkpoint setting or zero.')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
@@ -57,6 +59,9 @@ def main():
         if args.pool_practice_steps<0:parser.error('--pool-practice-steps must be nonnegative.')
         if not args.resume and args.pool_practice_steps>=args.total_steps:
             parser.error('Fresh training requires --pool-practice-steps below --total-steps.')
+    if args.stair_start_prob is not None:
+        if not 0<=args.stair_start_prob<=1:parser.error('--stair-start-prob must be between 0 and 1.')
+        if args.stair_start_prob and args.action_repeat!=8:parser.error('Stair starts require --action-repeat 8.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -74,7 +79,7 @@ def main():
         'completed_episode_milestone_counts':dict.fromkeys((*ROLES,'both'),0),
         'completed_episode_milestone_rates':dict.fromkeys((*ROLES,'both'),None),
     }
-    start_modes={mode:{'steps':0,'episodes_completed':0} for mode in ('near_water','normal')}
+    start_modes={mode:{'steps':0,'episodes_completed':0} for mode in ('near_water','stairs','normal')}
     for event in POOL_CROSSING_OUTCOMES:
         summary[f'new_{event}_events']=0
         progress_summary[f'completed_episode_{event}_count']=0
@@ -103,6 +108,7 @@ def main():
             if args.pool_demo_episodes:
                 reward_condition=REWARD_V4 if args.pool_demo_role=='watergirl' else REWARD_V3
         pool_practice_steps=args.pool_practice_steps or 0
+        stair_start_prob=args.stair_start_prob or 0.
         if args.resume:
             pair,data=IndependentPPO.load(args.resume,device=args.device,restore_rng=True)
             old=data['run_config']
@@ -114,10 +120,19 @@ def main():
             reward_condition=checkpoint_reward
             if args.pool_practice_steps is None:
                 pool_practice_steps=old.get('pool_practice_steps') or 0
+            if args.stair_start_prob is None:
+                stair_start_prob=old.get('stair_start_prob') or 0.
         run_config['reward_condition']=reward_condition
         run_config['pool_practice_steps']=pool_practice_steps
+        run_config['stair_start_prob']=stair_start_prob
         summary['reward_condition']=reward_condition
         summary['pool_practice_steps']=pool_practice_steps
+        summary['stair_start_prob']=stair_start_prob
+        # A separate stream keeps start choices from shifting the seeded policy sampling.
+        start_rng=random.Random(args.seed+1)
+        def next_episode(**kwargs):
+            if summary['env_steps']<pool_practice_steps:return reset_episode(env,start_near_water=True,**kwargs)
+            return reset_episode(env,start_on_stairs=start_rng.random()<stair_start_prob,**kwargs)
         save_json_new(out/'config.json',run_config)
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log:
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,
@@ -157,7 +172,7 @@ def main():
                     print(f'{args.pool_demo_role} demonstration pretraining:',pretraining,flush=True)
                     checkpoint('demo_pretrained')
                 save_json_new(out/'effective_config.json',run_config)
-                obs,start_mode=reset_episode(env,seed=args.seed,start_near_water=summary['env_steps']<pool_practice_steps)
+                obs,start_mode=next_episode(seed=args.seed)
                 summary['status']='running'
                 if not args.pool_demo_episodes:checkpoint('initial')
                 updates_at_start=summary['updates_completed']
@@ -230,7 +245,7 @@ def main():
                                 print(f"Episode {episode} ({start_mode}): return={episode_return:.3f}, gems={info['gems_collected']}, success={success}, truncated={truncated}",flush=True)
                                 episode+=1;episode_return=0.;episode_started=time.perf_counter();both_pools_crossed=False
                                 if not stop.requested and summary['env_steps']<args.total_steps:
-                                    obs,start_mode=reset_episode(env,start_near_water=summary['env_steps']<pool_practice_steps)
+                                    obs,start_mode=next_episode()
                             if stop.requested:break
                         size=buffers[ROLES[0]].size
                         if size>=2:
