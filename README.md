@@ -271,7 +271,7 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 - V4 BC＋RL：`ippo_evaluation_20261126_034723_248281`（雙過池）。
 - V4 BC＋RL 續訓至 4,096 步：訓練 `ippo_run_20261208_234607_094063`（seed 2026，從 `v4_bc_rl_step1024_final.pt` 續訓 3,072 個 PPO 聯合步、6 次成對更新，無新示範），評估 `ippo_evaluation_20261208_234850_027888`（雙過池）、`ippo_evaluation_20261208_235256_801747`（完整回合）。兩者皆用種子 `13026–13045`、`--stochastic`。checkpoint SHA-256 `AA44EF115CDBB564887B1F209E2A23739E88A67A0D451049D8EF656C71448946`。
 - V5 BC＋RL：訓練 `ippo_run_20261209_004510_012889`（seed 2026，`--init-weights-from` 上列 V4 4,096 步 checkpoint，16,384 個 PPO 聯合步、32 次成對更新，無新示範，完成 19 局），評估 `ippo_evaluation_20261209_005601_123713`（雙過池）、`ippo_evaluation_20261209_010008_409766`（完整回合），種子與抽樣方式同上。
-- V5 BC＋RL＋樓梯起點：訓練 `ippo_run_20261211_133007_536802`（seed 2026，`--init-weights-from` 上列 V5 checkpoint，`--stair-start-prob 0.5`，16,384 個 PPO 聯合步、32 次成對更新，30 局中 19 局從樓梯開始，其中 3 局爬上 704 平台），評估 `ippo_evaluation_20261211_134159_105248`（樓梯起點）、`ippo_evaluation_20261211_135504_173771`（完整回合），種子與抽樣方式同上。
+- V5 BC＋RL＋樓梯起點：訓練 `ippo_run_20261211_133007_536802`（seed 2026，`--init-weights-from` 上列 V5 checkpoint，`--stair-start-prob 0.5`，16,384 個 PPO 聯合步、32 次成對更新，30 局中 20 局從樓梯開始，其中 3 局爬上 704 平台），評估 `ippo_evaluation_20261211_134159_105248`（樓梯起點）、`ippo_evaluation_20261211_135504_173771`（完整回合），種子與抽樣方式同上。
 
 ### BC＋RL（V4）雙人過池結果
 
