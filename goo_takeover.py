@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -25,11 +26,13 @@ import torch
 from features import ExitRoute, REWARD_V5, ROLES
 from firewater_env import STAIR_APPROACH_ACTIONS
 
-LEFT, LEFT_JUMP = 1, 4
+LEFT, RIGHT, LEFT_JUMP = 1, 2, 4
 ENTRY_X, ENTRY_Y = (928., 1060.), (640., 700.)
 TAKEOFF_X = 985.        # a running jump from further right lands in the goo
 LAST_WALK_X = 925.      # walking past this point leaves the ledge
 STEP_SECONDS = 8 / 60
+CORRIDOR_Y = 669.       # a role standing on the corridor
+GRAVITY = 1000.
 MAX_CROSSING_STEPS = 30
 
 
@@ -48,12 +51,20 @@ def landed(x, y):
     return x < 760. and y < 672.
 
 
+def lands_at(x, y, vx, vy):
+    """Ballistic x at which an airborne role comes down to corridor height."""
+    return x + vx * (-vy + math.sqrt(vy * vy + 2. * GRAVITY * max(0., CORRIDOR_Y - y))) / GRAVITY
+
+
 def rule(x, y, vx, vy, standing):
-    """Walk left, take off in the last safe stretch, hold jump while rising, then keep moving left."""
+    """Walk left, take off in the last safe stretch, hold jump while rising, then keep moving left.
+    A hop from the stairs that would come down in the goo is braked to land on the corridor."""
     walked_x = x + max(-285., vx - 90.) * STEP_SECONDS
     last_chance = walked_x < LAST_WALK_X
     if standing:
         return LEFT_JUMP if last_chance or (x <= TAKEOFF_X and vx < -200.) else LEFT
+    if x > LAST_WALK_X + 10. and 765. < lands_at(x, y, vx, vy) < LAST_WALK_X:
+        return RIGHT
     if vy < 0. and x < TAKEOFF_X and y < 640.:
         return LEFT_JUMP
     # About to touch down with no room for another walking step: jump on landing.

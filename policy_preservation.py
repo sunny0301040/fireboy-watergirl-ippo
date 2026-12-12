@@ -5,7 +5,8 @@ operator's wait beside lever 25, so the refitted operator walked back into the g
 policy first plays from lift practice starts and the original start. Each actor is then fitted to the
 jumps of a goo_demonstrations.py or goo_takeover.py file (cross-entropy) and to the starting policy's
 own action distribution on the recorded observations (KL). States in the corridor beside the goo, and a dying role's last steps,
-are left out of the KL term. The same loss can stay active during PPO (see ippo_core.update_policy).
+are left out of the KL term. Successful pool crossings from the original start are short, so they get
+their own batch; otherwise they are about 2% of the recorded states and fade. The same loss can stay active during PPO (see ippo_core.update_policy).
 """
 from __future__ import annotations
 
@@ -24,24 +25,30 @@ GOO_ZONE_Y = (560., 705.)
 DEATH_STEPS = 12
 EPISODE_STEPS = 400
 FIT_UPDATES = 3000
+OPENING_EPISODES = 60
+OPENING_STEPS = 80
 
 
 class Anchor:
     """Demonstrated actions plus the starting policy's action probabilities for one role."""
-    def __init__(self, demo_obs, demo_actions, keep_obs, keep_logp, device='cpu'):
+    def __init__(self, demo_obs, demo_actions, keep_obs, keep_logp, opening_obs, opening_logp, device='cpu'):
         self.demo_obs = torch.as_tensor(demo_obs, dtype=torch.float32, device=device)
         self.demo_actions = torch.as_tensor(demo_actions, dtype=torch.long, device=device)
         self.keep_obs = torch.as_tensor(keep_obs, dtype=torch.float32, device=device)
         self.keep_logp = torch.as_tensor(keep_logp, dtype=torch.float32, device=device)
+        self.opening_obs = torch.as_tensor(opening_obs, dtype=torch.float32, device=device)
+        self.opening_logp = torch.as_tensor(opening_logp, dtype=torch.float32, device=device)
 
-    def loss(self, actor, demo_batch=128, keep_batch=256):
-        """(cross-entropy, KL(start || current)) on random batches; None uses every sample."""
+    def loss(self, actor, demo_batch=128, keep_batch=256, opening_batch=128):
+        """(goo cross-entropy, KL(start || current) elsewhere, the same KL during pool crossings) on random batches; None uses every sample."""
         def pick(n, batch):
             return slice(None) if batch is None else torch.randint(n, (batch,), device=self.demo_obs.device)
-        d, k = pick(len(self.demo_obs), demo_batch), pick(len(self.keep_obs), keep_batch)
+        def kl(observations, logp, rows):
+            return F.kl_div(F.log_softmax(actor(observations[rows]), dim=1), logp[rows], log_target=True, reduction='batchmean')
+        d = pick(len(self.demo_obs), demo_batch)
         cross_entropy = F.cross_entropy(actor(self.demo_obs[d]), self.demo_actions[d])
-        kl = F.kl_div(F.log_softmax(actor(self.keep_obs[k]), dim=1), self.keep_logp[k], log_target=True, reduction='batchmean')
-        return cross_entropy, kl
+        return (cross_entropy, kl(self.keep_obs, self.keep_logp, pick(len(self.keep_obs), keep_batch)),
+                kl(self.opening_obs, self.opening_logp, pick(len(self.opening_obs), opening_batch)))
 
 
 def in_goo_zone(snapshot, role):
@@ -77,11 +84,33 @@ def record_policy(pair, env, starts):
     return kept, deaths
 
 
+def record_openings(pair, env, episodes=OPENING_EPISODES):
+    """Each role's observations from the original start up to its own successful pool crossing."""
+    from workflow_utils import reset_episode
+    kept, crossed = {role: [] for role in ROLES}, {role: 0 for role in ROLES}
+    for _ in range(episodes):
+        observation, _ = reset_episode(env)
+        episode, done = {role: [] for role in ROLES}, set()
+        for _ in range(OPENING_STEPS):
+            for role in ROLES:
+                if role not in done:
+                    episode[role].append(np.array(observation[role], dtype=np.float32, copy=True))
+            observation, _, terminated, truncated, info = env.step(pair.act(observation)[0])
+            for role, flag in zip(ROLES, ('fireboy_water_crossed', 'watergirl_lava_crossed')):
+                if info[flag] and role not in done:
+                    done.add(role);crossed[role] += 1;kept[role].extend(episode[role])
+            if terminated or truncated or len(done) == len(ROLES):
+                break
+    return kept, crossed
+
+
 def fit_with_preservation(pair, env, goo_path, starts):
     """Fit both actors in place; return ({role: Anchor}, metrics)."""
     from goo_demonstrations import goo_transitions
     started = time.perf_counter()
     kept, deaths = record_policy(pair, env, starts)
+    openings, crossed = record_openings(pair, env)
+    print(f'Recorded pool crossings: {crossed} of {OPENING_EPISODES} episodes.', flush=True)
     demos = goo_transitions(env, goo_path)
     anchors, metrics = {}, {}
     for role in ROLES:
@@ -89,10 +118,13 @@ def fit_with_preservation(pair, env, goo_path, starts):
         keep_obs = torch.as_tensor(np.stack(kept[role]), device=pair.device)
         with torch.no_grad():
             keep_logp = F.log_softmax(actor(keep_obs), dim=1)
+            opening_obs = torch.as_tensor(np.stack(openings[role]), device=pair.device)
+            opening_logp = F.log_softmax(actor(opening_obs), dim=1)
         observations, actions = zip(*demos[role])
-        anchor = anchors[role] = Anchor(np.stack(observations), np.array(actions), keep_obs, keep_logp, pair.device)
+        anchor = anchors[role] = Anchor(np.stack(observations), np.array(actions), keep_obs, keep_logp,
+                                        opening_obs, opening_logp, pair.device)
         with torch.no_grad():
-            before = anchor.loss(actor, None, None)
+            before = anchor.loss(actor, None, None, None)
         optimizer = torch.optim.Adam(actor.parameters(), lr=1e-3)
         for _ in range(FIT_UPDATES):
             loss = sum(anchor.loss(actor))
@@ -103,13 +135,15 @@ def fit_with_preservation(pair, env, goo_path, starts):
             optimizer.step()
         optimizer.zero_grad(set_to_none=True)
         with torch.no_grad():
-            after = anchor.loss(actor, None, None)
+            after = anchor.loss(actor, None, None, None)
             accuracy = (actor(anchor.demo_obs).argmax(1) == anchor.demo_actions).float().mean()
         metrics[role] = {'goo_actions': len(actions), 'kept_observations': len(keep_obs),
                          'goo_cross_entropy_before': float(before[0]), 'goo_cross_entropy': float(after[0]),
-                         'goo_accuracy': float(accuracy), 'kl_to_start': float(after[1])}
+                         'goo_accuracy': float(accuracy), 'kl_to_start': float(after[1]),
+                         'opening_observations': len(opening_obs), 'opening_kl_to_start': float(after[2])}
     return anchors, {'method': 'goo_cloning_with_policy_preservation', 'goo_demonstrations': str(goo_path),
                      'recorded_episodes': len(starts), 'recorded_deaths': deaths,
+                     'opening_episodes': OPENING_EPISODES, 'opening_crossings': crossed,
                      'seconds': time.perf_counter() - started, 'metrics': metrics}
 
 
