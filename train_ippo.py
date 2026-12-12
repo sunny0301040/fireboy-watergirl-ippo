@@ -53,7 +53,7 @@ def main():
     parser.add_argument('--lift-demos',type=Path,nargs='+',
         help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
     parser.add_argument('--goo-demos',type=Path,
-        help='With --lift-demos or --preserve-init: a goo_demonstrations.py file whose green-goo jumps are cloned.')
+        help='With --lift-demos or --preserve-init: a goo_demonstrations.py or goo_takeover.py file whose green-goo jumps are cloned.')
     parser.add_argument('--preserve-init',action='store_true',
         help='Clone only --goo-demos and keep the --init-weights-from policy elsewhere, before and during PPO. '
              'Needs a lift_demonstrations.py starts file in --explore-archive.')
@@ -245,7 +245,7 @@ def main():
                 if args.preserve_init:
                     from policy_preservation import fit_with_preservation,recording_starts
                     checkpoint('initial')
-                    anchors,pretraining=fit_with_preservation(pair,env,args.goo_demos,recording_starts(args.goo_demos,args.explore_archive))
+                    anchors,pretraining=fit_with_preservation(pair,env,args.goo_demos,recording_starts(args.explore_archive))
                     summary['policy_preservation']=run_config['policy_preservation']=pretraining
                     print('Goo cloning with policy preservation:',pretraining,flush=True)
                     checkpoint('goo_preserved')

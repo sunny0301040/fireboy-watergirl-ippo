@@ -3,8 +3,8 @@
 Cloning the lift demonstrations again overwrote learned behaviour: the demonstrations leave out the
 operator's wait beside lever 25, so the refitted operator walked back into the goo. Here the starting
 policy first plays from lift practice starts and the original start. Each actor is then fitted to the
-goo_demonstrations.py jumps (cross-entropy) and to the starting policy's own action distribution on
-the recorded observations (KL). States in the corridor beside the goo, and a dying role's last steps,
+jumps of a goo_demonstrations.py or goo_takeover.py file (cross-entropy) and to the starting policy's
+own action distribution on the recorded observations (KL). States in the corridor beside the goo, and a dying role's last steps,
 are left out of the KL term. The same loss can stay active during PPO (see ippo_core.update_policy).
 """
 from __future__ import annotations
@@ -113,17 +113,16 @@ def fit_with_preservation(pair, env, goo_path, starts):
                      'seconds': time.perf_counter() - started, 'metrics': metrics}
 
 
-def recording_starts(goo_path, archives, boundary_repeats=5, normal_episodes=6):
+def recording_starts(archives, boundary_repeats=5, normal_episodes=6):
     """Lift starts in the archives, extra repeats of the demonstrations' block boundaries, original starts."""
-    from goo_demonstrations import load_goo
     from lift_demonstrations import practice_starts
-    starts = []
+    starts, demos = [], set()
     for path in archives:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         if data.get('source') == 'lift_demonstrations':
             starts += [(s['fireboy'], s['watergirl']) for s in data['starts']]
+            demos |= {s['demo'].replace('\\', '/') for s in data['starts']}
     if not starts:
         raise ValueError('--preserve-init needs a lift_demonstrations.py starts file in --explore-archive.')
-    demos = [Path(d.replace('\\', '/')) for d in load_goo(goo_path)['demos']]
-    starts += [(s['fireboy'], s['watergirl']) for s in practice_starts(demos)] * boundary_repeats
+    starts += [(s['fireboy'], s['watergirl']) for s in practice_starts(sorted(demos))] * boundary_repeats
     return starts + [None] * normal_episodes
