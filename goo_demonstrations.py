@@ -152,7 +152,10 @@ def collect(env, sample, route):
 
 
 def goo_transitions(env, path):
-    """Each role's (observation, action) pairs from a goo_demonstrations.py or goo_takeover.py file."""
+    """Each role's (observation, action) pairs from one or more goo_demonstrations.py or goo_takeover.py files."""
+    if isinstance(path, (list, tuple)):
+        files = [goo_transitions(env, p) for p in path]
+        return {role: [pair for f in files for pair in f[role]] for role in ROLES}
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     if data.get('schema_version') == 'firewater.goo_demo.v2':
         from goo_takeover import takeover_transitions

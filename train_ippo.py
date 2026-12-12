@@ -52,7 +52,7 @@ def main():
         help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
     parser.add_argument('--lift-demos',type=Path,nargs='+',
         help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
-    parser.add_argument('--goo-demos',type=Path,
+    parser.add_argument('--goo-demos',type=Path,nargs='+',
         help='With --lift-demos or --preserve-init: a goo_demonstrations.py or goo_takeover.py file whose green-goo jumps are cloned.')
     parser.add_argument('--preserve-init',action='store_true',
         help='Clone only --goo-demos and keep the --init-weights-from policy elsewhere, before and during PPO. '

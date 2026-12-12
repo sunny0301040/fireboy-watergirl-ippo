@@ -10,7 +10,12 @@ Output (schema firewater.goo_demo.v2): each episode holds the joint action strin
 start and its crossings as role, first step and end step. --starts-out writes the states where the
 rule took over as a Go-Explore-style starts file.
 
+--turn-back instead corrects roles that wander back toward the goo after crossing it: on the left bank
+the fixed action is "walk left" until the role has left the bank. Half of those episodes begin at the
+original start and half on the stairs; each kept entry is one walk away from the goo.
+
 Usage: python goo_takeover.py CHECKPOINT --episodes 40 --out demonstrations/goo_takeover.json
+       python goo_takeover.py CHECKPOINT --turn-back --episodes 60 --out demonstrations/goo_turn_back.json
 """
 from __future__ import annotations
 
@@ -34,6 +39,8 @@ STEP_SECONDS = 8 / 60
 CORRIDOR_Y = 669.       # a role standing on the corridor
 GRAVITY = 1000.
 MAX_CROSSING_STEPS = 30
+BANK_X, BANK_Y = (600., 800.), (555., 682.)    # left bank of the goo, and just over its edge
+MAX_STARTS = 60
 
 
 def motion(snapshot, role, route):
@@ -104,6 +111,47 @@ def play_episode(pair, env, route, max_steps):
             'crossings': crossings}, failed
 
 
+def on_bank(x, y):
+    return BANK_X[0] < x < BANK_X[1] and BANK_Y[0] < y < BANK_Y[1]
+
+
+def play_turn_back(pair, env, route, max_steps, from_stairs):
+    """Like play_episode, but the rule walks left whenever a role that is past the goo is on its left bank."""
+    from workflow_utils import reset_episode
+    observation, _ = reset_episode(env, start_on_stairs=from_stairs)
+    snapshot = env._last_live
+    joint = [(int(a), int(b)) for a, b in zip(*STAIR_APPROACH_ACTIONS)] if from_stairs else []
+    active, walks, failed = {}, [], []
+    for _ in range(max_steps):
+        actions = list(pair.act(observation)[0])
+        for index, role in enumerate(ROLES):
+            state = motion(snapshot, role, route)
+            # A role still flying over from the right is the crossing rule's business until it is past the goo.
+            if role not in active and on_bank(*state[:2]) and (state[0] < 760. or state[2] > 0.):
+                active[role] = {'role': role, 'start': len(joint), 'entry': [round(v) for v in state[:4]]}
+            if role in active:
+                actions[index] = LEFT
+        joint.append(tuple(actions))
+        observation, _, terminated, truncated, info = env.step(tuple(actions))
+        snapshot = info['snapshot']
+        for role in list(active):
+            x, y = motion(snapshot, role, route)[:2]
+            actor = snapshot['actors'][role]
+            if terminated and (actor.get('alive') is not True or actor.get('is_dead')):
+                failed.append({**active.pop(role), 'end_x': round(x)})
+            elif x <= BANK_X[0]:
+                walks.append({**active.pop(role), 'end': len(joint)})
+            elif len(joint) - active[role]['start'] > MAX_CROSSING_STEPS:
+                failed.append({**active.pop(role), 'end_x': round(x)})
+        if terminated or truncated:
+            break
+    dead = [r for r in ROLES if terminated and (snapshot['actors'][r].get('alive') is not True or snapshot['actors'][r].get('is_dead'))]
+    print('   ends', len(joint), [(r, *(round(v) for v in motion(snapshot, r, route)[:2])) for r in ROLES], 'dead', dead, flush=True)
+    end = max((c['end'] for c in walks), default=0)
+    return {'fireboy': ''.join(str(a) for a, _ in joint[:end]), 'watergirl': ''.join(str(b) for _, b in joint[:end]),
+            'crossings': walks}, failed
+
+
 def takeover_transitions(env, data):
     """Replay every episode and return {role: [(observation, action), ...]} of its crossings."""
     import numpy as np
@@ -112,6 +160,8 @@ def takeover_transitions(env, data):
         first = min(c['start'] for c in episode['crossings'])
         from workflow_utils import reset_episode
         observation, _ = reset_episode(env, start_actions=(episode['fireboy'][:first], episode['watergirl'][:first]))
+        if len(episode['fireboy']) - first >= env._episode_step_limit:    # replayed starts are capped at 400 steps
+            env._episode_step_limit = env.max_steps
         for step in range(first, len(episode['fireboy'])):
             actions = (int(episode['fireboy'][step]), int(episode['watergirl'][step]))
             for c in episode['crossings']:
@@ -135,6 +185,7 @@ def main():
     parser.add_argument('checkpoint', type=Path)
     parser.add_argument('--episodes', type=int, default=40)
     parser.add_argument('--max-steps', type=int, default=390)
+    parser.add_argument('--turn-back', action='store_true', help='Demonstrate walking away from the left bank instead of the jump.')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--starts-out', type=Path)
     parser.add_argument('--seed', type=int, default=2026)
@@ -145,7 +196,8 @@ def main():
         route = ExitRoute(env.level)
         pair, _ = IndependentPPO.load(args.checkpoint)
         for number in range(args.episodes):
-            episode, failed = play_episode(pair, env, route, args.max_steps)
+            episode, failed = (play_turn_back(pair, env, route, args.max_steps, bool(number % 2)) if args.turn_back
+                               else play_episode(pair, env, route, args.max_steps))
             failures += failed
             if episode['crossings']:
                 episodes.append(episode)
@@ -157,6 +209,8 @@ def main():
     if args.starts_out:
         starts = [{'role': c['role'], 'steps': c['start'], 'entry': c['entry'], 'fireboy': e['fireboy'][:c['start']],
                    'watergirl': e['watergirl'][:c['start']]} for e in episodes for c in e['crossings']]
+        if args.turn_back and len(starts) > MAX_STARTS:
+            starts = random.sample(starts, MAX_STARTS)
         args.starts_out.write_text(json.dumps({'schema_version': 'firewater.go_explore.v1', 'source': 'goo_takeover',
             'starts': starts}, indent=1), encoding='utf-8', newline='\n')
 

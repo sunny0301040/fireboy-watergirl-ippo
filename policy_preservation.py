@@ -4,7 +4,7 @@ Cloning the lift demonstrations again overwrote learned behaviour: the demonstra
 operator's wait beside lever 25, so the refitted operator walked back into the goo. Here the starting
 policy first plays from lift practice starts and the original start. Each actor is then fitted to the
 jumps of a goo_demonstrations.py or goo_takeover.py file (cross-entropy) and to the starting policy's
-own action distribution on the recorded observations (KL). States in the corridor beside the goo, and a dying role's last steps,
+own action distribution on the recorded observations (KL). States beside the goo (corridor and left bank), and a dying role's last steps,
 are left out of the KL term. Successful pool crossings from the original start are short, so they get
 their own batch; otherwise they are about 2% of the recorded states and fade. The same loss can stay active during PPO (see ippo_core.update_policy).
 """
@@ -20,8 +20,8 @@ from torch.nn import functional as F
 
 from features import ROLES
 
-GOO_ZONE_X = (760., 1060.)
-GOO_ZONE_Y = (560., 705.)
+GOO_ZONE_X = (600., 1060.)      # the corridor, the goo and its left bank, where roles used to wander back in
+GOO_ZONE_Y = (555., 705.)
 DEATH_STEPS = 12
 EPISODE_STEPS = 400
 FIT_UPDATES = 3000
@@ -141,7 +141,7 @@ def fit_with_preservation(pair, env, goo_path, starts):
                          'goo_cross_entropy_before': float(before[0]), 'goo_cross_entropy': float(after[0]),
                          'goo_accuracy': float(accuracy), 'kl_to_start': float(after[1]),
                          'opening_observations': len(opening_obs), 'opening_kl_to_start': float(after[2])}
-    return anchors, {'method': 'goo_cloning_with_policy_preservation', 'goo_demonstrations': str(goo_path),
+    return anchors, {'method': 'goo_cloning_with_policy_preservation', 'goo_demonstrations': [str(p) for p in goo_path] if isinstance(goo_path, (list, tuple)) else str(goo_path),
                      'recorded_episodes': len(starts), 'recorded_deaths': deaths,
                      'opening_episodes': OPENING_EPISODES, 'opening_crossings': crossed,
                      'seconds': time.perf_counter() - started, 'metrics': metrics}
