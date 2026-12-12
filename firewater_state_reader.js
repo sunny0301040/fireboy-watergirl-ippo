@@ -14,6 +14,47 @@
     try { return typeof o?.[method] === 'function' ? o[method]() : null; }
     catch (_) { return null; }
   };
+  // Read physical contacts only. A null sample breaks attribution in Python.
+  function readLift(cache, actors, devices, frame) {
+    try {
+      const raw = w => w?.data ?? w;
+      const binding = id => cache.bindings.find(b => b.entity.id === id).object;
+      const bodies = [20,22,30].map(id => {
+        const o = binding(id);
+        return raw(id === 30 ? o.body : o.button.body);
+      });
+      if (!cache.scale || bodies.some(b => !b?.GetFixtureList())) return null;
+      const signal = id => devices.find(d => d.id === id).raw_state;
+      const sample = {frame,
+        lower_depth:devices.find(d=>d.id===22).button.position.y-480,
+        upper_depth:devices.find(d=>d.id===20).button.position.y-352,
+        upper:signal(20), lower:signal(22), lift:signal(30),
+        y:devices.find(d=>d.id===30).body.position.y};
+      for (const [role,p] of [['fireboy',cache.state.pers1],['watergirl',cache.state.pers2]]) {
+        const body = raw(p.body), actor = actors[role];
+        const a = sample[role] = {...actor.body.position, vy:actor.body.velocity.y,
+          alive:actor.alive === true && actor.is_dead !== true,
+          upper:false, lower:false, riding:false, ground:false};
+        const seen = new Set();
+        for(let edge=body.GetContactList();edge;edge=edge.next) {
+          if(seen.has(edge)) return null;
+          seen.add(edge);
+          const c = edge.contact;
+          if(!c.IsTouching() || !c.IsEnabled()) continue;
+          const fa=c.GetFixtureA(), fb=c.GetFixtureB();
+          if(fa.IsSensor() || fb.IsSensor()) continue;
+          const other=fa.GetBody()===body ? fb.GetBody() : fa.GetBody();
+          if(other!==edge.other) return null;
+          if(other===bodies[0]) a.upper=true;
+          if(other===bodies[1]) a.lower=true;
+          if(other===bodies[2] && Math.abs(a.x-1152)<=64 &&
+             Math.abs(sample.y-a.y-48)<5) a.riding=true;
+          if(other.GetType()===0) a.ground=true;
+        }
+      }
+      return sample;
+    } catch (_) { return null; }
+  }
   const result = {
     schema_version: 'firewater.live_state.v1', captured_at: new Date().toISOString(),
     game_state: stateName, level_path: state?.levelPath ?? null,
@@ -140,6 +181,7 @@
   Object.assign(result, {session_id:cache.session, actors:{fireboy:actor(state.pers1),watergirl:actor(state.pers2)},
     devices,gems,diamond_counts:diamonds,doors:{fire:door(state.door1),water:door(state.door2)},
     warnings:cache.warnings});
+  if (request.assist) result.assist = readLift(cache,result.actors,devices,request.frame);
   if (fresh || request.include_metadata) {
     const methods = object => {
       const out = {};

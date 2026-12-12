@@ -12,16 +12,23 @@ import traceback
 import numpy as np
 import torch
 
+from assist import ABC
 from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
-from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
+from workflow_utils import (ASSIST_FIELDS, EpisodeRewards, EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
     load_explored_starts, reset_episode, save_json_new)
 
 EPISODE_FIELDS=('episode','env_steps','episode_steps','team_return','terminated','truncated','success',
-    'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode')
+    'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,*ASSIST_FIELDS,'start_mode')
 UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
     'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
+
+
+def store_transition(buffers, obs, actions, logp, values, info, next_values, terminal, truncated):
+    for i, role in enumerate(ROLES):
+        buffers[role].add(obs[role], actions[i], logp[role], values[role],
+                          info['agent_rewards'][role], next_values[role], terminal, truncated and not terminal)
 
 
 def main():
@@ -53,6 +60,9 @@ def main():
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
+    if args.reward_condition in ABC and any((args.resume, args.init_weights_from, args.pool_demo_episodes,
+            args.pool_practice_steps, args.stair_start_prob, args.explore_archive, args.explore_start_prob)):
+        parser.error('A/B/C requires fresh Pure RL from spawn without checkpoints, demos or practice starts.')
     if args.total_steps<2 or args.rollout<2 or args.max_steps<2 or args.checkpoint_every<1:parser.error('Step counts/rollout must be >=2; checkpoint interval >=1.')
     if args.pool_demo_episodes<0:parser.error('--pool-demo-episodes must be nonnegative.')
     if args.resume and (args.init_weights_from or args.pool_demo_episodes):
@@ -130,6 +140,12 @@ def main():
                 pool_practice_steps=old.get('pool_practice_steps') or 0
             if args.stair_start_prob is None:
                 stair_start_prob=old.get('stair_start_prob') or 0.
+        if reward_condition in ABC:
+            if args.resume:
+                raise ValueError('A/B/C requires a fresh run.')
+            protocol = dict(pure_rl=True, initialization='random', start='spawn', bc=False, curriculum=False)
+            run_config['protocol'] = summary['protocol'] = protocol
+        summary.update(assist_count=0, assist_attempts=0, missing_assist_frames=0)
         run_config['reward_condition']=reward_condition
         run_config['pool_practice_steps']=pool_practice_steps
         run_config['stair_start_prob']=stair_start_prob
@@ -191,7 +207,7 @@ def main():
                 summary['status']='running'
                 if not args.pool_demo_episodes:checkpoint('initial')
                 updates_at_start=summary['updates_completed']
-                episode_return=0.;episode_started=time.perf_counter();recent_returns=[];training_started=time.perf_counter();session_steps=0
+                ledger=EpisodeRewards();episode_return=0.;episode_started=time.perf_counter();recent_returns=[];training_started=time.perf_counter();session_steps=0
                 both_pools_crossed=False
                 with StopRequest() as stop:
                     while summary['env_steps']<args.total_steps and not stop.requested:
@@ -203,9 +219,11 @@ def main():
                             # Bootstrap from the final observation BEFORE reset.
                             learning_terminal=terminated or info.get('pool_practice_complete',False)
                             next_values={r:0. for r in ROLES} if learning_terminal else pair.values(next_obs)
-                            for i,role in enumerate(ROLES):
-                                buffers[role].add(obs[role],actions[i],logp[role],values[role],reward,
-                                    next_values[role],learning_terminal,truncated and not learning_terminal)
+                            store_transition(buffers, obs, actions, logp, values, info, next_values, learning_terminal, truncated)
+                            ledger.add(info)
+                            summary['assist_count'] += len(info['assist_events'])
+                            for key in ('assist_attempts', 'missing_assist_frames'):
+                                summary[key] += info[key]
                             summary['env_steps']+=1;session_steps+=1;episode_return+=reward;obs=next_obs
                             summary['new_gem_events']+=len(info.get('new_gem_ids',[]))
                             summary['new_switch_events']+=len(info.get('new_switch_ids',[]))
@@ -225,7 +243,7 @@ def main():
                             progress_px=info['progress_px']
                             milestones=info['milestone_roles']
                             summary['episode_in_progress']={'episode':episode,'steps':info['episode_steps'],
-                                'team_return':episode_return,'progress_px':progress_px.copy(),'milestone_roles':list(milestones),
+                                'team_return':episode_return,**ledger.row(info,'in_progress'),'progress_px':progress_px.copy(),'milestone_roles':list(milestones),
                                 'start_mode':start_mode,**crossings}
                             for role in ROLES:
                                 progress_summary['maximum_px'][role]=max(progress_summary['maximum_px'][role],progress_px[role])
@@ -237,7 +255,7 @@ def main():
                                     'team_return':episode_return,'terminated':terminated,'truncated':truncated,'success':int(success),
                                     'gems_collected':info['gems_collected'],'switches_activated':len(env.rewards.activated),
                                     'physics_seconds':info['episode_physics_seconds'],'wall_seconds':time.perf_counter()-episode_started,
-                                    **episode_progress(info),'start_mode':start_mode})
+                                    **episode_progress(info),**ledger.row(info),'start_mode':start_mode})
                                 summary['episodes_completed']+=1;summary['successful_episodes']+=int(success)
                                 mode_stats['episodes_completed']+=1
                                 completed_episodes=summary['episodes_completed']
@@ -258,7 +276,7 @@ def main():
                                 summary['episode_in_progress']=None
                                 recent_returns.append(episode_return);recent_returns=recent_returns[-20:]
                                 print(f"Episode {episode} ({start_mode}): return={episode_return:.3f}, gems={info['gems_collected']}, success={success}, truncated={truncated}",flush=True)
-                                episode+=1;episode_return=0.;episode_started=time.perf_counter();both_pools_crossed=False
+                                episode+=1;ledger=EpisodeRewards();episode_return=0.;episode_started=time.perf_counter();both_pools_crossed=False
                                 if not stop.requested and summary['env_steps']<args.total_steps:
                                     obs,start_mode=next_episode()
                             if stop.requested:break

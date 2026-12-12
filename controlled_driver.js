@@ -24,7 +24,7 @@
     manifest:request.level, resetFromRoot:null, pausedTransitionTicks:0, errorContext:null,
   };
   function snapshot() {
-    const s = read({level:env.manifest});
+    const s = read({level:env.manifest,assist:request.assist,frame:env.physicsFrames});
     delete s.metadata;
     if (s.game_state === 'level' && s.actors && !s.error &&
         ['fireboy','watergirl'].every(role=>Number.isFinite(s.actors[role]?.body?.position?.x)&&
@@ -110,7 +110,7 @@
     if(game.state.current!=='level') throw new Error('Call reset before stepping.');
     if(env.error) throw new Error(env.error);
     const before=env.physicsFrames,seconds=env.physicsSeconds,ticks=env.ticks;
-    const fireboyFrames = [], watergirlFrames = [];
+    const assist_frames = [], fireboyFrames = [], watergirlFrames = [];
     for(let i=0;i<frames;i++) {
       if(game.state.current!=='level'||getState().ended) break;
       const start=env.physicsFrames;
@@ -118,6 +118,7 @@
       const state = snapshot();
       if (env.physicsFrames > start) {
         const actors = state.game_state === 'level' && !state.error ? state.actors : null;
+        if (request.assist) assist_frames.push(state.assist ?? null);
         fireboyFrames.push(actors?.fireboy ?? null);
         watergirlFrames.push(actors?.watergirl ?? null);
       }
@@ -127,7 +128,7 @@
     }
     const ending=game.state.current==='level'&&!!getState().ended;
     if(ending) env.mode='ending';
-    return {snapshot:snapshot(),last_live:env.lastLive,ending,fireboy_frames:fireboyFrames,watergirl_frames:watergirlFrames,
+    return {snapshot:snapshot(),last_live:env.lastLive,ending,assist_frames,fireboy_frames:fireboyFrames,watergirl_frames:watergirlFrames,
       physics_frames:env.physicsFrames-before,physics_seconds:env.physicsSeconds-seconds,
       logic_ticks:env.ticks-ticks,status:env.status()};
   };

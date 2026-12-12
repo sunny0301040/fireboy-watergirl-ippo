@@ -12,7 +12,7 @@ import torch
 
 from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, ROLES
 from ippo_core import IndependentPPO
-from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog,
+from workflow_utils import (ASSIST_FIELDS, EpisodeRewards, EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
     load_explored_starts, reset_episode, save_json_new)
 
@@ -37,7 +37,14 @@ def aggregate(rows):
         count=sum(row.get(flag,0) for row in rows)
         crossing_stats[f'{event}_count']=count
         crossing_stats[f'{event}_rate']=count/n if n else None
-    return {'episodes':n,'successes':successes,'success_rate':successes/n if n else None,
+    attempts = sum(row['assist_attempts'] for row in rows)
+    events = sum(row['assist_count'] for row in rows)
+    return {'average_episode_steps': average('episode_steps'), 'assist_attempts': attempts, 'assist_count': events,
+        'assist_success_rate': events / attempts if attempts else None,
+        'assisted_episode_rate': sum(row['assist_count'] > 0 for row in rows)/n if n else None,
+        'missing_assist_frames': sum(row['missing_assist_frames'] for row in rows),
+        'average_agent_returns': {r: average(r+'_return') for r in ROLES},
+        'episodes':n,'successes':successes,'success_rate':successes/n if n else None,
         'success_rate_wilson_95':wilson(successes,n),'average_team_return':average('team_return'),
         'average_gems':average('gems_collected'),'average_switches_activated':average('switches_activated'),
         'average_episode_physics_seconds':average('physics_seconds'),
@@ -118,7 +125,7 @@ def main():
     def on_error(error,diag):
         summary.update(status='error',error=str(error),traceback=traceback.format_exc(),failure_state=diag);save();print('Report:',path.resolve(),flush=True)
     fields=('condition','episode','seed','team_return','success','truncated','episode_steps','gems_collected',
-        'switches_activated','physics_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode','evaluation_cutoff')
+        'switches_activated','physics_seconds',*EPISODE_PROGRESS_FIELDS,*ASSIST_FIELDS,'start_mode','evaluation_cutoff')
     try:
         pair=None
         reward_condition=args.reward_condition or REWARD_V2
@@ -145,6 +152,7 @@ def main():
                 for mode in modes:
                     rows=[]
                     for episode in range(args.episodes):
+                        ledger=EpisodeRewards()
                         seed=args.seed+episode;torch.manual_seed(seed)
                         obs,start_mode=reset_episode(env,seed=seed,start_near_water=args.start_near_water,
                             start_on_stairs=args.start_on_stairs,
@@ -152,7 +160,7 @@ def main():
                         team_return=0.;cutoff=None
                         while True:
                             actions=env.action_space.sample() if mode=='random' else pair.act(obs,deterministic=not args.stochastic)[0]
-                            obs,reward,terminated,truncated,info=env.step(actions);team_return+=reward
+                            obs,reward,terminated,truncated,info=env.step(actions);team_return+=reward;ledger.add(info)
                             start_mode=info.get('start_mode',start_mode)
                             summary['start_mode']=start_mode
                             crossings=pool_crossing_flags(info)
@@ -171,7 +179,7 @@ def main():
                             'success':int(terminated and info['success'] is True),'truncated':int(truncated),
                             'episode_steps':info['episode_steps'],'gems_collected':info['gems_collected'],
                             'switches_activated':len(env.rewards.activated),'physics_seconds':info['episode_physics_seconds'],
-                            **episode_progress(info),'start_mode':start_mode,'evaluation_cutoff':cutoff}
+                            **episode_progress(info),**ledger.row(info,cutoff),'start_mode':start_mode,'evaluation_cutoff':cutoff}
                         rows.append(row);log.write(row);summary['conditions'][mode]=aggregate(rows)
                         summary['episode_in_progress']=None
                         print(f"{mode} {episode+1}/{args.episodes}: success={row['success']}, return={team_return:.3f}, gems={row['gems_collected']}, water_crossed={row['fireboy_water_crossed']}, lava_crossed={row['watergirl_lava_crossed']}, both_crossed={row['both_pools_crossed']}",flush=True)

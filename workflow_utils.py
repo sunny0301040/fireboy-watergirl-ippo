@@ -30,7 +30,7 @@ def save_json_new(path,data):
 
 
 def environment_fingerprint():
-    names=('controlled_driver.js','features.py','firewater_env.py','firewater_state_reader.js','parsed_level/level_map.json')
+    names=('assist.py','controlled_driver.js','features.py','firewater_env.py','firewater_state_reader.js','parsed_level/level_map.json')
     return {name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in names}
 
 
@@ -69,6 +69,39 @@ def load_explored_starts(path):
     if data.get('schema_version')!='firewater.go_explore.v1' or not data.get('starts'):
         raise ValueError(f'{path} is not a Go-Explore archive with selected starts.')
     return [(start['fireboy'],start['watergirl']) for start in data['starts']]
+
+
+ASSIST_FIELDS = ('assist_attempts','assist_count','assist_events','missing_assist_frames',
+                 'fireboy_return','watergirl_return','fireboy_bonus','watergirl_bonus','end_reason')
+
+
+class EpisodeRewards:
+    def __init__(self):
+        self.events = []
+        self.attempts = self.missing = 0
+        self.returns = dict.fromkeys(ROLES, 0.)
+        self.bonus = dict.fromkeys(ROLES, 0.)
+
+    def add(self, info):
+        self.events.extend(info['assist_events'])
+        self.attempts += info['assist_attempts']
+        self.missing += info['missing_assist_frames']
+        for role in ROLES:
+            self.returns[role] += info['agent_rewards'][role]
+            self.bonus[role] += info['assist_bonus'][role]
+
+    def row(self, info, cutoff=None):
+        reason = cutoff or 'time_limit'
+        if info['success'] is not None:
+            dead = [role for role, a in info['snapshot']['actors'].items()
+                    if a.get('is_dead') or a.get('alive') is False]
+            reason = 'success' if info['success'] else ('dead_' + '_'.join(dead) if dead else 'game_failure')
+        elif info.get('pool_practice_complete'):
+            reason = 'pool_practice_complete'
+        return dict(assist_attempts=self.attempts, assist_count=len(self.events),
+                    assist_events=json.dumps(self.events), missing_assist_frames=self.missing,
+                    end_reason=reason, **{r+'_return': self.returns[r] for r in ROLES},
+                    **{r+'_bonus': self.bonus[r] for r in ROLES})
 
 
 class CsvLog:

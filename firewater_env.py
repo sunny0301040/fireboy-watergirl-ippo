@@ -38,7 +38,7 @@ class FirewaterEnv(gym.Env):
         driver=(HERE/'controlled_driver.js').read_text(encoding='utf-8')
         reader=(HERE/'firewater_state_reader.js').read_text(encoding='utf-8')
         manifest={k:self.level[k] for k in ('level_path','map','entities','liquids')}
-        installed=page.evaluate(driver,{'level':manifest,'reader_source':reader,'dt':dt})
+        installed=page.evaluate(driver,{'level':manifest,'reader_source':reader,'dt':dt,'assist':self.rewards.lift is not None})
         self._last_live=installed['snapshot'];self._first_reset=True;self._needs_reset=True
         self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
         self.start_mode='normal'
@@ -174,12 +174,13 @@ class FirewaterEnv(gym.Env):
             live=result.get('last_live') or self._last_live
             self.steps+=1;self.episode_physics_frames+=result['physics_frames'];self.episode_physics_seconds+=result['physics_seconds']
             reward,reward_info=self.rewards.evaluate(live,terminated=terminated,success=success,
-                fireboy_frames=result['fireboy_frames'],watergirl_frames=result['watergirl_frames'])
+                fireboy_frames=result['fireboy_frames'],watergirl_frames=result['watergirl_frames'],
+                assist_frames=result.get('assist_frames', []),physics_frames=result['physics_frames'])
             practice_complete=self.start_mode=='near_water' and reward_info['fireboy_water_crossed']
             truncated=not terminated and (self.steps>=self._episode_step_limit or practice_complete)
             obs=self._observations(live)
             self._last_live=live;self._needs_reset=terminated or truncated
-            info={**reward_info,'start_mode':self.start_mode,'pool_practice_complete':practice_complete,
+            info={**reward_info,'assist_frames':result.get('assist_frames', []),'start_mode':self.start_mode,'pool_practice_complete':practice_complete,
                 'success':success if terminated else None,'physics_frames':result['physics_frames'],
                 'physics_seconds':result['physics_seconds'],'episode_physics_frames':self.episode_physics_frames,
                 'episode_physics_seconds':self.episode_physics_seconds,'episode_steps':self.steps,

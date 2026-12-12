@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 import numpy as np
 
+from assist import ABC, LiftTracker
+
 ROLES = ('fireboy','watergirl')
 DEVICE_IDS = (20,22,25,30,32,33)
 RAY_NAMES = ('right','down_right','down','down_left','left','up_left','up','up_right')
@@ -13,7 +15,7 @@ REWARD_V3 = 'shared_pool_crossing_reward_v3'
 REWARD_V4 = 'shared_dual_pool_crossing_reward_v4'
 REWARD_V5 = 'shared_switch_exit_route_reward_v5'
 REWARD_V6 = 'shared_novelty_explore_reward_v6'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6)
+REWARD_CONDITIONS = (*ABC, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6)
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
 FIRST_MILESTONE_REWARD = 3.0
@@ -267,6 +269,7 @@ class TeamReward:
         if reward_condition not in REWARD_CONDITIONS:
             raise ValueError(f'Unknown reward condition: {reward_condition}')
         self.reward_condition = reward_condition
+        self.lift = LiftTracker() if reward_condition in ABC else None
         pools = {}
         if level and level['level_path'] == FOREST_LEVEL_PATH:
             pools = {liquid['kind']:liquid['tile_extent'] for liquid in level['liquids']}
@@ -288,6 +291,9 @@ class TeamReward:
     def reset(self, snapshot):
         self.initial_gems = {gem['id'] for gem in snapshot['gems'] if gem_present(gem)}
         self.collected.clear()
+        self.step_number = 0
+        if self.lift:
+            self.lift.reset()
         self.activated.clear()
         actors = snapshot.get('actors', {})
         self.spawn_x = {role: actors[role]['body']['position']['x'] for role in ROLES if role in actors}
@@ -300,7 +306,8 @@ class TeamReward:
                 crossing.reset()
                 crossing.update([actors.get(role)])
 
-    def evaluate(self, snapshot, *, terminated, success, fireboy_frames=(), watergirl_frames=()):
+    def evaluate(self, snapshot, *, terminated, success, fireboy_frames=(), watergirl_frames=(),
+                 assist_frames=(), physics_frames=None):
         current = {gem['id'] for gem in snapshot['gems'] if gem_present(gem)}
         new_gems = self.initial_gems - current - self.collected
         self.collected.update(new_gems)
@@ -326,7 +333,7 @@ class TeamReward:
         new_lava_crossing = self.lava_crossing.update(watergirl_frames) if self.lava_crossing and not terminated else False
         water_crossed = self.water_crossing.crossed if self.water_crossing else False
         lava_crossed = self.lava_crossing.crossed if self.lava_crossing else False
-        shaped = self.reward_condition != REWARD_V1
+        shaped = self.reward_condition not in (REWARD_V1, *ABC)
         parts = {
             'step': -0.001 if shaped else -0.005,
             'gems': 0.2 * len(new_gems),
@@ -346,7 +353,25 @@ class TeamReward:
                 snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
         if self.novelty and not terminated:
             parts['novelty'] = self.novelty.evaluate(snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
-        return sum(parts.values()), {
+        base = sum(parts.values())
+        self.step_number += 1
+        events, missing, attempts = [], 0, 0
+        if self.lift:
+            expected = physics_frames if physics_frames is not None else max(
+                len(fireboy_frames), len(watergirl_frames), len(assist_frames), 1)
+            events, missing, attempts = self.lift.advance(
+                assist_frames, expected, self.step_number, terminated and not success)
+        bonuses = dict.fromkeys(ROLES, 0.)
+        for event in events:
+            if self.reward_condition == 'reward_b':
+                for role in ROLES:
+                    bonuses[role] += 1.
+            elif self.reward_condition == 'reward_c':
+                bonuses[event['helper']] += 2.
+        return base, {
+            'base_reward': base, 'assist_bonus': bonuses,
+            'agent_rewards': {r: base + bonuses[r] for r in ROLES},
+            'assist_events': events, 'missing_assist_frames': missing, 'assist_attempts': attempts,
             'reward_parts': parts,
             'new_gem_ids': sorted(new_gems),
             'new_switch_ids': sorted(new_switches),
