@@ -53,7 +53,12 @@ def main():
     parser.add_argument('--lift-demos',type=Path,nargs='+',
         help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
     parser.add_argument('--goo-demos',type=Path,
-        help='With --lift-demos: a goo_demonstrations.py file whose green-goo jumps are cloned together with the lift demonstrations.')
+        help='With --lift-demos or --preserve-init: a goo_demonstrations.py file whose green-goo jumps are cloned.')
+    parser.add_argument('--preserve-init',action='store_true',
+        help='Clone only --goo-demos and keep the --init-weights-from policy elsewhere, before and during PPO. '
+             'Needs a lift_demonstrations.py starts file in --explore-archive.')
+    parser.add_argument('--anchor-coef',type=float,default=.5,
+        help='--preserve-init only: weight of the goo-cloning and policy-keeping loss in each PPO minibatch (default 0.5).')
     parser.add_argument('--death-penalty',type=float,
         help='Shaped rewards only: penalty when an episode ends without success (default 2).')
     parser.add_argument('--start-curriculum',action='store_true',
@@ -83,7 +88,10 @@ def main():
         parser.error('Explored starts require --explore-archive or --lift-demos, and --action-repeat 8.')
     if args.lift_demos and (args.resume or args.pool_demo_episodes or args.action_repeat!=8):
         parser.error('Lift demonstrations need a fresh run without pool demonstrations and --action-repeat 8.')
-    if args.goo_demos and not args.lift_demos:parser.error('--goo-demos needs --lift-demos.')
+    if args.goo_demos and not (args.lift_demos or args.preserve_init):parser.error('--goo-demos needs --lift-demos or --preserve-init.')
+    if args.preserve_init and (not (args.init_weights_from and args.goo_demos and args.explore_archive) or args.lift_demos or args.pool_demo_episodes or args.action_repeat!=8):
+        parser.error('--preserve-init needs --init-weights-from, --goo-demos, --explore-archive and --action-repeat 8, without --lift-demos or pool demonstrations.')
+    if args.anchor_coef<0:parser.error('--anchor-coef must be nonnegative.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -233,10 +241,18 @@ def main():
                     run_config['lift_demonstration_pretraining']=pretraining
                     print('Lift demonstration pretraining:',pretraining['metrics'],flush=True)
                     checkpoint('lift_demo_pretrained')
+                anchors=None
+                if args.preserve_init:
+                    from policy_preservation import fit_with_preservation,recording_starts
+                    checkpoint('initial')
+                    anchors,pretraining=fit_with_preservation(pair,env,args.goo_demos,recording_starts(args.goo_demos,args.explore_archive))
+                    summary['policy_preservation']=run_config['policy_preservation']=pretraining
+                    print('Goo cloning with policy preservation:',pretraining,flush=True)
+                    checkpoint('goo_preserved')
                 save_json_new(out/'effective_config.json',run_config)
                 obs,start_mode=next_episode(seed=args.seed)
                 summary['status']='running'
-                if not args.pool_demo_episodes and not args.lift_demos:checkpoint('initial')
+                if not args.pool_demo_episodes and not args.lift_demos and not args.preserve_init:checkpoint('initial')
                 updates_at_start=summary['updates_completed']
                 episode_return=0.;episode_started=time.perf_counter();recent_returns=[];training_started=time.perf_counter();session_steps=0
                 both_pools_crossed=False
@@ -311,7 +327,7 @@ def main():
                             if stop.requested:break
                         size=buffers[ROLES[0]].size
                         if size>=2:
-                            statistics=pair.update(buffers)
+                            statistics=pair.update(buffers,anchors,args.anchor_coef)
                             summary['updates_completed']+=1;summary['last_paired_update_step']=summary['env_steps']
                             for role in ROLES:update_log.write({'update':summary['updates_completed'],'env_steps':summary['env_steps'],'rollout_steps':size,'role':role,**statistics[role]})
                             summary['last_update_metrics']=statistics

@@ -23,10 +23,10 @@ with game_environment(max_steps=1200,action_repeat=8,on_error=lambda e,d:None,he
         for s in practice_starts([d]):
             for k in range(per):
                 obs,_=reset_episode(env,start_actions=(s['fireboy'],s['watergirl']))
-                lever_on=False;lifted=False;miny={'fireboy':1e9,'watergirl':1e9};end='truncated'
+                lever_on=False;lifted=False;miny={'fireboy':1e9,'watergirl':1e9};end='truncated';steps=0
                 while True:
                     a=pair.act(obs)[0] if pair else tuple(env.action_space.sample()) if hasattr(env.action_space,'sample') else (0,0)
-                    obs,r,term,trunc,info=env.step(a)
+                    obs,r,term,trunc,info=env.step(a);steps+=1
                     snap=info['snapshot'];dev={x['id']:x['raw_state'] for x in snap['devices']}
                     lever_on|=dev[25]==1
                     for role in miny: miny[role]=min(miny[role],snap['actors'][role]['body']['position']['y'])
@@ -36,7 +36,8 @@ with game_environment(max_steps=1200,action_repeat=8,on_error=lambda e,d:None,he
                     if term or trunc:
                         dead=[k for k in miny if snap['actors'][k].get('alive') is not True or snap['actors'][k].get('is_dead')]
                         end=('died:'+'+'.join(dead)) if term and not info.get('success') else ('success' if term else 'truncated');break
-                rows.append({'operator':demo['operator'],'start_step':s['steps'],'lever_on_seen':lever_on,'lifted':lifted,'end':end,'min_y':{k:round(v) for k,v in miny.items()}})
+                rows.append({'operator':demo['operator'],'start_step':s['steps'],'lever_on_seen':lever_on,'lifted':lifted,'end':end,'min_y':{k:round(v) for k,v in miny.items()},
+                    'steps':steps,'last':{k:[round(snap['actors'][k]['body']['position'][q]) for q in ('x','y')] for k in miny}})
                 print(rows[-1],flush=True)
 summary={}
 for r in rows:

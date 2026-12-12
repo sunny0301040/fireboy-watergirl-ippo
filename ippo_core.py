@@ -76,7 +76,8 @@ def flat_parameters(module):
     return torch.cat([p.detach().flatten().cpu() for p in module.parameters()])
 
 
-def update_policy(model,optimizer,rollout,cfg,device):
+def update_policy(model,optimizer,rollout,cfg,device,anchor=None,anchor_coef=0.):
+    """Clipped PPO; an optional policy_preservation.Anchor adds its demonstration and KL loss to every minibatch."""
     n=rollout.size
     if n<2:raise ValueError('Need at least two transitions for a PPO update.')
     actor_before=flat_parameters(model.actor);critic_before=flat_parameters(model.critic)
@@ -102,6 +103,7 @@ def update_policy(model,optimizer,rollout,cfg,device):
             if kl.item()>1.5*cfg.target_kl:
                 early_stop=True;break
             loss=policy_loss+cfg.value_coef*value_loss-cfg.entropy_coef*entropy
+            if anchor is not None:loss=loss+anchor_coef*sum(anchor.loss(model.actor))
             if not torch.isfinite(loss):raise RuntimeError('Non-finite PPO loss.')
             optimizer.zero_grad(set_to_none=True);loss.backward()
             gradient_norm=nn.utils.clip_grad_norm_(model.parameters(),cfg.max_grad_norm,error_if_nonfinite=True)
@@ -137,9 +139,10 @@ class IndependentPPO:
     def values(self,observations):
         return {role:float(self.models[role].value(torch.as_tensor(observations[role],dtype=torch.float32,device=self.device).unsqueeze(0)).item()) for role in ROLES}
 
-    def update(self,rollouts):
+    def update(self,rollouts,anchors=None,anchor_coef=0.):
         if len({r.size for r in rollouts.values()})!=1:raise RuntimeError('Agent rollout lengths differ.')
-        return {role:update_policy(self.models[role],self.optimizers[role],rollouts[role],self.cfg,self.device) for role in ROLES}
+        return {role:update_policy(self.models[role],self.optimizers[role],rollouts[role],self.cfg,self.device,
+            (anchors or {}).get(role),anchor_coef) for role in ROLES}
 
     def save(self,path,*,steps,updates,run_config):
         path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
