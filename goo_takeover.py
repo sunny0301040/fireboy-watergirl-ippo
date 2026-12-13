@@ -14,8 +14,13 @@ rule took over as a Go-Explore-style starts file.
 the fixed action is "walk left" until the role has left the bank. Half of those episodes begin at the
 original start and half on the stairs; each kept entry is one walk away from the goo.
 
+--pool-back does the same for the bottom lane: once a role has crossed its own pool, it walks right
+whenever it is back between its pool and the stairs (x < 1060), until it is at the stairs again.
+Fireboy used to fall back into the water there, and Watergirl to walk back over the water into the fire.
+
 Usage: python goo_takeover.py CHECKPOINT --episodes 40 --out demonstrations/goo_takeover.json
        python goo_takeover.py CHECKPOINT --turn-back --episodes 60 --out demonstrations/goo_turn_back.json
+       python goo_takeover.py CHECKPOINT --pool-back --episodes 80 --out demonstrations/pool_back.json
 """
 from __future__ import annotations
 
@@ -41,6 +46,9 @@ GRAVITY = 1000.
 MAX_CROSSING_STEPS = 30
 BANK_X, BANK_Y = (600., 800.), (555., 682.)    # left bank of the goo, and just over its edge
 MAX_STARTS = 60
+STAIRS_X = 1060.                                    # foot of the stairs, right of both pools
+POOL_BACK_X = {'fireboy': 992., 'watergirl': 736.}  # right edge of each role's own pool
+LOWER_LANE_Y = 740.
 
 
 def motion(snapshot, role, route):
@@ -115,31 +123,46 @@ def on_bank(x, y):
     return BANK_X[0] < x < BANK_X[1] and BANK_Y[0] < y < BANK_Y[1]
 
 
-def play_turn_back(pair, env, route, max_steps, from_stairs):
-    """Like play_episode, but the rule walks left whenever a role that is past the goo is on its left bank."""
+def near_pools(role, x, y):
+    return POOL_BACK_X[role] < x < STAIRS_X and y > LOWER_LANE_Y
+
+
+def walked_off(kind, x, y):
+    """Where a turn-back walk ends."""
+    return x >= STAIRS_X if kind == 'pool_back' else x <= BANK_X[0]
+
+
+def play_turn_back(pair, env, route, max_steps, from_stairs, kind='turn_back'):
+    """Like play_episode, but a fixed rule walks a role away from a hazard it has already passed:
+    left off the goo's left bank (kind 'turn_back'), or right back to the stairs once its own pool is crossed ('pool_back')."""
     from workflow_utils import reset_episode
     observation, _ = reset_episode(env, start_on_stairs=from_stairs)
     snapshot = env._last_live
     joint = [(int(a), int(b)) for a, b in zip(*STAIR_APPROACH_ACTIONS)] if from_stairs else []
-    active, walks, failed = {}, [], []
+    active, walks, failed, crossed = {}, [], [], set()
     for _ in range(max_steps):
         actions = list(pair.act(observation)[0])
         for index, role in enumerate(ROLES):
             state = motion(snapshot, role, route)
-            # A role still flying over from the right is the crossing rule's business until it is past the goo.
-            if role not in active and on_bank(*state[:2]) and (state[0] < 760. or state[2] > 0.):
+            if kind == 'pool_back':
+                start = role in crossed and near_pools(role, *state[:2])
+            else:
+                # A role still flying over from the right is the crossing rule's business until it is past the goo.
+                start = on_bank(*state[:2]) and (state[0] < 760. or state[2] > 0.)
+            if role not in active and start:
                 active[role] = {'role': role, 'start': len(joint), 'entry': [round(v) for v in state[:4]]}
             if role in active:
-                actions[index] = LEFT
+                actions[index] = RIGHT if kind == 'pool_back' else LEFT
         joint.append(tuple(actions))
         observation, _, terminated, truncated, info = env.step(tuple(actions))
         snapshot = info['snapshot']
+        crossed |= {role for role, flag in zip(ROLES, ('fireboy_water_crossed', 'watergirl_lava_crossed')) if info.get(flag)}
         for role in list(active):
             x, y = motion(snapshot, role, route)[:2]
             actor = snapshot['actors'][role]
             if terminated and (actor.get('alive') is not True or actor.get('is_dead')):
                 failed.append({**active.pop(role), 'end_x': round(x)})
-            elif x <= BANK_X[0]:
+            elif walked_off(kind, x, y):
                 walks.append({**active.pop(role), 'end': len(joint)})
             elif len(joint) - active[role]['start'] > MAX_CROSSING_STEPS:
                 failed.append({**active.pop(role), 'end_x': round(x)})
@@ -171,7 +194,11 @@ def takeover_transitions(env, data):
             observation, _, terminated, truncated, info = env.step(actions)
             for c in episode['crossings']:
                 p = info['snapshot']['actors'][c['role']]['body']['position']
-                if step + 1 == c['end'] and not landed(p['x'], p['y']):
+                if data.get('kind') == 'route':    # whole demonstrated route segments: replay must just not end early
+                    done = True
+                else:
+                    done = walked_off(data['kind'], p['x'], p['y']) if data.get('kind') in ('turn_back', 'pool_back') else landed(p['x'], p['y'])
+                if step + 1 == c['end'] and not done:
                     raise RuntimeError(f'Goo takeover replay differs (episode {number}, {c["role"]}).')
             if (terminated or truncated) and step + 1 < len(episode['fireboy']):
                 raise RuntimeError(f'Goo takeover replay ended early (episode {number}).')
@@ -186,30 +213,34 @@ def main():
     parser.add_argument('--episodes', type=int, default=40)
     parser.add_argument('--max-steps', type=int, default=390)
     parser.add_argument('--turn-back', action='store_true', help='Demonstrate walking away from the left bank instead of the jump.')
+    parser.add_argument('--pool-back', action='store_true', help='Demonstrate walking back to the stairs after crossing a pool.')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--starts-out', type=Path)
     parser.add_argument('--seed', type=int, default=2026)
     args = parser.parse_args()
+    if args.turn_back and args.pool_back:
+        parser.error('Choose --turn-back or --pool-back.')
+    kind = 'turn_back' if args.turn_back else 'pool_back' if args.pool_back else 'jump'
     random.seed(args.seed);torch.manual_seed(args.seed)
     episodes, failures, started = [], [], time.perf_counter()
     with game_environment(max_steps=10**6, action_repeat=8, on_error=lambda e, d: None, headless=True, reward_condition=REWARD_V5) as env:
         route = ExitRoute(env.level)
         pair, _ = IndependentPPO.load(args.checkpoint)
         for number in range(args.episodes):
-            episode, failed = (play_turn_back(pair, env, route, args.max_steps, bool(number % 2)) if args.turn_back
-                               else play_episode(pair, env, route, args.max_steps))
+            episode, failed = (play_turn_back(pair, env, route, args.max_steps, bool(number % 2) and kind == 'turn_back', kind)
+                               if kind != 'jump' else play_episode(pair, env, route, args.max_steps))
             failures += failed
             if episode['crossings']:
                 episodes.append(episode)
             print(number, 'crossed', [(c['role'], c['entry'], c['end'] - c['start']) for c in episode['crossings']], 'failed', failed, flush=True)
     kept = sum(len(e['crossings']) for e in episodes)
-    args.out.write_text(json.dumps({'schema_version': 'firewater.goo_demo.v2', 'checkpoint': str(args.checkpoint), 'seed': args.seed,
+    args.out.write_text(json.dumps({'schema_version': 'firewater.goo_demo.v2', 'checkpoint': str(args.checkpoint), 'seed': args.seed, 'kind': kind,
         'seconds': round(time.perf_counter() - started), 'failed_crossings': failures, 'episodes': episodes}, indent=1), encoding='utf-8', newline='\n')
     print(f'Crossings kept {kept}, failed {len(failures)} ->', args.out.resolve(), flush=True)
     if args.starts_out:
         starts = [{'role': c['role'], 'steps': c['start'], 'entry': c['entry'], 'fireboy': e['fireboy'][:c['start']],
                    'watergirl': e['watergirl'][:c['start']]} for e in episodes for c in e['crossings']]
-        if args.turn_back and len(starts) > MAX_STARTS:
+        if kind != 'jump' and len(starts) > MAX_STARTS:
             starts = random.sample(starts, MAX_STARTS)
         args.starts_out.write_text(json.dumps({'schema_version': 'firewater.go_explore.v1', 'source': 'goo_takeover',
             'starts': starts}, indent=1), encoding='utf-8', newline='\n')

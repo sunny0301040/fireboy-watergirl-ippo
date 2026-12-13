@@ -4,8 +4,8 @@ Cloning the lift demonstrations again overwrote learned behaviour: the demonstra
 operator's wait beside lever 25, so the refitted operator walked back into the goo. Here the starting
 policy first plays from lift practice starts and the original start. Each actor is then fitted to the
 jumps of a goo_demonstrations.py or goo_takeover.py file (cross-entropy) and to the starting policy's
-own action distribution on the recorded observations (KL). States beside the goo (corridor and left bank), and a dying role's last steps,
-are left out of the KL term. Successful pool crossings from the original start are short, so they get
+own action distribution on the recorded observations (KL). States beside the goo (corridor and left bank), the bottom lane past a role's own pool, and a dying role's last steps,
+and every state once a role is up on the 480 level are left out of the KL term. Successful pool crossings from the original start are short, so they get
 their own batch; otherwise they are about 2% of the recorded states and fade. The same loss can stay active during PPO (see ippo_core.update_policy).
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ from features import ROLES
 
 GOO_ZONE_X = (600., 1060.)      # the corridor, the goo and its left bank, where roles used to wander back in
 GOO_ZONE_Y = (555., 705.)
+PAST_LIFT_X, PAST_LIFT_Y = 170., 470.   # the 480 level and above, right of platform 33
 DEATH_STEPS = 12
 EPISODE_STEPS = 400
 FIT_UPDATES = 3000
@@ -51,9 +52,20 @@ class Anchor:
                 kl(self.opening_obs, self.opening_logp, pick(len(self.opening_obs), opening_batch)))
 
 
+def past_lift(snapshot):
+    """True once either role stands on the 480 level or higher, right of platform 33 (after the lift)."""
+    return any(snapshot['actors'][r]['body']['position']['y'] < PAST_LIFT_Y and snapshot['actors'][r]['body']['position']['x'] > PAST_LIFT_X
+               for r in ROLES)
+
+
 def in_goo_zone(snapshot, role):
+    """Places whose old behaviour is not kept: beside the goo, the bottom lane between a role's own pool
+    and the stairs (reached only after crossing that pool, where roles used to walk back in), and every
+    state after the lift, where the climb and later routes are being taught."""
+    from goo_takeover import near_pools
     p = snapshot['actors'][role]['body']['position']
-    return GOO_ZONE_X[0] < p['x'] < GOO_ZONE_X[1] and GOO_ZONE_Y[0] < p['y'] < GOO_ZONE_Y[1]
+    return ((GOO_ZONE_X[0] < p['x'] < GOO_ZONE_X[1] and GOO_ZONE_Y[0] < p['y'] < GOO_ZONE_Y[1])
+            or near_pools(role, p['x'], p['y']) or past_lift(snapshot))
 
 
 def record_policy(pair, env, starts):
