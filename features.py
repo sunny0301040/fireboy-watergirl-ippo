@@ -235,13 +235,14 @@ class ExitRoute:
 
 
 class PositionNovelty:
-    """V6 count-based exploration bonus: NOVELTY_BETA / sqrt(visits) for each role's 32 px cell.
+    """V6 count-based exploration bonus: beta / sqrt(visits) for each role's 32 px cell (beta defaults to NOVELTY_BETA).
 
     Counts persist across episodes for the life of the environment (they are not saved in
     checkpoints), and a role earns the bonus only while alive and after crossing its pool.
     """
 
-    def __init__(self):
+    def __init__(self, beta=NOVELTY_BETA):
+        self.beta = beta
         self.counts = {role: {} for role in ROLES}
 
     def evaluate(self, snapshot, crossed):
@@ -253,7 +254,7 @@ class PositionNovelty:
             p = actor['body']['position']
             cell = (int(p['x'] // NOVELTY_CELL_PX), int(p['y'] // NOVELTY_CELL_PX))
             visits = self.counts[role][cell] = self.counts[role].get(cell, 0) + 1
-            bonus += NOVELTY_BETA / math.sqrt(visits)
+            bonus += self.beta / math.sqrt(visits)
         return bonus
 
     def cells_visited(self):
@@ -278,6 +279,8 @@ class TeamReward:
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition == REWARD_V5 else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
+        # Shaped rewards (V2 and later) end a failed episode with -death_penalty.
+        self.death_penalty = 2.0
         self.initial_gems = set()
         self.collected = set()
         self.activated = set()
@@ -334,7 +337,7 @@ class TeamReward:
             'terminal': 0.0,
         }
         if terminated:
-            parts['terminal'] = 20.0 if success else (-2.0 if shaped else -20.0)
+            parts['terminal'] = 20.0 if success else (-self.death_penalty if shaped else -20.0)
         if shaped:
             parts['progress'] = progress_reward
         if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6):

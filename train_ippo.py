@@ -12,7 +12,7 @@ import traceback
 import numpy as np
 import torch
 
-from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4
+from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
@@ -46,10 +46,26 @@ def main():
         help='Start near the pool until this cumulative step, then switch at the next episode. Defaults to the checkpoint setting or zero.')
     parser.add_argument('--stair-start-prob',type=float,
         help='Chance that an episode starts on the right-hand stairs after both pool crossings (at most 400 steps). Defaults to the checkpoint setting or zero.')
-    parser.add_argument('--explore-archive',type=Path,
-        help='A go_explore.py archive.json whose selected starts are replayed for explored-start episodes.')
+    parser.add_argument('--explore-archive',type=Path,nargs='+',
+        help='go_explore.py archive.json or starts files whose selected starts are replayed for explored-start episodes.')
     parser.add_argument('--explore-start-prob',type=float,default=0.,
         help='Chance that an episode starts from a uniformly chosen explored start (at most 400 steps).')
+    parser.add_argument('--lift-demos',type=Path,nargs='+',
+        help='lift_demo.py demo.json files: clone both roles on them before PPO, and add their lever/lift practice starts to the explored starts.')
+    parser.add_argument('--goo-demos',type=Path,nargs='+',
+        help='With --lift-demos or --preserve-init: a goo_demonstrations.py or goo_takeover.py file whose green-goo jumps are cloned.')
+    parser.add_argument('--preserve-init',action='store_true',
+        help='Clone only --goo-demos and keep the --init-weights-from policy elsewhere, before and during PPO. '
+             'Needs a lift_demonstrations.py starts file in --explore-archive.')
+    parser.add_argument('--anchor-coef',type=float,default=.5,
+        help='--preserve-init only: weight of the goo-cloning and policy-keeping loss in each PPO minibatch (default 0.5).')
+    parser.add_argument('--death-penalty',type=float,
+        help='Shaped rewards only: penalty when an episode ends without success (default 2).')
+    parser.add_argument('--start-curriculum',action='store_true',
+        help='With a lift_demonstrations.py starts file: begin with the starts nearest the end of their demonstration and '
+             'unlock earlier ones linearly until 75%% of --total-steps.')
+    parser.add_argument('--novelty-beta',type=float,
+        help='V6 only: novelty bonus per visit, beta/sqrt(visits) (default 0.05).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
@@ -68,8 +84,14 @@ def main():
         if args.stair_start_prob and args.action_repeat!=8:parser.error('Stair starts require --action-repeat 8.')
     if not 0<=args.explore_start_prob<=1 or (args.stair_start_prob or 0)+args.explore_start_prob>1:
         parser.error('--explore-start-prob must be between 0 and 1, and at most 1 together with --stair-start-prob.')
-    if args.explore_start_prob and (not args.explore_archive or args.action_repeat!=8):
-        parser.error('Explored starts require --explore-archive and --action-repeat 8.')
+    if args.explore_start_prob and (not (args.explore_archive or args.lift_demos) or args.action_repeat!=8):
+        parser.error('Explored starts require --explore-archive or --lift-demos, and --action-repeat 8.')
+    if args.lift_demos and (args.resume or args.pool_demo_episodes or args.action_repeat!=8):
+        parser.error('Lift demonstrations need a fresh run without pool demonstrations and --action-repeat 8.')
+    if args.goo_demos and not (args.lift_demos or args.preserve_init):parser.error('--goo-demos needs --lift-demos or --preserve-init.')
+    if args.preserve_init and (not (args.init_weights_from and args.goo_demos and args.explore_archive) or args.lift_demos or args.pool_demo_episodes or args.action_repeat!=8):
+        parser.error('--preserve-init needs --init-weights-from, --goo-demos, --explore-archive and --action-repeat 8, without --lift-demos or pool demonstrations.')
+    if args.anchor_coef<0:parser.error('--anchor-coef must be nonnegative.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -136,9 +158,27 @@ def main():
         summary['reward_condition']=reward_condition
         summary['pool_practice_steps']=pool_practice_steps
         summary['stair_start_prob']=stair_start_prob
-        explored_starts=load_explored_starts(args.explore_archive) if args.explore_start_prob else []
+        explored_starts=[s for path in (args.explore_archive or []) for s in load_explored_starts(path)] if args.explore_start_prob else []
+        if args.lift_demos:
+            from lift_demonstrations import practice_starts
+            explored_starts+=[(s['fireboy'],s['watergirl']) for s in practice_starts(args.lift_demos)]
         run_config['explored_starts']=explored_starts
         summary['explored_start_count']=len(explored_starts)
+        curriculum=None
+        if args.start_curriculum:
+            if not args.explore_archive or not args.explore_start_prob:parser.error('--start-curriculum needs --explore-archive and --explore-start-prob.')
+            from lift_demonstrations import load_demo
+            raw=[s for path in args.explore_archive for s in json.loads(path.read_text(encoding='utf-8'))['starts']]
+            if not all('demo' in s and 'steps' in s for s in raw):parser.error('--start-curriculum needs a lift_demonstrations.py starts file.')
+            lengths={d:len(load_demo(d)['fireboy']) for d in {s['demo'] for s in raw}}
+            curriculum=sorted(((lengths[s['demo']]-s['steps'],(s['fireboy'],s['watergirl'])) for s in raw),key=lambda c:c[0])
+            run_config['start_curriculum']=summary['start_curriculum']={'remaining_steps':[c[0] for c in curriculum],'unlock_fraction':0.75}
+        if args.death_penalty is not None:
+            if reward_condition==REWARD_V1 or args.death_penalty<0:parser.error('--death-penalty needs a shaped reward and a non-negative value.')
+            run_config['death_penalty']=summary['death_penalty']=args.death_penalty
+        if args.novelty_beta is not None:
+            if reward_condition!=REWARD_V6 or args.novelty_beta<0:parser.error('--novelty-beta needs the V6 reward and a non-negative value.')
+            run_config['novelty_beta']=summary['novelty_beta']=args.novelty_beta
         # A separate stream keeps start choices from shifting the seeded policy sampling.
         start_rng=random.Random(args.seed+1)
         def next_episode(**kwargs):
@@ -146,12 +186,19 @@ def main():
             draw=start_rng.random()
             if draw<stair_start_prob:return reset_episode(env,start_on_stairs=True,**kwargs)
             if draw<stair_start_prob+args.explore_start_prob:
+                if curriculum:
+                    nearest,farthest=curriculum[0][0],curriculum[-1][0]
+                    limit=nearest+(farthest-nearest)*min(1.,summary['env_steps']/(0.75*args.total_steps))
+                    summary['curriculum_remaining_limit']=limit
+                    return reset_episode(env,start_actions=start_rng.choice([c[1] for c in curriculum if c[0]<=limit]),**kwargs)
                 return reset_episode(env,start_actions=start_rng.choice(explored_starts),**kwargs)
             return reset_episode(env,**kwargs)
         save_json_new(out/'config.json',run_config)
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log:
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,
                 close_on_error=args.close_on_error,headless=args.headless,reward_condition=reward_condition) as env:
+                if args.novelty_beta is not None:env.rewards.novelty.beta=args.novelty_beta
+                if args.death_penalty is not None:env.rewards.death_penalty=args.death_penalty
                 if args.resume:
                     if pair.feature_names!=env.encoder.names:raise ValueError('Checkpoint observation schema differs.')
                     run_config['policy_seed_origin']=old.get('policy_seed_origin',old.get('seed'))
@@ -186,10 +233,26 @@ def main():
                     run_config['demonstration_pretraining']=pretraining
                     print(f'{args.pool_demo_role} demonstration pretraining:',pretraining,flush=True)
                     checkpoint('demo_pretrained')
+                if args.lift_demos:
+                    from lift_demonstrations import pretrain_lift
+                    checkpoint('initial')
+                    pretraining=pretrain_lift(pair,env,args.lift_demos,goo_path=args.goo_demos)
+                    summary['lift_demonstration_pretraining']=pretraining
+                    run_config['lift_demonstration_pretraining']=pretraining
+                    print('Lift demonstration pretraining:',pretraining['metrics'],flush=True)
+                    checkpoint('lift_demo_pretrained')
+                anchors=None
+                if args.preserve_init:
+                    from policy_preservation import fit_with_preservation,recording_starts
+                    checkpoint('initial')
+                    anchors,pretraining=fit_with_preservation(pair,env,args.goo_demos,recording_starts(args.explore_archive))
+                    summary['policy_preservation']=run_config['policy_preservation']=pretraining
+                    print('Goo cloning with policy preservation:',pretraining,flush=True)
+                    checkpoint('goo_preserved')
                 save_json_new(out/'effective_config.json',run_config)
                 obs,start_mode=next_episode(seed=args.seed)
                 summary['status']='running'
-                if not args.pool_demo_episodes:checkpoint('initial')
+                if not args.pool_demo_episodes and not args.lift_demos and not args.preserve_init:checkpoint('initial')
                 updates_at_start=summary['updates_completed']
                 episode_return=0.;episode_started=time.perf_counter();recent_returns=[];training_started=time.perf_counter();session_steps=0
                 both_pools_crossed=False
@@ -264,7 +327,7 @@ def main():
                             if stop.requested:break
                         size=buffers[ROLES[0]].size
                         if size>=2:
-                            statistics=pair.update(buffers)
+                            statistics=pair.update(buffers,anchors,args.anchor_coef)
                             summary['updates_completed']+=1;summary['last_paired_update_step']=summary['env_steps']
                             for role in ROLES:update_log.write({'update':summary['updates_completed'],'env_steps':summary['env_steps'],'rollout_steps':size,'role':role,**statistics[role]})
                             summary['last_update_metrics']=statistics
