@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "seed": 2028,
+  "method": "pure RL, IPPO with options",
+  "demonstration_episodes": 0,
+  "demonstration_actions": 0,
+  "start_mode": "normal",
+  "stages": {
+    "approach": {
+      "episodes": 84,
+      "steps": 1008,
+      "both": 0,
+      "last_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "crossing": {
+      "episodes": 240,
+      "steps": 8685,
+      "both": 74,
+      "last_counts": [
+        23,
+        22,
+        21
+      ]
+    }
+  },
+  "env_steps": 9693,
+  "episodes_completed": 324,
+  "updates_completed": 17,
+  "latest_checkpoint": "checkpoints/shared/pure_rl_pools_step9693.pt",
+  "options": {
+    "fireboy": {
+      "switch_x": 792.0,
+      "approach_probs": [
+        1.5228991329727842e-23,
+        4.668843192228547e-25,
+        1.0,
+        2.5005882925699654e-24,
+        8.055164090098308e-26,
+        3.511308214673714e-12
+      ],
+      "next_probs": [
+        1.9343438508317776e-28,
+        1.9364592653196733e-24,
+        4.251654056280096e-29,
+        2.039492403558029e-28,
+        1.3860210608279357e-26,
+        1.0
+      ]
+    },
+    "watergirl": {
+      "switch_x": 552.0,
+      "approach_probs": [
+        1.1637785677965139e-23,
+        2.232775182286361e-23,
+        1.0,
+        1.8010572073952758e-25,
+        3.2325963867821515e-24,
+        3.3803093657525096e-09
+      ],
+      "next_probs": [
+        1.0454947848727596e-31,
+        3.8916077726345323e-29,
+        1.665389144691321e-31,
+        1.6519176561699512e-32,
+        4.410292905799273e-28,
+        1.0
+      ]
+    }
+  },
+  "elapsed_seconds": 986.8370515999995,
+  "options_checkpoint": "checkpoints/shared/pure_rl_pools_step9693_options.pt"
+}

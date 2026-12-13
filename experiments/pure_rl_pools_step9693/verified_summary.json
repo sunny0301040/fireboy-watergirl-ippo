@@ -1,0 +1,138 @@
+{
+  "method": "pure RL, IPPO with options",
+  "training_seed": 2028,
+  "joint_steps": 9693,
+  "updates": 17,
+  "total_episodes": 324,
+  "environment_matches_checkpoint": true,
+  "start_mode": "normal",
+  "demonstration_actions": 0,
+  "action_repeat": 8,
+  "reward": "custom shared option returns in PoolGame.play",
+  "initial_weights": "random",
+  "sha256": {
+    "pure_rl_pools_step9693.pt": "11680f99624e7b6ff4b479d6836822396d17eee73d6d0d6f996e71674d2120ea",
+    "pure_rl_pools_step9693_options.pt": "538cc6062aa5d1851ac2a464eff9bd30671eaf8fcdab34e66912058c6f5c0b09"
+  },
+  "approach_episodes": 84,
+  "crossing_batches": [
+    {
+      "update": 8,
+      "episodes": 24,
+      "fireboy": 3,
+      "watergirl": 1,
+      "both": 0
+    },
+    {
+      "update": 9,
+      "episodes": 24,
+      "fireboy": 6,
+      "watergirl": 1,
+      "both": 0
+    },
+    {
+      "update": 10,
+      "episodes": 24,
+      "fireboy": 9,
+      "watergirl": 2,
+      "both": 1
+    },
+    {
+      "update": 11,
+      "episodes": 24,
+      "fireboy": 8,
+      "watergirl": 2,
+      "both": 1
+    },
+    {
+      "update": 12,
+      "episodes": 24,
+      "fireboy": 14,
+      "watergirl": 4,
+      "both": 3
+    },
+    {
+      "update": 13,
+      "episodes": 24,
+      "fireboy": 20,
+      "watergirl": 7,
+      "both": 5
+    },
+    {
+      "update": 14,
+      "episodes": 24,
+      "fireboy": 20,
+      "watergirl": 12,
+      "both": 10
+    },
+    {
+      "update": 15,
+      "episodes": 24,
+      "fireboy": 22,
+      "watergirl": 16,
+      "both": 15
+    },
+    {
+      "update": 16,
+      "episodes": 24,
+      "fireboy": 22,
+      "watergirl": 19,
+      "both": 18
+    },
+    {
+      "update": 17,
+      "episodes": 24,
+      "fireboy": 23,
+      "watergirl": 22,
+      "both": 21
+    }
+  ],
+  "criterion": {
+    "both_rate": 0.8,
+    "trials": 100
+  },
+  "option_evaluation": {
+    "fireboy": 95,
+    "watergirl": 92,
+    "both": 87,
+    "died": 3,
+    "unique_option_pairs": 18,
+    "episodes": 100,
+    "seeds": [
+      35000,
+      35099
+    ],
+    "step_limit": 44,
+    "both_rate": 0.87,
+    "timeouts": 10,
+    "median_steps_when_both": 28,
+    "successful_steps_histogram": {
+      "28": 83,
+      "29": 4
+    },
+    "both_rate_wilson_95": [
+      0.7901964855992357,
+      0.9224283257275948
+    ]
+  },
+  "per_step_evaluation": {
+    "fireboy": 100,
+    "watergirl": 100,
+    "both": 100,
+    "died": 0,
+    "unique_action_sequences": 1,
+    "episodes": 100,
+    "seeds": [
+      25000,
+      25099
+    ],
+    "step_limit": 150,
+    "both_rate": 1.0,
+    "timeouts": 0,
+    "median_steps_when_both": 28.0,
+    "successful_steps_histogram": {
+      "28": 100
+    }
+  },
+  "target_met": true
+}

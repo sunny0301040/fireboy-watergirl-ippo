@@ -1,12 +1,15 @@
 # Fireboy & Watergirl IPPO
 
-本專案在原版瀏覽器遊戲的 `forest_01` 關卡訓練兩個獨立的 PPO 模型。火人、水人各自選擇動作，各自更新 actor、critic 和 Adam optimizer，並接收相同的團隊獎勵。專案以**純 RL**作為主實驗，檢驗兩個角色能否靠共享獎勵學會合作。目前 **V4 BC＋RL** 模型從原始出生點出發，在 20 局抽樣評估中有 **16 局兩人都安全過池**。
+本專案在原版瀏覽器遊戲的 `forest_01` 關卡訓練兩個獨立的 PPO 模型。火人、水人各自選擇動作，各自更新 actor、critic 和 Adam optimizer，並接收相同的團隊獎勵。專案以**純 RL**作為主實驗，檢驗兩個角色能否靠共享獎勵學會合作。
+
+**[接力訓練純 RL 過池模型](#純-rl-過池接力)**。分段 IPPO 從原始出生點測試 100 局，保留過池選項抽樣時有 **87 局兩人都安全過池**。這項測試只涵蓋開頭的藍色水池與紅色岩漿池。
 
 ## 實驗方法與標記(BC: Behavior cloning模仿學習)
 
 | 方法 | 訓練時用到的訊號 | 用途 |
 |---|---|---|
 | **純 RL（IPPO）** | 從隨機初始化的模型開始，讓角色在原版關卡自己選動作，再依共享獎勵和互動經驗做 PPO 更新。 | 主實驗，觀察只靠獎勵能學到哪些技能。 |
+| **純 RL（分段 IPPO）** | 先學助跑，再學何時切換及切換後的動作。兩階段都依原版互動與自訂共享獎勵更新。 | 專練雙人過池，動作與回報設計和逐步 IPPO 不同，成績分開列出。 |
 | **BC＋RL（行為模仿＋IPPO）** | 先用成功示範的動作標籤訓練指定角色的 actor，再用 PPO 讓兩個模型從遊戲互動中學習。 | 比較示範是否能幫助模型學會過池。評估時兩個模型依觀測自行選動作。 |
 | **Random（無訓練）** | 每步隨機選動作。 | 評估基準。 |
 
@@ -83,7 +86,45 @@ Get-Content -LiteralPath $trainingLog -Tail 20
 
 ## 從隊友的 checkpoint 開始
 
-取得包含模型檔的分支或提交後，在專案根目錄選擇 `checkpoints/shared/` 裡的 `.pt`。每份檔案同時包含火人與水人的模型。兩種接法用於不同的訓練目標。[查找 checkpoint](#查找-checkpoint)
+取得包含模型和訓練程式的分支後，在專案根目錄執行下列指令。[查找 checkpoint](#查找-checkpoint)
+
+### 純 RL 過池接力
+
+**繼續練過池請用 `_options.pt`**。這份檔案保留兩個角色的助跑和過池策略、critic、Adam 狀態及 PyTorch 亂數狀態。下列指令從 9,693 個聯合步、17 次成對更新接續，固定已學到的助跑，從第 18 次更新開始練過池。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$options = '.\checkpoints\shared\pure_rl_pools_step9693_options.pt'
+$export = '.\checkpoints\shared\pure_rl_pools_step9693.pt'
+
+# 先重測共用的分段策略，再接續一批 24 局
+& $python evaluate_pools.py $options 100 --options --seed 35000
+& $python train_pools.py --resume $options --rounds 1 --workers 1
+
+# 用原本的逐步環境重測匯出模型
+& $python evaluate_pools.py $export 100 --seed 25000
+```
+
+`--rounds` 是這次最多新增的過池批數。每批 24 局，雙人同局過池至少 20 局便提早結束。程式自動開啟無頭 Chrome，另建 `ippo_run_pools_*` 資料夾。摘要的 `env_steps`、`updates_completed` 含先前訓練，`episodes_completed` 只計本輪。下次續訓看 `training_summary.json` 的 `options_checkpoint`，逐步評估看 `latest_checkpoint`。從零重跑可用 `& $python train_pools.py --seed 2028 --workers 1`。
+
+**兩個檔案的用途不同**。分段權重只交給 `train_pools.py --resume` 或 `evaluate_pools.py --options`。匯出檔可用於 `evaluate_pools.py`、`evaluate_ippo.py --checkpoint` 和 `train_ippo.py --init-weights-from`。它把學到的切換位置和動作分布轉成 108 維輸入的 actor，只使用角色自身的水平位置。critic 歸零、optimizer 重新建立，無法用它恢復分段 PPO 的訓練狀態。匯出策略的動作機率高度集中，轉用逐步 PPO 時需另測探索能力和過池率。
+
+#### 訓練與固定權重測試
+
+2026-12-14 的 `ippo_run_pools_20261214_034800_184326` 從隨機初始化開始，seed 2028，無來源 checkpoint、示範 0 局與 0 筆動作。助跑 84 局、1,008 步，過池 240 局、8,685 步，每次動作重複 8 幀。過池階段的每個角色從左岸 128 像素內的 8 個位置和 6 種動作組成的 48 個選項中學習。沿用 V4 的安全落地判定，回報依助跑位移、飛越距離、安全落地、雙人過池和耗時設計。這輪不列入原始 V4 逐步 PPO 與 BC 的同條件比較。
+
+| 固定權重，原始出生點 | 火人 | 水人 | 同局雙過 | 每局上限 | 抽樣種子 |
+|---|---:|---:|---:|---:|---|
+| 分段 IPPO，助跑取最高機率，過池選項依原分布抽樣 | 95/100 | 92/100 | **87/100** | 44 步 | 35000–35099 |
+| 匯出模型，固定最高機率選項的切換位置，溫度 0.1 逐步抽樣 | 100/100 | 100/100 | 100/100 | 150 步 | 25000–25099 |
+
+分段策略測得 18 種雙人選項組合，未雙過的 13 局有 3 局死亡、10 局超時。匯出模型的 100 局動作序列完全相同，都在第 28 步雙過。兩組均未驗證其他出生點、綠色毒液、機關或完整通關。種子控制策略抽樣，瀏覽器本身的亂數未固定。
+
+[訓練設定](experiments/pure_rl_pools_step9693/effective_config.json) · [訓練摘要](experiments/pure_rl_pools_step9693/training_summary.json) · [兩份權重的 SHA-256、逐批成績和評估摘要](experiments/pure_rl_pools_step9693/verified_summary.json)
+
+### 逐步 IPPO 的兩種接法
+
+以下選項適用於 `train_ippo.py` 產生的逐步 IPPO checkpoint。
 
 | 選項 | 保存的訓練狀態 | `--total-steps` 的意義 |
 |---|---|---|
@@ -92,7 +133,7 @@ Get-Content -LiteralPath $trainingLog -Tail 20
 
 ### 沿用原設定續訓
 
-以下從 V4 **BC＋RL** 的 1,024 步繼續到 4,096 步。`--resume` 會從 `.pt` 讀取 V4 獎勵，兩份模型的分類仍為 BC＋RL。共用表中的模型都使用每局 1,200 步、每次動作重複 8 幀。自訂 checkpoint 請以隊友提供的 `effective_config.json` 核對設定；若要維持原更新節奏，也沿用 `--rollout`。
+以下從 V4 **BC＋RL** 的 1,024 步繼續到 4,096 步。`--resume` 會從 `.pt` 讀取 V4 獎勵，兩份模型的分類仍為 BC＋RL。共用表中 V1～V4 的逐步訓練模型使用每局 1,200 步、每次動作重複 8 幀。自訂 checkpoint 請以隊友提供的 `effective_config.json` 核對設定。若要維持原更新節奏，也沿用 `--rollout`。
 
 ```powershell
 $checkpoint = '.\checkpoints\shared\v4_bc_rl_step1024_final.pt'
@@ -112,7 +153,9 @@ $checkpoint = '.\checkpoints\shared\v3_pure_rl_step4096_final.pt'
 
 ## 保存並分享最終 checkpoint
 
-訓練到達目標步數時會自動寫出 `*_final.pt`，終端機的 `Summary:` 會顯示當輪 `training_summary.json`。按一次 Ctrl+C 正常停下也會存 `*_final.pt`，此時摘要為 `stopped`，應記錄實際步數。若跑到錯誤或強制中斷，可從已寫好的存檔接續，分享時請註明它是中途存檔。
+分段過池訓練需同時保存 `options_*.pt` 和 `pure_rl_pools_step*.pt`，並標明各自用途。請參考[純 RL 過池接力](#純-rl-過池接力)。
+
+以下流程適用於 `train_ippo.py`。訓練到達目標步數時會自動寫出 `*_final.pt`，終端機的 `Summary:` 會顯示當輪 `training_summary.json`。按一次 Ctrl+C 正常停下也會存 `*_final.pt`，此時摘要為 `stopped`，應記錄實際步數。若跑到錯誤或強制中斷，可從已寫好的存檔接續，分享時請註明它是中途存檔。
 
 確認摘要的 `checkpoint_step` 是要交付的步數。在專案根目錄執行下列 PowerShell，把 `$run` 換成此次訓練資料夾，把 `$methodTag` 換成與獎勵版本及訓練方法相符的標記，例如 `v2_pure_rl`、`v3_pure_rl_pool_practice` 或 `v4_bc_rl`。
 
@@ -242,10 +285,12 @@ git push -u origin HEAD
 
 ## 查找 checkpoint
 
-V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專案相對路徑，可直接用於 `--resume`、`--init-weights-from` 或 `evaluate_ippo.py --checkpoint`。表中的步數是該 `.pt` 記錄的步數。V3、V4 的 BC＋RL 另有較早階段的訓練，詳見下方實測紀錄。
+共用 checkpoint 放在 `checkpoints/shared/`。表中路徑相對於專案根目錄。前兩份請依[純 RL 過池接力](#純-rl-過池接力)選用，其餘為逐步 IPPO 權重。表中的步數是該 `.pt` 記錄的步數。V3、V4 的 BC＋RL 另有較早階段的訓練，詳見下方實測紀錄。
 
 | 獎勵版本 | 訓練方法 | `.pt` 相對路徑 |
 |---|---|---|
+| 自訂過池回報 | 純 RL，分段 IPPO 續訓，9,693 步 | [pure_rl_pools_step9693_options.pt](checkpoints/shared/pure_rl_pools_step9693_options.pt) |
+| 自訂過池回報 | 同輪匯出，逐步評估或初始化 | [pure_rl_pools_step9693.pt](checkpoints/shared/pure_rl_pools_step9693.pt) |
 | V1 | 純 RL，2,048 步短跑 | [v1_pure_rl_step2048_final.pt](checkpoints/shared/v1_pure_rl_step2048_final.pt) |
 | V1 | 純 RL，4,096 步 | [v1_pure_rl_step4096_final.pt](checkpoints/shared/v1_pure_rl_step4096_final.pt) |
 | V1 | 純 RL，續訓至 20,000 步 | [v1_pure_rl_step20000_final.pt](checkpoints/shared/v1_pure_rl_step20000_final.pt) |
@@ -257,7 +302,7 @@ V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專�
 | V4 | BC＋RL，沿用火人 BC＋RL 權重，再加入水人示範和 1,024 步 PPO | [v4_bc_rl_step1024_final.pt](checkpoints/shared/v4_bc_rl_step1024_final.pt) |
 | V4 | BC＋RL，從 1,024 步 `--resume` 續訓至 4,096 步 | [v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt](checkpoints/shared/v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt) |
 
-要查自己剛跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
+要查自己剛用 `train_ippo.py` 跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
 
 ```powershell
 $run = '.\ippo_run_日期時間'
@@ -372,6 +417,8 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | 檔案 | 用途 |
 |---|---|
 | `train_ippo.py` | 收集聯合步、更新模型、寫訓練紀錄和 checkpoint。[訓練入口](train_ippo.py) |
+| `train_pools.py`、`pool_driver.js` | [分段 IPPO 訓練、續訓與匯出](train_pools.py)，使用[無頭瀏覽器固定步進](pool_driver.js)。 |
+| `evaluate_pools.py` | [原始起點雙人過池評估](evaluate_pools.py)，加 `--options` 測分段策略，省略時測逐步模型。 |
 | `evaluate_ippo.py` | 在同一套條件下執行 Random 和固定的 IPPO 模型。[評估入口](evaluate_ippo.py) |
 | `ippo_core.py` | 兩套 actor、critic、optimizer、GAE 與 PPO 更新。[IPPO 核心](ippo_core.py) |
 | `firewater_env.py`、`workflow_utils.py` | 用 Playwright 開啟 Chrome，控制起點、重置回合並把兩個動作送入環境。[環境](firewater_env.py) · [共用流程](workflow_utils.py) |
@@ -385,6 +432,6 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | `README_IPPO.md` | 參數、環境驗收、checkpoint 與實驗細節。[技術說明](README_IPPO.md) |
 | `.gitignore`、`.gitattributes` | 排除本機輸出並保留用於 checkpoint 指紋比對的檔案位元組。[忽略清單](.gitignore) · [Git 屬性](.gitattributes) |
 
-每次訓練會在目前目錄建立 `ippo_run_日期時間`。`effective_config.json` 保存實際設定，`training_summary.json` 保存步數、更新數、事件數與最新 checkpoint 路徑。`episodes.csv` 每列是一個已結束回合，`updates.csv` 每列是一個角色在某次 PPO 更新的指標。若訓練在回合中間停止，摘要的 `episode_in_progress` 會保留當時的紀錄。
+每次執行 `train_ippo.py` 會在目前目錄建立 `ippo_run_日期時間`。`effective_config.json` 保存實際設定，`training_summary.json` 保存步數、更新數、事件數與最新 checkpoint 路徑。`episodes.csv` 每列是一個已結束回合，`updates.csv` 每列是一個角色在某次 PPO 更新的指標。若訓練在回合中間停止，摘要的 `episode_in_progress` 會保留當時的紀錄。
 
 `training_curves.png` 包含回合和模型更新指標，`optimizer_diagnostics.png` 可查看 KL、梯度和參數變化。評估會另建 `ippo_evaluation_日期時間`，輸出 `evaluation_summary.json`、`episodes.csv` 和 `comparison.png`。若要看參數、固定步進驗收與詳細訓練紀錄，見 [IPPO 技術說明](README_IPPO.md)。
