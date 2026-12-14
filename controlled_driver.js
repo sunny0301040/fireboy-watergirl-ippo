@@ -135,7 +135,9 @@
     if(env.mode!=='frozen') throw new Error('Cannot reset an active transition.');
     const state=getState();env.resetFromRoot=state.root;env.mode='resetting';env.error=null;env.errorContext=null;
     try {
-      if(game.state.current==='endGame') state.menu.retry();
+      // The failure menu's Retry calls game.level.retry(); the success menu has no Retry, so call it directly.
+      if(game.state.current==='endGame'&&typeof state.menu?.retry==='function') state.menu.retry();
+      else if(game.state.current==='endGame'&&typeof game.level?.retry==='function') game.level.retry();
       else if(game.state.current==='level') state.retry();
       else throw new Error('Cannot retry scene '+game.state.current);
     } catch(error) {env.mode='frozen';throw error;}
