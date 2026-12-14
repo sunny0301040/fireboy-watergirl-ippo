@@ -1,0 +1,97 @@
+{
+  "checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+  "sha256": "6aa9f539f13a967a01d37b833a05d1f4b863bb41c0e9a8a2cc6f0a99c406d55d",
+  "source": "checkpoints/shared/pure_rl_pools_step9693_options.pt",
+  "source_sha256": "538cc6062aa5d1851ac2a464eff9bd30671eaf8fcdab34e66912058c6f5c0b09",
+  "environment_matches": true,
+  "training": {
+    "steps": 14304,
+    "updates": 15,
+    "episodes": 250
+  },
+  "lower_source_steps": 9693,
+  "first_dual_goo_episode": 183,
+  "training_episodes_by_stage": {
+    "stairs": 36,
+    "turn": 54,
+    "bank": 16,
+    "goo": 144
+  },
+  "greedy_choices": [
+    11,
+    52,
+    4,
+    16
+  ],
+  "evaluations": {
+    "fast_sample": {
+      "lower": 100,
+      "fireboy": 98,
+      "watergirl": 98,
+      "both": 97,
+      "died": 0,
+      "episodes": 100,
+      "checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+      "seed_start": 45000,
+      "seed_end": 45099,
+      "unique_paths": 7,
+      "unique_choices": 7,
+      "greedy_stages": 3,
+      "original_env_step": false,
+      "start": "normal",
+      "horizon": 96,
+      "completion_steps": {
+        "60": 64,
+        "59": 33
+      },
+      "failed_seeds": [
+        45021,
+        45074,
+        45086
+      ]
+    },
+    "native_sample": {
+      "lower": 20,
+      "fireboy": 20,
+      "watergirl": 20,
+      "both": 20,
+      "died": 0,
+      "episodes": 20,
+      "checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+      "seed_start": 55000,
+      "seed_end": 55019,
+      "unique_paths": 4,
+      "unique_choices": 4,
+      "greedy_stages": 3,
+      "original_env_step": true,
+      "start": "normal",
+      "horizon": 96,
+      "completion_steps": {
+        "59": 10,
+        "60": 10
+      },
+      "failed_seeds": []
+    },
+    "native_greedy": {
+      "lower": 5,
+      "fireboy": 5,
+      "watergirl": 5,
+      "both": 5,
+      "died": 0,
+      "episodes": 5,
+      "checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+      "seed_start": 65000,
+      "seed_end": 65004,
+      "unique_paths": 1,
+      "unique_choices": 1,
+      "greedy_stages": 4,
+      "original_env_step": true,
+      "start": "normal",
+      "horizon": 96,
+      "completion_steps": {
+        "59": 5
+      },
+      "failed_seeds": []
+    }
+  }
+}

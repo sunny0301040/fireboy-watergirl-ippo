@@ -1,0 +1,93 @@
+{
+  "status": "complete",
+  "training": {
+    "steps": 14304,
+    "updates": 15,
+    "episodes": 250
+  },
+  "stages": {
+    "stairs": {
+      "stage": "stairs",
+      "round": 2,
+      "episodes": 36,
+      "steps": 1648,
+      "update": 2,
+      "fireboy": 5,
+      "watergirl": 6,
+      "both": 1,
+      "n": 18,
+      "top": 11,
+      "top_prob": 0.20597,
+      "entropy": 2.969955470826891,
+      "hit_count": 4,
+      "check": 1
+    },
+    "turn": {
+      "stage": "turn",
+      "round": 3,
+      "episodes": 90,
+      "steps": 4346,
+      "update": 5,
+      "fireboy": 4,
+      "watergirl": 2,
+      "both": 1,
+      "n": 18,
+      "top": 52,
+      "top_prob": 0.06351,
+      "entropy": 4.267316765255398,
+      "hit_count": 3,
+      "check": 1
+    },
+    "bank": {
+      "stage": "bank",
+      "round": 2,
+      "episodes": 106,
+      "steps": 5164,
+      "update": 7,
+      "fireboy": 8,
+      "watergirl": 8,
+      "both": 8,
+      "n": 8,
+      "top": 4,
+      "top_prob": 0.44338,
+      "entropy": 1.3744486305448744,
+      "hit_count": 7,
+      "check": 1
+    },
+    "goo": {
+      "stage": "goo",
+      "round": 8,
+      "episodes": 250,
+      "steps": 14304,
+      "update": 15,
+      "fireboy": 18,
+      "watergirl": 17,
+      "both": 17,
+      "n": 18,
+      "top": 16,
+      "top_prob": 0.61298,
+      "entropy": 0.7994479735692342,
+      "hit_count": 74,
+      "check": 1
+    }
+  },
+  "latest_checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+  "validation": {
+    "lower": 100,
+    "fireboy": 98,
+    "watergirl": 98,
+    "both": 97,
+    "died": 0,
+    "episodes": 100,
+    "checkpoint": "checkpoints/shared/pure_rl_goo_step14304.pt",
+    "seed_start": 45000,
+    "seed_end": 45099,
+    "unique_paths": 7,
+    "unique_choices": 7,
+    "greedy_stages": 3,
+    "original_env_step": false,
+    "start": "normal",
+    "horizon": 96
+  },
+  "seconds": 1079.7328497999988
+}
