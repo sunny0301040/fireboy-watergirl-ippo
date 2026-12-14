@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "training": {
+    "steps": 123994,
+    "updates": 58,
+    "episodes": 668
+  },
+  "completed": 24,
+  "stages": {
+    "exit": {
+      "stage": "exit",
+      "round": 3,
+      "steps": 123994,
+      "episodes": 668,
+      "update": 58,
+      "both": 8,
+      "n": 8,
+      "top": [
+        3
+      ],
+      "prob": [
+        0.8563
+      ],
+      "check": 1,
+      "entropy": [
+        0.7243916019797325
+      ]
+    }
+  },
+  "latest_checkpoint": "checkpoints/shared/pure_rl_forest01_step123994.pt",
+  "seconds": 101.31149180000648
+}

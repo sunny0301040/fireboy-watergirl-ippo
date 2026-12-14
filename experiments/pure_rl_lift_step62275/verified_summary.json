@@ -1,0 +1,776 @@
+{
+  "checkpoint": "checkpoints/shared/pure_rl_lift_step62275.pt",
+  "sha256": "62f8253271915a65e8b668f725bd9925f2f161d1ecd8e1c04e4e21be0a79d064",
+  "source": {
+    "lower": [
+      [
+        2,
+        2
+      ],
+      [
+        17,
+        11
+      ]
+    ],
+    "goo": [
+      11,
+      52,
+      4,
+      16
+    ],
+    "source": "pure_rl_goo_step14304.pt",
+    "sha256": "6aa9f539f13a967a01d37b833a05d1f4b863bb41c0e9a8a2cc6f0a99c406d55d",
+    "previous_steps": 23997
+  },
+  "training": {
+    "steps": 62275,
+    "updates": 37,
+    "episodes": 428
+  },
+  "all_training_steps": 86272,
+  "excluded_branch_episodes": 173,
+  "excluded_branch_steps": 21887,
+  "demonstration_actions": 0,
+  "source_runs": [
+    {
+      "file": "ippo_run_lift_20261214_125954_585051/lift_002.pt",
+      "sha256": "1c8b5c762731dbdcf844f4fac13772c47bf36245cc748bd5206a6ff4326f40f7",
+      "trainer": "02e8eb474747b92d26c5a8cfb408dec5f7f180d6a485da23a90e52e8dd754d3b",
+      "updates": [
+        {
+          "stage": "lever",
+          "round": "1",
+          "steps": "653",
+          "episodes": "8",
+          "update": "1",
+          "both": "2",
+          "n": "8",
+          "top": "[1]",
+          "prob": "[0.4868]",
+          "check": "",
+          "entropy": "[1.70824001232783]"
+        },
+        {
+          "stage": "lever",
+          "round": "2",
+          "steps": "1276",
+          "episodes": "16",
+          "update": "2",
+          "both": "6",
+          "n": "8",
+          "top": "[1]",
+          "prob": "[0.636]",
+          "check": "1",
+          "entropy": "[1.1243899017572403]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_130158_506765/lift_004.pt",
+      "sha256": "8df7c15ca2c8fea06d6042735d2281fb0bc2e8971d5e86c4576dda2eee00033d",
+      "trainer": "c0af67b67229f1a51c690ffe109e0ef8eddfc005362b2c7575429069f156cbf4",
+      "updates": [
+        {
+          "stage": "lower33",
+          "round": "1",
+          "steps": "1982",
+          "episodes": "24",
+          "update": "3",
+          "both": "2",
+          "n": "8",
+          "top": "[0]",
+          "prob": "[0.379]",
+          "check": "",
+          "entropy": "[1.6829769412676494]"
+        },
+        {
+          "stage": "lower33",
+          "round": "2",
+          "steps": "2660",
+          "episodes": "32",
+          "update": "4",
+          "both": "6",
+          "n": "8",
+          "top": "[0]",
+          "prob": "[0.4843]",
+          "check": "1",
+          "entropy": "[1.0936693928458474]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_130405_105294/lift_008.pt",
+      "sha256": "3c76379dc870effdd59c70d12f81c17c26396d6ed8770a28094aa1496c56ebc3",
+      "trainer": "60e8c00b3c4dc3ebf5d3c0e1360ddac374193c635e266d58376455cfe832feeb",
+      "updates": [
+        {
+          "stage": "approach33",
+          "round": "1",
+          "steps": "3397",
+          "episodes": "40",
+          "update": "5",
+          "both": "1",
+          "n": "8",
+          "top": "[1]",
+          "prob": "[0.6168]",
+          "check": "",
+          "entropy": "[1.6425177156925201]"
+        },
+        {
+          "stage": "approach33",
+          "round": "2",
+          "steps": "4113",
+          "episodes": "48",
+          "update": "6",
+          "both": "4",
+          "n": "8",
+          "top": "[1]",
+          "prob": "[0.9094]",
+          "check": "1",
+          "entropy": "[0.8873583248683384]"
+        },
+        {
+          "stage": "board33",
+          "round": "1",
+          "steps": "4888",
+          "episodes": "56",
+          "update": "7",
+          "both": "1",
+          "n": "8",
+          "top": "[4]",
+          "prob": "[0.6314]",
+          "check": "",
+          "entropy": "[1.6391445696353912]"
+        },
+        {
+          "stage": "board33",
+          "round": "2",
+          "steps": "5627",
+          "episodes": "64",
+          "update": "8",
+          "both": "5",
+          "n": "8",
+          "top": "[4]",
+          "prob": "[0.9121]",
+          "check": "1",
+          "entropy": "[0.8617478098188128]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_130633_097990/lift_015.pt",
+      "sha256": "bc1fb36fbbee5d52c79ab3743d37499c73e6ef4b37ad567543fb1358b42a74a4",
+      "trainer": "8a16cc518a351dab32cf79b3ff6b2d563ad70ba9ee461c18feff27c95758881e",
+      "updates": [
+        {
+          "stage": "line33",
+          "round": "1",
+          "steps": "6401",
+          "episodes": "72",
+          "update": "9",
+          "both": "2",
+          "n": "8",
+          "top": "[4]",
+          "prob": "[0.3785]",
+          "check": "",
+          "entropy": "[1.6842784682909648]"
+        },
+        {
+          "stage": "line33",
+          "round": "2",
+          "steps": "7155",
+          "episodes": "80",
+          "update": "10",
+          "both": "6",
+          "n": "8",
+          "top": "[4]",
+          "prob": "[0.4841]",
+          "check": "1",
+          "entropy": "[1.095527545972304]"
+        },
+        {
+          "stage": "floor480",
+          "round": "1",
+          "steps": "8433",
+          "episodes": "92",
+          "update": "11",
+          "both": "1",
+          "n": "12",
+          "top": "[18]",
+          "prob": "[0.0752]",
+          "check": "",
+          "entropy": "[3.539687991142273]"
+        },
+        {
+          "stage": "floor480",
+          "round": "2",
+          "steps": "9711",
+          "episodes": "104",
+          "update": "12",
+          "both": "1",
+          "n": "12",
+          "top": "[18]",
+          "prob": "[0.151]",
+          "check": "0",
+          "entropy": "[3.285944257463728]"
+        },
+        {
+          "stage": "floor480",
+          "round": "3",
+          "steps": "10983",
+          "episodes": "116",
+          "update": "13",
+          "both": "2",
+          "n": "12",
+          "top": "[10]",
+          "prob": "[0.4464]",
+          "check": "1",
+          "entropy": "[2.834725320339203]"
+        },
+        {
+          "stage": "touch22",
+          "round": "1",
+          "steps": "11857",
+          "episodes": "124",
+          "update": "14",
+          "both": "2",
+          "n": "8",
+          "top": "[5]",
+          "prob": "[0.3772]",
+          "check": "",
+          "entropy": "[1.6838549772898357]"
+        },
+        {
+          "stage": "touch22",
+          "round": "2",
+          "steps": "12703",
+          "episodes": "132",
+          "update": "15",
+          "both": "6",
+          "n": "8",
+          "top": "[5]",
+          "prob": "[0.4828]",
+          "check": "1",
+          "entropy": "[1.093992211601951]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_130826_514207/lift_017.pt",
+      "sha256": "3c644fd4c6d1eae085017d985e62b63cd550a4789e86c3fd6613b77f5b5e1614",
+      "trainer": "68146354ac5bbabfd34c40c086a34edcb7b0747ad989c5bd23084be87c24a6bc",
+      "updates": [
+        {
+          "stage": "lower30",
+          "round": "1",
+          "steps": "14244",
+          "episodes": "144",
+          "update": "16",
+          "both": "1",
+          "n": "12",
+          "top": "[3, 5]",
+          "prob": "[0.3861, 0.3888]",
+          "check": "",
+          "entropy": "[1.6837825179100037, 1.6831653515497844]"
+        },
+        {
+          "stage": "lower30",
+          "round": "2",
+          "steps": "15750",
+          "episodes": "156",
+          "update": "17",
+          "both": "6",
+          "n": "12",
+          "top": "[3, 5]",
+          "prob": "[0.6266, 0.5227]",
+          "check": "1",
+          "entropy": "[1.135746791958809, 1.0617292324701946]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_131043_667448/lift_022.pt",
+      "sha256": "f4280f85cd04f94e927e14e569bcb9d1f9ca18c0871a570909cd3baf52c8b700",
+      "trainer": "67f2e92f84fd83829d4d77bcfd4ef30b0c701d2d118aa5539b68e58e4a00e7a3",
+      "updates": [
+        {
+          "stage": "board30",
+          "round": "1",
+          "steps": "17894",
+          "episodes": "172",
+          "update": "18",
+          "both": "0",
+          "n": "16",
+          "top": "[7]",
+          "prob": "[0.0717]",
+          "check": "",
+          "entropy": "[3.5258731047312417]"
+        },
+        {
+          "stage": "board30",
+          "round": "2",
+          "steps": "20029",
+          "episodes": "188",
+          "update": "19",
+          "both": "1",
+          "n": "16",
+          "top": "[15]",
+          "prob": "[0.1257]",
+          "check": "0",
+          "entropy": "[3.303102469444275]"
+        },
+        {
+          "stage": "board30",
+          "round": "3",
+          "steps": "22164",
+          "episodes": "204",
+          "update": "20",
+          "both": "1",
+          "n": "16",
+          "top": "[20]",
+          "prob": "[0.2028]",
+          "check": "1",
+          "entropy": "[3.0159245431423187]"
+        },
+        {
+          "stage": "ride30",
+          "round": "1",
+          "steps": "23884",
+          "episodes": "216",
+          "update": "21",
+          "both": "4",
+          "n": "12",
+          "top": "[2, 5]",
+          "prob": "[0.3801, 0.4077]",
+          "check": "",
+          "entropy": "[1.682897686958313, 1.6794203718503316]"
+        },
+        {
+          "stage": "ride30",
+          "round": "2",
+          "steps": "25580",
+          "episodes": "228",
+          "update": "22",
+          "both": "8",
+          "n": "12",
+          "top": "[2, 2]",
+          "prob": "[0.4802, 0.3523]",
+          "check": "1",
+          "entropy": "[1.1493286788463593, 1.4784799416859944]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_131253_399318/lift_026.pt",
+      "sha256": "ebfa39557269ac4f09c10b98d82a4055afa701a58c71501e794b71f85dcacdae",
+      "trainer": "07fdde80063356a27992b006689b0d7c627a8b8a62beada4082798b7e79cdc2f",
+      "updates": [
+        {
+          "stage": "touch20",
+          "round": "1",
+          "steps": "27392",
+          "episodes": "240",
+          "update": "23",
+          "both": "2",
+          "n": "12",
+          "top": "[0, 4]",
+          "prob": "[0.3779, 0.5816]",
+          "check": "",
+          "entropy": "[1.683267871538798, 1.6752642052514213]"
+        },
+        {
+          "stage": "touch20",
+          "round": "2",
+          "steps": "29180",
+          "episodes": "252",
+          "update": "24",
+          "both": "6",
+          "n": "12",
+          "top": "[0, 4]",
+          "prob": "[0.5186, 0.8993]",
+          "check": "1",
+          "entropy": "[1.1110423684120179, 0.9529288836887905]"
+        },
+        {
+          "stage": "return30",
+          "round": "1",
+          "steps": "31146",
+          "episodes": "264",
+          "update": "25",
+          "both": "2",
+          "n": "12",
+          "top": "[3, 0]",
+          "prob": "[0.381, 0.3925]",
+          "check": "",
+          "entropy": "[1.6813424428304036, 1.6830025513966878]"
+        },
+        {
+          "stage": "return30",
+          "round": "2",
+          "steps": "33077",
+          "episodes": "276",
+          "update": "26",
+          "both": "7",
+          "n": "12",
+          "top": "[0, 3]",
+          "prob": "[0.5437, 0.5686]",
+          "check": "1",
+          "entropy": "[1.107541036605835, 1.080905486236919]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_131437_691088/lift_030.pt",
+      "sha256": "16f4c695b95a3d2f14ace0ab84e9bc81dfbf43a21ee2eef8534a9fdb2e5e7a37",
+      "trainer": "28538453679acddca36b13ec191d93dad4e03972665fa6ce17724dc15ab6e6f1",
+      "updates": [
+        {
+          "stage": "approach_back",
+          "round": "1",
+          "steps": "34445",
+          "episodes": "284",
+          "update": "27",
+          "both": "2",
+          "n": "8",
+          "top": "[2]",
+          "prob": "[0.3763]",
+          "check": "",
+          "entropy": "[1.684326450030009]"
+        },
+        {
+          "stage": "approach_back",
+          "round": "2",
+          "steps": "35781",
+          "episodes": "292",
+          "update": "28",
+          "both": "6",
+          "n": "8",
+          "top": "[2]",
+          "prob": "[0.4839]",
+          "check": "1",
+          "entropy": "[1.112857562303543]"
+        },
+        {
+          "stage": "board_back",
+          "round": "1",
+          "steps": "38593",
+          "episodes": "308",
+          "update": "29",
+          "both": "2",
+          "n": "16",
+          "top": "[5]",
+          "prob": "[0.0575]",
+          "check": "",
+          "entropy": "[3.533383165087019]"
+        },
+        {
+          "stage": "board_back",
+          "round": "2",
+          "steps": "41407",
+          "episodes": "324",
+          "update": "30",
+          "both": "2",
+          "n": "16",
+          "top": "[5]",
+          "prob": "[0.1559]",
+          "check": "1",
+          "entropy": "[3.261337333255344]"
+        }
+      ]
+    },
+    {
+      "file": "ippo_run_lift_20261214_131805_181410/lift_037.pt",
+      "sha256": "62f8253271915a65e8b668f725bd9925f2f161d1ecd8e1c04e4e21be0a79d064",
+      "trainer": "69053112e73e706179ac63050988329e5926fe71f99ed17123a7b761327dbd5d",
+      "updates": [
+        {
+          "stage": "ride_back",
+          "round": "1",
+          "steps": "43759",
+          "episodes": "336",
+          "update": "31",
+          "both": "1",
+          "n": "12",
+          "top": "[5, 1]",
+          "prob": "[0.3736, 0.3888]",
+          "check": "",
+          "entropy": "[1.6888441443443298, 1.6825934052467346]"
+        },
+        {
+          "stage": "ride_back",
+          "round": "2",
+          "steps": "46055",
+          "episodes": "348",
+          "update": "32",
+          "both": "7",
+          "n": "12",
+          "top": "[5, 1]",
+          "prob": "[0.6215, 0.578]",
+          "check": "1",
+          "entropy": "[1.1300834579901262, 1.1375591903924942]"
+        },
+        {
+          "stage": "both352",
+          "round": "1",
+          "steps": "49337",
+          "episodes": "364",
+          "update": "33",
+          "both": "1",
+          "n": "16",
+          "top": "[14]",
+          "prob": "[0.0569]",
+          "check": "",
+          "entropy": "[3.538428238459996]"
+        },
+        {
+          "stage": "both352",
+          "round": "2",
+          "steps": "52583",
+          "episodes": "380",
+          "update": "34",
+          "both": "5",
+          "n": "16",
+          "top": "[14]",
+          "prob": "[0.1111]",
+          "check": "1",
+          "entropy": "[3.2981605529785156]"
+        },
+        {
+          "stage": "both352",
+          "round": "3",
+          "steps": "55865",
+          "episodes": "396",
+          "update": "35",
+          "both": "5",
+          "n": "16",
+          "top": "[14]",
+          "prob": "[0.2433]",
+          "check": "1",
+          "entropy": "[2.8596159049442837]"
+        },
+        {
+          "stage": "both352",
+          "round": "4",
+          "steps": "59077",
+          "episodes": "412",
+          "update": "36",
+          "both": "12",
+          "n": "16",
+          "top": "[14]",
+          "prob": "[0.338]",
+          "check": "1",
+          "entropy": "[1.9441700339317323]"
+        },
+        {
+          "stage": "both352",
+          "round": "5",
+          "steps": "62275",
+          "episodes": "428",
+          "update": "37",
+          "both": "15",
+          "n": "16",
+          "top": "[19]",
+          "prob": "[0.3472]",
+          "check": "1",
+          "entropy": "[1.3450784385204315]"
+        }
+      ]
+    }
+  ],
+  "evaluations": {
+    "native": {
+      "checkpoint": "checkpoints/shared/pure_rl_lift_step62275.pt",
+      "start": "normal",
+      "native": true,
+      "sample_last": false,
+      "seed": 75000,
+      "episodes": 5,
+      "training": {
+        "steps": 62275,
+        "updates": 37,
+        "episodes": 428
+      },
+      "completed": 16,
+      "choices": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          10
+        ],
+        [
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          20
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19
+        ]
+      ],
+      "deaths": 0,
+      "stages": {
+        "lever": 5,
+        "lower33": 5,
+        "approach33": 5,
+        "board33": 5,
+        "line33": 5,
+        "floor480": 5,
+        "touch22": 5,
+        "lower30": 5,
+        "board30": 5,
+        "ride30": 5,
+        "touch20": 5,
+        "return30": 5,
+        "approach_back": 5,
+        "board_back": 5,
+        "ride_back": 5,
+        "both352": 5
+      },
+      "both": 5,
+      "unique_paths": 4,
+      "successful_steps": {
+        "194": 4,
+        "198": 1
+      },
+      "failed_seeds": []
+    },
+    "sample": {
+      "checkpoint": "checkpoints/shared/pure_rl_lift_step62275.pt",
+      "start": "normal",
+      "native": false,
+      "sample_last": true,
+      "seed": 76000,
+      "episodes": 40,
+      "training": {
+        "steps": 62275,
+        "updates": 37,
+        "episodes": 428
+      },
+      "completed": 16,
+      "choices": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          10
+        ],
+        [
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          20
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19
+        ]
+      ],
+      "deaths": 0,
+      "stages": {
+        "lever": 40,
+        "lower33": 40,
+        "approach33": 40,
+        "board33": 40,
+        "line33": 40,
+        "floor480": 40,
+        "touch22": 40,
+        "lower30": 40,
+        "board30": 40,
+        "ride30": 40,
+        "touch20": 40,
+        "return30": 40,
+        "approach_back": 40,
+        "board_back": 40,
+        "ride_back": 40,
+        "both352": 39
+      },
+      "both": 39,
+      "unique_paths": 10,
+      "successful_steps": {
+        "194": 10,
+        "202": 7,
+        "206": 6,
+        "198": 16
+      },
+      "failed_seeds": [
+        76038
+      ]
+    }
+  }
+}
