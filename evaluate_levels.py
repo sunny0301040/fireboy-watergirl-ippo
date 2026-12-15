@@ -1,23 +1,23 @@
 """Play a checkpoint (or uniform random actions) on other levels to measure how far the forest_01 policy generalizes.
 
-Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE ...]
+Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|heldout ...]
 
 Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
-parsed_level/levels/. Episodes last at most 1,200 steps (action_repeat 8, as in training), torch seed 13026.
-Recorded per episode: success, death, steps, gems collected, and each role's closest distance to its own door.
+parsed_level/levels/. Episodes last at most 2,000 steps (action_repeat 8, as in training), torch seed 13026.
+Recorded per episode: success, death, steps, gems collected, and each role's closest distance to its own door,
+both straight-line (px) and walking distance from level_navigation (tiles). train/heldout expand to the lists in
+level_sets.json. A checkpoint trained with the ego observation is played with it; random play uses the ego layout too.
 """
 import json
 import math
 import random
 import sys
 
-import torch
-
-from features import ROLES
+from features import ROLES, egocentric_names, level_grid
 from workflow_utils import URL, game_environment
 
-MAX_STEPS = 1200
+MAX_STEPS = 2000
 
 
 def forest_levels():
@@ -42,18 +42,26 @@ def door_distance(snapshot, level, role):
 
 def main():
     source, episodes, out, files = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4:]
+    sets = json.load(open('level_sets.json', encoding='utf-8'))
+    files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in ('train', 'heldout') else [name])]
     files = files or forest_levels()
-    torch.manual_seed(13026);rng = random.Random(13026)
-    pair = None
+    rng = random.Random(13026)
+    pair = None;observation = 'ego'
     if source != 'random':
+        import torch
         from ippo_core import IndependentPPO
+        torch.manual_seed(13026)
         pair, _ = IndependentPPO.load(source)
+        observation = 'ego' if list(pair.feature_names) == egocentric_names() else 'forest01'
     results = []
     for file in files:
         level_result = {'level': file, 'episodes': []}
         try:
             with game_environment(max_steps=MAX_STEPS, action_repeat=8, on_error=lambda e, d: None, headless=True,
-                                  level_file=file) as env:
+                                  level_file=file, observation=observation) as env:
+                grid = level_grid(env.level)
+                def path(snapshot, role):
+                    p = snapshot['actors'][role]['body']['position'];return grid.door_distance(role, p['x'], p['y'])
                 encoder = env.encoder
                 level_result['device_slots'] = list(encoder.device_slots)
                 level_result['devices'] = [e['type'] for e in env.level['entities'] if e.get('layer') == 'Objects']
@@ -63,28 +71,33 @@ def main():
                     obs, info = env.reset()
                     closest = {r: door_distance(info['snapshot'], env.level, r) for r in ROLES}
                     start = dict(closest);steps = 0
+                    path_start = {r: path(info['snapshot'], r) for r in ROLES};path_best = dict(path_start)
                     while True:
                         action = pair.act(obs)[0] if pair else (rng.randrange(6), rng.randrange(6))
                         obs, _, terminated, truncated, info = env.step(action);steps += 1
                         for r in ROLES:
                             closest[r] = min(closest[r], door_distance(info['snapshot'], env.level, r))
+                            path_best[r] = min(path_best[r], path(info['snapshot'], r))
                         if terminated or truncated:
                             break
                     success = info.get('success') is True
                     level_result['episodes'].append({'success': success, 'died': bool(terminated and not success), 'steps': steps,
                         'gems': info.get('gems_collected'), 'start_door_px': {r: round(start[r]) for r in ROLES},
-                        'closest_door_px': {r: round(closest[r]) for r in ROLES}})
+                        'closest_door_px': {r: round(closest[r]) for r in ROLES},
+                        'start_path_tiles': {r: path_start[r] for r in ROLES}, 'closest_path_tiles': {r: path_best[r] for r in ROLES}})
         except Exception as error:
             level_result['error'] = f'{type(error).__name__}: {error}'
         e = level_result['episodes']
         level_result['summary'] = {'episodes': len(e), 'success': sum(x['success'] for x in e), 'died': sum(x['died'] for x in e),
             'mean_steps': round(sum(x['steps'] for x in e) / len(e)) if e else None,
             'mean_door_progress': round(sum(1 - x['closest_door_px'][r] / max(x['start_door_px'][r], 1) for x in e for r in ROLES)
+                                        / (2 * len(e)), 3) if e else None,
+            'mean_path_progress': round(sum(1 - x['closest_path_tiles'][r] / max(x['start_path_tiles'][r], 1) for x in e for r in ROLES)
                                         / (2 * len(e)), 3) if e else None}
         results.append(level_result)
         print(file, level_result['summary'], level_result.get('error', ''), flush=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'source': source, 'episodes_per_level': episodes, 'max_steps': MAX_STEPS, 'levels': results}, f, indent=1)
+            json.dump({'source': source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': MAX_STEPS, 'levels': results}, f, indent=1)
 
 
 if __name__ == '__main__':

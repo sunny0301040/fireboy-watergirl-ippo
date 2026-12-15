@@ -16,7 +16,7 @@ ckpt=sys.argv[1];per=int(sys.argv[2]) if len(sys.argv)>2 else 5
 torch.manual_seed(13026)
 demos=['demonstrations/lift_fireboy_operator.json','demonstrations/lift_watergirl_operator.json']
 rows=[]
-with game_environment(max_steps=1200,action_repeat=8,on_error=lambda e,d:None,headless=True,reward_condition=REWARD_V5) as env:
+with game_environment(max_steps=2000,action_repeat=8,on_error=lambda e,d:None,headless=True,reward_condition=REWARD_V5) as env:
     pair,_=IndependentPPO.load(ckpt) if ckpt!='random' else (None,None)
     for d in demos:
         demo=load_demo(d)

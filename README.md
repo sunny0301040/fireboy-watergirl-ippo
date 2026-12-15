@@ -226,11 +226,25 @@ git push -u origin HEAD
 - `python evaluate_upper.py CHECKPOINT 2 OUT.json ARCHIVE...`：從 Go-Explore archive 的起點出發，每局最多 400 步，統計往上爬超過 40 px、站上左上方平台（y < 200）、站上門口那層（y < 200 且 x > 384）與通關的局數。
 - 門口練習：以 V7 訓練，`--explore-archive` 除 Go-Explore archive 外加入 `demonstrations/full_clear_starts.json`，`--explore-start-prob 0.7`。`--preserve-init` 需要 `lift_demonstrations.py` 產生的起點檔，所以也一併加入 `demonstrations/lift_practice_starts.json`。通關率用 `python evaluate_upper.py CHECKPOINT 4 door_evaluation.json demonstrations/full_clear_starts.json` 測。
 
+### 多關卡訓練（對付 overfitting）
+
+只在 forest_01 訓練的模型換關卡後表現不如亂按（見下方結果），所以加了一套不依賴 forest_01 的觀測、獎勵與關卡切換：
+
+- `level_navigation.py`：把關卡切成 32 px 格子（39×29），用簡化的平台移動規則（腳下 3 格內有地板才能往上，左右 2 格內的地板也算，否則只能往下掉；身高兩格；對該角色致命的液體上方那格不能進入）從門口倒推，算出每個角色到自己門口的走路距離（格數）。升降梯、移動平台和箱子不算，連不到門口的格子改用一般的空格距離。48 關都算得到門口，最長路徑中位數約 93 格、最長 267 格。
+- `--observation ego`：354 維、以角色為中心的觀測：自身速度與存活、隊友相對位置與速度、到自己門口的方向、走路距離與 3 格後的路徑點、腳邊 9×7 格（地面、岩漿、水、毒液）、最近 4 個機關（相對位置、速度、狀態、類型）、最近 3 顆自己能拿的寶石、8 方向射線（含移動中的平台），以及剩餘步數比例。不含任何絕對座標，所以可以用在每一關。`--observation forest01`（預設）維持原本 108 維。
+- V8 `generic_door_distance_reward_v8`：每步 −0.001；存活的角色往自己門口每近 1 格 +0.1、遠 1 格 −0.1（每步最多 ±3 格，避免距離圖跳動）；站在自己門前 +1、離開 −1；寶石 +0.2；拉桿／推桿第一次離開初始狀態 +0.2；通關 +20，失敗 −2。都只用關卡本身的資料計算。
+- `--levels train`（或 `heldout`、或關卡檔名清單）：[level_sets.json](level_sets.json) 把森林神殿分成訓練 36 關、保留 12 關（05、09、13、17、21、25、29、bonus_2，連同它們的 `_1` 變體），保留關卡完全不參與訓練，用來量測對沒看過的關卡的表現。每 `--level-switch-every` 局（預設 3）隨機換一關；換關會重新載入遊戲，約 5 秒。`--levels` 需要 `--observation ego` 與 `--headless`，獎勵預設 V8，不能和 forest_01 的練習起點或示範並用。`episodes.csv` 多了 `level` 欄。
+
+```powershell
+& $python train_ippo.py --headless --observation ego --levels train --total-steps 262144 --max-steps 2000
+& $python evaluate_levels.py $checkpoint 5 level_evaluation\heldout.json heldout
+```
+
 ### 其他關卡評估
 
 - `level_capture.js`：在遊戲載入關卡後，從執行中的遊戲讀出寶石、門、機關、液體和地面多邊形，寫成與 `parsed_level/level_map.json` 相同格式的 `parsed_level/levels/<關卡名>.json`。forest_01 讀出的結果與原本的地圖檔一致。`workflow_utils.game_environment(level_file=...)` 會先讀取這個檔案，再把它交給環境。
 - 觀測維度維持 108。機關欄位依類型對應（推桿、推桿、拉桿、平台、箱子、平台），依地圖順序填入；關卡沒有該類機關時填 0。寶石只取前 7 顆，不足時填 0。forest_01 的編碼與先前相同。
-- `python evaluate_levels.py CHECKPOINT|random 5 OUT.json [關卡檔...]`：不指定關卡時，跑遊戲選單中森林神殿的全部 48 關。每關開新的瀏覽器，每局最多 1,200 步，seed 13026，記錄通關、死亡、步數、寶石，以及兩人與自己門口的最近距離。結果存在 [level_evaluation/](level_evaluation)。
+- `python evaluate_levels.py CHECKPOINT|random 5 OUT.json [關卡檔...]`：不指定關卡時，跑遊戲選單中森林神殿的全部 48 關。每關開新的瀏覽器，每局最多 2,000 步，seed 13026，記錄通關、死亡、步數、寶石，以及兩人與自己門口的最近距離。結果存在 [level_evaluation/](level_evaluation)。
 
 ## 動作、觀測與獎勵
 
@@ -291,7 +305,7 @@ $checkpoint = Join-Path "$run\checkpoints" (Split-Path -Leaf $summary.latest_che
 
 ## 看模型玩與評估
 
-先將 `$checkpoint` 指向要評估的檔案。評估指令適用於純 RL 和 BC＋RL，報告沿用 checkpoint 的方法標記。原始起點評估預設每局上限 1,200 步，Random 和 IPPO 使用相同條件。IPPO 預設選最高機率的動作，加 `--stochastic` 會依模型機率抽樣。[查找 checkpoint](#查找-checkpoint)
+先將 `$checkpoint` 指向要評估的檔案。評估指令適用於純 RL 和 BC＋RL，報告沿用 checkpoint 的方法標記。原始起點評估預設每局上限 2,000 步（2026-12-15 之前的結果為 1,200 步），Random 和 IPPO 使用相同條件。IPPO 預設選最高機率的動作，加 `--stochastic` 會依模型機率抽樣。[查找 checkpoint](#查找-checkpoint)
 
 ```powershell
 # 有畫面觀看。進入 forest_01 後回終端機按 Enter，先播一局 Random，再播一局 IPPO。

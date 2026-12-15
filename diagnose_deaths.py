@@ -21,7 +21,7 @@ ckpt,mode,n,out=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]
 torch.manual_seed(13026)
 starts=load_explored_starts('demonstrations/lift_practice_starts.json') if mode=='mid' else None
 rows=[]
-with game_environment(max_steps=1200,action_repeat=8,on_error=lambda e,d:None,headless=True,reward_condition=REWARD_V5) as env:
+with game_environment(max_steps=2000,action_repeat=8,on_error=lambda e,d:None,headless=True,reward_condition=REWARD_V5) as env:
     pair,_=IndependentPPO.load(ckpt)
     for i in range(n):
         if starts: obs,_=reset_episode(env,start_actions=starts[i%len(starts)])

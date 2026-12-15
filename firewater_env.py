@@ -8,7 +8,7 @@ import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
 
-from features import FOREST_LEVEL_PATH, ObservationEncoder, TeamReward, ROLES, REWARD_V1
+from features import FOREST_LEVEL_PATH, TeamReward, ROLES, REWARD_V1, make_encoder
 
 HERE=Path(__file__).resolve().parent
 KEYS=(('ArrowLeft','ArrowRight','ArrowUp'),('a','d','w'))
@@ -26,23 +26,33 @@ STAIR_APPROACH_ACTIONS=('2222222222222222222225555555525425554555552222252555545
 class FirewaterEnv(gym.Env):
     metadata={'render_modes':['human']}
 
-    def __init__(self,page,*,level_path=HERE/'parsed_level'/'level_map.json',action_repeat=8,max_steps=600,dt=1/60,reward_condition=REWARD_V1):
+    def __init__(self,page,*,level_path=HERE/'parsed_level'/'level_map.json',action_repeat=8,max_steps=600,dt=1/60,reward_condition=REWARD_V1,observation='forest01'):
         super().__init__()
         if not 1<=action_repeat<=120 or max_steps<1:raise ValueError('Invalid episode configuration.')
         self.page=page;self.render_mode='human';self.action_repeat=action_repeat;self.max_steps=max_steps
-        self.level=json.loads(Path(level_path).read_text(encoding='utf-8-sig'))
-        self.encoder=ObservationEncoder(self.level);self.rewards=TeamReward(reward_condition, level=self.level)
-        self.reward_condition = self.rewards.reward_condition
+        self.dt=dt;self.observation=observation;self.reward_condition=reward_condition
         self.action_space=spaces.MultiDiscrete([6,6])
+        self.load_level(page,level_path)
         self.observation_space=spaces.Dict({role:spaces.Box(-1.,1.,shape=(self.encoder.size,),dtype=np.float32) for role in ROLES})
-        driver=(HERE/'controlled_driver.js').read_text(encoding='utf-8')
-        reader=(HERE/'firewater_state_reader.js').read_text(encoding='utf-8')
-        manifest={k:self.level[k] for k in ('level_path','map','entities','liquids')}
-        installed=page.evaluate(driver,{'level':manifest,'reader_source':reader,'dt':dt})
-        self._last_live=installed['snapshot'];self._first_reset=True;self._needs_reset=True
         self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
         self.start_mode='normal'
         self._episode_step_limit=max_steps
+
+    def load_level(self,page,level_path):
+        """Install the driver on a page that shows the level captured at level_path (also after a level switch)."""
+        self.page=page;self.level_path=str(level_path)
+        self.level=json.loads(Path(level_path).read_text(encoding='utf-8-sig'))
+        encoder=make_encoder(self.level,self.observation)
+        if getattr(self,'encoder',None) is not None and encoder.names!=self.encoder.names:
+            raise ValueError('The new level changes the observation layout; use the ego observation for several levels.')
+        previous=getattr(self,'rewards',None)
+        self.encoder=encoder;self.rewards=TeamReward(self.reward_condition, level=self.level)
+        if previous is not None:self.rewards.death_penalty=previous.death_penalty
+        driver=(HERE/'controlled_driver.js').read_text(encoding='utf-8')
+        reader=(HERE/'firewater_state_reader.js').read_text(encoding='utf-8')
+        manifest={k:self.level[k] for k in ('level_path','map','entities','liquids')}
+        installed=page.evaluate(driver,{'level':manifest,'reader_source':reader,'dt':self.dt})
+        self._last_live=installed['snapshot'];self._first_reset=True;self._needs_reset=True
 
     def _release(self,suppress=False):
         failures=[]
@@ -122,7 +132,7 @@ class FirewaterEnv(gym.Env):
         if snapshot.get('error') or snapshot.get('game_state')!='level':raise RuntimeError('Reset did not produce a valid level snapshot.')
         self.rewards.reset(snapshot)
         expected={e['id'] for e in self.level['entities'] if e['type']=='diamond'}
-        if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh forest_01 episode.')
+        if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh episode of the level.')
         near_water=bool(options and options.get('start_near_water'))
         on_stairs=bool(options and options.get('start_on_stairs'))
         explored=options.get('start_actions') if options else None

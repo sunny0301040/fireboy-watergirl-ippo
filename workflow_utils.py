@@ -138,8 +138,30 @@ def capture_level(page,filename):
     return path
 
 
+def wait_level_ready(page,timeout=60000):
+    page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean),s=g?.state?.getCurrentState();return g?.state?.current==='level'&&s?.levelStarted&&!g.paused&&!g.state.fading&&g.physics.box2d.paused===false;}",timeout=timeout)
+
+
+def open_level_page(page,level_file=None):
+    """Load the game fresh, start level_file (default forest_01) and return the captured map path (None for forest_01)."""
+    page.goto(URL,wait_until='domcontentloaded')
+    open_forest_level(page,level_file or FOREST_01_FILE)
+    wait_level_ready(page)
+    return capture_level(page,level_file) if level_file else None
+
+
+def switch_level(env,level_file):
+    """Reload the game on another level and rebuild the environment's map, encoder and reward for it."""
+    if getattr(env,'level_file',None)==level_file:return False
+    env.close()
+    path=open_level_page(env.page,level_file)
+    env.load_level(env.page,path or HERE/'parsed_level'/'level_map.json')
+    env.level_file=level_file
+    return True
+
+
 @contextmanager
-def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1,level_file=None):
+def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1,level_file=None,observation='forest01'):
     """level_file (a game filename such as forest/levels/forest_02.json) opens that level headless and
     builds its map at runtime; the default is forest_01 with the captured parsed_level/level_map.json."""
     from playwright.sync_api import sync_playwright
@@ -149,16 +171,17 @@ def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,hea
         try:
             browser=pw.chromium.launch(channel='chrome',headless=headless)
             page=browser.new_page(viewport={'width':1280,'height':720})
-            page.goto(URL,wait_until='domcontentloaded')
             if level_file and not headless:raise ValueError('Other levels are opened headless.')
             if headless:
-                open_forest_level(page,level_file or FOREST_01_FILE)
+                level_path=open_level_page(page,level_file)
             else:
+                page.goto(URL,wait_until='domcontentloaded')
                 input('請進入 forest_01，角色出現後回 Terminal 按 Enter；接著由程式接手操作：')
                 page.bring_to_front()
-            page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean),s=g?.state?.getCurrentState();return g?.state?.current==='level'&&s?.levelStarted&&!g.paused&&!g.state.fading&&g.physics.box2d.paused===false;}",timeout=60000 if headless else 30000)
-            extra={'level_path':capture_level(page,level_file)} if level_file else {}
-            env=FirewaterEnv(page,max_steps=max_steps,action_repeat=action_repeat,reward_condition=reward_condition,**extra)
+                wait_level_ready(page,30000);level_path=None
+            extra={'level_path':level_path} if level_path else {}
+            env=FirewaterEnv(page,max_steps=max_steps,action_repeat=action_repeat,reward_condition=reward_condition,observation=observation,**extra)
+            env.level_file=level_file or FOREST_01_FILE
             yield env
         except Exception as error:
             on_error(error,diagnostic(page) if page else None)

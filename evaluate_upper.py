@@ -25,7 +25,7 @@ def main():
     route = ExitRoute(json.load(open('parsed_level/level_map.json', encoding='utf-8')))
     pair, _ = IndependentPPO.load(checkpoint)
     rows, summary = [], {}
-    with game_environment(max_steps=1200, action_repeat=8, on_error=lambda e, d: None, headless=True,
+    with game_environment(max_steps=2000, action_repeat=8, on_error=lambda e, d: None, headless=True,
                           reward_condition=REWARD_V5) as env:
         for path in archives:
             starts = json.load(open(path, encoding='utf-8'))['starts']
