@@ -224,6 +224,13 @@ git push -u origin HEAD
 - 完整通關路線：[demonstrations/full_clear.json](demonstrations/full_clear.json)（`firewater.top_route.v1`，從關卡起點共 1,559 步，重播結果為通關）。前 1,234 步是 `box_climb_wf.json`，接著 Watergirl 照 `go_explore_20261213_205451_620970` 的動作越過凸台，Fireboy 再照同樣 129 步越過，最後兩人各自走到門口。[demonstrations/full_clear_starts.json](demonstrations/full_clear_starts.json) 從第 940 步起每 24 步切一個起點（25 個全部通過存活檢查）；[demonstrations/route_to_doors.json](demonstrations/route_to_doors.json)（`kind: route`）把第 940～1,558 步交給 `--goo-demos`。一般訓練與完整回合評估每局最多 1,200 步，從關卡起點走這條路線會先被截斷，所以通關要從這些起點用 `evaluate_upper.py` 測。
 - `controlled_driver.js` 的重置：通關後的結算畫面沒有「重試」，改為直接呼叫失敗畫面「重試」所用的 `game.level.retry()`。直接重新載入關卡狀態（`game.state.start`）不可行，之後角色死亡時結束動畫會卡住。
 - `python evaluate_upper.py CHECKPOINT 2 OUT.json ARCHIVE...`：從 Go-Explore archive 的起點出發，每局最多 400 步，統計往上爬超過 40 px、站上左上方平台（y < 200）、站上門口那層（y < 200 且 x > 384）與通關的局數。
+- 門口練習：以 V7 訓練，`--explore-archive` 除 Go-Explore archive 外加入 `demonstrations/full_clear_starts.json`，`--explore-start-prob 0.7`。`--preserve-init` 需要 `lift_demonstrations.py` 產生的起點檔，所以也一併加入 `demonstrations/lift_practice_starts.json`。通關率用 `python evaluate_upper.py CHECKPOINT 4 door_evaluation.json demonstrations/full_clear_starts.json` 測。
+
+### 其他關卡評估
+
+- `level_capture.js`：在遊戲載入關卡後，從執行中的遊戲讀出寶石、門、機關、液體和地面多邊形，寫成與 `parsed_level/level_map.json` 相同格式的 `parsed_level/levels/<關卡名>.json`。forest_01 讀出的結果與原本的地圖檔一致。`workflow_utils.game_environment(level_file=...)` 會先讀取這個檔案，再把它交給環境。
+- 觀測維度維持 108。機關欄位依類型對應（推桿、推桿、拉桿、平台、箱子、平台），依地圖順序填入；關卡沒有該類機關時填 0。寶石只取前 7 顆，不足時填 0。forest_01 的編碼與先前相同。
+- `python evaluate_levels.py CHECKPOINT|random 5 OUT.json [關卡檔...]`：不指定關卡時，跑遊戲選單中森林神殿的全部 48 關。每關開新的瀏覽器，每局最多 1,200 步，seed 13026，記錄通關、死亡、步數、寶石，以及兩人與自己門口的最近距離。結果存在 [level_evaluation/](level_evaluation)。
 
 ## 動作、觀測與獎勵
 
@@ -248,6 +255,7 @@ git push -u origin HEAD
 | V4 `shared_dual_pool_crossing_reward_v4` | −0.001 | −2 | 保留 V3。水人從下層左岸跳過紅色岩漿池並安全落在右岸時，全隊另加 +3，每局一次。 |
 | V5 `shared_switch_exit_route_reward_v5` | −0.001 | −2 | 保留 V4。機關 20、22、25 首次啟動改為各 +2。角色過完自己的池子後，站穩時（垂直速度 ≤30、正下方 36 px 內有地面）每刷新當局最高樓層就給分，從下層 y=864 爬到門口 y=160，每個角色上限 +4。站上頂層後，與自己出口的水平距離每刷新最近值就給分，每個角色上限 +2。 |
 | V6 `shared_novelty_explore_reward_v6` | −0.001 | −2 | 保留 V4。機關 20、22、25 首次啟動各 +2。角色過完自己的池子且存活時，每走進一個 32 px 格子，給 0.05/√(該角色在此格的累計造訪次數)。造訪計數跨回合累積，不存進 checkpoint，續訓時會從零開始。 |
+| V7 `shared_switch_exit_door_reward_v7` | −0.001 | −2 | 保留 V5。存活的角色站在自己門前（門口那層 y ≤ 168、與門的水平距離 ≤ 20 px）時 +1，離開時 −1，所以來回走過門口不會累積分數，只有停在門前才保留這 +1。回合結束當步不計。 |
 
 過池事件使用逐物理幀的位置和垂直速度確認起跳、飛越和落地，再發放獎勵。V1～V4 標記獎勵版本，同一版本可以用純 RL 或 BC＋RL 訓練。新訓練省略版本且未加入示範時，預設 V2。示範火人時預設 V3，示範水人時預設 V4。
 
@@ -372,6 +380,8 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 - 後段路線：Go-Explore 依序從推桿完整示範結尾（`go_explore_20261213_165328_839202`，90 分鐘、2,817 個 cell）、兩人都在 252 層（`go_explore_20261213_182953_820753`，90 分鐘、3,820 個 cell，root [demonstrations/top_level_both.json](demonstrations/top_level_both.json)）、兩人都在左上方平台（`go_explore_20261213_205451_620970`，60 分鐘、1,471 個 cell，root [demonstrations/box_climb_wf.json](demonstrations/box_climb_wf.json)）、Watergirl 在門口那層（`go_explore_20261213_220415_456888`，60 分鐘、2,387 個 cell，root [demonstrations/door_floor_watergirl.json](demonstrations/door_floor_watergirl.json)）、Fireboy 在左上方平台且 Watergirl 在上層（`go_explore_20261213_230454_817967`，60 分鐘、2,487 個 cell，root [demonstrations/door_floor_both.json](demonstrations/door_floor_both.json)）出發，都沒有通關。252 層（x 640–896，頂端 y 288）在門口那層地板正下方，是一條隧道。往上的路是把箱子 32 推到左邊（停在 x≈222，384 層），站上箱子跳上左上方平台（頂端 y 224），再往右越過凸台走上門口那層（站立 y≈160）。兩人在短的隨機搜尋中都能從箱子跳上平台；Watergirl 走到自己的門（x 1170），Fireboy 一直沒越過平台右邊的凸台（最遠 x≈190）。
 - V5＋升降梯後路線示範：訓練 `ippo_run_20261213_230001_495817`（從 `ippo_run_20261213_153044_825107` 最終權重，`--goo-demos` 加 `demonstrations/route_after_lift.json`，`--explore-archive` 加 `climb_practice_starts.json` 與前三個後段 Go-Explore archive，其餘同上）。兩個角色各 2,796 個示範動作。對照的 `upper_evaluation.json` 也存於 `ippo_run_20261213_153044_825107`。毒液成績略降（Watergirl 113 → 101、Fireboy 毒液左側死亡 0 → 8），但過池、樓梯、升降梯都持平或上升，整體死亡 58 → 61，判斷在單一種子的誤差內，沒有另外修正。每種設定只跑了一個訓練種子。
 - V5＋通關路線示範：訓練 `ippo_run_20261214_141450_260835`（從 `ippo_run_20261213_230001_495817` 最終權重，`--goo-demos` 加 `demonstrations/route_to_doors.json`，`--explore-archive` 加 `demonstrations/full_clear_starts.json`，其餘同上）。與起始權重相比：完整回合 180 局死亡 61 → 57、兩人都過池 165 → 162、跳過毒液 Fireboy 141 → 148／Watergirl 101 → 109；開頭過池 400 局 Fireboy 392 → 390、Watergirl 361 → 360；樓梯跳毒液 Fireboy 77 → 73、Watergirl 45 → 44；操作者爬升 4/80 → 10/80；升降梯 Watergirl 推拉桿 35/40（480 層起點）、23/40（192 層起點）。判斷沒有流失。後段起點（每個 2 局，`upper_evaluation_clear.json`，對照存於起始權重資料夾）：左上方平台起點站上門口那層 2/22 → 14/22，通關路線起點 15/50 → 26/50，但兩個模型都沒有通關。追蹤最接近門口的起點（Fireboy x 1041、Watergirl x 1125），兩人會走過自己的門、在門口那層來回，沒有停在門前。訓練時 298 個練習起點中只有 25 個在通關路線上，探索起點的局數又只有 32 局，靠近門口的練習幾乎沒有；出口獎勵也只在距離創新低時給分，站在門前沒有額外獎勵。只跑了一個訓練種子。
+- V7 門口練習：訓練 `ippo_run_20261214_233813_817079`（從 `ippo_run_20261214_141450_260835` 最終權重，`--reward-condition shared_switch_exit_door_reward_v7`，`--explore-archive` 為 `lift_practice_starts.json`、Go-Explore archive 與 `full_clear_starts.json`，`--explore-start-prob 0.7`，32,768 步，seed 2026）。從通關路線起點出發（25 個起點各 4 局，`door_evaluation.json`）：**100 局中 4 局通關**，0 局死亡，50 局站上門口那層；上一版同樣起點 50 局中 0 局通關。4 局通關都從最靠近門口的第 23、24 號起點出發；第 20～22 號起點兩人能走到門口那層，但沒有停在門前。與起始權重相比：完整回合 180 局死亡 57 → 60、兩人都過池 162 → 162、跳過毒液 Fireboy 148 → 150／Watergirl 109 → 107；開頭過池 400 局 Fireboy 390 → 389、Watergirl 360 → 360；樓梯跳毒液 Fireboy 73 → 76、Watergirl 44 → 42；操作者爬升 10/80 → 10/80；升降梯 Watergirl 推拉桿 35/40 → 30/40（480 層起點）、23/40 → 21/40（192 層起點），Fireboy 推拉桿 0 → 1、5 → 1。升降梯合計 63/160 → 53/160，差異在 40 局抽樣誤差範圍內（z ≈ 1.2），判斷沒有明顯流失。從關卡起點一局最多 1,200 步，還不能完整通關。只跑了一個訓練種子。
+- 其他關卡（overfitting 檢查）：森林神殿 48 關，每關 5 局，同一 V7 模型對照均勻亂按（`level_evaluation/v7_forest.json`、`level_evaluation/random_forest.json`）。兩者都是 240 局 0 通關。forest_01 以外的 47 關：與門口距離縮短的平均比例模型 0.174、亂按 0.247，模型只在 16 關較好；模型死亡 103 局、亂按 147 局，但模型多數未死亡的局是停在原地或來回走到 1,200 步，另有 77 局在 50 步內死亡（例如 forest_02、forest_14、forest_30 約 17 步就掉進液體），是照 forest_01 開頭的動作走。forest_01 本身模型 0 局死亡、距離縮短 0.605（亂按 0.341）。結論：模型只學會 forest_01 的路線，換關卡後表現不如亂按，屬於明顯的 overfitting；目前訓練只用 forest_01。
 
 ### BC＋RL（V4）雙人過池結果
 

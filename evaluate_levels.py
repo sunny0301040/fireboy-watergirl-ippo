@@ -1,0 +1,91 @@
+"""Play a checkpoint (or uniform random actions) on other levels to measure how far the forest_01 policy generalizes.
+
+Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE ...]
+
+Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
+runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
+parsed_level/levels/. Episodes last at most 1,200 steps (action_repeat 8, as in training), torch seed 13026.
+Recorded per episode: success, death, steps, gems collected, and each role's closest distance to its own door.
+"""
+import json
+import math
+import random
+import sys
+
+import torch
+
+from features import ROLES
+from workflow_utils import URL, game_environment
+
+MAX_STEPS = 1200
+
+
+def forest_levels():
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel='chrome', headless=True)
+        page = browser.new_page(viewport={'width': 1280, 'height': 720})
+        page.goto(URL, wait_until='domcontentloaded')
+        page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean);return g?.state?.current==='menu'"
+                               "&&typeof g.state.getCurrentState().startTemple==='function';}", timeout=60000)
+        files = page.evaluate("() => Phaser.GAMES.find(Boolean).progress.get('temples').find(t=>t.id==='forest')"
+                              ".levels.map(l=>l.filename)")
+        browser.close()
+    return files
+
+
+def door_distance(snapshot, level, role):
+    door = next(e['goal_anchor'] for e in level['entities'] if e['type'] == 'door' and e['role'] == role)
+    p = snapshot['actors'][role]['body']['position']
+    return math.hypot(p['x'] - door['x'], p['y'] - (door['y'] - 32))
+
+
+def main():
+    source, episodes, out, files = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4:]
+    files = files or forest_levels()
+    torch.manual_seed(13026);rng = random.Random(13026)
+    pair = None
+    if source != 'random':
+        from ippo_core import IndependentPPO
+        pair, _ = IndependentPPO.load(source)
+    results = []
+    for file in files:
+        level_result = {'level': file, 'episodes': []}
+        try:
+            with game_environment(max_steps=MAX_STEPS, action_repeat=8, on_error=lambda e, d: None, headless=True,
+                                  level_file=file) as env:
+                encoder = env.encoder
+                level_result['device_slots'] = list(encoder.device_slots)
+                level_result['devices'] = [e['type'] for e in env.level['entities'] if e.get('layer') == 'Objects']
+                level_result['gems'] = sum(e['type'] == 'diamond' for e in env.level['entities'])
+                level_result['liquids'] = [l['kind'] for l in env.level['liquids']]
+                for _ in range(episodes):
+                    obs, info = env.reset()
+                    closest = {r: door_distance(info['snapshot'], env.level, r) for r in ROLES}
+                    start = dict(closest);steps = 0
+                    while True:
+                        action = pair.act(obs)[0] if pair else (rng.randrange(6), rng.randrange(6))
+                        obs, _, terminated, truncated, info = env.step(action);steps += 1
+                        for r in ROLES:
+                            closest[r] = min(closest[r], door_distance(info['snapshot'], env.level, r))
+                        if terminated or truncated:
+                            break
+                    success = info.get('success') is True
+                    level_result['episodes'].append({'success': success, 'died': bool(terminated and not success), 'steps': steps,
+                        'gems': info.get('gems_collected'), 'start_door_px': {r: round(start[r]) for r in ROLES},
+                        'closest_door_px': {r: round(closest[r]) for r in ROLES}})
+        except Exception as error:
+            level_result['error'] = f'{type(error).__name__}: {error}'
+        e = level_result['episodes']
+        level_result['summary'] = {'episodes': len(e), 'success': sum(x['success'] for x in e), 'died': sum(x['died'] for x in e),
+            'mean_steps': round(sum(x['steps'] for x in e) / len(e)) if e else None,
+            'mean_door_progress': round(sum(1 - x['closest_door_px'][r] / max(x['start_door_px'][r], 1) for x in e for r in ROLES)
+                                        / (2 * len(e)), 3) if e else None}
+        results.append(level_result)
+        print(file, level_result['summary'], level_result.get('error', ''), flush=True)
+        with open(out, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'source': source, 'episodes_per_level': episodes, 'max_steps': MAX_STEPS, 'levels': results}, f, indent=1)
+
+
+if __name__ == '__main__':
+    main()
