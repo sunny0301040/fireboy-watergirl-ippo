@@ -494,7 +494,7 @@ git push -u origin HEAD
 - `level_navigation.py`：把關卡切成 32 px 格子（39×29），用簡化的平台移動規則（腳下 3 格內有地板才能往上，左右 2 格內的地板也算，否則只能往下掉；身高兩格；對該角色致命的液體上方那格不能進入）從門口倒推，算出每個角色到自己門口的走路距離（格數）。升降梯、移動平台和箱子不算，連不到門口的格子改用一般的空格距離。48 關都算得到門口，最長路徑中位數約 93 格、最長 267 格。
 - `--observation ego`：354 維、以角色為中心的觀測：自身速度與存活、隊友相對位置與速度、到自己門口的方向、走路距離與 3 格後的路徑點、腳邊 9×7 格（地面、岩漿、水、毒液）、最近 4 個機關（相對位置、速度、狀態、類型）、最近 3 顆自己能拿的寶石、8 方向射線（含移動中的平台），以及剩餘步數比例。不含任何絕對座標，所以可以用在每一關。`--observation forest01`（預設）維持原本 108 維。
 - V8 `generic_door_distance_reward_v8`：每步 −0.001；存活的角色往自己門口每近 1 格 +0.1、遠 1 格 −0.1（每步最多 ±3 格，避免距離圖跳動）；站在自己門前 +1、離開 −1；寶石 +0.2；拉桿／推桿第一次離開初始狀態 +0.2；通關 +20，失敗 −2。都只用關卡本身的資料計算。
-- `--levels train`（或 `heldout`、或關卡檔名清單）：[level_sets.json](level_sets.json) 把森林神殿分成訓練 36 關、保留 12 關（05、09、13、17、21、25、29、bonus_2，連同它們的 `_1` 變體），保留關卡完全不參與訓練，用來量測對沒看過的關卡的表現。每 `--level-switch-every` 局（預設 3）隨機換一關；換關會重新載入遊戲，約 5 秒。`--levels` 需要 `--observation ego` 與 `--headless`，獎勵預設 V8，不能和 forest_01 的練習起點或示範並用。`episodes.csv` 多了 `level` 欄。
+- `--levels train`（或 `heldout`、或關卡檔名清單）：[level_sets.json](level_sets.json) 把森林神殿分成訓練 36 關、保留 12 關（05、09、13、17、21、25、29、bonus_2，連同它們的 `_1` 變體），保留關卡完全不參與訓練，用來量測對沒看過的關卡的表現。保留的 12 關再分成 validation 6 關（05、13、13_1、21、25、25_1）與 test 6 關（09、09_1、17、17_1、29、bonus_2），兩組都把關卡和它的 `_1` 變體放在一起：比較方法、決定下一步只看 validation，test 只在最後報告時計分，不拿來挑設定。`--levels` 與 `evaluate_levels.py` 可用 `train`、`validation`、`test`，`heldout` 等於 validation＋test。這個分法在看到下方 seed 2028 的結果之前就定下了；但先前的 12 關整體結果曾影響 seed 2028 的設定，所以 test 不是完全乾淨。每 `--level-switch-every` 局（預設 3）隨機換一關；換關會重新載入遊戲，約 5 秒。`--levels` 需要 `--observation ego` 與 `--headless`，獎勵預設 V8，不能和 forest_01 的練習起點或示範並用。`episodes.csv` 多了 `level` 欄。
 
 ```powershell
 & $python train_ippo.py --headless --observation ego --levels train --total-steps 327680 --max-steps 2000
@@ -502,10 +502,13 @@ git push -u origin HEAD
 ```
 
 - `train_levels.py`：多關卡的平行訓練。`--envs`（預設 6）個子程式各開一個無視窗 Chrome，各自抽關卡（每 `--level-switch-every` 局換一關）、各自重置，主程式只負責選動作和 PPO 更新。收集是非同步的：哪個遊戲先回來就先給它下一個動作，正在換關（約 5 秒）的遊戲不會讓其他遊戲停下來。每次更新用 `--rollout`（預設 128）× 遊戲數個步數，各遊戲的片段分開算 GAE（`Rollout.concatenate`）。瀏覽器出錯時該子程式重開 Chrome，出錯的那局記為截斷，連續失敗 4 次才中止。只支援 ego 觀測與 V8（或 V1）獎勵，`--resume`、`--init-weights-from`、`--entropy-coef` 可用，checkpoint 格式與 `train_ippo.py` 相同，`evaluate_levels.py` 可直接讀取。輸出在 `ippo_levels_run_*`。
+- `--weight-levels`：依各關最近的路徑進度加權抽關。每局結束後把該局的路徑進度（通關算 1）以 0.8／0.2 做指數平均，抽關權重為 `--weight-floor`（預設 0.25）＋1－平均進度，所以還走不到門口的關卡抽得多、已經會走的關卡抽得少；沒玩過的關卡權重 1。權重放在各子程式共用的記憶體，`training_summary.json` 記錄 `level_progress`、`level_weights`。
 - 速度（V8、每局最多 2,000 步、訓練 36 關）：1 個遊戲每秒約 25 步；6 個遊戲同步收集（每步都等最慢的遊戲）約 55 步，改成非同步後約 83 步；10 個遊戲也是約 83 步，沒有更快，所以預設 6 個。多關卡的 `train_ippo.py` 前一晚約每秒 8.5 步，但當時同時跑了兩個訓練和評估，不是單獨量測的。
 
 ```powershell
 & $python train_levels.py --levels train --envs 6 --total-steps 1000000
+& $python train_levels.py --levels train --total-steps 1000000 --entropy-coef 0.02 --weight-levels --init-weights-from $checkpoint
+& $python evaluate_levels.py $checkpoint 5 level_evaluation\validation.json validation
 ```
 
 ### 其他關卡評估
@@ -682,6 +685,16 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
   | seed 2027 | 0.291（23 關較好） | 60/108 | 0.258（7 關較好） | 25/60 |
 
   seed 2027 在 forest_12 **3 局全部通關**（692、822、960 步），是 forest_01 以外第一次通關；seed 2026 在同一關路徑進度 0.83。訓練關卡中 forest_07、08、20、26、27_1 進步最多，但 forest_16 兩個模型都不如亂按（0.18／0.56 對 0.96），forest_01 也只有 0.05／0.08（亂按 0.11）。保留關卡兩個模型和亂按差不多，多數關卡幾乎相同；較差主要來自 forest_05 與 forest_bonus_2（亂按 0.90）。結論：在訓練關卡上學到了往門口走和避開液體，但還沒有推廣到沒看過的關卡；每關的練習量太少，需要更多步數。每種設定兩個種子。
+- 多關卡平行訓練＋加權抽關（seed 2028）：`ippo_levels_run_20261216_195654_620794`，`train_levels.py --levels train --envs 6 --total-steps 1000000 --entropy-coef 0.02 --weight-levels --init-weights-from` 上列 seed 2026 的 312,320 步 checkpoint，所以累計約 131 萬步，比上列兩個種子多了約 4 倍練習。4 小時 4 分、每秒約 68 步、1,224 局、瀏覽器錯誤 0。訓練中 21 局通關（forest_12、forest_06_1 各 8 局，forest_07 3 局，forest_26 2 局）；這些關卡的權重降到 0.25～0.37，forest_15、10、bonus_1、14、14_1、24 等走不動的關卡約 1.16～1.20，每關 9～66 局。兩個角色的 entropy 整段維持在 1.19～1.51（六個動作的上限 1.79），沒有塌掉。評估同上（`level_evaluation/v8_seed2028_weighted_*.json`），只列訓練關卡與 validation：
+
+  | | 訓練 36 關：路徑進度 | 訓練：死亡局數 | validation 6 關：路徑進度 | validation：死亡局數 |
+  |---|---|---|---|---|
+  | 亂按 | 0.222 | 78/108 | 0.286 | 10/30 |
+  | seed 2026 | 0.307（25 關較好） | 53/108 | 0.276（3 關較好） | 10/30 |
+  | seed 2027 | 0.291（23 關較好） | 60/108 | 0.262（4 關較好） | 10/30 |
+  | seed 2028 加權＋entropy 0.02 | **0.406**（31 關較好） | 52/108 | **0.318**（5 關較好） | **2/30** |
+
+  訓練關卡明顯進步：forest_30（0.67，亂按 0.09）、forest_03_1（0.68）、forest_12_1（0.82）、forest_27（0.92）、forest_26 與 forest_06_1（1.00）。forest_12 與 forest_26 路徑進度 1.00，但評估 0 局通關（兩人都要同時站在門前），seed 2027 先前在 forest_12 通關 3/3。仍不如亂按的有 forest_16（0.66 對 0.96）與 forest_04_1（0.25 對 0.46）。validation 的路徑進度只比亂按多 0.03，逐關差距在 −0.06～+0.11 之間，forest_05 仍較差（0.19 對 0.25）；主要差別是死亡從 10 局降到 2 局。結論：更多練習＋加權抽關讓訓練關卡大幅進步，對沒看過的關卡只有小幅改善，主要是比較不會死。因為 seed 2028 從 seed 2026 的權重接著練、步數也多很多，進步不能只歸功於加權和 entropy；只跑了一個種子。test 6 關也已評估並存檔，但依上面的規則不在這裡比較。
 - 評估時同時開 16 個 `evaluate_levels.py`（各自一個 Chrome）會讓大量關卡在載入頁面時逾時（`Page.goto`／`wait_for_function`），改成同時 6 個就沒有逾時。
 
 ### BC＋RL（V4）雙人過池結果

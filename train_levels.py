@@ -21,22 +21,26 @@ from features import REWARD_V1, REWARD_V8
 from ippo_core import IndependentPPO,ROLES,Rollout
 from vector_env import GameWorkers
 from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_directory,save_json_new
+SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 EPISODE_FIELDS=('episode','worker','env_steps','episode_steps','team_return','success','gems_collected',
-    'switches_activated','wall_seconds','level','error')
+    'switches_activated','wall_seconds','progress','level','error')
 UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
     'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--levels',nargs='+',default=['train'],help='Game level files, or train/heldout for the lists in level_sets.json.')
+    parser.add_argument('--levels',nargs='+',default=['train'],help='Game level files, or train, validation, test or heldout (validation+test) for the lists in level_sets.json.')
     parser.add_argument('--envs',type=int,default=6,help='Parallel games, one Chrome each (default 6).')
     parser.add_argument('--total-steps',type=int,default=1_000_000,help='Joint steps summed over all games.')
     parser.add_argument('--rollout',type=int,default=128,help='Steps per game between PPO updates (default 128).')
     parser.add_argument('--max-steps',type=int,default=2000)
     parser.add_argument('--action-repeat',type=int,default=8)
     parser.add_argument('--level-switch-every',type=int,default=3,help='Each game draws a new level every N episodes.')
+    parser.add_argument('--weight-levels',action='store_true',
+        help='Draw levels with weight floor + (1 - recent door progress), so weak levels get more episodes and cleared ones fewer.')
+    parser.add_argument('--weight-floor',type=float,default=.25,help='--weight-levels: weight of a level with full progress (default 0.25).')
     parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V1),default=REWARD_V8)
     parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
     parser.add_argument('--seed',type=int,default=2026)
@@ -49,7 +53,7 @@ def main():
     if args.resume and args.init_weights_from:parser.error('Use either --resume or --init-weights-from.')
     if args.entropy_coef is not None and args.entropy_coef<0:parser.error('--entropy-coef must be nonnegative.')
     sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
-    args.levels=[f for name in args.levels for f in (sets[name] if name in ('train','heldout') else [name])]
+    args.levels=[f for name in args.levels for f in (sets[name] if name in SET_NAMES else [name])]
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
 
     out=new_directory('ippo_levels_run');summary_path=out/'training_summary.json'
@@ -86,6 +90,14 @@ def main():
             summary['weights_from']=run_config['weights_from']=str((args.resume or args.init_weights_from).resolve())
         else:pair=IndependentPPO(workers.size,workers.names)
         if args.entropy_coef is not None:pair.cfg.entropy_coef=args.entropy_coef
+        level_progress={};summary['level_progress']=level_progress
+        def reweight(level,progress):
+            # Exponential average of the episode's door progress (1 for a clear); unseen levels keep weight 1.
+            stem=Path(level).stem
+            level_progress[stem]=progress if stem not in level_progress else .8*level_progress[stem]+.2*progress
+            if args.weight_levels and level in workers.levels:
+                workers.weights[workers.levels.index(level)]=args.weight_floor+1-max(0.,min(1.,level_progress[stem]))
+                summary['level_weights']={Path(l).stem:round(w,3) for l,w in zip(workers.levels,workers.weights)}
         if args.total_steps<=summary['env_steps']:raise ValueError('--total-steps must exceed the checkpoint step count.')
         run_config['ppo']=asdict(pair.cfg);run_config['observation_size']=workers.size
         save_json_new(out/'config.json',run_config)
@@ -119,10 +131,12 @@ def main():
                             summary['worker_errors']=workers.errors
                             episode_log.write({'episode':episode,'worker':i,'env_steps':summary['env_steps'],'episode_steps':ep['steps'],
                                 'team_return':ep['return'],'success':int(ep['success']),'gems_collected':ep['gems'],
-                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'level':level,'error':ep['error'] or ''})
+                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'progress':ep['progress'],'level':level,'error':ep['error'] or ''})
+                            if ep['progress'] is not None:reweight(level,ep['progress'])
                             recent.append(ep['return']);recent=recent[-40:]
                             note=f", error={ep['error']}" if ep['error'] else ''
-                            print(f"Episode {episode} (game {i}, {stem}): return={ep['return']:.3f}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
+                            progress='-' if ep['progress'] is None else f"{ep['progress']:.2f}"
+                            print(f"Episode {episode} (game {i}, {stem}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
                             episode+=1
                         if not stop.requested and collected+len(in_flight)<target:launch(i)
                 merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}

@@ -17,6 +17,7 @@ from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
     load_explored_starts, reset_episode, save_json_new, switch_level)
+SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 EPISODE_FIELDS=('episode','env_steps','episode_steps','team_return','terminated','truncated','success',
     'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode','level')
@@ -69,7 +70,7 @@ def main():
     parser.add_argument('--observation',choices=OBSERVATIONS,default='forest01',
         help='forest01: the 108-value forest_01 layout; ego: the level-independent egocentric layout (needed for --levels).')
     parser.add_argument('--levels',nargs='+',
-        help='Game level files to train on, or train/heldout for the lists in level_sets.json. Each episode plays one of them.')
+        help='Game level files to train on, or train, validation, test or heldout (validation+test) for the lists in level_sets.json. Each episode plays one of them.')
     parser.add_argument('--level-switch-every',type=int,default=3,
         help='With --levels: draw a new level (uniformly) every N episodes; switching reloads the game (about 5 s).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
@@ -100,7 +101,7 @@ def main():
     if args.anchor_coef<0:parser.error('--anchor-coef must be nonnegative.')
     if args.levels:
         sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
-        args.levels=[f for name in args.levels for f in (sets[name] if name in ('train','heldout') else [name])]
+        args.levels=[f for name in args.levels for f in (sets[name] if name in SET_NAMES else [name])]
         if args.reward_condition is None:args.reward_condition=REWARD_V8
         if args.observation!='ego':parser.error('--levels needs --observation ego.')
         if not args.headless:parser.error('--levels needs --headless.')
