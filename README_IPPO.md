@@ -59,7 +59,7 @@ next_obs, reward, terminated, truncated, info = env.step(actions)
 | Value coefficient | 0.5 |
 | Gradient norm limit | 0.5 |
 | Target KL | 0.03；超過 1.5 倍時提早停止該 policy 更新 |
-| Episode 上限 | 1,200 joint steps，約 160 秒物理時間 |
+| Episode 上限 | 2,000 joint steps，約 267 秒物理時間（2026-12-15 之前為 1,200） |
 | Action repeat | 8 |
 | Device | CPU |
 
@@ -69,7 +69,7 @@ GAE 的 TD target 只在真正 terminated 時關閉 bootstrap。Truncated 使用
 
 新訓練預設使用 `shared_progress_reward_v2`。每個角色從出生點 x≈96 到安全路段的 x=320，按當回合新達到的最遠向右距離逐步給分，每個角色上限 +3。往回走、原地跳或重複經過同一位置都不會增加進度獎勵。獎勵由兩個角色共享。
 
-通關 +20、失敗 −2、每步 −0.001。新寶石與首次啟動開關各 +0.2，按 ID 去重。沒有事件並走滿 1,200 步的回報為 −1.2。
+通關 +20、失敗 −2、每步 −0.001。新寶石與首次啟動開關各 +0.2，按 ID 去重。沒有事件並走滿 2,000 步的回報為 −2.0。
 
 使用 `--reward-condition shared_task_reward_v1` 可重現原始基準。v1 在失敗時扣 20、每步扣 0.005，只對通關、寶石和開關給正獎勵。比較不同版本時，使用相同關卡及步數上限，觀察兩角色情況、寶石、開關與通關率。到達 x=320 衡量的是起始路段進展，合作任務另外評估。
 
@@ -157,7 +157,7 @@ python plot_training.py "ippo_run_日期時間"
 python evaluate_ippo.py --checkpoint "實際的checkpoint.pt" --episodes 20
 ```
 
-預設先 Random、後 IPPO，各 20 回合。兩者使用相同 1,200 步上限、action repeat、地圖和獎勵版本。Reward 預設沿用所選 checkpoint，可用 `--reward-condition` 指定要比較的版本。評估固定模型參數，IPPO 預設選最高機率動作，可用 `--stochastic` 改為抽樣。加上 `--headless` 可自動進入原版關卡。
+預設先 Random、後 IPPO，各 20 回合。兩者使用相同 2,000 步上限、action repeat、地圖和獎勵版本。Reward 預設沿用所選 checkpoint，可用 `--reward-condition` 指定要比較的版本。評估固定模型參數，IPPO 預設選最高機率動作，可用 `--stochastic` 改為抽樣。加上 `--headless` 可自動進入原版關卡。
 
 只收集 Random Baseline：
 

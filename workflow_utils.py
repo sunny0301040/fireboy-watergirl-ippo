@@ -101,35 +101,69 @@ def diagnostic(page):
     except Exception as error:return {'diagnostic_error':str(error)}
 
 
-def open_forest_level(page):
+FOREST_01_FILE='tutorials/levels/forest_01.json'
+
+
+def open_forest_level(page,filename=FOREST_01_FILE):
     page.wait_for_function("""() => {
         const game = window.Phaser?.GAMES?.find(Boolean);
         return game?.state?.current === 'menu' && !game.state.fading &&
             typeof game.state.getCurrentState().startTemple === 'function';
     }""", timeout=60000)
-    page.evaluate("""() => {
+    page.evaluate("""(filename) => {
         const game = Phaser.GAMES.find(Boolean);
-        const filename = 'tutorials/levels/forest_01.json';
         const temple = game.progress.get('temples').find(item =>
             item.levels.some(level => level.filename === filename));
-        if (!temple) throw new Error('forest_01 is missing from the original level menu.');
+        if (!temple) throw new Error(filename+' is missing from the original level menu.');
         game.state.getCurrentState().startTemple(temple);
-    }""")
+    }""",filename)
     page.wait_for_function("""() => {
         const game = Phaser.GAMES.find(Boolean);
         return game.state.current === 'levelMenu' && !game.state.fading &&
             !!game.state.getCurrentState().buttons;
     }""", timeout=60000)
-    page.evaluate("""() => {
+    page.evaluate("""(filename) => {
         const menu = Phaser.GAMES.find(Boolean).state.getCurrentState();
-        const level = menu.templeData.levels.find(item =>
-            item.filename === 'tutorials/levels/forest_01.json');
+        const level = menu.templeData.levels.find(item => item.filename === filename);
         menu.startLevel({data: level});
-    }""")
+    }""",filename)
+
+
+def capture_level(page,filename):
+    """Capture the running level's map (level_capture.js) into parsed_level/levels/ and return its path."""
+    level=page.evaluate((HERE/'level_capture.js').read_text(encoding='utf-8'))
+    if level['level_path']!='data/'+filename:raise RuntimeError(f"Captured {level['level_path']}, expected {filename}.")
+    path=HERE/'parsed_level'/'levels'/(Path(filename).stem+'.json');path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(level,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+    return path
+
+
+def wait_level_ready(page,timeout=60000):
+    page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean),s=g?.state?.getCurrentState();return g?.state?.current==='level'&&s?.levelStarted&&!g.paused&&!g.state.fading&&g.physics.box2d.paused===false;}",timeout=timeout)
+
+
+def open_level_page(page,level_file=None):
+    """Load the game fresh, start level_file (default forest_01) and return the captured map path (None for forest_01)."""
+    page.goto(URL,wait_until='domcontentloaded')
+    open_forest_level(page,level_file or FOREST_01_FILE)
+    wait_level_ready(page)
+    return capture_level(page,level_file) if level_file else None
+
+
+def switch_level(env,level_file):
+    """Reload the game on another level and rebuild the environment's map, encoder and reward for it."""
+    if getattr(env,'level_file',None)==level_file:return False
+    env.close()
+    path=open_level_page(env.page,level_file)
+    env.load_level(env.page,path or HERE/'parsed_level'/'level_map.json')
+    env.level_file=level_file
+    return True
 
 
 @contextmanager
-def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1):
+def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1,level_file=None,observation='forest01'):
+    """level_file (a game filename such as forest/levels/forest_02.json) opens that level headless and
+    builds its map at runtime; the default is forest_01 with the captured parsed_level/level_map.json."""
     from playwright.sync_api import sync_playwright
     from firewater_env import FirewaterEnv
     with sync_playwright() as pw:
@@ -137,14 +171,17 @@ def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,hea
         try:
             browser=pw.chromium.launch(channel='chrome',headless=headless)
             page=browser.new_page(viewport={'width':1280,'height':720})
-            page.goto(URL,wait_until='domcontentloaded')
+            if level_file and not headless:raise ValueError('Other levels are opened headless.')
             if headless:
-                open_forest_level(page)
+                level_path=open_level_page(page,level_file)
             else:
+                page.goto(URL,wait_until='domcontentloaded')
                 input('請進入 forest_01，角色出現後回 Terminal 按 Enter；接著由程式接手操作：')
                 page.bring_to_front()
-            page.wait_for_function("() => {const g=window.Phaser?.GAMES?.find(Boolean),s=g?.state?.getCurrentState();return g?.state?.current==='level'&&s?.levelStarted&&!g.paused&&!g.state.fading&&g.physics.box2d.paused===false;}",timeout=60000 if headless else 30000)
-            env=FirewaterEnv(page,max_steps=max_steps,action_repeat=action_repeat,reward_condition=reward_condition)
+                wait_level_ready(page,30000);level_path=None
+            extra={'level_path':level_path} if level_path else {}
+            env=FirewaterEnv(page,max_steps=max_steps,action_repeat=action_repeat,reward_condition=reward_condition,observation=observation,**extra)
+            env.level_file=level_file or FOREST_01_FILE
             yield env
         except Exception as error:
             on_error(error,diagnostic(page) if page else None)

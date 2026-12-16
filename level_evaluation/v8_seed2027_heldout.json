@@ -1,0 +1,1886 @@
+{
+ "source": "ippo_run_20261215_184032_633592/checkpoints/step_000299520_u00585_periodic.pt",
+ "observation": "ego",
+ "max_steps": 2000,
+ "episodes_per_level": 5,
+ "levels": [
+  {
+   "level": "forest/levels/forest_05.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 494,
+      "watergirl": 418
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 499,
+      "watergirl": 418
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 508,
+      "watergirl": 420
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 56.0,
+      "watergirl": 54.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 500,
+      "watergirl": 418
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 502,
+      "watergirl": 418
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    100,
+    null,
+    103
+   ],
+   "devices": [
+    "platform",
+    "lever",
+    "lever",
+    "platform",
+    "platform",
+    "lever",
+    "pulley"
+   ],
+   "gems": 14,
+   "liquids": [
+    "water",
+    "fire",
+    "fire",
+    "water"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.276,
+    "mean_path_progress": 0.112
+   }
+  },
+  {
+   "level": "forest/levels/forest_09.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": true,
+     "steps": 20,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 675,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 96.0,
+      "watergirl": 97.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 86.0,
+      "watergirl": 94.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 19,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 665,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 96.0,
+      "watergirl": 97.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 94.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 62,
+     "gems": 3,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 677,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 96.0,
+      "watergirl": 97.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 72.0,
+      "watergirl": 84.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 40,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 676,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 96.0,
+      "watergirl": 97.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 80.0,
+      "watergirl": 84.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 19,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 675,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 96.0,
+      "watergirl": 97.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 85.0,
+      "watergirl": 92.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    null,
+    null,
+    null
+   ],
+   "devices": [
+    "wind",
+    "lever"
+   ],
+   "gems": 14,
+   "liquids": [
+    "green",
+    "water",
+    "water",
+    "water",
+    "water",
+    "water",
+    "water",
+    "fire",
+    "water",
+    "fire"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 32,
+    "mean_door_progress": 0.03,
+    "mean_path_progress": 0.107
+   }
+  },
+  {
+   "level": "forest/levels/forest_13.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 28.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 28.0,
+      "watergirl": 23.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 23.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 27.0,
+      "watergirl": 23.0
+     }
+    }
+   ],
+   "device_slots": [
+    105,
+    106,
+    100,
+    111,
+    107,
+    112
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "pusher",
+    "pusher",
+    "box",
+    "box",
+    "box",
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.0,
+    "mean_path_progress": 0.533
+   }
+  },
+  {
+   "level": "forest/levels/forest_17.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 333
+     },
+     "start_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 88.0,
+      "watergirl": 10.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 598,
+      "watergirl": 333
+     },
+     "start_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 85.0,
+      "watergirl": 10.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 721,
+      "watergirl": 333
+     },
+     "start_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 87.0,
+      "watergirl": 10.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 600,
+      "watergirl": 333
+     },
+     "start_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 84.0,
+      "watergirl": 10.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 334
+     },
+     "start_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 89.0,
+      "watergirl": 10.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    100,
+    105,
+    null,
+    106
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.359,
+    "mean_path_progress": 0.332
+   }
+  },
+  {
+   "level": "forest/levels/forest_21.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 426
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 425
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 167
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 167
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 184
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    null,
+    100,
+    null
+   ],
+   "devices": [
+    "box",
+    "lever",
+    "lever",
+    "lever",
+    "wind",
+    "wind",
+    "wind",
+    "pulley"
+   ],
+   "gems": 10,
+   "liquids": [
+    "water"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.383,
+    "mean_path_progress": 0.116
+   }
+  },
+  {
+   "level": "forest/levels/forest_25.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": true,
+     "steps": 60,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 854,
+      "watergirl": 796
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 66.0,
+      "watergirl": 65.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 41,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 829,
+      "watergirl": 878
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 68.0,
+      "watergirl": 65.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 34,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 831,
+      "watergirl": 923
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 65.0,
+      "watergirl": 68.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 29,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 851,
+      "watergirl": 1103
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 67.0,
+      "watergirl": 75.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 34,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 788,
+      "watergirl": 1024
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 66.0,
+      "watergirl": 71.0
+     }
+    }
+   ],
+   "device_slots": [
+    103,
+    null,
+    101,
+    104,
+    null,
+    105
+   ],
+   "devices": [
+    "wind",
+    "lever",
+    "lever",
+    "pusher",
+    "platform",
+    "platform",
+    "hanging"
+   ],
+   "gems": 12,
+   "liquids": [
+    "green",
+    "water"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 40,
+    "mean_door_progress": 0.284,
+    "mean_path_progress": 0.144
+   }
+  },
+  {
+   "level": "forest/levels/forest_29.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": true,
+     "steps": 19,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 841,
+      "watergirl": 765
+     },
+     "closest_door_px": {
+      "fireboy": 694,
+      "watergirl": 765
+     },
+     "start_path_tiles": {
+      "fireboy": 46.0,
+      "watergirl": 77.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 41.0,
+      "watergirl": 68.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 55,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 841,
+      "watergirl": 765
+     },
+     "closest_door_px": {
+      "fireboy": 690,
+      "watergirl": 765
+     },
+     "start_path_tiles": {
+      "fireboy": 46.0,
+      "watergirl": 77.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 37.0,
+      "watergirl": 61.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 41,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 841,
+      "watergirl": 765
+     },
+     "closest_door_px": {
+      "fireboy": 506,
+      "watergirl": 765
+     },
+     "start_path_tiles": {
+      "fireboy": 46.0,
+      "watergirl": 77.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 68.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 19,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 841,
+      "watergirl": 765
+     },
+     "closest_door_px": {
+      "fireboy": 694,
+      "watergirl": 759
+     },
+     "start_path_tiles": {
+      "fireboy": 46.0,
+      "watergirl": 77.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 41.0,
+      "watergirl": 74.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 19,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 841,
+      "watergirl": 765
+     },
+     "closest_door_px": {
+      "fireboy": 694,
+      "watergirl": 765
+     },
+     "start_path_tiles": {
+      "fireboy": 46.0,
+      "watergirl": 77.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 41.0,
+      "watergirl": 75.0
+     }
+    }
+   ],
+   "device_slots": [
+    104,
+    105,
+    107,
+    101,
+    100,
+    102
+   ],
+   "devices": [
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "pusher",
+    "pusher",
+    "platform",
+    "lever",
+    "ball",
+    "pulley"
+   ],
+   "gems": 1,
+   "liquids": [
+    "fire",
+    "fire",
+    "green",
+    "water",
+    "water",
+    "water"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 31,
+    "mean_door_progress": 0.111,
+    "mean_path_progress": 0.146
+   }
+  },
+  {
+   "level": "forest/levels/forest_09_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": true,
+     "steps": 35,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 671,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 98.0,
+      "watergirl": 99.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 86.0,
+      "watergirl": 84.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 41,
+     "gems": 5,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 668,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 98.0,
+      "watergirl": 99.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 83.0,
+      "watergirl": 83.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 33,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 676,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 98.0,
+      "watergirl": 99.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 81.0,
+      "watergirl": 86.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 29,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 665,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 98.0,
+      "watergirl": 99.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 94.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 34,
+     "gems": 3,
+     "start_door_px": {
+      "fireboy": 716,
+      "watergirl": 678
+     },
+     "closest_door_px": {
+      "fireboy": 669,
+      "watergirl": 678
+     },
+     "start_path_tiles": {
+      "fireboy": 98.0,
+      "watergirl": 99.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 91.0,
+      "watergirl": 85.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    null,
+    null,
+    null
+   ],
+   "devices": [
+    "wind",
+    "lever",
+    "wind",
+    "lever"
+   ],
+   "gems": 14,
+   "liquids": [
+    "green",
+    "water",
+    "water",
+    "water",
+    "water",
+    "water",
+    "water",
+    "fire",
+    "water",
+    "fire"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 34,
+    "mean_door_progress": 0.032,
+    "mean_path_progress": 0.122
+   }
+  },
+  {
+   "level": "forest/levels/forest_13_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 31.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 28.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 27.0,
+      "watergirl": 22.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 28.0,
+      "watergirl": 23.0
+     }
+    }
+   ],
+   "device_slots": [
+    105,
+    106,
+    100,
+    108,
+    107,
+    109
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "pusher",
+    "pusher",
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "box",
+    "box",
+    "box"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.0,
+    "mean_path_progress": 0.528
+   }
+  },
+  {
+   "level": "forest/levels/forest_17_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 3
+     },
+     "start_path_tiles": {
+      "fireboy": 93.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 0.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 3
+     },
+     "start_path_tiles": {
+      "fireboy": 93.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 0.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 333
+     },
+     "start_path_tiles": {
+      "fireboy": 93.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 10.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 3
+     },
+     "start_path_tiles": {
+      "fireboy": 93.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 0.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 765,
+      "watergirl": 832
+     },
+     "closest_door_px": {
+      "fireboy": 726,
+      "watergirl": 334
+     },
+     "start_path_tiles": {
+      "fireboy": 93.0,
+      "watergirl": 26.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 92.0,
+      "watergirl": 10.0
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    100,
+    105,
+    null,
+    106
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.444,
+    "mean_path_progress": 0.428
+   }
+  },
+  {
+   "level": "forest/levels/forest_25_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": true,
+     "steps": 64,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 848,
+      "watergirl": 851
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 67.0,
+      "watergirl": 65.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 33,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 842,
+      "watergirl": 882
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 64.0,
+      "watergirl": 64.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 39,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 852,
+      "watergirl": 1089
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 67.0,
+      "watergirl": 74.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 41,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 839,
+      "watergirl": 996
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 65.0,
+      "watergirl": 70.0
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 47,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 846,
+      "watergirl": 1084
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 68.0,
+      "watergirl": 74.0
+     }
+    }
+   ],
+   "device_slots": [
+    103,
+    null,
+    101,
+    104,
+    null,
+    105
+   ],
+   "devices": [
+    "wind",
+    "lever",
+    "lever",
+    "pusher",
+    "platform",
+    "platform",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging"
+   ],
+   "gems": 1,
+   "liquids": [
+    "green",
+    "water"
+   ],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 45,
+    "mean_door_progress": 0.264,
+    "mean_path_progress": 0.142
+   }
+  },
+  {
+   "level": "forest/levels/forest_bonus_2.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 504,
+      "watergirl": 504
+     },
+     "closest_door_px": {
+      "fireboy": 92,
+      "watergirl": 101
+     },
+     "start_path_tiles": {
+      "fireboy": 16.0,
+      "watergirl": 15.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 14.0,
+      "watergirl": 3.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 504,
+      "watergirl": 504
+     },
+     "closest_door_px": {
+      "fireboy": 92,
+      "watergirl": 393
+     },
+     "start_path_tiles": {
+      "fireboy": 16.0,
+      "watergirl": 15.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 14.0,
+      "watergirl": 13.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 504,
+      "watergirl": 504
+     },
+     "closest_door_px": {
+      "fireboy": 101,
+      "watergirl": 101
+     },
+     "start_path_tiles": {
+      "fireboy": 16.0,
+      "watergirl": 15.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 3.0,
+      "watergirl": 3.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 504,
+      "watergirl": 504
+     },
+     "closest_door_px": {
+      "fireboy": 90,
+      "watergirl": 101
+     },
+     "start_path_tiles": {
+      "fireboy": 16.0,
+      "watergirl": 15.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 14.0,
+      "watergirl": 3.0
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 2000,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 504,
+      "watergirl": 504
+     },
+     "closest_door_px": {
+      "fireboy": 92,
+      "watergirl": 423
+     },
+     "start_path_tiles": {
+      "fireboy": 16.0,
+      "watergirl": 15.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 14.0,
+      "watergirl": 14.0
+     }
+    }
+   ],
+   "device_slots": [
+    152,
+    153,
+    163,
+    102,
+    104,
+    103
+   ],
+   "devices": [
+    "pulley",
+    "pulley",
+    "platform",
+    "platform",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "box",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "boxheavy",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "pusher",
+    "pusher",
+    "pusher",
+    "pusher",
+    "pusher",
+    "pusher",
+    "pusher",
+    "pusher",
+    "platform",
+    "platform",
+    "platform",
+    "lever",
+    "lever",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "box",
+    "pusher",
+    "pusher",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "pusher",
+    "pusher",
+    "boxheavy",
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform"
+   ],
+   "gems": 4,
+   "liquids": [],
+   "summary": {
+    "episodes": 5,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 2000,
+    "mean_door_progress": 0.685,
+    "mean_path_progress": 0.391
+   }
+  }
+ ]
+}

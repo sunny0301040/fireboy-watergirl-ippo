@@ -12,14 +12,14 @@ import traceback
 import numpy as np
 import torch
 
-from features import REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6
+from features import OBSERVATIONS, REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6, REWARD_V8
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
-    load_explored_starts, reset_episode, save_json_new)
+    load_explored_starts, reset_episode, save_json_new, switch_level)
 
 EPISODE_FIELDS=('episode','env_steps','episode_steps','team_return','terminated','truncated','success',
-    'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode')
+    'gems_collected','switches_activated','physics_seconds','wall_seconds',*EPISODE_PROGRESS_FIELDS,'start_mode','level')
 UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
     'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
 
@@ -28,7 +28,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--total-steps',type=int,default=2048)
     parser.add_argument('--rollout',type=int,default=512)
-    parser.add_argument('--max-steps',type=int,default=1200)
+    parser.add_argument('--max-steps',type=int,default=2000)
     parser.add_argument('--action-repeat',type=int,default=8)
     parser.add_argument('--seed',type=int,default=2026)
     parser.add_argument('--device',default='cpu',choices=('cpu','cuda'))
@@ -66,6 +66,12 @@ def main():
              'unlock earlier ones linearly until 75%% of --total-steps.')
     parser.add_argument('--novelty-beta',type=float,
         help='V6 only: novelty bonus per visit, beta/sqrt(visits) (default 0.05).')
+    parser.add_argument('--observation',choices=OBSERVATIONS,default='forest01',
+        help='forest01: the 108-value forest_01 layout; ego: the level-independent egocentric layout (needed for --levels).')
+    parser.add_argument('--levels',nargs='+',
+        help='Game level files to train on, or train/heldout for the lists in level_sets.json. Each episode plays one of them.')
+    parser.add_argument('--level-switch-every',type=int,default=3,
+        help='With --levels: draw a new level (uniformly) every N episodes; switching reloads the game (about 5 s).')
     parser.add_argument('--headless',action='store_true',help='Open forest_01 automatically in Chrome without a window.')
     parser.add_argument('--close-on-error',action='store_true')
     args=parser.parse_args()
@@ -92,6 +98,16 @@ def main():
     if args.preserve_init and (not (args.init_weights_from and args.goo_demos and args.explore_archive) or args.lift_demos or args.pool_demo_episodes or args.action_repeat!=8):
         parser.error('--preserve-init needs --init-weights-from, --goo-demos, --explore-archive and --action-repeat 8, without --lift-demos or pool demonstrations.')
     if args.anchor_coef<0:parser.error('--anchor-coef must be nonnegative.')
+    if args.levels:
+        sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
+        args.levels=[f for name in args.levels for f in (sets[name] if name in ('train','heldout') else [name])]
+        if args.reward_condition is None:args.reward_condition=REWARD_V8
+        if args.observation!='ego':parser.error('--levels needs --observation ego.')
+        if not args.headless:parser.error('--levels needs --headless.')
+        if args.reward_condition not in (REWARD_V1,REWARD_V8):parser.error('--levels needs --reward-condition '+REWARD_V8+' (or the plain task reward).')
+        if args.pool_demo_episodes or args.stair_start_prob or args.explore_start_prob or args.lift_demos or args.preserve_init or args.pool_practice_steps:
+            parser.error('Practice starts and demonstrations are recorded on forest_01; leave them out with --levels.')
+        if args.level_switch_every<1:parser.error('--level-switch-every must be at least 1.')
     if args.device=='cuda' and not torch.cuda.is_available():parser.error('CUDA is unavailable; use --device cpu.')
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
     out=new_directory('ippo_run');summary_path=out/'training_summary.json'
@@ -181,7 +197,12 @@ def main():
             run_config['novelty_beta']=summary['novelty_beta']=args.novelty_beta
         # A separate stream keeps start choices from shifting the seeded policy sampling.
         start_rng=random.Random(args.seed+1)
+        level_counts={}
         def next_episode(**kwargs):
+            if args.levels and summary['episodes_completed']%args.level_switch_every==0:
+                switch_level(env,start_rng.choice(args.levels))
+            if args.levels:
+                level_counts[env.level_file]=level_counts.get(env.level_file,0)+1;summary['level_episodes']=level_counts
             if summary['env_steps']<pool_practice_steps:return reset_episode(env,start_near_water=True,**kwargs)
             draw=start_rng.random()
             if draw<stair_start_prob:return reset_episode(env,start_on_stairs=True,**kwargs)
@@ -196,7 +217,8 @@ def main():
         save_json_new(out/'config.json',run_config)
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log:
             with game_environment(max_steps=args.max_steps,action_repeat=args.action_repeat,on_error=on_error,
-                close_on_error=args.close_on_error,headless=args.headless,reward_condition=reward_condition) as env:
+                close_on_error=args.close_on_error,headless=args.headless,reward_condition=reward_condition,
+                observation=args.observation,level_file=args.levels[0] if args.levels else None) as env:
                 if args.novelty_beta is not None:env.rewards.novelty.beta=args.novelty_beta
                 if args.death_penalty is not None:env.rewards.death_penalty=args.death_penalty
                 if args.resume:
@@ -300,7 +322,7 @@ def main():
                                     'team_return':episode_return,'terminated':terminated,'truncated':truncated,'success':int(success),
                                     'gems_collected':info['gems_collected'],'switches_activated':len(env.rewards.activated),
                                     'physics_seconds':info['episode_physics_seconds'],'wall_seconds':time.perf_counter()-episode_started,
-                                    **episode_progress(info),'start_mode':start_mode})
+                                    **episode_progress(info),'start_mode':start_mode,'level':env.level_file})
                                 summary['episodes_completed']+=1;summary['successful_episodes']+=int(success)
                                 mode_stats['episodes_completed']+=1
                                 completed_episodes=summary['episodes_completed']
@@ -320,7 +342,7 @@ def main():
                                 progress_summary['completed_episode_milestone_rates']={role:count/completed_episodes for role,count in counts.items()}
                                 summary['episode_in_progress']=None
                                 recent_returns.append(episode_return);recent_returns=recent_returns[-20:]
-                                print(f"Episode {episode} ({start_mode}): return={episode_return:.3f}, gems={info['gems_collected']}, success={success}, truncated={truncated}",flush=True)
+                                print(f"Episode {episode} ({start_mode}, {Path(env.level_file).stem}): return={episode_return:.3f}, gems={info['gems_collected']}, success={success}, truncated={truncated}",flush=True)
                                 episode+=1;episode_return=0.;episode_started=time.perf_counter();both_pools_crossed=False
                                 if not stop.requested and summary['env_steps']<args.total_steps:
                                     obs,start_mode=next_episode()

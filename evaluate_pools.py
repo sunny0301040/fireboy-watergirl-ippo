@@ -76,7 +76,7 @@ def evaluate_export(args):
     pair, _ = IndependentPPO.load(checkpoint)
     fields = ('episode', 'policy_seed', 'steps', *ROLES, 'both', 'died', 'actions_sha256')
     with (CsvLog(args.trials, fields) if args.trials else nullcontext()) as log, game_environment(
-            max_steps=1200, action_repeat=8, on_error=lambda e, d: None, headless=True, reward_condition=REWARD_V5) as env:
+            max_steps=2000, action_repeat=8, on_error=lambda e, d: None, headless=True, reward_condition=REWARD_V5) as env:
         if pair.feature_names != env.encoder.names:
             raise ValueError('Checkpoint observation schema differs.')
         for number in range(episodes):

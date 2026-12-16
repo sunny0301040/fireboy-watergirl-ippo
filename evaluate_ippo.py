@@ -68,7 +68,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint',type=Path)
     parser.add_argument('--episodes',type=int,default=20)
-    parser.add_argument('--max-steps',type=int,default=1200)
+    parser.add_argument('--max-steps',type=int,default=2000)
     parser.add_argument('--action-repeat',type=int,default=8)
     parser.add_argument('--seed',type=int,default=12026)
     parser.add_argument('--stochastic',action='store_true',help='Sample learned policies; default uses argmax.')
