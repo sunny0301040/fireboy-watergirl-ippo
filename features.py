@@ -5,6 +5,12 @@ import numpy as np
 
 ROLES = ('fireboy','watergirl')
 DEVICE_IDS = (20,22,25,30,32,33)
+# Observation slots are named after forest_01: device slots keep its device types, gem slots its 7 gem ids.
+# Other levels fill each device slot with the next unused device of the same type (in map order) and
+# the gem slots with their first 7 gems; a missing device or gem reads as zeros.
+DEVICE_SLOT_TYPES = ('pusher','pusher','lever','platform','box','platform')
+GEM_SLOT_IDS = (12,13,14,15,16,17,18)
+MOVING_SOLID_TYPES = ('platform','box','boxheavy','hanging')
 RAY_NAMES = ('right','down_right','down','down_left','left','up_left','up','up_right')
 CHANNELS = ('solid','fire','water','green')
 REWARD_V1 = 'shared_task_reward_v1'
@@ -13,7 +19,10 @@ REWARD_V3 = 'shared_pool_crossing_reward_v3'
 REWARD_V4 = 'shared_dual_pool_crossing_reward_v4'
 REWARD_V5 = 'shared_switch_exit_route_reward_v5'
 REWARD_V6 = 'shared_novelty_explore_reward_v6'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6)
+REWARD_V7 = 'shared_switch_exit_door_reward_v7'
+REWARD_V8 = 'generic_door_distance_reward_v8'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8)
+OBSERVATIONS = ('forest01', 'ego')
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
 FIRST_MILESTONE_REWARD = 3.0
@@ -27,9 +36,23 @@ DOOR_STAND_Y = 160.0
 CLIMB_REWARD = 4.0
 EXIT_REWARD = 2.0
 EXIT_SPAN_X = 640.0
+# V7: standing in front of the own door (top floor, within DOOR_HALF_WIDTH px of its anchor) is worth DOOR_REWARD,
+# paid as a potential difference so stepping away costs the same amount.
+DOOR_REWARD = 1.0
+DOOR_HALF_WIDTH = 20.0
 STAND_CLEARANCE = 36.0
 NOVELTY_CELL_PX = 32.0
 NOVELTY_BETA = 0.05
+# Egocentric (level-independent) observation and the V8 reward; see EgocentricEncoder and DoorDistance.
+EGO_GRID_COLS = (-4, 4)
+EGO_GRID_ROWS = (-4, 2)
+EGO_DEVICES = 4
+EGO_DEVICE_TYPES = ('pusher', 'lever', 'platform', 'box', 'hanging', 'other')
+EGO_GEMS = 3
+NAV_NORM_TILES = 160.0
+NAV_REWARD_PER_TILE = 0.1
+NAV_STEP_CLIP_TILES = 3.0
+SWITCH_TYPES = ('pusher', 'lever')
 
 
 def cross(a,b): return a[0]*b[1]-a[1]*b[0]
@@ -60,7 +83,19 @@ class ObservationEncoder:
         self.level=level;self.width=level['map']['width_px'];self.height=level['map']['height_px']
         self.velocity_scale=velocity_scale;self.ray_limit=ray_limit
         self.entities={e['id']:e for e in level['entities']}
-        self.gem_ids=tuple(sorted(e['id'] for e in level['entities'] if e['type']=='diamond'))
+        gem_ids=sorted(e['id'] for e in level['entities'] if e['type']=='diamond')
+        self.gem_ids=tuple(gem_ids[:len(GEM_SLOT_IDS)])
+        if all(i in self.entities for i in DEVICE_IDS):
+            self.device_slots=DEVICE_IDS
+        else:
+            pool=[e for e in level['entities'] if e.get('layer')=='Objects'];slots=[]
+            for kind in DEVICE_SLOT_TYPES:
+                match=next((e for e in pool if e['type']==kind),None)
+                if match:pool.remove(match)
+                slots.append(match['id'] if match else None)
+            self.device_slots=tuple(slots)
+        self.moving_solid_ids=tuple(e['id'] for e in level['entities'] if e.get('layer')=='Objects'
+            and e['type'] in MOVING_SOLID_TYPES and e.get('collision_fixture_snapshot'))
         self.solids=[p['vertices'] for p in level['physics']['ground_polygons_map_pixels']]
         self.hazards={color:[] for color in ('fire','water','green')}
         for pool in level['liquids']:
@@ -73,14 +108,14 @@ class ObservationEncoder:
         self.names.extend(['self_is_fire','self_is_water','partner_dx','partner_dy'])
         self.names.extend(who+'.'+n for who in ('own_exit','partner_exit') for n in ('x','y'))
         self.names.extend(f'device_{i}.{n}' for i in DEVICE_IDS for n in ('x','y','vx','vy','state','angle'))
-        self.names.extend(f'gem_{i}.{n}' for i in self.gem_ids for n in ('x','y','present'))
+        self.names.extend(f'gem_{i}.{n}' for i in GEM_SLOT_IDS for n in ('x','y','present'))
         self.names.extend(f'ray_{direction}.{channel}' for direction in RAY_NAMES for channel in CHANNELS)
         self.names.append('steps_remaining_fraction')
         self.size=len(self.names)
 
     def _moving_solids(self,devices):
         result=[]
-        for i in (30,32,33):
+        for i in self.moving_solid_ids:
             entity=self.entities[i];device=devices[i]
             reference=entity['collision_reference_pose'];current=device['body']
             angle=current['angle_rad']-reference['angle_rad'];c,s=math.cos(angle),math.sin(angle)
@@ -105,7 +140,9 @@ class ObservationEncoder:
             entity=next(e for e in self.level['entities'] if e['type']=='door' and e['role']==who)
             p=entity['goal_anchor'];values.extend([p['x']/self.width,p['y']/self.height])
         devices={d['id']:d for d in state['devices']}
-        for i in DEVICE_IDS:
+        for i in self.device_slots:
+            if i is None:
+                values.extend([0.]*6);continue
             d=devices[i]
             if not d['bound'] or not isinstance(d['raw_state'],(int,float)):
                 raise ValueError(f'Device {i} is not readable.')
@@ -114,6 +151,7 @@ class ObservationEncoder:
         gems={g['id']:g for g in state['gems']}
         for i in self.gem_ids:
             p=self.entities[i]['authored_center'];values.extend([p['x']/self.width,p['y']/self.height,float(gem_present(gems[i]))])
+        values.extend([0.]*3*(len(GEM_SLOT_IDS)-len(self.gem_ids)))
         polygons={'solid':self.solids+self._moving_solids(devices),**self.hazards}
         origin=(own['x'],own['y'])
         for angle in (i*math.pi/4 for i in range(8)):
@@ -125,6 +163,139 @@ class ObservationEncoder:
         out=np.asarray(values,dtype=np.float32)
         if out.shape!=(self.size,) or not np.isfinite(out).all():raise ValueError('Invalid observation values.')
         return np.clip(out,-1.,1.)
+
+
+_GRIDS = {}
+
+
+def level_grid(level):
+    """Navigation grid for a captured level, cached by level path."""
+    from level_navigation import LevelGrid
+    key = level['level_path']
+    if key not in _GRIDS:_GRIDS[key] = LevelGrid(level)
+    return _GRIDS[key]
+
+
+def egocentric_names():
+    names = ['self.' + n for n in ('vx', 'vy', 'alive', 'is_fire', 'is_water')]
+    names += ['partner.' + n for n in ('dx', 'dy', 'vx', 'vy', 'alive')]
+    names += ['own_door.' + n for n in ('dx', 'dy', 'path_tiles', 'waypoint_dx', 'waypoint_dy')]
+    names += ['partner_door.path_tiles']
+    names += [f'tile_{dr}_{dc}.{channel}' for dr in range(EGO_GRID_ROWS[0], EGO_GRID_ROWS[1] + 1)
+              for dc in range(EGO_GRID_COLS[0], EGO_GRID_COLS[1] + 1) for channel in CHANNELS]
+    names += [f'device_near{i}.{n}' for i in range(EGO_DEVICES)
+              for n in ('dx', 'dy', 'vx', 'vy', 'state', *('is_' + k for k in EGO_DEVICE_TYPES))]
+    names += [f'gem_near{i}.{n}' for i in range(EGO_GEMS) for n in ('dx', 'dy', 'present')]
+    names += [f'ray_{direction}.{channel}' for direction in RAY_NAMES for channel in CHANNELS]
+    names.append('steps_remaining_fraction')
+    return names
+
+
+class EgocentricEncoder(ObservationEncoder):
+    """Level-independent observation: everything is relative to the role itself.
+
+    A 9x7 tile window around the role's feet (ground and the three liquids), the walking distance and
+    a waypoint towards its own door from level_navigation, the partner and the nearest devices and
+    collectible gems as offsets, and the same eight rays (which also see moving solids).
+    """
+
+    def __init__(self, level, velocity_scale=512., ray_limit=256.):
+        super().__init__(level, velocity_scale, ray_limit)
+        self.grid = level_grid(level)
+        self.devices = [e for e in level['entities'] if e.get('layer') == 'Objects']
+        self.gems = [e for e in level['entities'] if e['type'] == 'diamond']
+        self.names = egocentric_names();self.size = len(self.names)
+        g = self.grid;pad = 6
+        layers = [g.solid] + [g.liquid[k] for k in ('fire', 'water', 'green')]
+        self.padded = [np.pad(layer.astype(np.float32), pad, constant_values=1. if i == 0 else 0.) for i, layer in enumerate(layers)]
+        self.pad = pad
+
+    def encode(self, state, role, remaining):
+        if role not in ROLES:raise ValueError('Unknown role')
+        partner = ROLES[1 - ROLES.index(role)];g = self.grid;values = []
+        me, other = state['actors'][role], state['actors'][partner]
+        def alive(actor):return float(actor.get('alive') is True and actor.get('is_dead') is not True)
+        p, v = me['body']['position'], me['body']['velocity']
+        values += [v['x'] / self.velocity_scale, v['y'] / self.velocity_scale, alive(me), float(role == 'fireboy'), float(role == 'watergirl')]
+        q, w = other['body']['position'], other['body']['velocity']
+        values += [(q['x'] - p['x']) / self.width, (q['y'] - p['y']) / self.height, w['x'] / self.velocity_scale, w['y'] / self.velocity_scale, alive(other)]
+        door = g.doors[role];wx, wy = g.waypoint(role, p['x'], p['y'])
+        own = g.door_distance(role, p['x'], p['y']);far = g.door_distance(partner, q['x'], q['y'])
+        values += [(door['x'] - p['x']) / self.width, (door['y'] - 32. - p['y']) / self.height,
+                   min(own, NAV_NORM_TILES) / NAV_NORM_TILES, wx / (4 * g.tile), wy / (4 * g.tile)]
+        values.append(min(far, NAV_NORM_TILES) / NAV_NORM_TILES)
+        r, c = g.cell(p['x'], p['y']);k = self.pad
+        for dr in range(EGO_GRID_ROWS[0], EGO_GRID_ROWS[1] + 1):
+            for dc in range(EGO_GRID_COLS[0], EGO_GRID_COLS[1] + 1):
+                values += [float(layer[r + dr + k, c + dc + k]) for layer in self.padded]
+        devices = {d['id']: d for d in state['devices']}
+        nearby = []
+        for e in self.devices:
+            d = devices.get(e['id'])
+            if not d or not d.get('body'):continue
+            b = d['body'];dx, dy = b['position']['x'] - p['x'], b['position']['y'] - p['y']
+            nearby.append((dx * dx + dy * dy, dx, dy, b['velocity'], d.get('raw_state'), e['type']))
+        nearby.sort(key=lambda item: item[0])
+        for i in range(EGO_DEVICES):
+            if i >= len(nearby):
+                values += [0.] * (5 + len(EGO_DEVICE_TYPES));continue
+            _, dx, dy, vel, raw, kind = nearby[i];kind = kind if kind in EGO_DEVICE_TYPES else 'other'
+            values += [dx / self.width, dy / self.height, vel['x'] / self.velocity_scale, vel['y'] / self.velocity_scale,
+                       float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else 0.]
+            values += [float(kind == t) for t in EGO_DEVICE_TYPES]
+        present = {gem['id'] for gem in state['gems'] if gem_present(gem)}
+        mine = sorted(((e['authored_center']['x'] - p['x']) ** 2 + (e['authored_center']['y'] - p['y']) ** 2, e)
+                      for e in self.gems if e['id'] in present and e.get('role') in (role, 'silver'))
+        for i in range(EGO_GEMS):
+            if i >= len(mine):
+                values += [0., 0., 0.];continue
+            e = mine[i][1];values += [(e['authored_center']['x'] - p['x']) / self.width, (e['authored_center']['y'] - p['y']) / self.height, 1.]
+        polygons = {'solid': self.solids + self._moving_solids(devices), **self.hazards}
+        for angle in (i * math.pi / 4 for i in range(8)):
+            direction = (math.cos(angle), math.sin(angle))
+            for channel in CHANNELS:
+                distance = min((ray_distance((p['x'], p['y']), direction, poly, self.ray_limit) for poly in polygons[channel]), default=self.ray_limit)
+                values.append(distance / self.ray_limit)
+        values.append(remaining)
+        out = np.asarray(values, dtype=np.float32)
+        if out.shape != (self.size,) or not np.isfinite(out).all():raise ValueError('Invalid observation values.')
+        return np.clip(out, -1., 1.)
+
+
+def make_encoder(level, observation='forest01'):
+    if observation not in OBSERVATIONS:raise ValueError(f'Unknown observation: {observation}')
+    return EgocentricEncoder(level) if observation == 'ego' else ObservationEncoder(level)
+
+
+class DoorDistance:
+    """V8 shaping: NAV_REWARD_PER_TILE for every tile of walking distance a living role gains towards its own door
+    (and the same lost when it moves away), plus the V7 door-standing potential using each level's door anchor."""
+
+    def __init__(self, level):
+        self.grid = level_grid(level)
+        self.reset_distances = {}
+
+    def _here(self, actor, role):
+        p = actor['body']['position'];door = self.grid.doors[role]
+        return abs(p['x'] - door['x']) <= DOOR_HALF_WIDTH and abs(p['y'] - (door['y'] - 32.)) <= 16.
+
+    def reset(self, snapshot):
+        self.distance = {r: self.grid.door_distance(r, snapshot['actors'][r]['body']['position']['x'], snapshot['actors'][r]['body']['position']['y']) for r in ROLES}
+        self.at_door = {r: self._here(snapshot['actors'][r], r) for r in ROLES}
+
+    def evaluate(self, snapshot):
+        nav = door = 0.0
+        for role in ROLES:
+            actor = snapshot['actors'][role]
+            if actor.get('alive') is not True or actor.get('is_dead') is True:continue
+            p = actor['body']['position'];now = self.grid.door_distance(role, p['x'], p['y'])
+            before = self.distance[role]
+            if math.isfinite(now) and math.isfinite(before):
+                nav += NAV_REWARD_PER_TILE * max(-NAV_STEP_CLIP_TILES, min(NAV_STEP_CLIP_TILES, before - now))
+            if math.isfinite(now):self.distance[role] = now
+            here = self._here(actor, role)
+            door += DOOR_REWARD * (here - self.at_door[role]);self.at_door[role] = here
+        return nav, door
 
 
 class SafePoolCrossing:
@@ -200,6 +371,18 @@ class ExitRoute:
     def reset(self):
         self.best_y = dict.fromkeys(ROLES, BOTTOM_STAND_Y)
         self.best_door_dx = dict.fromkeys(ROLES, EXIT_SPAN_X)
+        self.at_door = dict.fromkeys(ROLES, False)
+
+    def door_potential(self, snapshot):
+        """V7 door term: +DOOR_REWARD when a role arrives in front of its door, -DOOR_REWARD when it leaves."""
+        reward = 0.0
+        for role in ROLES:
+            actor = snapshot['actors'][role];p = actor['body']['position']
+            alive = actor.get('alive') is True and actor.get('is_dead') is not True
+            here = alive and p['y'] <= DOOR_STAND_Y + 8. and abs(p['x'] - self.door_x[role]) <= DOOR_HALF_WIDTH
+            reward += DOOR_REWARD * (here - self.at_door[role])
+            self.at_door[role] = here
+        return reward
 
     def standing_y(self, actor, devices):
         if not actor or actor.get('alive') is not True or actor.get('is_dead') is True:
@@ -271,14 +454,17 @@ class TeamReward:
         pools = {}
         if level and level['level_path'] == FOREST_LEVEL_PATH:
             pools = {liquid['kind']:liquid['tile_extent'] for liquid in level['liquids']}
-        if reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6) and 'water' not in pools:
+        if reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7) and 'water' not in pools:
             raise ValueError('The water-crossing reward requires the captured forest_01 water pool.')
-        if reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6) and 'fire' not in pools:
+        if reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7) and 'fire' not in pools:
             raise ValueError('The lava-crossing reward requires the captured forest_01 lava pool.')
         self.water_crossing = SafePoolCrossing(pools['water']) if 'water' in pools else None
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
-        self.route = ExitRoute(level) if reward_condition == REWARD_V5 else None
+        self.route = ExitRoute(level) if reward_condition in (REWARD_V5, REWARD_V7) else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
+        self.door_distance = DoorDistance(level) if reward_condition == REWARD_V8 else None
+        self.switch_ids = tuple(e['id'] for e in (level or {}).get('entities', ()) if e['type'] in SWITCH_TYPES)
+        self.initial_switch_state = {}
         # Shaped rewards (V2 and later) end a failed episode with -death_penalty.
         self.death_penalty = 2.0
         self.initial_gems = set()
@@ -298,6 +484,9 @@ class TeamReward:
         self.milestone_roles.clear()
         if self.route:
             self.route.reset()
+        if self.door_distance:
+            self.door_distance.reset(snapshot)
+            self.initial_switch_state = {d['id']: d.get('raw_state') for d in snapshot['devices'] if d['id'] in self.switch_ids}
         for role,crossing in zip(ROLES,(self.water_crossing,self.lava_crossing)):
             if crossing:
                 crossing.reset()
@@ -307,7 +496,11 @@ class TeamReward:
         current = {gem['id'] for gem in snapshot['gems'] if gem_present(gem)}
         new_gems = self.initial_gems - current - self.collected
         self.collected.update(new_gems)
-        new_switches = {d['id'] for d in snapshot['devices'] if d['id'] in (20, 22, 25) and d['raw_state'] == 1} - self.activated
+        if self.door_distance:
+            new_switches = {d['id'] for d in snapshot['devices'] if d['id'] in self.initial_switch_state
+                            and d.get('raw_state') != self.initial_switch_state[d['id']]} - self.activated
+        else:
+            new_switches = {d['id'] for d in snapshot['devices'] if d['id'] in (20, 22, 25) and d['raw_state'] == 1} - self.activated
         self.activated.update(new_switches)
         progress_reward = 0.0
         first_milestone_roles = []
@@ -338,15 +531,19 @@ class TeamReward:
         }
         if terminated:
             parts['terminal'] = 20.0 if success else (-self.death_penalty if shaped else -20.0)
-        if shaped:
+        if shaped and not self.door_distance:
             parts['progress'] = progress_reward
-        if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6):
+        if self.door_distance and not terminated:
+            parts['nav'], parts['door'] = self.door_distance.evaluate(snapshot)
+        if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
             parts['fireboy_water_crossing'] = WATER_CROSSING_REWARD if new_crossing else 0.0
-        if self.reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6):
+        if self.reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
             parts['watergirl_lava_crossing'] = LAVA_CROSSING_REWARD if new_lava_crossing else 0.0
         if self.route and not terminated:
             parts['climb'], parts['exit'] = self.route.evaluate(
                 snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
+            if self.reward_condition == REWARD_V7:
+                parts['door'] = self.route.door_potential(snapshot)
         if self.novelty and not terminated:
             parts['novelty'] = self.novelty.evaluate(snapshot, {'fireboy': water_crossed, 'watergirl': lava_crossed})
         return sum(parts.values()), {

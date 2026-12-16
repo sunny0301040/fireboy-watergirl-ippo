@@ -23,7 +23,7 @@ def main():
     both = died = 0
     torch.manual_seed(3000)
     pair, _ = IndependentPPO.load(checkpoint)
-    with game_environment(max_steps=1200, action_repeat=8, on_error=lambda e, d: None, headless=True,
+    with game_environment(max_steps=2000, action_repeat=8, on_error=lambda e, d: None, headless=True,
                           reward_condition=REWARD_V5) as env:
         for number in range(episodes):
             observation, _ = reset_episode(env, seed=3000 + number)
