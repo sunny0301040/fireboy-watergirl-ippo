@@ -1,0 +1,155 @@
+"""Multi-level IPPO training with several headless games collecting experience in parallel.
+
+Each of --envs worker processes runs its own Chrome and draws its own levels, so one update sees
+experience from several levels at once. Checkpoints use the same format as train_ippo.py, so
+evaluate_levels.py reads them directly.
+"""
+from __future__ import annotations
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import platform
+import random
+import time
+import traceback
+
+import numpy as np
+import torch
+
+from features import REWARD_V1, REWARD_V8
+from ippo_core import IndependentPPO,ROLES,Rollout
+from vector_env import GameWorkers
+from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_directory,save_json_new
+
+EPISODE_FIELDS=('episode','worker','env_steps','episode_steps','team_return','success','gems_collected',
+    'switches_activated','wall_seconds','level','error')
+UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
+    'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--levels',nargs='+',default=['train'],help='Game level files, or train/heldout for the lists in level_sets.json.')
+    parser.add_argument('--envs',type=int,default=6,help='Parallel games, one Chrome each (default 6).')
+    parser.add_argument('--total-steps',type=int,default=1_000_000,help='Joint steps summed over all games.')
+    parser.add_argument('--rollout',type=int,default=128,help='Steps per game between PPO updates (default 128).')
+    parser.add_argument('--max-steps',type=int,default=2000)
+    parser.add_argument('--action-repeat',type=int,default=8)
+    parser.add_argument('--level-switch-every',type=int,default=3,help='Each game draws a new level every N episodes.')
+    parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V1),default=REWARD_V8)
+    parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
+    parser.add_argument('--seed',type=int,default=2026)
+    parser.add_argument('--checkpoint-every',type=int,default=10,help='Save every N paired PPO updates, plus initial and final.')
+    parser.add_argument('--resume',type=Path,help='Continue a checkpoint with its optimizers and step count.')
+    parser.add_argument('--init-weights-from',type=Path,help='Start from a checkpoint\'s weights with fresh optimizers and steps.')
+    args=parser.parse_args()
+    if args.envs<1 or args.rollout<2 or args.total_steps<2 or args.checkpoint_every<1 or args.level_switch_every<1:
+        parser.error('--envs, --checkpoint-every and --level-switch-every must be >=1; --rollout and --total-steps >=2.')
+    if args.resume and args.init_weights_from:parser.error('Use either --resume or --init-weights-from.')
+    if args.entropy_coef is not None and args.entropy_coef<0:parser.error('--entropy-coef must be nonnegative.')
+    sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
+    args.levels=[f for name in args.levels for f in (sets[name] if name in ('train','heldout') else [name])]
+    torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
+
+    out=new_directory('ippo_levels_run');summary_path=out/'training_summary.json'
+    run_config=json.loads(json.dumps(vars(args),default=str))
+    run_config.update(run_directory=str(out.resolve()),environment_fingerprint=environment_fingerprint(),
+        python=platform.python_version(),torch=str(torch.__version__),observation='ego',trainer='train_levels.py',
+        seed_scope='Python/NumPy/Torch and level draws seeded; browser game randomness is not controlled.')
+    summary={'schema_version':'firewater.levels_training_summary.v1','status':'starting','run_directory':str(out.resolve()),
+        'env_steps':0,'updates_completed':0,'episodes_completed':0,'successful_episodes':0,'worker_errors':0,
+        'level_episodes':{},'level_successes':{},'latest_checkpoint':None,'elapsed_seconds':0.}
+    start=time.perf_counter();pair=None;workers=None
+
+    def write_summary():
+        summary['elapsed_seconds']=time.perf_counter()-start
+        path=out/'training_summary.tmp.json';path.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+        path.replace(summary_path)
+
+    def checkpoint(label):
+        path=out/'checkpoints'/f"step_{summary['env_steps']:09d}_u{summary['updates_completed']:05d}_{label}.pt"
+        pair.save(path,steps=summary['env_steps'],updates=summary['updates_completed'],run_config=run_config)
+        summary['latest_checkpoint']=str(path.resolve());print('Checkpoint:',path.resolve(),flush=True)
+
+    try:
+        workers=GameWorkers(args.envs,levels=args.levels,seed=args.seed,max_steps=args.max_steps,action_repeat=args.action_repeat,
+            reward_condition=args.reward_condition,observation='ego',level_switch_every=args.level_switch_every)
+        if args.resume or args.init_weights_from:
+            source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
+            if source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from the ego observation.')
+            if args.resume:
+                pair=source;summary['env_steps']=int(data['steps']);summary['updates_completed']=int(data['updates'])
+            else:
+                pair=IndependentPPO(workers.size,workers.names,cfg=source.cfg)
+                for role in ROLES:pair.models[role].load_state_dict(source.models[role].state_dict())
+            summary['weights_from']=run_config['weights_from']=str((args.resume or args.init_weights_from).resolve())
+        else:pair=IndependentPPO(workers.size,workers.names)
+        if args.entropy_coef is not None:pair.cfg.entropy_coef=args.entropy_coef
+        if args.total_steps<=summary['env_steps']:raise ValueError('--total-steps must exceed the checkpoint step count.')
+        run_config['ppo']=asdict(pair.cfg);run_config['observation_size']=workers.size
+        save_json_new(out/'config.json',run_config)
+        checkpoint('initial');summary['status']='running'
+        recent=[];session_steps=0;collect_started=time.perf_counter();episode=0
+        with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log,StopRequest() as stop:
+            while summary['env_steps']<args.total_steps and not stop.requested:
+                target=min(args.rollout*args.envs,args.total_steps-summary['env_steps'])
+                buffers=[{role:Rollout(target,workers.size) for role in ROLES} for _ in range(args.envs)]
+                in_flight={};collected=0
+                def launch(i):
+                    obs=workers.observations[i];decision=pair.act(obs)
+                    in_flight[i]=(obs,decision);workers.send(i,decision[0])
+                for i in range(min(args.envs,target)):launch(i)
+                # Games run asynchronously: a game that is reloading a level does not hold up the others.
+                while in_flight:
+                    for i,result in workers.finished(list(in_flight)):
+                        observation,(actions,logp,values)=in_flight.pop(i)
+                        terminated=result['terminated']
+                        next_values={r:0. for r in ROLES} if terminated else pair.values(result['final_obs'])
+                        for k,role in enumerate(ROLES):
+                            buffers[i][role].add(observation[role],actions[k],logp[role],values[role],result['reward'],
+                                next_values[role],terminated,result['truncated'] and not terminated)
+                        summary['env_steps']+=1;session_steps+=1;collected+=1
+                        ep=result['episode']
+                        if ep:
+                            level=ep.get('level') or '';stem=Path(level).stem
+                            summary['episodes_completed']+=1;summary['successful_episodes']+=int(ep['success'])
+                            summary['level_episodes'][stem]=summary['level_episodes'].get(stem,0)+1
+                            if ep['success']:summary['level_successes'][stem]=summary['level_successes'].get(stem,0)+1
+                            summary['worker_errors']=workers.errors
+                            episode_log.write({'episode':episode,'worker':i,'env_steps':summary['env_steps'],'episode_steps':ep['steps'],
+                                'team_return':ep['return'],'success':int(ep['success']),'gems_collected':ep['gems'],
+                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'level':level,'error':ep['error'] or ''})
+                            recent.append(ep['return']);recent=recent[-40:]
+                            note=f", error={ep['error']}" if ep['error'] else ''
+                            print(f"Episode {episode} (game {i}, {stem}): return={ep['return']:.3f}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
+                            episode+=1
+                        if not stop.requested and collected+len(in_flight)<target:launch(i)
+                merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}
+                if merged[ROLES[0]].size>=2:
+                    statistics=pair.update(merged)
+                    summary['updates_completed']+=1
+                    for role in ROLES:update_log.write({'update':summary['updates_completed'],'env_steps':summary['env_steps'],
+                        'rollout_steps':merged[role].size,'role':role,**statistics[role]})
+                    speed=session_steps/max(time.perf_counter()-collect_started,1e-9)
+                    average=f'{np.mean(recent):.3f}' if recent else 'waiting'
+                    print(f"Update {summary['updates_completed']} | joint steps={summary['env_steps']}/{args.total_steps} | return40={average} | "
+                          f"steps/s={speed:.1f} | entropy={statistics['fireboy']['entropy']:.3f}/{statistics['watergirl']['entropy']:.3f} | "
+                          f"successes={summary['successful_episodes']} | worker errors={workers.errors}",flush=True)
+                    summary['steps_per_second']=speed
+                    if summary['updates_completed']%args.checkpoint_every==0:checkpoint('periodic')
+                    write_summary()
+            summary['status']='stopped' if stop.requested else 'complete'
+        checkpoint('final')
+    except KeyboardInterrupt:
+        summary['status']='interrupted'
+    except Exception as error:
+        summary.update(status='error',error=str(error),traceback=traceback.format_exc())
+        print(traceback.format_exc(),flush=True)
+    finally:
+        if workers:workers.close()
+        write_summary();print('Summary:',summary_path.resolve(),flush=True)
+    return 0 if summary['status'] in ('complete','stopped') else 1
+
+
+if __name__=='__main__':raise SystemExit(main())

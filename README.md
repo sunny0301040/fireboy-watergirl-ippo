@@ -501,6 +501,13 @@ git push -u origin HEAD
 & $python evaluate_levels.py $checkpoint 5 level_evaluation\heldout.json heldout
 ```
 
+- `train_levels.py`：多關卡的平行訓練。`--envs`（預設 6）個子程式各開一個無視窗 Chrome，各自抽關卡（每 `--level-switch-every` 局換一關）、各自重置，主程式只負責選動作和 PPO 更新。收集是非同步的：哪個遊戲先回來就先給它下一個動作，正在換關（約 5 秒）的遊戲不會讓其他遊戲停下來。每次更新用 `--rollout`（預設 128）× 遊戲數個步數，各遊戲的片段分開算 GAE（`Rollout.concatenate`）。瀏覽器出錯時該子程式重開 Chrome，出錯的那局記為截斷，連續失敗 4 次才中止。只支援 ego 觀測與 V8（或 V1）獎勵，`--resume`、`--init-weights-from`、`--entropy-coef` 可用，checkpoint 格式與 `train_ippo.py` 相同，`evaluate_levels.py` 可直接讀取。輸出在 `ippo_levels_run_*`。
+- 速度（V8、每局最多 2,000 步、訓練 36 關）：1 個遊戲每秒約 25 步；6 個遊戲同步收集（每步都等最慢的遊戲）約 55 步，改成非同步後約 83 步；10 個遊戲也是約 83 步，沒有更快，所以預設 6 個。多關卡的 `train_ippo.py` 前一晚約每秒 8.5 步，但當時同時跑了兩個訓練和評估，不是單獨量測的。
+
+```powershell
+& $python train_levels.py --levels train --envs 6 --total-steps 1000000
+```
+
 ### 其他關卡評估
 
 - `level_capture.js`：在遊戲載入關卡後，從執行中的遊戲讀出寶石、門、機關、液體和地面多邊形，寫成與 `parsed_level/level_map.json` 相同格式的 `parsed_level/levels/<關卡名>.json`。forest_01 讀出的結果與原本的地圖檔一致。`workflow_utils.game_environment(level_file=...)` 會先讀取這個檔案，再把它交給環境。
