@@ -1,0 +1,39 @@
+{
+  "rounds": 18,
+  "seed": 2028,
+  "workers": 1,
+  "method": "pure RL, independent PPO with options",
+  "ppo": {
+    "hidden_size": 128,
+    "learning_rate": 0.075,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "clip_range": 0.3,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "epochs": 9,
+    "minibatch_size": 128,
+    "target_kl": 0.09
+  },
+  "action_repeat": 8,
+  "max_steps": 44,
+  "start_mode": "normal",
+  "reward_condition": "shared_dual_pool_crossing_reward_v4",
+  "training_reward": "custom shared option returns in PoolGame.play",
+  "reward_note": "V4 event definitions only. The numerical training rewards differ from V4.",
+  "switch_bins": 8,
+  "approach_steps": 12,
+  "export_temperature": 0.1,
+  "environment_fingerprint": {
+    "controlled_driver.js": "40919f3f9a3d0a8939f99a334c5ea8abc36e36882e76ad38c3317044613ac836",
+    "features.py": "e98115d4f134f9033df9a70c32ecc010f2439d1096f7d436b55ec073919bc3f0",
+    "firewater_env.py": "1d1619b39eddf1a44bffdadf6f791d7a185dab0a92b1d7346b7c9898dd1fcfa1",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "parsed_level/level_map.json": "26c6842319b9e8c803612bba1aa699d078da60165deafc273c05c343ccf990b7"
+  },
+  "pool_demo_episodes": 0,
+  "demonstration_actions": 0,
+  "init_weights_from": null,
+  "resume": null
+}

@@ -1,0 +1,38 @@
+{
+  "seed": 2029,
+  "method": "pure RL, shared-parameter PPO options after frozen lower policies",
+  "lower_checkpoint": "pure_rl_pools_step9693_options.pt",
+  "lower_steps": 9693,
+  "lower_sha256": "538cc6062aa5d1851ac2a464eff9bd30671eaf8fcdab34e66912058c6f5c0b09",
+  "resume": null,
+  "action_repeat": 8,
+  "horizon": 96,
+  "start": "normal",
+  "ppo": {
+    "hidden_size": 128,
+    "learning_rate": 0.13,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "clip_range": 0.55,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "epochs": 12,
+    "minibatch_size": 256,
+    "target_kl": 0.2
+  },
+  "demonstration_actions": 0,
+  "batches": [
+    18,
+    18,
+    8,
+    18
+  ],
+  "environment_fingerprint": {
+    "controlled_driver.js": "40919f3f9a3d0a8939f99a334c5ea8abc36e36882e76ad38c3317044613ac836",
+    "features.py": "e98115d4f134f9033df9a70c32ecc010f2439d1096f7d436b55ec073919bc3f0",
+    "firewater_env.py": "1d1619b39eddf1a44bffdadf6f791d7a185dab0a92b1d7346b7c9898dd1fcfa1",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "parsed_level/level_map.json": "26c6842319b9e8c803612bba1aa699d078da60165deafc273c05c343ccf990b7"
+  }
+}

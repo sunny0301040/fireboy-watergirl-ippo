@@ -1,0 +1,160 @@
+{
+  "checkpoint": "checkpoints/shared/pure_rl_forest01_step123994.pt",
+  "start": "normal",
+  "native": true,
+  "sample_last": false,
+  "seed": 81000,
+  "episodes": 1,
+  "training": {
+    "steps": 123994,
+    "updates": 58,
+    "episodes": 668
+  },
+  "completed": 24,
+  "choices": [
+    [
+      1
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      4
+    ],
+    [
+      4
+    ],
+    [
+      10
+    ],
+    [
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      20
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      2
+    ],
+    [
+      5
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      19
+    ],
+    [
+      1
+    ],
+    [
+      4
+    ],
+    [
+      14
+    ],
+    [
+      5
+    ],
+    [
+      20
+    ],
+    [
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      3
+    ]
+  ],
+  "deaths": 0,
+  "wins": 1,
+  "stages": {
+    "lever": 1,
+    "lower33": 1,
+    "approach33": 1,
+    "board33": 1,
+    "line33": 1,
+    "floor480": 1,
+    "touch22": 1,
+    "lower30": 1,
+    "board30": 1,
+    "ride30": 1,
+    "touch20": 1,
+    "return30": 1,
+    "approach_back": 1,
+    "board_back": 1,
+    "ride_back": 1,
+    "both352": 1,
+    "box": 1,
+    "on_box": 1,
+    "shelf224": 1,
+    "runway": 1,
+    "crest": 1,
+    "hall": 1,
+    "split": 1,
+    "exit": 1
+  },
+  "both": 1,
+  "unique_paths": 1,
+  "steps": 282,
+  "events": {
+    "lever": 76,
+    "lower33": 83,
+    "approach33": 86,
+    "board33": 89,
+    "line33": 93,
+    "floor480": 101,
+    "touch22": 104,
+    "lower30": 122,
+    "board30": 125,
+    "ride30": 139,
+    "touch20": 146,
+    "return30": 158,
+    "approach_back": 165,
+    "board_back": 167,
+    "ride_back": 185,
+    "both352": 194,
+    "box": 219,
+    "on_box": 227,
+    "shelf224": 235,
+    "runway": 238,
+    "crest": 249,
+    "hall": 266,
+    "split": 269,
+    "exit": 282
+  },
+  "terminal": {
+    "schema_version": "firewater.live_state.v1",
+    "captured_at": "2026-12-14T06:04:04.413Z",
+    "game_state": "endGame",
+    "level_path": null,
+    "success": true,
+    "game_time_ms": 50966.999999998276,
+    "physics_elapsed_s": 0.016666666666666666
+  }
+}

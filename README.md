@@ -1,12 +1,20 @@
-# Fireboy & Watergirl IPPO
+# Fireboy & Watergirl · 分段 PPO 與逐步 IPPO
 
-本專案在原版瀏覽器遊戲的 `forest_01` 關卡訓練兩個獨立的 PPO 模型。火人、水人各自選擇動作，各自更新 actor、critic 和 Adam optimizer，並接收相同的團隊獎勵。專案以**純 RL**作為主實驗，檢驗兩個角色能否靠共享獎勵學會合作。目前 **V4 BC＋RL** 模型從原始出生點出發，在 20 局抽樣評估中有 **16 局兩人都安全過池**。
+**火人和水人已能從原版 `forest_01` 出生點自動走到各自的門並通關。** 這份共用模型使用純 RL 分段 PPO，沿途依任務切換雙人獨立策略、參數共享策略和共同動作。全程示範 0 局、0 筆動作。逐步 IPPO 是專案中另一組實驗。
 
-## 實驗方法與標記(BC: Behavior cloning模仿學習)
+- **[看雙人通關與重測](#看雙人通關與重測)**　標準環境全程選最高機率，通關 **5/5**。加速步進、只在進門段抽樣，通關 **24/24**。
+- **[從出生點到雙門的訓練方法](#從出生點到雙門的訓練方法)**　逐段列出 30 個目標、誰選動作、回報與更新批數。[從機關或出口接力](#從機關或出口接力)
+- **[純 RL 毒池接力](#純-rl-毒池接力)**　從出生點過下層雙池、爬樓梯，再由右往左跳過綠色毒池。只在毒池段抽樣時，兩人同局安全抵達左岸 **97/100**。
+- **[純 RL 過池接力](#純-rl-過池接力)**　專練開頭的藍色水池與紅色岩漿池。下層過池選項保留抽樣時，兩人同局安全過池 **87/100**。
+
+## 實驗方法與標記
 
 | 方法 | 訓練時用到的訊號 | 用途 |
 |---|---|---|
 | **純 RL（IPPO）** | 從隨機初始化的模型開始，讓角色在原版關卡自己選動作，再依共享獎勵和互動經驗做 PPO 更新。 | 主實驗，觀察只靠獎勵能學到哪些技能。 |
+| **純 RL（分段 IPPO）** | 先學助跑，再學何時切換及切換後的動作。兩階段都依原版互動與自訂共享獎勵更新。 | 專練雙人過池，動作與回報設計和逐步 IPPO 不同，成績分開列出。 |
+| **純 RL（毒池分段 PPO）** | 固定下層分段 IPPO 的最高機率選項。上層每一段由兩人共享策略參數，各自選擇動作組合，依遊戲回報更新。 | 依序學習爬樓梯、轉向、站穩右岸與跳過綠色毒池。 |
+| **純 RL（機關與出口分段 PPO）** | 固定雙池與毒池策略。依分工讓兩人選同一個動作組合、分別選，或只讓一人換動作。用個人進度與雙人達標回報更新當段策略。 | 拉桿、兩座平台、踏板接力、推箱、跳上高台與分流進門。 |
 | **BC＋RL（行為模仿＋IPPO）** | 先用成功示範的動作標籤訓練指定角色的 actor，再用 PPO 讓兩個模型從遊戲互動中學習。 | 比較示範是否能幫助模型學會過池。評估時兩個模型依觀測自行選動作。 |
 | **Random（無訓練）** | 每步隨機選動作。 | 評估基準。 |
 
@@ -16,13 +24,23 @@
 
 ## 組員安裝與共用
 
-已在 Windows、Python 3.13.17、CPU 版 PyTorch 2.15 和 Google Chrome 上執行。請先安裝 Git、Python 和 Google Chrome，並確認可以連到原版遊戲網站。[原版森林冰火人](https://apps.ak-ioi.com/fireboy-and-watergirl/A/dist/gameIndex.html)
+已在 Windows、Python 3.13.17、CPU 版 PyTorch 2.15 和 Google Chrome 上執行。請先安裝 Python 和 Google Chrome，並確認可以連到[原版森林冰火人](https://apps.ak-ioi.com/fireboy-and-watergirl/A/dist/gameIndex.html)。使用 Git 協作時另需安裝 Git。
 
-1. 接受 GitHub 私有儲存庫的協作者邀請，再用 PowerShell 下載專案。[GitHub 協作者設定](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
+1. **拿到通關交接 ZIP 時**，解壓縮至新目錄，在有 `watch_win.py` 和 `checkpoints` 的資料夾開 PowerShell，接著做第 2 步。ZIP 包含程式、共用模型與實驗紀錄。執行遊戲仍需連網。
+
+   使用 Git 的組員可接受私有儲存庫邀請後下載專案。請確認目前分支已包含通關版程式與模型，單獨下載舊版 `main` 會缺少這些檔案。[GitHub 協作者設定](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository)
 
    ```powershell
    git clone 'https://github.com/sunny0301040/fireboy-watergirl-ippo.git'
    Set-Location 'fireboy-watergirl-ippo'
+   ```
+
+   **拿到 Git bundle 時**，在已有 `c2c973c` 這筆提交的專案中，將 `forest01_team.bundle` 放到專案根目錄的上一層。先驗證，再從交接版本開新分支。只用 ZIP 執行時可跳過這段。
+
+   ```powershell
+   git bundle verify ..\forest01_team.bundle
+   git fetch ..\forest01_team.bundle refs/heads/feature/purRL_init
+   git switch -c experiment/forest01-team FETCH_HEAD
    ```
 
 2. 在有 `train_ippo.py` 的目錄建立自己的虛擬環境並安裝套件。已在專案目錄時可以直接執行。
@@ -36,7 +54,7 @@
 
    以下範例都使用 `$python`。每次開新的 PowerShell 可重新貼上 `$python = '.\.venv\Scripts\python.exe'`。
 
-3. 各自開分支，以 Pull Request 合併改動。程式、依賴、文件、觀測規格、關卡地圖與選定的共用 checkpoint 隨 Git 交接。虛擬環境、快取和訓練時自動產生的輸出留在本機。[保存並分享最終 checkpoint](#保存並分享最終-checkpoint)
+3. 若使用 Git 協作，各自開分支，以 Pull Request 合併改動。程式、依賴、文件、觀測規格、關卡地圖與選定的共用 checkpoint 隨 Git 交接。虛擬環境、快取和訓練時自動產生的輸出留在本機。[保存並分享最終 checkpoint](#保存並分享最終-checkpoint)
 
    ```powershell
    git switch main
@@ -46,7 +64,166 @@
    git push -u origin experiment/pool-reward
    ```
 
+## 看雙人通關與重測
+
+完成[安裝](#組員安裝與共用)後，在專案根目錄執行這一行。程式會打開 Chrome、自動進入 `forest_01`，並載入[完整通關 checkpoint](checkpoints/shared/pure_rl_forest01_step123994.pt)。
+
+```powershell
+.\.venv\Scripts\python.exe .\watch_win.py
+```
+
+保持視窗可見，讓程式控制兩個角色。終端機印出 `success=True` 代表通關。預設會停在結算畫面，關閉 Chrome 即可結束，或在指令後加 `--close-after 5` 自動等 5 秒關閉。這是即時遊戲，觀看時不更新權重。
+
+![標準環境第一局的雙人通關路線](experiments/pure_rl_forest01_step123994/win_route.png)
+
+**判定通關看 `wins`。** 只有遊戲結算回傳 `game_state=endGame` 且 `success=true` 才計入。`both` 表示兩人完成該存檔的目標，例如第 16 段的目標只到高層。兩組評估皆從原始出生點開始，所有測試局都列入分母。
+
+| 2026-12-14 固定通關權重 | 通關 | 死亡 | 成功局步數 | seed |
+|---|---:|---:|---:|---|
+| 標準 `FirewaterEnv.step()`，各段選最高機率 | **5/5** | 0 | 282–287 | 81000–81004 |
+| 加速步進，僅 `exit` 依機率抽樣 | **24/24** | 0 | 276–286 | 82000–82023 |
+
+兩組都固定地圖、出生點與角色分工。第二組實際抽到兩種進門選項。seed 控制策略抽樣，瀏覽器亂數未固定。這些結果只驗證此路線，未評估換關、換起點或全程抽樣。另從共用目錄做了[一次交接驗證](experiments/pure_rl_forest01_step123994/shared_check.json)，標準環境 282 步通關，未併入上表。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$win = '.\checkpoints\shared\pure_rl_forest01_step123994.pt'
+& $python train_lift_rl.py --evaluate $win --native --episodes 5 --workers 2 --seed 81000
+& $python train_lift_rl.py --evaluate $win --sample-last --episodes 24 --workers 3 --seed 82000
+```
+
+每次重測會建立 `ippo_evaluation_lift_*`，內含 `evaluation_summary.json` 與逐局 `episodes.jsonl`。[29 局結算紀錄](experiments/pure_rl_forest01_step123994/terminal_records.json) · [評估摘要與 SHA-256](experiments/pure_rl_forest01_step123994/verified_summary.json)
+
+## 從出生點到雙門的訓練方法
+
+**PPO 學的是每一段要選哪個動作組合。** 人工設計路線順序、角色分工、可選動作與持續時間、切段條件和進度獎勵。程式依角色座標、速度、落地與機關狀態決定何時換段。模型沒有從零自行發現整條路線。
+
+每段的 `OptionPolicy` 用固定輸入 `1` 學習各選項的機率和一個價值估計。訓練時按當前機率分層抽樣，執行選項後，用該段回報做 clipped PPO 更新。已完成的前段固定選最高機率，每局都從出生點實際跑過前段。每個聯合步同時控制兩人，通常持續 8 個物理幀。這裡沿用 V4 的過池事件判定，另行設計各段回報。
+
+這條路線的「純 RL」指權重更新只使用遊戲互動的回報，未使用 BC、示範標籤、人工接管、預錄動作或 Go-Explore 起點。整體方法是**分段合作式 PPO**。下層兩段採用分段 IPPO，後續依任務改用不同的控制方式。依 108 維觀測逐步選動作的 IPPO 另有實驗，兩者的動作空間、回報和控制方式不同。
+
+| 接力順序 | 程式與 seed | 本段新增聯合步 | 局數 | 更新批數 | 交接存檔 |
+|---|---|---:|---:|---:|---|
+| ① 出生點到下層雙池 | [train_pools.py](train_pools.py) · 2028 | 9,693 | 324 | 17 | [雙池選項](checkpoints/shared/pure_rl_pools_step9693_options.pt) |
+| ② 樓梯到毒池左岸 | [train_goo_rl.py](train_goo_rl.py) · 2029 | 14,304 | 250 | 15 | [毒池](checkpoints/shared/pure_rl_goo_step14304.pt) |
+| ③ 拉桿到雙人上樓 | [train_lift_rl.py](train_lift_rl.py) · 2030 | 62,275 | 428 | 37 | [高層](checkpoints/shared/pure_rl_lift_step62275.pt) |
+| ④ 推箱到雙門 | [train_lift_rl.py](train_lift_rl.py) · 接續 2030 | 61,719 | 240 | 21 | [通關](checkpoints/shared/pure_rl_forest01_step123994.pt) |
+| **最終權重採用的訓練資料** | | **147,991** | **1,242** | **90** | |
+
+步數含每局從出生點走到訓練段的過程。前兩輪合計 23,997 步，後兩輪共用計數器，所以通關檔名的 `123994` 已包含高層檔的 62,275 步。當中曾調整階段設計並從較早存檔重跑。表內只計入最後採用的更新，排除未沿用的分支、未抵達訓練段的嘗試、未完成批次與驗證局。
+
+各段都用 Adam，`gamma` 與 `gae_lambda` 皆為 1。表中是每批更新的設定上限，達到 KL 條件時可提早結束。
+
+| PPO 設定 | 學習率 | clip 範圍 | 最多 epochs | minibatch 大小 | 熵係數 | 目標 KL |
+|---|---:|---:|---:|---:|---:|---:|
+| [雙池](experiments/pure_rl_pools_step9693/effective_config.json) | 0.075 | 0.30 | 9 | 128 | 0.010 | 0.09 |
+| [樓梯與毒池](experiments/pure_rl_goo_step14304/effective_config.json) | 0.13 | 0.55 | 12 | 256 | 0.010 | 0.20 |
+| [機關](experiments/pure_rl_lift_step62275/effective_config.json)與[出口](experiments/pure_rl_forest01_step123994/effective_config.json) | 0.16 | 0.60 | 12 | 128 | 0.008 | 0.22 |
+
+### ① 助跑與下層雙池
+
+從隨機權重開始。火人和水人各有獨立的 actor、critic 與 Adam，收到相同團隊回報。火人學跨藍色水池，水人學跨紅色岩漿池。[下層訓練與評估](#純-rl-過池接力)
+
+| 階段 | 每名角色學什麼 | 回報依據 | 批數 |
+|---|---|---|---:|
+| `approach` | 各從 6 個動作選 1 個，最多持續 12 步 | 水平位移，垂直速度低時的位移另加分 | 7 |
+| `crossing` | 固定助跑，從池前 128 px 的 8 個切換點與 6 個後續動作中選 1 組，共 48 種 | 飛越距離、各自安全落地、雙人過池加分，扣除耗時 | 10 |
+
+### ② 樓梯、轉向與綠色毒池
+
+固定 ① 的最高機率選項。每段用一套新策略，兩人**共享參數、各自抽樣**，依各自的進度換段。團隊回報為兩人分數相加，雙人達標再加 0.25。每人的更新訊號從團隊回報扣除隊友分數的 90%，讓自己的表現更直接影響更新。[毒池逐批紀錄](experiments/pure_rl_goo_step14304/updates.csv)
+
+| 階段 | 可學的動作組合 | 進度與達標條件 | 批數 |
+|---|---|---|---:|
+| `stairs` | 第 1 步與後續動作，共 36 組 | 往右上樓，抵達樓梯頂並停穩 | 2 |
+| `turn` | 第 1、2 或 3 步後切換，共 108 組 | 轉向左上，抵達毒池右岸上方 | 3 |
+| `bank` | 持續 1 個動作，共 6 種 | 落在右岸，依起跳位置評分 | 2 |
+| `goo` | 持續動作或 1–3 步後切換，共 114 組 | 飛越綠色池面、左岸落地，再過至少 2 步仍在左岸且存活 | 8 |
+
+### ③ 拉桿、升降平台與雙人上樓
+
+固定 ①②，從 `lever` 開始逐段練習。下表和下一節的「共同」表示一個策略選一次，兩人執行同一選項。「各自」表示兩套獨立策略各選一次。「只練水人」或「只練火人」時，另一人延續上一段學到的動作。一般策略有 6 個持續動作可選，標有「可切換」的策略另有 30 種第 1 步後換動作的組合。
+
+每人回報為該段最佳進度分，加上個人達標 3 分及雙人達標 4 分，死亡扣 2 分，每步扣 0.012 分。進度分依下表的目標位置、速度與機關狀態計算。兩套策略各用自己的分數，只有一套策略時取兩人平均。通過最高機率選項實測後才進入下一段。
+
+| 階段 | 選動作的方式 | 回報與過段目標 | 批數 |
+|---|---|---|---:|
+| `lever` | 共同 | 往左靠近並啟動拉桿 25 | 2 |
+| `lower33` | 共同 | 在拉桿附近停穩，等左側平台 33 降到底 | 2 |
+| `approach33` | 共同 | 移到 640 層的起跳區 | 2 |
+| `board33` | 共同 | 兩人落在降下的平台 33 上 | 2 |
+| `line33` | 共同 | 在平台左端停穩，留出起跳距離 | 2 |
+| `floor480` | 共同，可切換 | 從平台向右跳，在固定的 480 層站穩 2 步 | 3 |
+| `touch22` | 共同 | 抵達並啟動下方踏板 22 | 2 |
+| `lower30` | 各自 | 火人踩住 22 降下右側平台 30，水人移到右岸 | 2 |
+| `board30` | 只練水人，可切換 | 火人維持踏板，水人跳上平台 30 | 3 |
+| `ride30` | 各自 | 火人離開踏板，水人隨平台升到 384 層 | 2 |
+| `touch20` | 各自 | 水人跳到 352 層踩踏板 20，火人在下方等候 | 2 |
+| `return30` | 各自 | 水人維持踏板 20，等平台再度降到底 | 2 |
+| `approach_back` | 只練火人 | 水人維持踏板，火人助跑到起跳區 | 2 |
+| `board_back` | 只練火人，可切換 | 火人跳上降下的平台 30 | 2 |
+| `ride_back` | 各自 | 水人離開踏板，火人隨平台升到 384 層 | 2 |
+| `both352` | 只練火人，可切換 | 火人跳離平台，兩人連續 3 步都在 352 層或更高的固定地面 | 5 |
+
+地圖的 y 座標向下增加。左側平台降下後，兩人直接從上面起跳。右側平台則實際載水人、火人各上升一次。高層存檔在標準環境選最高機率時 **5/5** 達標，加速步進且只抽樣 `both352` 時 **39/40** 達標。[機關與角色高度圖](experiments/pure_rl_lift_step62275/lift_progress.png) · [高層驗證紀錄](experiments/pure_rl_lift_step62275/verified_summary.json)
+
+### ④ 推箱、跳上高台與分流進門
+
+從高層存檔接續，保留前 16 個機關階段的模型與 Adam 狀態，沿用同一套 PPO 回報計算方式，依序訓練以下 8 段。
+
+| 階段 | 選動作的方式 | 回報與過段目標 | 批數 |
+|---|---|---|---:|
+| `box` | 共同 | 把箱子推到左牆邊，兩人在箱旁停穩 | 2 |
+| `on_box` | 共同 | 兩人站上箱子，也接受直接跳到左側高台 | 2 |
+| `shelf224` | 共同，可切換 | 登上 224 層，在左端停穩 | 2 |
+| `runway` | 共同 | 向右加速到起跳區 | 2 |
+| `crest` | 共同，可切換 | 越過缺口，兩人都落在 128 層 | 6 |
+| `hall` | 共同 | 往右跑到 192 層的出口走廊 | 2 |
+| `split` | 各自 | 火人在火門前停下，水人繼續向右靠近水門 | 2 |
+| `exit` | 共同 | 依兩人離各自門口的距離與速度給進度分，只有遊戲判定勝利才達標 | 3 |
+
+最後三批 `exit` 依序通關 2/8、6/8、8/8。最後一批達到設定的 80% 門檻，最高機率策略也通關。這些是訓練局，固定權重的結果見[通關重測](#看雙人通關與重測)。
+
+[第 1–58 批完整紀錄](experiments/pure_rl_forest01_step123994/all_updates.csv) · [最後一次續訓設定](experiments/pure_rl_forest01_step123994/effective_config.json) · [最後一次續訓摘要](experiments/pure_rl_forest01_step123994/training_summary.json) · [各段來源與未沿用的嘗試](experiments/pure_rl_forest01_step123994/verified_summary.json)
+
+### 從機關或出口接力
+
+`firewater.lift_options.v1` 存有下層與毒池已選定的選項編號、已訓練的機關與出口策略、Adam 狀態和 PyTorch 亂數狀態。觀看或續訓只需對應的共用檔與專案程式。紀錄裡的 `resume` 和 `source_runs` 保留歷史實驗名稱。若要改練前面的雙池或毒池，請分別用[雙池存檔](#純-rl-過池接力)或[毒池存檔](#純-rl-毒池接力)。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$mid = '.\checkpoints\shared\pure_rl_lift_step62275.pt'
+$win = '.\checkpoints\shared\pure_rl_forest01_step123994.pt'
+
+# 以下三個用途擇一
+# 重測到雙人站穩高層，讀取 both
+& $python train_lift_rl.py --evaluate $mid --native --workers 2 --episodes 5 --seed 75000
+
+# 從第 17 段 box 開始，訓練到雙門
+& $python train_lift_rl.py --finish --resume $mid --workers 4 --rounds 9
+
+# 從第 59 批開始，只微調第 24 段 exit
+& $python train_lift_rl.py --finish --resume $win --workers 4 --rounds 8 --last-rate 0.8
+```
+
+訓練另建 `ippo_run_lift_*`，每批保存 `lift_NNN.pt`，保留原檔。`--rounds` 是每段最多批數，至少跑兩批才檢查。最後一段另要求該批雙人達標率達到 `--last-rate`。看 `training_summary.json` 的 `status`、`completed` 和 `latest_checkpoint`。若為 `incomplete_*` 或 `stalled_*`，可核對 `updates.csv` 後用最新存檔續訓。完成 16 段可接推箱，完成 24 段才可交給 `watch_win.py`。
+
+### 分別重練各段
+
+下列指令依訓練順序排列。第一行從隨機初始化開始，後兩行預設分別讀取共用的雙池、毒池存檔。每行獨立執行，不會自動選取前一行新產生的模型。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python train_pools.py --seed 2028 --workers 1
+& $python train_goo_rl.py --seed 2029
+& $python train_lift_rl.py --seed 2030 --workers 4 --rounds 9 --finish
+```
+
+若要讓整條路線都沿用自己重練的結果，先確認雙池過關，將 `train_goo_rl.py` 的 `SOURCE` 指向第一輪摘要的 `options_checkpoint`。練完毒池四段後，再把 `train_lift_rl.py` 的 `GOO` 指向第二輪摘要的 `latest_checkpoint`。省略最後一行的 `--finish` 會在雙人上樓後停止。原實驗經過多次調整與續訓，使用同一 seed 仍可能得到不同的批數與結果。
+
 ## 純 RL（IPPO）從零訓練
+
+以下使用 `train_ippo.py` 做逐步 IPPO 實驗。要重練上面的通關路線，請使用[分段訓練指令](#分別重練各段)。
 
 在專案根目錄執行下列任一指令。兩種模式都以隨機初始化的模型和 V4 獎勵開始，每局從原版出生點出發。這次短跑共 2,048 個聯合步，預設每 512 步更新兩個模型一次，共四次成對更新，可用來確認環境、模型更新與檔案輸出。
 
@@ -83,7 +260,87 @@ Get-Content -LiteralPath $trainingLog -Tail 20
 
 ## 從隊友的 checkpoint 開始
 
-取得包含模型檔的分支或提交後，在專案根目錄選擇 `checkpoints/shared/` 裡的 `.pt`。每份檔案同時包含火人與水人的模型。兩種接法用於不同的訓練目標。[查找 checkpoint](#查找-checkpoint)
+先依[共用 checkpoint 表](#查找-checkpoint)確認存檔格式，再在專案根目錄執行對應的指令。要練推箱到雙門或微調最後進門動作，請直接看[從機關或出口接力](#從機關或出口接力)。
+
+### 純 RL 毒池接力
+
+用 [train_goo_rl.py](train_goo_rl.py) 載入 [pure_rl_goo_step14304.pt](checkpoints/shared/pure_rl_goo_step14304.pt)。這份 `firewater.goo_options.v1` 存檔已包含下層策略、上層四段的模型、Adam 狀態與 PyTorch 亂數狀態。`train_ippo.py`、`train_pools.py --resume` 與 `evaluate_goo.py` 使用其他格式。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$goo = '.\checkpoints\shared\pure_rl_goo_step14304.pt'
+
+# 快速確認能載入，用標準環境跑一局，全程選最高機率
+& $python train_goo_rl.py --evaluate $goo --native --greedy --episodes 1 --seed 65000
+```
+
+**接力訓練**時，在同一個 PowerShell 執行下列指令。程式只更新最後一段，從第 16 次更新接續。每批 18 局，`--rounds 2` 最多跑兩批，`--episodes 3` 指達標後自動評估 3 局。
+
+```powershell
+& $python train_goo_rl.py --resume $goo --rounds 2 --episodes 3
+```
+
+續訓另建 `ippo_run_goo_*`，保留原共用檔。至少跑兩批才會檢查是否達標。查看 `training_summary.json` 的 `status` 與 `latest_checkpoint`。若為 `incomplete_goo`，可用新存檔再跑 `--resume`，完成四段後才能用 `--evaluate`。要從下層權重重新訓練上層四段，可執行 `& $python train_goo_rl.py --seed 2029`。
+
+#### 毒池訓練與評估
+
+2026-12-14 以 seed 2029 接續[下層 9,693 步的純 RL 策略](checkpoints/shared/pure_rl_pools_step9693_options.pt)，新增 **14,304 個聯合步、250 局、15 次 PPO 更新**，歷次合計 23,997 步。階段判定、動作持續時間選項與進度獎勵由人工設計，PPO 依原版遊戲互動學習選項機率。更新時從團隊回報扣除隊友得分的 90% 作為基線。全程示範 0 局、0 筆動作，未使用 BC 或成功路線重播。
+
+**重測共用權重**可依下表順序執行。程式自動開啟無頭 Chrome，預設用原版關卡加速步進，`--native` 改用 `FirewaterEnv.step()`。每次評估另建 `ippo_evaluation_goo_*`。
+
+```powershell
+& $python train_goo_rl.py --evaluate $goo --episodes 100 --seed 45000
+& $python train_goo_rl.py --evaluate $goo --native --episodes 20 --seed 55000
+& $python train_goo_rl.py --evaluate $goo --native --greedy --episodes 5 --seed 65000
+```
+
+| 原始出生點，固定權重 | 火人過毒池 | 水人過毒池 | 同局雙過毒池 | 動作序列種類 | seed |
+|---|---:|---:|---:|---:|---|
+| 加速步進，最後一段抽樣 | 98/100 | 98/100 | **97/100** | 7 | 45000–45099 |
+| 標準環境，最後一段抽樣 | 20/20 | 20/20 | **20/20** | 4 | 55000–55019 |
+| 標準環境，全程最高機率 | 5/5 | 5/5 | **5/5** | 1 | 65000–65004 |
+
+三組都固定下層與上層前三段的最高機率選項，每局兩人都通過下層雙池。毒池成功要求兩人都先在右岸站穩、飛越綠色池面、在左岸落地，至少再過兩個聯合步仍存活且都在左岸。每步 8 幀，每局上限 96 步。加速測試有 3 局在毒池階段的 16 步內未能雙過。全程最高機率的 5 局重複同一條路線。這份毒池存檔的評估到左岸為止，後續機關另見[通關重測](#看雙人通關與重測)。
+
+[訓練設定](experiments/pure_rl_goo_step14304/effective_config.json) · [訓練摘要](experiments/pure_rl_goo_step14304/training_summary.json) · [逐批成績](experiments/pure_rl_goo_step14304/updates.csv) · [訓練曲線與落地軌跡](experiments/pure_rl_goo_step14304/goo_training.png) · [驗證摘要與 SHA-256](experiments/pure_rl_goo_step14304/verified_summary.json)
+
+### 純 RL 過池接力
+
+**繼續練過池請用 `_options.pt`**。這份檔案保留兩個角色的助跑和過池策略、critic、Adam 狀態及 PyTorch 亂數狀態。下列指令從 9,693 個聯合步、17 次成對更新接續，固定已學到的助跑，從第 18 次更新開始練過池。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$options = '.\checkpoints\shared\pure_rl_pools_step9693_options.pt'
+$export = '.\checkpoints\shared\pure_rl_pools_step9693.pt'
+
+# 先重測共用的分段策略，再接續一批 24 局
+& $python evaluate_pools.py $options 100 --options --seed 35000
+& $python train_pools.py --resume $options --rounds 1 --workers 1
+
+# 用原本的逐步環境重測匯出模型
+& $python evaluate_pools.py $export 100 --seed 25000
+```
+
+`--rounds` 是這次最多新增的過池批數。每批 24 局，雙人同局過池至少 20 局便提早結束。程式自動開啟無頭 Chrome，另建 `ippo_run_pools_*` 資料夾。摘要的 `env_steps`、`updates_completed` 含先前訓練，`episodes_completed` 只計本輪。下次續訓看 `training_summary.json` 的 `options_checkpoint`，逐步評估看 `latest_checkpoint`。從零重跑可用 `& $python train_pools.py --seed 2028 --workers 1`。
+
+**兩個檔案的用途不同**。分段權重只交給 `train_pools.py --resume` 或 `evaluate_pools.py --options`。匯出檔可用於 `evaluate_pools.py`、`evaluate_ippo.py --checkpoint` 和 `train_ippo.py --init-weights-from`。它把學到的切換位置和動作分布轉成 108 維輸入的 actor，只使用角色自身的水平位置。critic 歸零、optimizer 重新建立，無法用它恢復分段 PPO 的訓練狀態。匯出策略的動作機率高度集中，轉用逐步 PPO 時需另測探索能力和過池率。
+
+#### 訓練與固定權重測試
+
+2026-12-14 的 `ippo_run_pools_20261214_034800_184326` 從隨機初始化開始，seed 2028，無來源 checkpoint、示範 0 局與 0 筆動作。助跑 84 局、1,008 步，過池 240 局、8,685 步，每次動作重複 8 幀。過池階段的每個角色從左岸 128 像素內的 8 個位置和 6 種動作組成的 48 個選項中學習。沿用 V4 的安全落地判定，回報依助跑位移、飛越距離、安全落地、雙人過池和耗時設計。這輪不列入原始 V4 逐步 PPO 與 BC 的同條件比較。
+
+| 固定權重，原始出生點 | 火人 | 水人 | 同局雙過 | 每局上限 | 抽樣種子 |
+|---|---:|---:|---:|---:|---|
+| 分段 IPPO，助跑取最高機率，過池選項依原分布抽樣 | 95/100 | 92/100 | **87/100** | 44 步 | 35000–35099 |
+| 匯出模型，固定最高機率選項的切換位置，溫度 0.1 逐步抽樣 | 100/100 | 100/100 | 100/100 | 150 步 | 25000–25099 |
+
+分段策略測得 18 種雙人選項組合，未雙過的 13 局有 3 局死亡、10 局超時。匯出模型的 100 局動作序列完全相同，都在第 28 步雙過。兩組均未驗證其他出生點、綠色毒液、機關或完整通關。種子控制策略抽樣，瀏覽器本身的亂數未固定。
+
+[訓練設定](experiments/pure_rl_pools_step9693/effective_config.json) · [訓練摘要](experiments/pure_rl_pools_step9693/training_summary.json) · [兩份權重的 SHA-256、逐批成績和評估摘要](experiments/pure_rl_pools_step9693/verified_summary.json)
+
+### 逐步 IPPO 的兩種接法
+
+以下選項適用於 `train_ippo.py` 產生的逐步 IPPO checkpoint。
 
 | 選項 | 保存的訓練狀態 | `--total-steps` 的意義 |
 |---|---|---|
@@ -92,7 +349,7 @@ Get-Content -LiteralPath $trainingLog -Tail 20
 
 ### 沿用原設定續訓
 
-以下從 V4 **BC＋RL** 的 1,024 步繼續到 4,096 步。`--resume` 會從 `.pt` 讀取 V4 獎勵，兩份模型的分類仍為 BC＋RL。共用表中的模型都使用每局 1,200 步、每次動作重複 8 幀。自訂 checkpoint 請以隊友提供的 `effective_config.json` 核對設定；若要維持原更新節奏，也沿用 `--rollout`。
+以下從 V4 **BC＋RL** 的 1,024 步繼續到 4,096 步。`--resume` 會從 `.pt` 讀取 V4 獎勵，兩份模型的分類仍為 BC＋RL。共用表中 V1～V4 的逐步訓練模型使用每局 1,200 步、每次動作重複 8 幀。自訂 checkpoint 請以隊友提供的 `effective_config.json` 核對設定。若要維持原更新節奏，也沿用 `--rollout`。
 
 ```powershell
 $checkpoint = '.\checkpoints\shared\v4_bc_rl_step1024_final.pt'
@@ -112,7 +369,11 @@ $checkpoint = '.\checkpoints\shared\v3_pure_rl_step4096_final.pt'
 
 ## 保存並分享最終 checkpoint
 
-訓練到達目標步數時會自動寫出 `*_final.pt`，終端機的 `Summary:` 會顯示當輪 `training_summary.json`。按一次 Ctrl+C 正常停下也會存 `*_final.pt`，此時摘要為 `stopped`，應記錄實際步數。若跑到錯誤或強制中斷，可從已寫好的存檔接續，分享時請註明它是中途存檔。
+- [機關與出口分段 PPO](#從機關或出口接力) 依 `training_summary.json` 的 `latest_checkpoint` 取出 `lift_*.pt`。用 `training.steps` 命名為 `pure_rl_lift_step<步數>.pt` 或 `pure_rl_forest01_step<步數>.pt`，放進 `checkpoints/shared/`。一併提供對應程式版本、設定、訓練與驗證摘要。通關檔請附原版結算結果，並用 `watch_win.py <存檔路徑>` 確認可觀看。
+- [毒池分段 PPO](#純-rl-毒池接力) 完成後，依 `training_summary.json` 的 `latest_checkpoint` 找到 `goo_*.pt`，以 `training.steps` 命名為 `checkpoints/shared/pure_rl_goo_step<步數>.pt`。一併提供設定、訓練摘要與評估結果。
+- [下層分段 IPPO](#純-rl-過池接力) 需同時保存 `options_*.pt` 和 `pure_rl_pools_step*.pt`，並標明各自用途。
+
+以下流程適用於 `train_ippo.py`。訓練到達目標步數時會自動寫出 `*_final.pt`，終端機的 `Summary:` 會顯示當輪 `training_summary.json`。按一次 Ctrl+C 正常停下也會存 `*_final.pt`，此時摘要為 `stopped`，應記錄實際步數。若跑到錯誤或強制中斷，可從已寫好的存檔接續，分享時請註明它是中途存檔。
 
 確認摘要的 `checkpoint_step` 是要交付的步數。在專案根目錄執行下列 PowerShell，把 `$run` 換成此次訓練資料夾，把 `$methodTag` 換成與獎勵版本及訓練方法相符的標記，例如 `v2_pure_rl`、`v3_pure_rl_pool_practice` 或 `v4_bc_rl`。
 
@@ -248,7 +509,7 @@ git push -u origin HEAD
 
 ## 動作、觀測與獎勵
 
-每個聯合步會同時執行火人與水人各自選擇的動作。每個模型各有 108 維觀測，含角色位置、速度、存活狀態、隊友相對位置、出口、機關、寶石、地形和危險區距離，以及回合剩餘步數比例。預設每次動作最多執行 8 個物理幀，每幀 1/60 秒。普通一步約 0.133 秒模擬時間，原版回合提早結束時可少於 8 幀。[觀測欄位](observation_spec.json)
+每個聯合步會同時執行火人與水人的動作。逐步 IPPO 的每個模型各有 108 維觀測，含角色位置、速度、存活狀態、隊友相對位置、出口、機關、寶石、地形和危險區距離，以及回合剩餘步數比例。預設每次動作最多執行 8 個物理幀，每幀 1/60 秒。普通一步約 0.133 秒模擬時間，原版回合提早結束時可少於 8 幀。[觀測欄位](observation_spec.json) · [通關模型的分段控制與回報](#從出生點到雙門的訓練方法)
 
 | ID | 動作 |
 |---|---|
@@ -275,10 +536,15 @@ git push -u origin HEAD
 
 ## 查找 checkpoint
 
-V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專案相對路徑，可直接用於 `--resume`、`--init-weights-from` 或 `evaluate_ippo.py --checkpoint`。表中的步數是該 `.pt` 記錄的步數。V3、V4 的 BC＋RL 另有較早階段的訓練，詳見下方實測紀錄。
+共用 checkpoint 放在 `checkpoints/shared/`。表中路徑相對於專案根目錄。分段模型請依[機關與出口接力](#從機關或出口接力)、[毒池接力](#純-rl-毒池接力)或[下層過池接力](#純-rl-過池接力)選用，V1～V4 為逐步 IPPO 權重。表中步數以各存檔記錄為準，先前訓練另列於實測紀錄。
 
 | 獎勵版本 | 訓練方法 | `.pt` 相對路徑 |
 |---|---|---|
+| 自訂機關與出口回報 | 純 RL，分段 PPO，24 段完成，123,994 步，可觀看通關與微調進門 | [pure_rl_forest01_step123994.pt](checkpoints/shared/pure_rl_forest01_step123994.pt) |
+| 自訂機關回報 | 純 RL，分段 PPO，16 段完成，62,275 步，可從推箱接力 | [pure_rl_lift_step62275.pt](checkpoints/shared/pure_rl_lift_step62275.pt) |
+| 自訂毒池回報 | 純 RL，分段 PPO 評估與續訓，14,304 步 | [pure_rl_goo_step14304.pt](checkpoints/shared/pure_rl_goo_step14304.pt) |
+| 自訂過池回報 | 純 RL，分段 IPPO 續訓，9,693 步 | [pure_rl_pools_step9693_options.pt](checkpoints/shared/pure_rl_pools_step9693_options.pt) |
+| 自訂過池回報 | 同輪匯出，逐步評估或初始化 | [pure_rl_pools_step9693.pt](checkpoints/shared/pure_rl_pools_step9693.pt) |
 | V1 | 純 RL，2,048 步短跑 | [v1_pure_rl_step2048_final.pt](checkpoints/shared/v1_pure_rl_step2048_final.pt) |
 | V1 | 純 RL，4,096 步 | [v1_pure_rl_step4096_final.pt](checkpoints/shared/v1_pure_rl_step4096_final.pt) |
 | V1 | 純 RL，續訓至 20,000 步 | [v1_pure_rl_step20000_final.pt](checkpoints/shared/v1_pure_rl_step20000_final.pt) |
@@ -290,7 +556,7 @@ V1～V4 的共用最終 checkpoint 放在 `checkpoints/shared/`。下表是專�
 | V4 | BC＋RL，沿用火人 BC＋RL 權重，再加入水人示範和 1,024 步 PPO | [v4_bc_rl_step1024_final.pt](checkpoints/shared/v4_bc_rl_step1024_final.pt) |
 | V4 | BC＋RL，從 1,024 步 `--resume` 續訓至 4,096 步 | [v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt](checkpoints/shared/v4_bc_rl_ippo_run_20261208_234607_094063_step4096_final.pt) |
 
-要查自己剛跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
+要查自己剛用 `train_ippo.py` 跑完的本機訓練，將 `$run` 換成終端機顯示的輸出資料夾。這段會印出獎勵名稱與 checkpoint 的完整路徑，並設定評估用的 `$checkpoint`。
 
 ```powershell
 $run = '.\ippo_run_日期時間'
@@ -305,7 +571,11 @@ $checkpoint = Join-Path "$run\checkpoints" (Split-Path -Leaf $summary.latest_che
 
 ## 看模型玩與評估
 
-先將 `$checkpoint` 指向要評估的檔案。評估指令適用於純 RL 和 BC＋RL，報告沿用 checkpoint 的方法標記。原始起點評估預設每局上限 2,000 步（2026-12-15 之前的結果為 1,200 步），Random 和 IPPO 使用相同條件。IPPO 預設選最高機率的動作，加 `--stochastic` 會依模型機率抽樣。[查找 checkpoint](#查找-checkpoint)
+分段模型請使用[觀看完整通關與評估](#看雙人通關與重測)、[毒池評估](#純-rl-毒池接力)或[下層過池評估](#純-rl-過池接力)。
+
+以下 `evaluate_ippo.py` 指令適用於逐步 IPPO 的純 RL 和 BC＋RL 模型，先將 `$checkpoint` 指向要評估的檔案。報告沿用 checkpoint 的方法標記。
+
+原始起點評估預設每局上限 2,000 步（2026-12-15 之前的結果為 1,200 步），Random 和 IPPO 使用相同條件。IPPO 預設選最高機率的動作，加 `--stochastic` 會依模型機率抽樣。[查找 checkpoint](#查找-checkpoint)
 
 ```powershell
 # 有畫面觀看。進入 forest_01 後回終端機按 Enter，先播一局 Random，再播一局 IPPO。
@@ -425,6 +695,12 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | 檔案 | 用途 |
 |---|---|
 | `train_ippo.py` | 收集聯合步、更新模型、寫訓練紀錄和 checkpoint。[訓練入口](train_ippo.py) |
+| `train_pools.py`、`pool_driver.js` | [分段 IPPO 訓練、續訓與匯出](train_pools.py)，使用[無頭瀏覽器固定步進](pool_driver.js)。 |
+| `train_goo_rl.py` | [毒池分段 PPO 訓練、續訓與評估](train_goo_rl.py)，從原始出生點跑到兩人安全抵達毒池左岸。 |
+| `train_lift_rl.py` | [機關、推箱與出口的分段 PPO](train_lift_rl.py)，負責訓練、接力及無視窗評估。 |
+| `watch_win.py` | [觀看雙人完整通關](watch_win.py)，預設讀取共用通關檔。 |
+| `experiments/pure_rl_*/` | 各里程碑的訓練與驗證紀錄。[高層存檔](experiments/pure_rl_lift_step62275/training_summary.json) · [通關存檔](experiments/pure_rl_forest01_step123994/training_summary.json) |
+| `evaluate_pools.py` | [原始起點雙人過池評估](evaluate_pools.py)，加 `--options` 測分段策略，省略時測逐步模型。 |
 | `evaluate_ippo.py` | 在同一套條件下執行 Random 和固定的 IPPO 模型。[評估入口](evaluate_ippo.py) |
 | `ippo_core.py` | 兩套 actor、critic、optimizer、GAE 與 PPO 更新。[IPPO 核心](ippo_core.py) |
 | `firewater_env.py`、`workflow_utils.py` | 用 Playwright 開啟 Chrome，控制起點、重置回合並把兩個動作送入環境。[環境](firewater_env.py) · [共用流程](workflow_utils.py) |
@@ -438,6 +714,6 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | `README_IPPO.md` | 參數、環境驗收、checkpoint 與實驗細節。[技術說明](README_IPPO.md) |
 | `.gitignore`、`.gitattributes` | 排除本機輸出並保留用於 checkpoint 指紋比對的檔案位元組。[忽略清單](.gitignore) · [Git 屬性](.gitattributes) |
 
-每次訓練會在目前目錄建立 `ippo_run_日期時間`。`effective_config.json` 保存實際設定，`training_summary.json` 保存步數、更新數、事件數與最新 checkpoint 路徑。`episodes.csv` 每列是一個已結束回合，`updates.csv` 每列是一個角色在某次 PPO 更新的指標。若訓練在回合中間停止，摘要的 `episode_in_progress` 會保留當時的紀錄。
+每次執行 `train_ippo.py` 會在目前目錄建立 `ippo_run_日期時間`。`effective_config.json` 保存實際設定，`training_summary.json` 保存步數、更新數、事件數與最新 checkpoint 路徑。`episodes.csv` 每列是一個已結束回合，`updates.csv` 每列是一個角色在某次 PPO 更新的指標。若訓練在回合中間停止，摘要的 `episode_in_progress` 會保留當時的紀錄。
 
 `training_curves.png` 包含回合和模型更新指標，`optimizer_diagnostics.png` 可查看 KL、梯度和參數變化。評估會另建 `ippo_evaluation_日期時間`，輸出 `evaluation_summary.json`、`episodes.csv` 和 `comparison.png`。若要看參數、固定步進驗收與詳細訓練紀錄，見 [IPPO 技術說明](README_IPPO.md)。

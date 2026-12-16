@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "training": {
+    "steps": 62275,
+    "updates": 37,
+    "episodes": 428
+  },
+  "completed": 16,
+  "stages": {
+    "ride_back": {
+      "stage": "ride_back",
+      "round": 2,
+      "steps": 46055,
+      "episodes": 348,
+      "update": 32,
+      "both": 7,
+      "n": 12,
+      "top": [
+        5,
+        1
+      ],
+      "prob": [
+        0.6215,
+        0.578
+      ],
+      "check": 1,
+      "entropy": [
+        1.1300834579901262,
+        1.1375591903924942
+      ]
+    },
+    "both352": {
+      "stage": "both352",
+      "round": 5,
+      "steps": 62275,
+      "episodes": 428,
+      "update": 37,
+      "both": 15,
+      "n": 16,
+      "top": [
+        19
+      ],
+      "prob": [
+        0.3472
+      ],
+      "check": 1,
+      "entropy": [
+        1.3450784385204315
+      ]
+    }
+  },
+  "latest_checkpoint": "checkpoints/shared/pure_rl_lift_step62275.pt",
+  "seconds": 178.82863750000251
+}
