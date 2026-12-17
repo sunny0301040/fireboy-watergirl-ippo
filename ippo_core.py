@@ -71,6 +71,20 @@ class Rollout:
         self.log_probs[i]=log_prob;self.values[i]=value;self.rewards[i]=reward;self.next_values[i]=next_value
         self.terminated[i]=terminated;self.truncated[i]=truncated;self.size+=1
 
+    @classmethod
+    def concatenate(cls,parts):
+        """Join per-environment rollouts. Each part's last transition is marked truncated (unless terminated),
+        so GAE bootstraps from its stored next value and does not run into the next environment's segment."""
+        parts=[p for p in parts if p.size]
+        result=cls(sum(p.size for p in parts),parts[0].observations.shape[1])
+        for part in parts:
+            n=part.size;i=result.size
+            for name in ('observations','actions','log_probs','values','rewards','next_values','terminated','truncated'):
+                getattr(result,name)[i:i+n]=getattr(part,name)[:n]
+            if not result.terminated[i+n-1]:result.truncated[i+n-1]=True
+            result.size+=n
+        return result
+
 
 def flat_parameters(module):
     return torch.cat([p.detach().flatten().cpu() for p in module.parameters()])

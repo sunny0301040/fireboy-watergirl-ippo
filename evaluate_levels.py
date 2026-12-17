@@ -1,12 +1,12 @@
 """Play a checkpoint (or uniform random actions) on other levels to measure how far the forest_01 policy generalizes.
 
-Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|heldout ...]
+Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|validation|test|heldout ...]
 
 Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
 parsed_level/levels/. Episodes last at most 2,000 steps (action_repeat 8, as in training), torch seed 13026.
 Recorded per episode: success, death, steps, gems collected, and each role's closest distance to its own door,
-both straight-line (px) and walking distance from level_navigation (tiles). train/heldout expand to the lists in
+both straight-line (px) and walking distance from level_navigation (tiles). train, validation, test and heldout (validation+test) expand to the lists in
 level_sets.json. A checkpoint trained with the ego observation is played with it; random play uses the ego layout too.
 """
 import json
@@ -16,6 +16,7 @@ import sys
 
 from features import ROLES, egocentric_names, level_grid
 from workflow_utils import URL, game_environment
+SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 MAX_STEPS = 2000
 
@@ -43,7 +44,7 @@ def door_distance(snapshot, level, role):
 def main():
     source, episodes, out, files = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4:]
     sets = json.load(open('level_sets.json', encoding='utf-8'))
-    files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in ('train', 'heldout') else [name])]
+    files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in SET_NAMES else [name])]
     files = files or forest_levels()
     rng = random.Random(13026)
     pair = None;observation = 'ego'

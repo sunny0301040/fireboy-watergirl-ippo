@@ -1,5 +1,5 @@
 {
- "description": "Forest temple split for multi-level training. Held-out levels keep whole groups (a level and its _1 variant) out of training, so evaluation on them measures generalization to unseen layouts.",
+ "description": "Forest temple split for multi-level training. Held-out levels keep whole groups (a level and its _1 variant) out of training, so evaluation on them measures generalization to unseen layouts. heldout = validation + test. Validation levels guide method choices; test levels are only scored for final reports, never used to pick settings (split fixed 2026-12-16, before looking at the seed-2028 run).",
  "train": [
   "tutorials/levels/forest_01.json",
   "forest/levels/forest_02.json",
@@ -50,6 +50,22 @@
   "forest/levels/forest_13_1.json",
   "forest/levels/forest_17_1.json",
   "forest/levels/forest_25_1.json",
+  "forest/levels/forest_bonus_2.json"
+ ],
+ "validation": [
+  "forest/levels/forest_05.json",
+  "forest/levels/forest_13.json",
+  "forest/levels/forest_13_1.json",
+  "forest/levels/forest_21.json",
+  "forest/levels/forest_25.json",
+  "forest/levels/forest_25_1.json"
+ ],
+ "test": [
+  "forest/levels/forest_09.json",
+  "forest/levels/forest_09_1.json",
+  "forest/levels/forest_17.json",
+  "forest/levels/forest_17_1.json",
+  "forest/levels/forest_29.json",
   "forest/levels/forest_bonus_2.json"
  ]
 }
