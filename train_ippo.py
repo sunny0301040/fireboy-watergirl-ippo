@@ -12,7 +12,7 @@ import traceback
 import numpy as np
 import torch
 
-from features import OBSERVATIONS, REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6, REWARD_V8
+from features import OBSERVATIONS, REWARD_CONDITIONS, REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V6, REWARD_V8, REWARD_V9
 from ippo_core import IndependentPPO,PPOConfig,ROLES,Rollout
 from workflow_utils import (EPISODE_PROGRESS_FIELDS, POOL_CROSSING_OUTCOMES, CsvLog, StopRequest,
     environment_fingerprint, episode_progress, game_environment, new_directory, pool_crossing_flags,
@@ -105,7 +105,7 @@ def main():
         if args.reward_condition is None:args.reward_condition=REWARD_V8
         if args.observation!='ego':parser.error('--levels needs --observation ego.')
         if not args.headless:parser.error('--levels needs --headless.')
-        if args.reward_condition not in (REWARD_V1,REWARD_V8):parser.error('--levels needs --reward-condition '+REWARD_V8+' (or the plain task reward).')
+        if args.reward_condition not in (REWARD_V1,REWARD_V8,REWARD_V9):parser.error('--levels needs --reward-condition '+REWARD_V8+' or '+REWARD_V9+' (or the plain task reward).')
         if args.pool_demo_episodes or args.stair_start_prob or args.explore_start_prob or args.lift_demos or args.preserve_init or args.pool_practice_steps:
             parser.error('Practice starts and demonstrations are recorded on forest_01; leave them out with --levels.')
         if args.level_switch_every<1:parser.error('--level-switch-every must be at least 1.')

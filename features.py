@@ -21,7 +21,10 @@ REWARD_V5 = 'shared_switch_exit_route_reward_v5'
 REWARD_V6 = 'shared_novelty_explore_reward_v6'
 REWARD_V7 = 'shared_switch_exit_door_reward_v7'
 REWARD_V8 = 'generic_door_distance_reward_v8'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8)
+REWARD_V9 = 'generic_door_novelty_reward_v9'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8, REWARD_V9)
+GENERIC_REWARDS = (REWARD_V8, REWARD_V9)
+EPISODE_NOVELTY_BETA = 0.02
 OBSERVATIONS = ('forest01', 'ego')
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
@@ -444,6 +447,42 @@ class PositionNovelty:
         return {role: len(cells) for role, cells in self.counts.items()}
 
 
+class EpisodeNovelty:
+    """V9 exploration bonus: beta / n each time a living role enters a 32 px tile for the n-th time this episode.
+
+    Counts restart every episode, so the bonus pushes a role away from the few tiles it keeps pacing
+    over instead of rewarding the same level layout forever. Standing still earns nothing.
+    """
+
+    def __init__(self, grid, beta=EPISODE_NOVELTY_BETA):
+        self.grid = grid;self.beta = beta
+        self.reset()
+
+    def reset(self, snapshot=None):
+        self.counts = {role: {} for role in ROLES};self.cell = dict.fromkeys(ROLES)
+        if snapshot:
+            for role in ROLES:
+                p = snapshot['actors'][role]['body']['position'];cell = self.grid.cell(p['x'], p['y'])
+                self.cell[role] = cell;self.counts[role][cell] = 1
+
+    def evaluate(self, snapshot):
+        bonus = 0.0
+        for role in ROLES:
+            actor = snapshot['actors'][role]
+            if actor.get('alive') is not True or actor.get('is_dead') is True:
+                continue
+            p = actor['body']['position'];cell = self.grid.cell(p['x'], p['y'])
+            if cell == self.cell[role]:
+                continue
+            self.cell[role] = cell
+            visits = self.counts[role][cell] = self.counts[role].get(cell, 0) + 1
+            bonus += self.beta / visits
+        return bonus
+
+    def cells_visited(self):
+        return {role: len(cells) for role, cells in self.counts.items()}
+
+
 class TeamReward:
     """Shared task reward with optional starting progress, safe pool crossings, exit route or novelty."""
 
@@ -462,7 +501,8 @@ class TeamReward:
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition in (REWARD_V5, REWARD_V7) else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
-        self.door_distance = DoorDistance(level) if reward_condition == REWARD_V8 else None
+        self.door_distance = DoorDistance(level) if reward_condition in GENERIC_REWARDS else None
+        self.episode_novelty = EpisodeNovelty(self.door_distance.grid) if reward_condition == REWARD_V9 else None
         self.switch_ids = tuple(e['id'] for e in (level or {}).get('entities', ()) if e['type'] in SWITCH_TYPES)
         self.initial_switch_state = {}
         # Shaped rewards (V2 and later) end a failed episode with -death_penalty.
@@ -486,6 +526,8 @@ class TeamReward:
             self.route.reset()
         if self.door_distance:
             self.door_distance.reset(snapshot)
+            if self.episode_novelty:
+                self.episode_novelty.reset(snapshot)
             self.initial_switch_state = {d['id']: d.get('raw_state') for d in snapshot['devices'] if d['id'] in self.switch_ids}
         for role,crossing in zip(ROLES,(self.water_crossing,self.lava_crossing)):
             if crossing:
@@ -535,6 +577,8 @@ class TeamReward:
             parts['progress'] = progress_reward
         if self.door_distance and not terminated:
             parts['nav'], parts['door'] = self.door_distance.evaluate(snapshot)
+            if self.episode_novelty:
+                parts['explore'] = self.episode_novelty.evaluate(snapshot)
         if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
             parts['fireboy_water_crossing'] = WATER_CROSSING_REWARD if new_crossing else 0.0
         if self.reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
