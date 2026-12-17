@@ -17,7 +17,7 @@ import traceback
 import numpy as np
 import torch
 
-from features import REWARD_V1, REWARD_V8, REWARD_V9
+from features import REWARD_V1, REWARD_V8, REWARD_V9, REWARD_V10
 from ippo_core import IndependentPPO,ROLES,Rollout
 from vector_env import GameWorkers
 from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_directory,save_json_new
@@ -41,8 +41,8 @@ def main():
     parser.add_argument('--weight-levels',action='store_true',
         help='Draw levels with weight floor + (1 - recent door progress), so weak levels get more episodes and cleared ones fewer.')
     parser.add_argument('--weight-floor',type=float,default=.25,help='--weight-levels: weight of a level with full progress (default 0.25).')
-    parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V1),default=REWARD_V8,
-        help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, or V1.')
+    parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V10,REWARD_V1),default=REWARD_V8,
+        help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, V10 = V8 with device-aware walking distance (levers, pushers, platforms, fans, pulleys), or V1.')
     parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
     parser.add_argument('--seed',type=int,default=2026)
     parser.add_argument('--checkpoint-every',type=int,default=10,help='Save every N paired PPO updates, plus initial and final.')
