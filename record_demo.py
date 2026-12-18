@@ -12,7 +12,8 @@ One person plays both roles: Fireboy with the arrow keys, Watergirl with W/A/D. 
 steps as training (8 physics frames per step, at most 2,000 steps), and every step stores both roles'
 ego observation and action, so the file feeds train_levels.py --bc-demos directly.
 Keys are read from the keyboard itself, so keep this terminal window focused and only watch Chrome;
-recording pauses while Chrome has the focus. P pauses or resumes, R restarts the episode without saving,
+recording pauses while Chrome has the focus and resumes (after a 3 s countdown shown over the game) once the
+terminal has it again. P pauses or resumes, R restarts the episode without saving,
 Esc stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz; failures are discarded
 unless --keep-failed (then their last 12 steps before a death are left out).
 """
@@ -98,6 +99,33 @@ def render(page):
     page.evaluate('() => {const g=Phaser.GAMES.find(Boolean);g.updateRender?.(1);}')
 
 
+def show(page, text):
+    """Status line drawn over the game, since the player watches Chrome rather than the terminal."""
+    page.evaluate('''(text) => {let d=document.getElementById('__demoStatus');
+        if(!d){d=document.createElement('div');d.id='__demoStatus';document.body.appendChild(d);
+          d.style.cssText='position:fixed;left:12px;top:12px;z-index:99999;padding:8px 14px;font:20px sans-serif;'+
+            'color:#fff;background:rgba(0,0,0,.75);border-radius:6px;pointer-events:none;white-space:pre';}
+        d.textContent=text;d.style.display=text?'block':'none';}''', text)
+
+
+def wait_for_terminal(page, keyboard, note='', countdown=False):
+    """Hold the game while Chrome has the focus; return False if Esc was pressed. Resumes by itself after a countdown."""
+    if not page.evaluate('() => document.hasFocus()'):
+        if countdown:
+            for n in (3, 2, 1):show(page, f'{n} 秒後開始');time.sleep(1)
+            show(page, '');keyboard.drain_console()
+        return True
+    print('Chrome 在前景，已暫停：請點一下 Terminal 視窗（按鍵要送到 Terminal）。', flush=True)
+    while page.evaluate('() => document.hasFocus()'):
+        show(page, note + '已暫停：請點一下 Terminal 視窗\n（Chrome 只用來看，按鍵要送到 Terminal）')
+        if keyboard.pressed(KEY_STOP):return False
+        time.sleep(.1)
+    for n in (3, 2, 1):
+        show(page, f'{n} 秒後開始');time.sleep(1)
+    show(page, '');keyboard.drain_console()
+    return True
+
+
 def save(level_file, steps, success, source, feature_names):
     OUT.mkdir(parents=True, exist_ok=True)
     stem = Path(level_file).stem
@@ -138,22 +166,22 @@ def main():
                           headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation='ego') as env:
         names = env.encoder.names;page = env.page
         if keyboard:
-            print(f'{Path(level_file).stem}: Fireboy = arrow keys, Watergirl = W/A/D. P pause, R restart, Esc stop.')
-            print('Click this terminal window now; Chrome only shows the game. Recording starts in 3 s.', flush=True)
-            time.sleep(3)
+            print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，Esc 結束。', flush=True)
         stop = False
         while not stop:
             obs, _ = env.reset()
             if not args.headless:render(page)
-            steps = [];paused = False;restart = False;info = {};terminated = truncated = False;next_tick = time.perf_counter()
+            steps = [];paused = False;restart = False;info = {};terminated = truncated = False
+            if keyboard:
+                if not wait_for_terminal(page, keyboard, countdown=True):break
+            next_tick = time.perf_counter()
             while True:
                 if keyboard:
                     if keyboard.pressed(KEY_STOP):stop = True;break
                     if keyboard.pressed(KEY_RESTART):restart = True;break
                     if keyboard.pressed(KEY_PAUSE):
-                        paused = not paused;print('paused' if paused else 'resumed', flush=True)
-                    if not paused and page.evaluate('() => document.hasFocus()'):
-                        paused = True;print('Chrome has the focus: paused. Click the terminal and press P.', flush=True)
+                        paused = not paused;show(page, '暫停中（按 P 繼續）' if paused else '')
+                    if not wait_for_terminal(page, keyboard):stop = True;break
                     keyboard.drain_console()
                     if paused:
                         time.sleep(.05);next_tick = time.perf_counter();continue
@@ -168,19 +196,23 @@ def main():
                 if keyboard:
                     next_tick += 1 / args.fps
                     time.sleep(max(0., next_tick - time.perf_counter()))
-                    if len(steps) % 75 == 0:print(f'step {len(steps)}', flush=True)
+                    if len(steps) % 75 == 0:print(f'第 {len(steps)} 步', flush=True)
             if restart:
-                print('restart: episode discarded', flush=True);continue
+                print('重來：這局不存', flush=True);continue
             if stop and not steps:break
             success = bool(terminated and info.get('success') is True)
             died = bool(terminated and not success)
-            print(f"episode: {len(steps)} steps, {'success' if success else 'died' if died else 'not finished'}, gems {info.get('gems_collected')}", flush=True)
+            result = '通關' if success else '死亡' if died else '沒走完'
+            print(f"這局：{len(steps)} 步，{result}，寶石 {info.get('gems_collected')}", flush=True)
+            if keyboard and not args.headless:
+                show(page, f"這局{result}（{len(steps)} 步）" + ('，已存檔' if success or args.keep_failed else '，不存') + '\n2 秒後開始下一局，Esc 結束')
+                time.sleep(2)
             keep = steps[:-DEATH_STEPS] if died else steps
             if keep and (success or args.keep_failed):
                 path = save(level_file, keep, success, 'replay:' + str(args.replay) if replay else 'keyboard', names)
-                saved.append(str(path));print('saved', path, flush=True)
+                saved.append(str(path));print('已存檔', path, flush=True)
             if replay:break
-    print(f'{len(saved)} demonstration file(s) saved.')
+    print(f'共存了 {len(saved)} 個示範檔。')
     return 0 if saved or not replay else 1
 
 
