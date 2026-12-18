@@ -499,7 +499,7 @@ git push -u origin HEAD
   - `switch_near0/1`：走路距離最近的兩個拉桿或按鈕的路點、距離、該 group 是否已打開、是否存在。
   - `partner_switch`：最近一個「它控制的平台在隊友去門口的路上」的開關，也就是能幫隊友開路的那個。
   - `own_block`：自己去門口的路是否經過某個 group 的平台、那個 group 是否已打開，以及隊友到它的開關的走路距離。
-  路線本身忽略會動的平台，所以關著的門會顯示成「路上有平台」。滑輪、風扇、吊掛平台和箱子不在其中。`--init-weights-from` 可以從 ego 模型開始：同名輸入照搬，新增的 18 個輸入第一層權重從 0 開始，所以一開始的動作和價值與原模型完全相同（已驗證差距 < 1e-6）。原本 354 個數值與 ego 完全相同，`evaluate_levels.py` 依 checkpoint 的特徵名稱自動選 ego 或 ego2。示範檔（`level_demos.py`）存的是 ego 觀測，所以 ego2 還不能用 BC。編碼每步約多 6 ms。
+  路線本身忽略會動的平台，所以關著的門會顯示成「路上有平台」。滑輪、風扇、吊掛平台和箱子不在其中。`--init-weights-from` 可以從 ego 模型開始：同名輸入照搬，新增的 18 個輸入第一層權重從 0 開始，所以一開始的動作和價值與原模型完全相同（已驗證差距 < 1e-6）。原本 354 個數值與 ego 完全相同，`evaluate_levels.py` 依 checkpoint 的特徵名稱自動選 ego 或 ego2。ego2 的示範在 `demonstrations/levels_ego2/`（`--bc-demos demonstrations/levels_ego2`）：`record_demo.py --replay 示範.npz --observation ego2 --headless` 重播原示範的動作、用 ego2 重新記錄，檔名不變；動作播完還沒進門時最多原地再等 30 步。遊戲物理不是每次都一樣，所以重播要確認仍然通關：forest_01、forest_04、forest_12 的第 1 局一次成功，forest_14 第 2 次重播才成功（有一次在中途分岔，只拿到 12 顆寶石）；forest_12 的第 2、3 局重播 3 次都一樣沒過關（它們是同一個瀏覽器裡接著錄的第 2、3 局，重置後還留著的遊戲狀態重現不了），改由同一個 BC 模型用自己的 ego 觀測代打、存 ego2 觀測，6 局通關 2 局（365、629 步）。`--policy` 的模型觀測和 `--observation` 不同時，模型用自己的編碼決定動作。之後錄的示範檔也存每一步的遊戲狀態（zlib 壓縮的 JSON），`level_demos.py` 遇到特徵名稱不同的檔案會用它和 `parsed_level/levels/` 的關卡重新編碼（已驗證 ego2 重算與直接記錄相差 < 1e-7）；沒有存狀態的舊檔則會提示用 `--replay` 重播。`level_demos.py` 現在比對特徵名稱而不只是數量。編碼每步約多 6 ms。
 - `level_navigation.DeviceRoutes`（V10 用）：考慮機關的走路距離。`LevelGrid` 保持不變，路徑進度評估與 ego 觀測仍用它，所以和先前的結果可以比較。
   - **分層：** 每一組同時有拉桿／推桿和平台／風扇的機關，各占一個位元，最多 6 組，共 64 層；位元為 1 表示這組已從初始狀態切換。
   - **平台：** 在每一層裡，滑動平台是實心地板，位置在初始處或移動 (dx, dy) 格後；旋轉平台在初始處是地板，切換後消失。

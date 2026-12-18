@@ -4,6 +4,9 @@ Usage:
   python record_demo.py LEVEL [--fps 7.5] [--keep-failed]   play a level in a visible Chrome window
   python record_demo.py --list                              training levels with fans, pulleys or hanging platforms
   python record_demo.py LEVEL --replay ACTIONS.json         replay a recorded action file instead of the keyboard
+  python record_demo.py --replay DEMO.npz --observation ego2 --headless
+                                                            replay a saved demonstration's actions and store it again
+                                                            with another observation (same file name, its own folder)
   python record_demo.py LEVEL --policy CHECKPOINT.pt --episodes 20 --headless
                                                             let a trained policy play (sampled actions) and keep its clears
 
@@ -16,8 +19,10 @@ ego observation and action, so the file feeds train_levels.py --bc-demos directl
 Keys are read from the keyboard itself, so keep this terminal window focused and only watch Chrome;
 recording pauses while Chrome has the focus and resumes (after a 3 s countdown shown over the game) once the
 terminal has it again. P pauses or resumes, R restarts the episode without saving,
-holding Esc for a second stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz; failures are discarded
-unless --keep-failed (then their last 12 steps before a death are left out).
+holding Esc for a second stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz (ego observation;
+--observation ego2 saves to demonstrations/levels_ego2/); failures are discarded unless --keep-failed (then their last 12
+steps before a death are left out). Files also keep every step's game snapshot (zlib-compressed JSON), so level_demos.py
+can encode them for another observation later without replaying.
 """
 from __future__ import annotations
 import argparse
@@ -27,18 +32,23 @@ import json
 from pathlib import Path
 import sys
 import time
+import zlib
 
 import numpy as np
 
-from features import ROLES, REWARD_V8
+from features import ROLES, REWARD_V8, make_encoder, observation_of
 from firewater_env import ACTION_KEYS
 from workflow_utils import game_environment
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'demonstrations' / 'levels'
+OUT_DIRS = {'ego': OUT, 'ego2': HERE / 'demonstrations' / 'levels_ego2'}
 MAX_STEPS = 1200   # the training episode limit; recorded clears took 458-618 steps
 ACTION_REPEAT = 8
 DEATH_STEPS = 12
+# Physics is not exactly repeatable, so a replayed clear can reach the doors a step late: after the recorded
+# actions, a replay may stand still for up to this many steps (stored like any other step).
+REPLAY_PAD = 30
 # Windows virtual-key codes: (left, right, up) per role, then the control keys.
 ROLE_KEYS = {'fireboy': (0x25, 0x27, 0x26), 'watergirl': (0x41, 0x44, 0x57)}
 KEY_PAUSE, KEY_RESTART, KEY_STOP = 0x50, 0x52, 0x1B
@@ -156,16 +166,18 @@ def wait_for_terminal(page, keyboard, note='', countdown=False):
     return True
 
 
-def save(level_file, steps, success, source, feature_names):
-    OUT.mkdir(parents=True, exist_ok=True)
+def save(level_file, steps, success, source, feature_names, observation, max_steps, name=None):
+    """steps: (observations, actions, snapshot the observations were encoded from) per step."""
+    out = OUT_DIRS[observation];out.mkdir(parents=True, exist_ok=True)
     stem = Path(level_file).stem
-    path = OUT / f"{stem}_{time.strftime('%Y%m%d_%H%M%S')}.npz"
+    path = out / (name or f"{stem}_{time.strftime('%Y%m%d_%H%M%S')}.npz")
     n = len(steps)
     meta = {'schema_version': 'firewater.level_demo.v1', 'level_file': level_file, 'success': success, 'steps': n,
-            'source': source, 'action_repeat': ACTION_REPEAT, 'max_steps': MAX_STEPS, 'observation': 'ego',
-            'feature_count': len(feature_names), 'recorded_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'source': source, 'action_repeat': ACTION_REPEAT, 'max_steps': max_steps, 'observation': observation,
+            'feature_count': len(feature_names), 'feature_names': list(feature_names), 'recorded_at': time.strftime('%Y-%m-%d %H:%M:%S'),
             'actions': {r: ''.join(str(s[1][i]) for s in steps) for i, r in enumerate(ROLES)}}
-    np.savez_compressed(path, meta=np.array(json.dumps(meta)),
+    snapshots = zlib.compress(json.dumps([s[2] for s in steps], separators=(',', ':')).encode('utf-8'), 9)
+    np.savez_compressed(path, meta=np.array(json.dumps(meta)), snapshots=np.frombuffer(snapshots, dtype=np.uint8),
         **{f'{r}_obs': np.stack([s[0][r] for s in steps]).astype(np.float32) for r in ROLES},
         **{f'{r}_actions': np.array([s[1][i] for s in steps], dtype=np.int8) for i, r in enumerate(ROLES)})
     return path
@@ -177,7 +189,9 @@ def main():
     parser.add_argument('--list', action='store_true', help='List training levels with fans, pulleys or hanging platforms.')
     parser.add_argument('--fps', type=float, default=60 / ACTION_REPEAT, help='Steps per second (default 7.5 = game speed; lower is slow motion).')
     parser.add_argument('--keep-failed', action='store_true', help='Also save failed episodes, without the steps just before a death.')
-    parser.add_argument('--replay', type=Path, help='Play the fireboy/watergirl action strings of a JSON file instead of the keyboard.')
+    parser.add_argument('--replay', type=Path, help='Play the fireboy/watergirl action strings of a JSON file, or the actions of a '
+                        'saved .npz demonstration (then LEVEL may be left out), instead of the keyboard.')
+    parser.add_argument('--observation', choices=tuple(OUT_DIRS), default='ego', help='Observation to store (default ego).')
     parser.add_argument('--policy', type=Path, help='Let this checkpoint play (sampled actions) instead of the keyboard; only clears are saved.')
     parser.add_argument('--episodes', type=int, default=10, help='With --policy: episodes to play (default 10).')
     parser.add_argument('--max-saved', type=int, default=0, help='With --policy: stop after this many clears (0 = no limit).')
@@ -186,14 +200,25 @@ def main():
     args = parser.parse_args()
     if args.list:
         list_levels();return 0
+    source_demo = None
+    if args.replay and args.replay.suffix == '.npz':
+        with np.load(args.replay) as data:
+            meta = json.loads(str(data['meta']))
+            replay = list(zip(data['fireboy_actions'].tolist(), data['watergirl_actions'].tolist()))
+        source_demo = {'meta': meta, 'actions': replay}
+        args.level = args.level or Path(meta['level_file']).stem
     if not args.level:parser.error('Give a level, or --list.')
     if args.headless and not (args.replay or args.policy):parser.error('--headless needs --replay or --policy.')
     if args.replay and args.policy:parser.error('Give --replay or --policy, not both.')
     level_file = resolve(args.level, args.allow_heldout)
     replay = None
-    if args.replay:
+    if source_demo:
+        replay = source_demo['actions']
+    elif args.replay:
         data = json.loads(args.replay.read_text(encoding='utf-8'))
         replay = list(zip(*(map(int, data[r]) for r in ROLES)))
+    # A replay may be longer than the training limit (forest_01's clear takes 1,559 steps); level_demos.py cuts it for training.
+    max_steps = max(MAX_STEPS, len(replay) + REPLAY_PAD) if replay else MAX_STEPS
     pair = None
     if args.policy:
         import torch
@@ -203,15 +228,18 @@ def main():
     keyboard = None if replay or pair else Keyboard()
     played = 0
     saved = []
-    with game_environment(max_steps=MAX_STEPS, action_repeat=ACTION_REPEAT, on_error=lambda e, d: None, close_on_error=True,
-                          headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation='ego') as env:
+    with game_environment(max_steps=max_steps, action_repeat=ACTION_REPEAT, on_error=lambda e, d: None, close_on_error=True,
+                          headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation=args.observation) as env:
         names = env.encoder.names;page = env.page
-        if pair and list(pair.feature_names) != list(names):raise SystemExit('The checkpoint does not use the ego observation.')
+        # A policy trained on another observation acts on its own encoding of the same snapshot; the file stores --observation.
+        policy_encoder = None
+        if pair and observation_of(pair.feature_names) != args.observation:
+            policy_encoder = make_encoder(env.level, observation_of(pair.feature_names))
         if keyboard:
             print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，長按 Esc 1 秒結束。', flush=True)
         stop = False
         while not stop:
-            obs, _ = env.reset()
+            obs, info = env.reset();snapshot = info['snapshot']
             if not args.headless:render(page)
             steps = [];paused = False;restart = False;info = {};terminated = truncated = False
             if keyboard:
@@ -229,12 +257,14 @@ def main():
                         time.sleep(.05);next_tick = time.perf_counter();continue
                     actions = tuple(keyboard.action(r) for r in ROLES)
                 elif pair:
-                    actions = pair.act(obs)[0]
+                    seen = obs if policy_encoder is None else {
+                        r: policy_encoder.encode(snapshot, r, max(0., 1 - len(steps) / max_steps)) for r in ROLES}
+                    actions = pair.act(seen)[0]
                 else:
-                    if len(steps) >= len(replay):break
-                    actions = replay[len(steps)]
-                steps.append((obs, actions))
-                obs, _, terminated, truncated, info = env.step(actions)
+                    if len(steps) >= len(replay) + REPLAY_PAD:break
+                    actions = replay[len(steps)] if len(steps) < len(replay) else (0, 0)
+                steps.append((obs, actions, snapshot))
+                obs, _, terminated, truncated, info = env.step(actions);snapshot = info['snapshot']
                 if not args.headless:render(page)
                 if terminated or truncated:break
                 if keyboard:
@@ -254,7 +284,9 @@ def main():
             keep = steps[:-DEATH_STEPS] if died else steps
             if keep and (success or args.keep_failed):
                 source = 'replay:' + str(args.replay) if replay else 'policy:' + str(args.policy) if pair else 'keyboard'
-                path = save(level_file, keep, success, source, names)
+                if source_demo:source += ' (originally ' + source_demo['meta']['source'] + ')'
+                path = save(level_file, keep, success, source, names, args.observation, max_steps,
+                            name=args.replay.name if source_demo else None)
                 saved.append(str(path));print('已存檔', path, flush=True)
             if replay:break
             if pair:

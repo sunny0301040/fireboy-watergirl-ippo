@@ -7,16 +7,34 @@ every minibatch with weight --bc-coef, so the demonstrated behaviour is not simp
 Only successful episodes are used unless include_failed. With max_steps, steps past the training episode limit
 are dropped and the steps-remaining feature is recomputed for that limit, so demonstrations recorded with another
 limit match what the policy sees in training.
+
+The model's feature names must match the file's (files from before feature names were stored count as ego). A file
+whose names differ but that keeps its game snapshots (record_demo.py does since 2026-12-19) is encoded again for the
+model's observation from those snapshots and the captured level in parsed_level/levels/.
 """
 from __future__ import annotations
 import json
 from pathlib import Path
+import zlib
 
 import numpy as np
 import torch
 from torch.nn import functional as F
 
+from features import egocentric_names, make_encoder, observation_of
 from ippo_core import ROLES
+
+LEVELS = Path(__file__).resolve().parent / 'parsed_level' / 'levels'
+
+
+def reencode(data, meta, feature_names):
+    """Observations for feature_names from the file's stored snapshots."""
+    level = json.loads((LEVELS / (Path(meta['level_file']).stem + '.json')).read_text(encoding='utf-8-sig'))
+    encoder = make_encoder(level, observation_of(feature_names))
+    if list(encoder.names) != list(feature_names):raise ValueError('Cannot encode demonstrations for these features.')
+    snapshots = json.loads(zlib.decompress(data['snapshots'].tobytes()))
+    n = len(snapshots)
+    return {r: np.stack([encoder.encode(s, r, max(0., 1 - i / meta['max_steps'])) for i, s in enumerate(snapshots)]) for r in ROLES}
 
 
 def demo_files(paths):
@@ -35,12 +53,19 @@ class Demonstrations:
             with np.load(file) as data:
                 meta = json.loads(str(data['meta']))
                 if meta.get('schema_version') != 'firewater.level_demo.v1':raise ValueError(f'{file} is not a record_demo.py file.')
-                if meta['feature_count'] != obs_dim:raise ValueError(f'{file} has {meta["feature_count"]} features, the model {obs_dim}.')
+                names = meta.get('feature_names') or egocentric_names()
+                if meta['feature_count'] != len(names):raise ValueError(f'{file}: inconsistent feature count.')
                 if not meta['success'] and not include_failed:
                     self.skipped.append(str(file));continue
+                stored = {r: data[f'{r}_obs'] for r in ROLES}
+                if list(names) != list(feature_names):
+                    if 'snapshots' not in data:
+                        raise ValueError(f'{file} was recorded with the {observation_of(names)} observation and keeps no snapshots; '
+                                         f'replay it with record_demo.py --replay FILE --observation {observation_of(feature_names)}.')
+                    stored = reencode(data, meta, feature_names)
                 n = meta['steps'] if max_steps is None else min(meta['steps'], max_steps)
                 for r in ROLES:
-                    o = data[f'{r}_obs'][:n].copy()
+                    o = stored[r][:n].copy()
                     if max_steps is not None:o[:, remaining] = np.maximum(0., 1 - np.arange(n) / max_steps)
                     obs[r].append(o);actions[r].append(data[f'{r}_actions'][:n].astype(np.int64))
                 self.episodes.append({'file': str(file), 'level': Path(meta['level_file']).stem, 'steps': n, 'recorded_steps': meta['steps'],
