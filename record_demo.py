@@ -86,6 +86,22 @@ class Keyboard:
         now = self.down(key);before = self.was.get(key, False);self.was[key] = now
         return now and not before
 
+    def chrome_in_front(self):
+        """True when the foreground window belongs to chrome.exe. document.hasFocus() cannot tell: Playwright
+        makes its pages report the focus all the time."""
+        from ctypes import wintypes
+        window = self.user32.GetForegroundWindow()
+        if not window:return False
+        pid = wintypes.DWORD();self.user32.GetWindowThreadProcessId(window, ctypes.byref(pid))
+        kernel = ctypes.windll.kernel32
+        handle = kernel.OpenProcess(0x1000, False, pid.value)   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:return False
+        try:
+            buffer = ctypes.create_unicode_buffer(1024);size = wintypes.DWORD(1024)
+            if not kernel.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(size)):return False
+            return Path(buffer.value).name.lower() == 'chrome.exe'
+        finally:kernel.CloseHandle(handle)
+
     def stop(self):
         """True after Esc has been held for STOP_HOLD seconds, so a stray tap (say, in Chrome) does not end the session."""
         if not self.down(KEY_STOP):
@@ -122,13 +138,13 @@ def show(page, text):
 
 def wait_for_terminal(page, keyboard, note='', countdown=False):
     """Hold the game while Chrome has the focus; return False if Esc was pressed. Resumes by itself after a countdown."""
-    if not page.evaluate('() => document.hasFocus()'):
+    if not keyboard.chrome_in_front():
         if countdown:
             for n in (3, 2, 1):show(page, f'{n} 秒後開始');time.sleep(1)
             show(page, '');keyboard.drain_console()
         return True
     print('Chrome 在前景，已暫停：請點一下 Terminal 視窗（按鍵要送到 Terminal）。', flush=True)
-    while page.evaluate('() => document.hasFocus()'):
+    while keyboard.chrome_in_front():
         show(page, note + '已暫停：請點一下 Terminal 視窗\n（Chrome 只用來看，按鍵要送到 Terminal）')
         if keyboard.stop():return False
         time.sleep(.1)
