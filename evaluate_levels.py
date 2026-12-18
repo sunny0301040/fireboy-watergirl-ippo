@@ -54,7 +54,7 @@ def main():
     if source != 'random':
         import torch
         from ippo_core import IndependentPPO
-        torch.manual_seed(13026)
+        torch.manual_seed(13026);torch.set_num_threads(1)  # a tiny net: more threads only spin and starve the parallel Chromes
         pair, data = IndependentPPO.load(source)
         max_steps = max_steps or (data.get('run_config') or {}).get('max_steps')
         observation = 'ego' if list(pair.feature_names) == egocentric_names() else 'forest01'

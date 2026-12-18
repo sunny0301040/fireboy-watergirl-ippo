@@ -4,6 +4,8 @@ Usage:
   python record_demo.py LEVEL [--fps 7.5] [--keep-failed]   play a level in a visible Chrome window
   python record_demo.py --list                              training levels with fans, pulleys or hanging platforms
   python record_demo.py LEVEL --replay ACTIONS.json         replay a recorded action file instead of the keyboard
+  python record_demo.py LEVEL --policy CHECKPOINT.pt --episodes 20 --headless
+                                                            let a trained policy play (sampled actions) and keep its clears
 
 LEVEL is a level stem such as forest_14 (or its game filename). Only training levels are accepted, so
 validation and test levels stay unseen (--allow-heldout overrides this for experiments that are not reported).
@@ -176,23 +178,35 @@ def main():
     parser.add_argument('--fps', type=float, default=60 / ACTION_REPEAT, help='Steps per second (default 7.5 = game speed; lower is slow motion).')
     parser.add_argument('--keep-failed', action='store_true', help='Also save failed episodes, without the steps just before a death.')
     parser.add_argument('--replay', type=Path, help='Play the fireboy/watergirl action strings of a JSON file instead of the keyboard.')
-    parser.add_argument('--headless', action='store_true', help='With --replay: no window.')
+    parser.add_argument('--policy', type=Path, help='Let this checkpoint play (sampled actions) instead of the keyboard; only clears are saved.')
+    parser.add_argument('--episodes', type=int, default=10, help='With --policy: episodes to play (default 10).')
+    parser.add_argument('--max-saved', type=int, default=0, help='With --policy: stop after this many clears (0 = no limit).')
+    parser.add_argument('--headless', action='store_true', help='With --replay or --policy: no window.')
     parser.add_argument('--allow-heldout', action='store_true', help='Allow validation and test levels (not for reported experiments).')
     args = parser.parse_args()
     if args.list:
         list_levels();return 0
     if not args.level:parser.error('Give a level, or --list.')
-    if args.headless and not args.replay:parser.error('--headless needs --replay.')
+    if args.headless and not (args.replay or args.policy):parser.error('--headless needs --replay or --policy.')
+    if args.replay and args.policy:parser.error('Give --replay or --policy, not both.')
     level_file = resolve(args.level, args.allow_heldout)
     replay = None
     if args.replay:
         data = json.loads(args.replay.read_text(encoding='utf-8'))
         replay = list(zip(*(map(int, data[r]) for r in ROLES)))
-    keyboard = None if replay else Keyboard()
+    pair = None
+    if args.policy:
+        import torch
+        from ippo_core import IndependentPPO
+        torch.set_num_threads(1)  # a tiny net: more threads only spin and slow the game
+        pair, _ = IndependentPPO.load(args.policy)
+    keyboard = None if replay or pair else Keyboard()
+    played = 0
     saved = []
     with game_environment(max_steps=MAX_STEPS, action_repeat=ACTION_REPEAT, on_error=lambda e, d: None, close_on_error=True,
                           headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation='ego') as env:
         names = env.encoder.names;page = env.page
+        if pair and list(pair.feature_names) != list(names):raise SystemExit('The checkpoint does not use the ego observation.')
         if keyboard:
             print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，長按 Esc 1 秒結束。', flush=True)
         stop = False
@@ -214,6 +228,8 @@ def main():
                     if paused:
                         time.sleep(.05);next_tick = time.perf_counter();continue
                     actions = tuple(keyboard.action(r) for r in ROLES)
+                elif pair:
+                    actions = pair.act(obs)[0]
                 else:
                     if len(steps) >= len(replay):break
                     actions = replay[len(steps)]
@@ -237,11 +253,15 @@ def main():
                 time.sleep(2)
             keep = steps[:-DEATH_STEPS] if died else steps
             if keep and (success or args.keep_failed):
-                path = save(level_file, keep, success, 'replay:' + str(args.replay) if replay else 'keyboard', names)
+                source = 'replay:' + str(args.replay) if replay else 'policy:' + str(args.policy) if pair else 'keyboard'
+                path = save(level_file, keep, success, source, names)
                 saved.append(str(path));print('已存檔', path, flush=True)
             if replay:break
+            if pair:
+                played += 1
+                if played >= args.episodes or (args.max_saved and len(saved) >= args.max_saved):break
     print(f'共存了 {len(saved)} 個示範檔。')
-    return 0 if saved or not replay else 1
+    return 0 if saved or keyboard else 1
 
 
 if __name__ == '__main__':
