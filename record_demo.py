@@ -1,0 +1,248 @@
+"""Record keyboard demonstrations on a training level for behaviour cloning in train_levels.py.
+
+Usage:
+  python record_demo.py LEVEL [--fps 7.5] [--keep-failed]   play a level in a visible Chrome window
+  python record_demo.py --list                              training levels with fans, pulleys or hanging platforms
+  python record_demo.py LEVEL --replay ACTIONS.json         replay a recorded action file instead of the keyboard
+
+LEVEL is a level stem such as forest_14 (or its game filename). Only training levels are accepted, so
+validation and test levels stay unseen (--allow-heldout overrides this for experiments that are not reported).
+
+One person plays both roles: Fireboy with the arrow keys, Watergirl with W/A/D. The game runs in the same
+steps as training (8 physics frames per step, at most 2,000 steps), and every step stores both roles'
+ego observation and action, so the file feeds train_levels.py --bc-demos directly.
+Keys are read from the keyboard itself, so keep this terminal window focused and only watch Chrome;
+recording pauses while Chrome has the focus and resumes (after a 3 s countdown shown over the game) once the
+terminal has it again. P pauses or resumes, R restarts the episode without saving,
+holding Esc for a second stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz; failures are discarded
+unless --keep-failed (then their last 12 steps before a death are left out).
+"""
+from __future__ import annotations
+import argparse
+import collections
+import ctypes
+import json
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+
+from features import ROLES, REWARD_V8
+from firewater_env import ACTION_KEYS
+from workflow_utils import game_environment
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / 'demonstrations' / 'levels'
+MAX_STEPS = 2000
+ACTION_REPEAT = 8
+DEATH_STEPS = 12
+# Windows virtual-key codes: (left, right, up) per role, then the control keys.
+ROLE_KEYS = {'fireboy': (0x25, 0x27, 0x26), 'watergirl': (0x41, 0x44, 0x57)}
+KEY_PAUSE, KEY_RESTART, KEY_STOP = 0x50, 0x52, 0x1B
+STOP_HOLD = 1.0   # seconds Esc must be held to stop
+ACTION_OF = {keys: action for action, keys in enumerate(ACTION_KEYS)}   # (0,)=left, (1,)=right, (2,)=up, (0,2), (1,2)
+
+
+def level_sets():
+    return json.loads((HERE / 'level_sets.json').read_text(encoding='utf-8'))
+
+
+def resolve(level, allow_heldout):
+    sets = level_sets();stem = Path(level).stem
+    for name in ('train', 'validation', 'test'):
+        for file in sets[name]:
+            if Path(file).stem == stem:
+                if name != 'train' and not allow_heldout:
+                    raise SystemExit(f'{stem} is a {name} level; demonstrations come from training levels only.')
+                return file
+    raise SystemExit(f'{level} is not in level_sets.json.')
+
+
+def list_levels():
+    wanted = ('wind', 'pulley', 'hanging')
+    print('Training levels with fans (wind), pulleys or hanging platforms:')
+    for file in level_sets()['train']:
+        path = HERE / 'parsed_level' / 'levels' / (Path(file).stem + '.json')
+        if not path.exists():continue
+        kinds = collections.Counter(e.get('type') for e in json.loads(path.read_text(encoding='utf-8'))['entities'])
+        if any(kinds[k] for k in wanted):
+            print(f"  {Path(file).stem:16s}", ', '.join(f'{k} {kinds[k]}' for k in ('wind', 'pulley', 'hanging', 'lever', 'pusher', 'platform', 'box') if kinds[k]))
+
+
+class Keyboard:
+    """Physical key state through GetAsyncKeyState (Windows), independent of which window has the focus."""
+    def __init__(self):
+        if sys.platform != 'win32':raise SystemExit('Keyboard recording reads the Windows key state.')
+        self.user32 = ctypes.windll.user32;self.user32.GetAsyncKeyState.restype = ctypes.c_short
+        # Keys already held when recording starts do not count as a press.
+        self.was = {k: self.down(k) for k in (KEY_PAUSE, KEY_RESTART, KEY_STOP)};self.stop_since = None
+
+    def down(self, key):
+        return bool(self.user32.GetAsyncKeyState(key) & 0x8000)
+
+    def pressed(self, key):
+        """True once per press (on the transition from up to down)."""
+        now = self.down(key);before = self.was.get(key, False);self.was[key] = now
+        return now and not before
+
+    def chrome_in_front(self):
+        """True when the foreground window belongs to chrome.exe. document.hasFocus() cannot tell: Playwright
+        makes its pages report the focus all the time."""
+        from ctypes import wintypes
+        window = self.user32.GetForegroundWindow()
+        if not window:return False
+        pid = wintypes.DWORD();self.user32.GetWindowThreadProcessId(window, ctypes.byref(pid))
+        kernel = ctypes.windll.kernel32
+        handle = kernel.OpenProcess(0x1000, False, pid.value)   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:return False
+        try:
+            buffer = ctypes.create_unicode_buffer(1024);size = wintypes.DWORD(1024)
+            if not kernel.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(size)):return False
+            return Path(buffer.value).name.lower() == 'chrome.exe'
+        finally:kernel.CloseHandle(handle)
+
+    def stop(self):
+        """True after Esc has been held for STOP_HOLD seconds, so a stray tap (say, in Chrome) does not end the session."""
+        if not self.down(KEY_STOP):
+            self.stop_since = None;return False
+        if self.stop_since is None:self.stop_since = time.perf_counter()
+        if time.perf_counter() - self.stop_since >= STOP_HOLD:
+            print('偵測到長按 Esc：結束錄製。', flush=True);return True
+        return False
+
+    def action(self, role):
+        left, right, up = (self.down(k) for k in ROLE_KEYS[role])
+        if left and right:left = right = False
+        keys = tuple(i for i, held in enumerate((left, right, up)) if held)
+        return ACTION_OF[keys]
+
+    def drain_console(self):
+        import msvcrt
+        while msvcrt.kbhit():msvcrt.getwch()
+
+
+def render(page):
+    # The training driver freezes the game between steps and skips drawing; draw the current frame for the player.
+    page.evaluate('() => {const g=Phaser.GAMES.find(Boolean);g.updateRender?.(1);}')
+
+
+def show(page, text):
+    """Status line drawn over the game, since the player watches Chrome rather than the terminal."""
+    page.evaluate('''(text) => {let d=document.getElementById('__demoStatus');
+        if(!d){d=document.createElement('div');d.id='__demoStatus';document.body.appendChild(d);
+          d.style.cssText='position:fixed;left:12px;top:12px;z-index:99999;padding:8px 14px;font:20px sans-serif;'+
+            'color:#fff;background:rgba(0,0,0,.75);border-radius:6px;pointer-events:none;white-space:pre';}
+        d.textContent=text;d.style.display=text?'block':'none';}''', text)
+
+
+def wait_for_terminal(page, keyboard, note='', countdown=False):
+    """Hold the game while Chrome has the focus; return False if Esc was pressed. Resumes by itself after a countdown."""
+    if not keyboard.chrome_in_front():
+        if countdown:
+            for n in (3, 2, 1):show(page, f'{n} 秒後開始');time.sleep(1)
+            show(page, '');keyboard.drain_console()
+        return True
+    print('Chrome 在前景，已暫停：請點一下 Terminal 視窗（按鍵要送到 Terminal）。', flush=True)
+    while keyboard.chrome_in_front():
+        show(page, note + '已暫停：請點一下 Terminal 視窗\n（Chrome 只用來看，按鍵要送到 Terminal）')
+        if keyboard.stop():return False
+        time.sleep(.1)
+    for n in (3, 2, 1):
+        show(page, f'{n} 秒後開始');time.sleep(1)
+    show(page, '');keyboard.drain_console()
+    return True
+
+
+def save(level_file, steps, success, source, feature_names):
+    OUT.mkdir(parents=True, exist_ok=True)
+    stem = Path(level_file).stem
+    path = OUT / f"{stem}_{time.strftime('%Y%m%d_%H%M%S')}.npz"
+    n = len(steps)
+    meta = {'schema_version': 'firewater.level_demo.v1', 'level_file': level_file, 'success': success, 'steps': n,
+            'source': source, 'action_repeat': ACTION_REPEAT, 'max_steps': MAX_STEPS, 'observation': 'ego',
+            'feature_count': len(feature_names), 'recorded_at': time.strftime('%Y-%m-%d %H:%M:%S'),
+            'actions': {r: ''.join(str(s[1][i]) for s in steps) for i, r in enumerate(ROLES)}}
+    np.savez_compressed(path, meta=np.array(json.dumps(meta)),
+        **{f'{r}_obs': np.stack([s[0][r] for s in steps]).astype(np.float32) for r in ROLES},
+        **{f'{r}_actions': np.array([s[1][i] for s in steps], dtype=np.int8) for i, r in enumerate(ROLES)})
+    return path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('level', nargs='?')
+    parser.add_argument('--list', action='store_true', help='List training levels with fans, pulleys or hanging platforms.')
+    parser.add_argument('--fps', type=float, default=60 / ACTION_REPEAT, help='Steps per second (default 7.5 = game speed; lower is slow motion).')
+    parser.add_argument('--keep-failed', action='store_true', help='Also save failed episodes, without the steps just before a death.')
+    parser.add_argument('--replay', type=Path, help='Play the fireboy/watergirl action strings of a JSON file instead of the keyboard.')
+    parser.add_argument('--headless', action='store_true', help='With --replay: no window.')
+    parser.add_argument('--allow-heldout', action='store_true', help='Allow validation and test levels (not for reported experiments).')
+    args = parser.parse_args()
+    if args.list:
+        list_levels();return 0
+    if not args.level:parser.error('Give a level, or --list.')
+    if args.headless and not args.replay:parser.error('--headless needs --replay.')
+    level_file = resolve(args.level, args.allow_heldout)
+    replay = None
+    if args.replay:
+        data = json.loads(args.replay.read_text(encoding='utf-8'))
+        replay = list(zip(*(map(int, data[r]) for r in ROLES)))
+    keyboard = None if replay else Keyboard()
+    saved = []
+    with game_environment(max_steps=MAX_STEPS, action_repeat=ACTION_REPEAT, on_error=lambda e, d: None, close_on_error=True,
+                          headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation='ego') as env:
+        names = env.encoder.names;page = env.page
+        if keyboard:
+            print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，長按 Esc 1 秒結束。', flush=True)
+        stop = False
+        while not stop:
+            obs, _ = env.reset()
+            if not args.headless:render(page)
+            steps = [];paused = False;restart = False;info = {};terminated = truncated = False
+            if keyboard:
+                if not wait_for_terminal(page, keyboard, countdown=True):break
+            next_tick = time.perf_counter()
+            while True:
+                if keyboard:
+                    if keyboard.stop():stop = True;break
+                    if keyboard.pressed(KEY_RESTART):restart = True;break
+                    if keyboard.pressed(KEY_PAUSE):
+                        paused = not paused;show(page, '暫停中（按 P 繼續）' if paused else '')
+                    if not wait_for_terminal(page, keyboard):stop = True;break
+                    keyboard.drain_console()
+                    if paused:
+                        time.sleep(.05);next_tick = time.perf_counter();continue
+                    actions = tuple(keyboard.action(r) for r in ROLES)
+                else:
+                    if len(steps) >= len(replay):break
+                    actions = replay[len(steps)]
+                steps.append((obs, actions))
+                obs, _, terminated, truncated, info = env.step(actions)
+                if not args.headless:render(page)
+                if terminated or truncated:break
+                if keyboard:
+                    next_tick += 1 / args.fps
+                    time.sleep(max(0., next_tick - time.perf_counter()))
+                    if len(steps) % 75 == 0:print(f'第 {len(steps)} 步', flush=True)
+            if restart:
+                print('重來：這局不存', flush=True);continue
+            if stop and not steps:break
+            success = bool(terminated and info.get('success') is True)
+            died = bool(terminated and not success)
+            result = '通關' if success else '死亡' if died else '沒走完'
+            print(f"這局：{len(steps)} 步，{result}，寶石 {info.get('gems_collected')}", flush=True)
+            if keyboard and not args.headless:
+                show(page, f"這局{result}（{len(steps)} 步）" + ('，已存檔' if success or args.keep_failed else '，不存') + '\n2 秒後開始下一局，長按 Esc 結束')
+                time.sleep(2)
+            keep = steps[:-DEATH_STEPS] if died else steps
+            if keep and (success or args.keep_failed):
+                path = save(level_file, keep, success, 'replay:' + str(args.replay) if replay else 'keyboard', names)
+                saved.append(str(path));print('已存檔', path, flush=True)
+            if replay:break
+    print(f'共存了 {len(saved)} 個示範檔。')
+    return 0 if saved or not replay else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

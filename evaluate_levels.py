@@ -57,7 +57,10 @@ def main():
     results = []
     for file in files:
         level_result = {'level': file, 'episodes': []}
-        try:
+        for attempt in range(3):  # several browsers loading the online game at once can time out before episode 1
+          if attempt:
+              print(file, f'retry {attempt} after', level_result.pop('error'), flush=True)
+          try:
             with game_environment(max_steps=MAX_STEPS, action_repeat=8, on_error=lambda e, d: None, headless=True,
                                   level_file=file, observation=observation) as env:
                 grid = level_grid(env.level)
@@ -86,8 +89,10 @@ def main():
                         'gems': info.get('gems_collected'), 'start_door_px': {r: round(start[r]) for r in ROLES},
                         'closest_door_px': {r: round(closest[r]) for r in ROLES},
                         'start_path_tiles': {r: path_start[r] for r in ROLES}, 'closest_path_tiles': {r: path_best[r] for r in ROLES}})
-        except Exception as error:
+          except Exception as error:
             level_result['error'] = f'{type(error).__name__}: {error}'
+          if 'error' not in level_result or level_result['episodes']:
+              break
         e = level_result['episodes']
         level_result['summary'] = {'episodes': len(e), 'success': sum(x['success'] for x in e), 'died': sum(x['died'] for x in e),
             'mean_steps': round(sum(x['steps'] for x in e) / len(e)) if e else None,

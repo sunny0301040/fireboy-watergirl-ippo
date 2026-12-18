@@ -162,8 +162,9 @@ def switch_level(env,level_file):
 
 @contextmanager
 def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,headless=False,reward_condition=REWARD_V1,level_file=None,observation='forest01'):
-    """level_file (a game filename such as forest/levels/forest_02.json) opens that level headless and
-    builds its map at runtime; the default is forest_01 with the captured parsed_level/level_map.json."""
+    """level_file (a game filename such as forest/levels/forest_02.json) opens that level and builds its
+    map at runtime (in a visible window when headless is False, as record_demo.py does); the default is
+    forest_01 with the captured parsed_level/level_map.json, entered by hand when the window is visible."""
     from playwright.sync_api import sync_playwright
     from firewater_env import FirewaterEnv
     with sync_playwright() as pw:
@@ -171,8 +172,7 @@ def game_environment(*,max_steps,action_repeat,on_error,close_on_error=False,hea
         try:
             browser=pw.chromium.launch(channel='chrome',headless=headless)
             page=browser.new_page(viewport={'width':1280,'height':720})
-            if level_file and not headless:raise ValueError('Other levels are opened headless.')
-            if headless:
+            if headless or level_file:
                 level_path=open_level_page(page,level_file)
             else:
                 page.goto(URL,wait_until='domcontentloaded')
