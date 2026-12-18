@@ -14,7 +14,7 @@ ego observation and action, so the file feeds train_levels.py --bc-demos directl
 Keys are read from the keyboard itself, so keep this terminal window focused and only watch Chrome;
 recording pauses while Chrome has the focus and resumes (after a 3 s countdown shown over the game) once the
 terminal has it again. P pauses or resumes, R restarts the episode without saving,
-Esc stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz; failures are discarded
+holding Esc for a second stops. Each successful episode is saved to demonstrations/levels/STEM_TIME.npz; failures are discarded
 unless --keep-failed (then their last 12 steps before a death are left out).
 """
 from __future__ import annotations
@@ -40,6 +40,7 @@ DEATH_STEPS = 12
 # Windows virtual-key codes: (left, right, up) per role, then the control keys.
 ROLE_KEYS = {'fireboy': (0x25, 0x27, 0x26), 'watergirl': (0x41, 0x44, 0x57)}
 KEY_PAUSE, KEY_RESTART, KEY_STOP = 0x50, 0x52, 0x1B
+STOP_HOLD = 1.0   # seconds Esc must be held to stop
 ACTION_OF = {keys: action for action, keys in enumerate(ACTION_KEYS)}   # (0,)=left, (1,)=right, (2,)=up, (0,2), (1,2)
 
 
@@ -73,7 +74,9 @@ class Keyboard:
     """Physical key state through GetAsyncKeyState (Windows), independent of which window has the focus."""
     def __init__(self):
         if sys.platform != 'win32':raise SystemExit('Keyboard recording reads the Windows key state.')
-        self.user32 = ctypes.windll.user32;self.was = {}
+        self.user32 = ctypes.windll.user32;self.user32.GetAsyncKeyState.restype = ctypes.c_short
+        # Keys already held when recording starts do not count as a press.
+        self.was = {k: self.down(k) for k in (KEY_PAUSE, KEY_RESTART, KEY_STOP)};self.stop_since = None
 
     def down(self, key):
         return bool(self.user32.GetAsyncKeyState(key) & 0x8000)
@@ -82,6 +85,15 @@ class Keyboard:
         """True once per press (on the transition from up to down)."""
         now = self.down(key);before = self.was.get(key, False);self.was[key] = now
         return now and not before
+
+    def stop(self):
+        """True after Esc has been held for STOP_HOLD seconds, so a stray tap (say, in Chrome) does not end the session."""
+        if not self.down(KEY_STOP):
+            self.stop_since = None;return False
+        if self.stop_since is None:self.stop_since = time.perf_counter()
+        if time.perf_counter() - self.stop_since >= STOP_HOLD:
+            print('偵測到長按 Esc：結束錄製。', flush=True);return True
+        return False
 
     def action(self, role):
         left, right, up = (self.down(k) for k in ROLE_KEYS[role])
@@ -118,7 +130,7 @@ def wait_for_terminal(page, keyboard, note='', countdown=False):
     print('Chrome 在前景，已暫停：請點一下 Terminal 視窗（按鍵要送到 Terminal）。', flush=True)
     while page.evaluate('() => document.hasFocus()'):
         show(page, note + '已暫停：請點一下 Terminal 視窗\n（Chrome 只用來看，按鍵要送到 Terminal）')
-        if keyboard.pressed(KEY_STOP):return False
+        if keyboard.stop():return False
         time.sleep(.1)
     for n in (3, 2, 1):
         show(page, f'{n} 秒後開始');time.sleep(1)
@@ -166,7 +178,7 @@ def main():
                           headless=args.headless, reward_condition=REWARD_V8, level_file=level_file, observation='ego') as env:
         names = env.encoder.names;page = env.page
         if keyboard:
-            print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，Esc 結束。', flush=True)
+            print(f'{Path(level_file).stem}：火人用方向鍵，水人用 W/A/D。P 暫停／繼續，R 重來，長按 Esc 1 秒結束。', flush=True)
         stop = False
         while not stop:
             obs, _ = env.reset()
@@ -177,7 +189,7 @@ def main():
             next_tick = time.perf_counter()
             while True:
                 if keyboard:
-                    if keyboard.pressed(KEY_STOP):stop = True;break
+                    if keyboard.stop():stop = True;break
                     if keyboard.pressed(KEY_RESTART):restart = True;break
                     if keyboard.pressed(KEY_PAUSE):
                         paused = not paused;show(page, '暫停中（按 P 繼續）' if paused else '')
@@ -205,7 +217,7 @@ def main():
             result = '通關' if success else '死亡' if died else '沒走完'
             print(f"這局：{len(steps)} 步，{result}，寶石 {info.get('gems_collected')}", flush=True)
             if keyboard and not args.headless:
-                show(page, f"這局{result}（{len(steps)} 步）" + ('，已存檔' if success or args.keep_failed else '，不存') + '\n2 秒後開始下一局，Esc 結束')
+                show(page, f"這局{result}（{len(steps)} 步）" + ('，已存檔' if success or args.keep_failed else '，不存') + '\n2 秒後開始下一局，長按 Esc 結束')
                 time.sleep(2)
             keep = steps[:-DEATH_STEPS] if died else steps
             if keep and (success or args.keep_failed):
