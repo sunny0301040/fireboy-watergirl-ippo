@@ -4,7 +4,9 @@ Each .npz file holds one episode of one level: both roles' ego observations and 
 Before PPO, each actor is fitted to its role's demonstrated actions (cross-entropy, --bc-pretrain-updates
 minibatches). During PPO the same cross-entropy, on a fresh random batch of demonstrations, is added to
 every minibatch with weight --bc-coef, so the demonstrated behaviour is not simply washed out by RL.
-Only successful episodes are used unless include_failed.
+Only successful episodes are used unless include_failed. With max_steps, steps past the training episode limit
+are dropped and the steps-remaining feature is recomputed for that limit, so demonstrations recorded with another
+limit match what the policy sees in training.
 """
 from __future__ import annotations
 import json
@@ -26,7 +28,8 @@ def demo_files(paths):
 
 
 class Demonstrations:
-    def __init__(self, paths, obs_dim, include_failed=False):
+    def __init__(self, paths, feature_names, include_failed=False, max_steps=None):
+        obs_dim = len(feature_names);remaining = list(feature_names).index('steps_remaining_fraction')
         obs = {r: [] for r in ROLES};actions = {r: [] for r in ROLES};self.episodes = [];self.skipped = []
         for file in demo_files(paths):
             with np.load(file) as data:
@@ -35,9 +38,13 @@ class Demonstrations:
                 if meta['feature_count'] != obs_dim:raise ValueError(f'{file} has {meta["feature_count"]} features, the model {obs_dim}.')
                 if not meta['success'] and not include_failed:
                     self.skipped.append(str(file));continue
+                n = meta['steps'] if max_steps is None else min(meta['steps'], max_steps)
                 for r in ROLES:
-                    obs[r].append(data[f'{r}_obs']);actions[r].append(data[f'{r}_actions'].astype(np.int64))
-                self.episodes.append({'file': str(file), 'level': Path(meta['level_file']).stem, 'steps': meta['steps'], 'success': meta['success']})
+                    o = data[f'{r}_obs'][:n].copy()
+                    if max_steps is not None:o[:, remaining] = np.maximum(0., 1 - np.arange(n) / max_steps)
+                    obs[r].append(o);actions[r].append(data[f'{r}_actions'][:n].astype(np.int64))
+                self.episodes.append({'file': str(file), 'level': Path(meta['level_file']).stem, 'steps': n, 'recorded_steps': meta['steps'],
+                                      'recorded_max_steps': meta['max_steps'], 'success': meta['success']})
         if not self.episodes:raise ValueError('No usable demonstrations (only failed episodes; see include_failed).')
         self.obs = {r: torch.as_tensor(np.concatenate(obs[r])) for r in ROLES}
         self.actions = {r: torch.as_tensor(np.concatenate(actions[r])) for r in ROLES}

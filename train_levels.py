@@ -35,7 +35,7 @@ def main():
     parser.add_argument('--envs',type=int,default=6,help='Parallel games, one Chrome each (default 6).')
     parser.add_argument('--total-steps',type=int,default=1_000_000,help='Joint steps summed over all games.')
     parser.add_argument('--rollout',type=int,default=128,help='Steps per game between PPO updates (default 128).')
-    parser.add_argument('--max-steps',type=int,default=2000)
+    parser.add_argument('--max-steps',type=int,default=1200,help='Episode limit in steps (default 1200; runs before 2026-12-18 used 2000).')
     parser.add_argument('--action-repeat',type=int,default=8)
     parser.add_argument('--level-switch-every',type=int,default=3,help='Each game draws a new level every N episodes.')
     parser.add_argument('--weight-levels',action='store_true',
@@ -99,7 +99,7 @@ def main():
         anchors=None
         if args.bc_demos:
             from level_demos import Demonstrations
-            demos=Demonstrations(args.bc_demos,workers.size,include_failed=args.bc_include_failed)
+            demos=Demonstrations(args.bc_demos,workers.names,include_failed=args.bc_include_failed,max_steps=args.max_steps)
             run_config['demonstrations']=summary['demonstrations']=demos.summary()
             print(f"Demonstrations: {len(demos.episodes)} episodes, {demos.size} steps per role",flush=True)
             if args.bc_pretrain_updates:

@@ -9,7 +9,7 @@ LEVEL is a level stem such as forest_14 (or its game filename). Only training le
 validation and test levels stay unseen (--allow-heldout overrides this for experiments that are not reported).
 
 One person plays both roles: Fireboy with the arrow keys, Watergirl with W/A/D. The game runs in the same
-steps as training (8 physics frames per step, at most 2,000 steps), and every step stores both roles'
+steps as training (8 physics frames per step, at most 1,200 steps), and every step stores both roles'
 ego observation and action, so the file feeds train_levels.py --bc-demos directly.
 Keys are read from the keyboard itself, so keep this terminal window focused and only watch Chrome;
 recording pauses while Chrome has the focus and resumes (after a 3 s countdown shown over the game) once the
@@ -34,7 +34,7 @@ from workflow_utils import game_environment
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'demonstrations' / 'levels'
-MAX_STEPS = 2000
+MAX_STEPS = 1200   # the training episode limit; recorded clears took 458-618 steps
 ACTION_REPEAT = 8
 DEATH_STEPS = 12
 # Windows virtual-key codes: (left, right, up) per role, then the control keys.
