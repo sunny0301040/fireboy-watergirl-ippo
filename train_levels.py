@@ -47,7 +47,9 @@ def main():
     parser.add_argument('--seed',type=int,default=2026)
     parser.add_argument('--checkpoint-every',type=int,default=10,help='Save every N paired PPO updates, plus initial and final.')
     parser.add_argument('--resume',type=Path,help='Continue a checkpoint with its optimizers and step count.')
-    parser.add_argument('--init-weights-from',type=Path,help='Start from a checkpoint\'s weights with fresh optimizers and steps.')
+    parser.add_argument('--init-weights-from',type=Path,help='Start from a checkpoint\'s weights with fresh optimizers and steps '
+                        '(an ego checkpoint can start an ego2 run: the subgoal inputs start with zero weights).')
+    parser.add_argument('--observation',choices=('ego','ego2'),default='ego',help='ego2 adds walking routes to levers and pushers (features.EgocentricEncoder).')
     parser.add_argument('--bc-demos',nargs='+',type=Path,help='record_demo.py files or folders: fit both actors to them before PPO and keep a cross-entropy term during PPO (level_demos.py).')
     parser.add_argument('--bc-pretrain-updates',type=int,default=1000,help='--bc-demos: minibatches of behaviour cloning before PPO (default 1000; 0 skips).')
     parser.add_argument('--bc-coef',type=float,default=.1,help='--bc-demos: weight of the demonstration cross-entropy in every PPO minibatch (default 0.1; 0 turns it off).')
@@ -65,7 +67,7 @@ def main():
     out=new_directory('ippo_levels_run');summary_path=out/'training_summary.json'
     run_config=json.loads(json.dumps(vars(args),default=str))
     run_config.update(run_directory=str(out.resolve()),environment_fingerprint=environment_fingerprint(),
-        python=platform.python_version(),torch=str(torch.__version__),observation='ego',trainer='train_levels.py',
+        python=platform.python_version(),torch=str(torch.__version__),trainer='train_levels.py',
         seed_scope='Python/NumPy/Torch and level draws seeded; browser game randomness is not controlled.')
     summary={'schema_version':'firewater.levels_training_summary.v1','status':'starting','run_directory':str(out.resolve()),
         'env_steps':0,'updates_completed':0,'episodes_completed':0,'successful_episodes':0,'worker_errors':0,
@@ -84,15 +86,16 @@ def main():
 
     try:
         workers=GameWorkers(args.envs,levels=args.levels,seed=args.seed,max_steps=args.max_steps,action_repeat=args.action_repeat,
-            reward_condition=args.reward_condition,observation='ego',level_switch_every=args.level_switch_every)
+            reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every)
         if args.resume or args.init_weights_from:
             source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
-            if source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from the ego observation.')
+            if args.resume and source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from --observation.')
+            if not set(source.feature_names)<=set(workers.names):raise ValueError('The checkpoint has inputs this observation does not.')
             if args.resume:
                 pair=source;summary['env_steps']=int(data['steps']);summary['updates_completed']=int(data['updates'])
             else:
                 pair=IndependentPPO(workers.size,workers.names,cfg=source.cfg)
-                for role in ROLES:pair.models[role].load_state_dict(source.models[role].state_dict())
+                pair.copy_weights_from(source)
             summary['weights_from']=run_config['weights_from']=str((args.resume or args.init_weights_from).resolve())
         else:pair=IndependentPPO(workers.size,workers.names)
         if args.entropy_coef is not None:pair.cfg.entropy_coef=args.entropy_coef

@@ -13,7 +13,7 @@ Recorded per episode: success, death, steps, gems collected, the V8 reward summe
 cooperation events of cooperation.py (lever/pusher -> platform assists, waiting, premature releases, door
 arrival gap, gems and activations per role), and each role's closest distance to its own door,
 both straight-line (px) and walking distance from level_navigation (tiles). train, validation, test and heldout (validation+test) expand to the lists in
-level_sets.json. A checkpoint trained with the ego observation is played with it; random play uses the ego layout too.
+level_sets.json. A checkpoint is played with the observation it was trained with (ego, ego2 or forest01); random play uses ego.
 """
 import json
 import math
@@ -21,7 +21,7 @@ import random
 import sys
 
 from cooperation import CooperationTracker
-from features import REWARD_V8, ROLES, egocentric_names, level_grid
+from features import REWARD_V8, ROLES, level_grid, observation_of
 from workflow_utils import URL, game_environment
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
@@ -71,7 +71,7 @@ def main():
     if water_source not in (None, 'random'):
         water, water_data = IndependentPPO.load(water_source)
         max_steps = max_steps or (water_data.get('run_config') or {}).get('max_steps')
-    layouts = {'ego' if list(m.feature_names) == egocentric_names() else 'forest01' for m in (pair, water) if m}
+    layouts = {observation_of(m.feature_names) for m in (pair, water) if m}
     if len(layouts) > 1:raise SystemExit('Both checkpoints must use the same observation.')
     observation = layouts.pop() if layouts else 'ego'
     water_model = water if water_source not in (None, 'random') else (pair if water_source is None else None)
