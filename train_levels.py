@@ -48,11 +48,16 @@ def main():
     parser.add_argument('--checkpoint-every',type=int,default=10,help='Save every N paired PPO updates, plus initial and final.')
     parser.add_argument('--resume',type=Path,help='Continue a checkpoint with its optimizers and step count.')
     parser.add_argument('--init-weights-from',type=Path,help='Start from a checkpoint\'s weights with fresh optimizers and steps.')
+    parser.add_argument('--bc-demos',nargs='+',type=Path,help='record_demo.py files or folders: fit both actors to them before PPO and keep a cross-entropy term during PPO (level_demos.py).')
+    parser.add_argument('--bc-pretrain-updates',type=int,default=1000,help='--bc-demos: minibatches of behaviour cloning before PPO (default 1000; 0 skips).')
+    parser.add_argument('--bc-coef',type=float,default=.1,help='--bc-demos: weight of the demonstration cross-entropy in every PPO minibatch (default 0.1; 0 turns it off).')
+    parser.add_argument('--bc-include-failed',action='store_true',help='--bc-demos: also use episodes that did not reach the doors.')
     args=parser.parse_args()
     if args.envs<1 or args.rollout<2 or args.total_steps<2 or args.checkpoint_every<1 or args.level_switch_every<1:
         parser.error('--envs, --checkpoint-every and --level-switch-every must be >=1; --rollout and --total-steps >=2.')
     if args.resume and args.init_weights_from:parser.error('Use either --resume or --init-weights-from.')
     if args.entropy_coef is not None and args.entropy_coef<0:parser.error('--entropy-coef must be nonnegative.')
+    if args.bc_pretrain_updates<0 or args.bc_coef<0:parser.error('--bc-pretrain-updates and --bc-coef must be nonnegative.')
     sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
     args.levels=[f for name in args.levels for f in (sets[name] if name in SET_NAMES else [name])]
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
@@ -91,6 +96,16 @@ def main():
             summary['weights_from']=run_config['weights_from']=str((args.resume or args.init_weights_from).resolve())
         else:pair=IndependentPPO(workers.size,workers.names)
         if args.entropy_coef is not None:pair.cfg.entropy_coef=args.entropy_coef
+        anchors=None
+        if args.bc_demos:
+            from level_demos import Demonstrations
+            demos=Demonstrations(args.bc_demos,workers.size,include_failed=args.bc_include_failed)
+            run_config['demonstrations']=summary['demonstrations']=demos.summary()
+            print(f"Demonstrations: {len(demos.episodes)} episodes, {demos.size} steps per role",flush=True)
+            if args.bc_pretrain_updates:
+                fit=demos.pretrain(pair,args.bc_pretrain_updates);run_config['bc_pretrain']=summary['bc_pretrain']=fit
+                print('BC pretrain accuracy:',{r:f"{fit['before'][r]['accuracy']:.2f} -> {fit['after'][r]['accuracy']:.2f}" for r in ROLES},flush=True)
+            if args.bc_coef:anchors=demos.anchors()
         level_progress={};summary['level_progress']=level_progress
         def reweight(level,progress):
             # Exponential average of the episode's door progress (1 for a clear); unseen levels keep weight 1.
@@ -142,7 +157,7 @@ def main():
                         if not stop.requested and collected+len(in_flight)<target:launch(i)
                 merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}
                 if merged[ROLES[0]].size>=2:
-                    statistics=pair.update(merged)
+                    statistics=pair.update(merged,anchors,args.bc_coef)
                     summary['updates_completed']+=1
                     for role in ROLES:update_log.write({'update':summary['updates_completed'],'env_steps':summary['env_steps'],
                         'rollout_steps':merged[role].size,'role':role,**statistics[role]})
