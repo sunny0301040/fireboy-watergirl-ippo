@@ -14,6 +14,9 @@ pulleys, fans, hanging platforms and boxes are not covered (pulley and hanging b
 - premature release: the group switches off while the partner is in the platform area, or left it at most
   RELEASE_GRACE step earlier and is still within WAIT_PX; it counts as a coordination failure when the
   partner dies within FAILURE_STEPS steps afterwards.
+- toggling: a group switched back on within REOPEN_STEPS of switching off continues the same activation
+  (its off step and any premature release are dropped), so flicking a lever or stepping on and off a button
+  counts once.
 - shared goal: the first step each role is within DOOR_PX of its own door, and the gap between the two.
 Positions are body centres in map pixels; one step is 8 physics frames.
 """
@@ -26,6 +29,7 @@ OPERATOR_PX = 96
 X_PAD, ABOVE, BELOW = 12, 56, 12
 WAIT_PX, IDLE_PX, WAIT_WINDOW = 200, 1.5, 60
 RELEASE_GRACE, FAILURE_STEPS = 1, 30
+REOPEN_STEPS = 30
 DOOR_PX = 40
 
 
@@ -76,6 +80,7 @@ class CooperationTracker:
         self.t = 0
         self.on = {g: False for g in self.groups}
         self.window = {}           # group -> open activation record
+        self.last_closed = {}      # group -> its latest closed record, reopened if switched back on soon
         self.events = []           # closed activation records
         self.history = {r: [] for r in ROLES}   # (pos, moved_px)
         self.arrival = {r: None for r in ROLES}
@@ -122,7 +127,17 @@ class CooperationTracker:
                 self.arrival[r] = t
         for g, entry in self.groups.items():
             on = any((devices.get(pid) or {}).get('raw_state') == 1 for pid in entry['platforms'])
-            if on and not self.on[g]:
+            last = self.last_closed.get(g)
+            if on and not self.on[g] and last is not None and t - last['off'] <= REOPEN_STEPS:
+                # Toggled back on right after switching off: the same activation continues, so rapid toggling
+                # counts as one activation, at most one assist, and at most one premature release.
+                self.events.remove(last);del self.last_closed[g]
+                if last['premature'] and self.alive[ROLES[1 - ROLES.index(last['operator'])]]:
+                    self.releases = [r for r in self.releases if r[3] is not last]
+                    last['premature'] = False
+                last['off'] = None;last['toggles'] = last.get('toggles', 0) + 1
+                self.window[g] = last
+            elif on and not self.on[g]:
                 operator, best = None, OPERATOR_PX
                 for cid in entry['controllers']:
                     d = devices.get(cid) or {}
@@ -150,8 +165,9 @@ class CooperationTracker:
                     near = pos[partner] and self._gap_to_area(pos[partner], g, devices) < WAIT_PX
                     if t - rec['last_in_area'] <= RELEASE_GRACE and near and self.alive[partner]:
                         rec['premature'] = True
-                        self.releases.append((t, partner, g))
+                        self.releases.append((t, partner, g, rec))
                 self.events.append(self.window.pop(g))
+                self.last_closed[g] = rec
             self.on[g] = on
 
     def _waiting(self, partner, group, devices, on_step):
@@ -167,7 +183,7 @@ class CooperationTracker:
         operated = [e for e in events if e['operator']]
         assisted = [e for e in operated if e['assist_step'] is not None]
         premature = [e for e in operated if e['premature']]
-        failures = sum(1 for t, partner, g in self.releases
+        failures = sum(1 for t, partner, g, _ in self.releases
                        if self.death_step[partner] is not None and 0 <= self.death_step[partner] - t <= FAILURE_STEPS)
         both = all(self.arrival[r] is not None for r in ROLES)
         return {
@@ -175,6 +191,7 @@ class CooperationTracker:
             'activations': len(events),
             'activations_by_role': {r: sum(e['operator'] == r for e in events) for r in ROLES},
             'activations_without_operator': sum(e['operator'] is None for e in events),
+            'toggles': sum(e.get('toggles', 0) for e in events),
             'assists': len(assisted),
             'assists_by_operator': {r: sum(e['operator'] == r for e in assisted) for r in ROLES},
             'response_steps': [e['assist_step'] - e['on'] for e in assisted],
