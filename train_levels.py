@@ -24,7 +24,7 @@ from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_direct
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 EPISODE_FIELDS=('episode','worker','env_steps','episode_steps','team_return','success','gems_collected',
-    'switches_activated','wall_seconds','progress','level','error')
+    'switches_activated','wall_seconds','progress','level','error','near_door')
 UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
     'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
 
@@ -41,6 +41,11 @@ def main():
     parser.add_argument('--weight-levels',action='store_true',
         help='Draw levels with weight floor + (1 - recent door progress), so weak levels get more episodes and cleared ones fewer.')
     parser.add_argument('--weight-floor',type=float,default=.25,help='--weight-levels: weight of a level with full progress (default 0.25).')
+    parser.add_argument('--near-door-prob',type=float,default=0.,help='Reverse curriculum: share of episodes that start with both roles moved near their doors '
+                        '(vector_env.near_door_start). Each level keeps its own start distance in walking tiles: a clear from there moves it '
+                        '--near-door-step tiles further out, a failure 1 tile closer. Default 0 (off).')
+    parser.add_argument('--near-door-start',type=float,default=8.,help='--near-door-prob: first start distance in walking tiles (default 8).')
+    parser.add_argument('--near-door-step',type=float,default=4.,help='--near-door-prob: tiles added after a clear (default 4).')
     parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V10,REWARD_V1),default=REWARD_V8,
         help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, V10 = V8 with device-aware walking distance (levers, pushers, platforms, fans, pulleys), or V1.')
     parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
@@ -86,7 +91,8 @@ def main():
 
     try:
         workers=GameWorkers(args.envs,levels=args.levels,seed=args.seed,max_steps=args.max_steps,action_repeat=args.action_repeat,
-            reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every)
+            reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every,
+            near_door_prob=args.near_door_prob,near_door_start=args.near_door_start,near_door_step=args.near_door_step)
         if args.resume or args.init_weights_from:
             source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
             if args.resume and source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from --observation.')
@@ -150,12 +156,18 @@ def main():
                             summary['worker_errors']=workers.errors
                             episode_log.write({'episode':episode,'worker':i,'env_steps':summary['env_steps'],'episode_steps':ep['steps'],
                                 'team_return':ep['return'],'success':int(ep['success']),'gems_collected':ep['gems'],
-                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'progress':ep['progress'],'level':level,'error':ep['error'] or ''})
-                            if ep['progress'] is not None:reweight(level,ep['progress'])
+                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'progress':ep['progress'],'level':level,'error':ep['error'] or '',
+                                'near_door':'' if ep.get('near_door') is None else ep['near_door']})
+                            # Near-door episodes start part of the way in, so they do not count toward level weights.
+                            if ep['progress'] is not None and ep.get('near_door') is None:reweight(level,ep['progress'])
+                            if ep.get('near_door') is not None:
+                                summary['near_door_episodes']=summary.get('near_door_episodes',0)+1
+                                summary['near_door_successes']=summary.get('near_door_successes',0)+int(ep['success'])
+                                summary['near_door_reach']={Path(l).stem:round(r,1) for l,r in zip(workers.levels,workers.reach)}
                             recent.append(ep['return']);recent=recent[-40:]
                             note=f", error={ep['error']}" if ep['error'] else ''
                             progress='-' if ep['progress'] is None else f"{ep['progress']:.2f}"
-                            print(f"Episode {episode} (game {i}, {stem}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
+                            print(f"Episode {episode} (game {i}, {stem}{'' if ep.get('near_door') is None else ', near door '+format(ep['near_door'],'.0f')}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
                             episode+=1
                         if not stop.requested and collected+len(in_flight)<target:launch(i)
                 merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}
