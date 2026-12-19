@@ -46,6 +46,9 @@
     entities.push({id: next++, type: 'door', layer: 'Chars', role, goal_anchor: {x: door.pos.x, y: door.pos.y},
       authored_center: {x: door.pos.x, y: door.pos.y - 32}, properties: {}});
   }
+  const starts = {};
+  for (const [role, p] of [['fireboy', state.pers1], ['watergirl', state.pers2]])
+    if (Number.isFinite(p?.body?.x)) starts[role] = {x: round(p.body.x), y: round(p.body.y)};
   next = Math.max(next, 100);
   for (const object of Array.from(state.objects || [])) {
     const o = object.options || {};
@@ -57,6 +60,22 @@
       entity.collision_reference_pose = {position: {x: round(p.x * scale), y: round(p.y * scale)}, angle_rad: body.GetAngle()};
       entity.collision_fixture_snapshot = fixtures(body).map(f => ({...f, sensor: f.sensor}));
     }
+    // Starting on/off state, and the moving bodies of pulleys and swings, for the device-aware route model.
+    if (typeof object.state === 'number' || typeof object.state === 'boolean') entity.initial_state = Number(object.state);
+    const part = w => {
+      const b = raw(w?.body || w);
+      if (!b) return null;
+      const vs = fixtures(b).flatMap(f => f.vertices_map_pixels), p = b.GetPosition();
+      return {x: round(p.x * scale), y: round(p.y * scale), left: Math.min(...vs.map(v => v.x)), right: Math.max(...vs.map(v => v.x)),
+        top: Math.min(...vs.map(v => v.y)), bottom: Math.max(...vs.map(v => v.y))};
+    };
+    const anchor = a => a ? {x: round(a.x * scale), y: round(a.y * scale)} : null;
+    if (o.type === 'pulley' && object.joint) {
+      entity.pulley = {anchors: [anchor(object.joint.m_groundAnchorA), anchor(object.joint.m_groundAnchorB)],
+        rope_px: round(Math.abs((object.joint.m_lengthA + object.joint.m_lengthB) * scale)),
+        platforms: [part(object.platform1), part(object.platform2)]};
+    }
+    if (o.type === 'hanging') entity.hanging = {platform: part(object.platform)};
     entities.push(entity);
   }
   const liquids = [], ground = [];
@@ -78,6 +97,6 @@
       collision_fixtures_map_pixels: list});
   }
   return {schema_version: 'firewater.parsed_level.runtime.v1', level_path: state.levelPath,
-    source_capture: new Date().toISOString(), map, entities, liquids,
+    source_capture: new Date().toISOString(), map, entities, liquids, starts,
     physics: {engine: 'Box2D', raw_box2d_to_map_scale: scale, ground_polygons_map_pixels: ground}};
 }

@@ -1,24 +1,31 @@
 """Play a checkpoint (or uniform random actions) on other levels to measure how far the forest_01 policy generalizes.
 
 Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|validation|test|heldout ...]
+                                 [--max-steps N] [--watergirl CHECKPOINT|random]
+
+--watergirl plays Watergirl with another checkpoint's Watergirl policy (cross-play); CHECKPOINT then only
+supplies Fireboy (and the episode limit).
 
 Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
-parsed_level/levels/. Episodes last at most 2,000 steps (action_repeat 8, as in training), torch seed 13026.
-Recorded per episode: success, death, steps, gems collected, and each role's closest distance to its own door,
+parsed_level/levels/. Episodes last as long as the checkpoint's training limit (run_config max_steps, else 2,000; --max-steps N overrides; action_repeat 8, as in training), torch seed 13026.
+Recorded per episode: success, death, steps, gems collected, the V8 reward summed over both roles, the
+cooperation events of cooperation.py (lever/pusher -> platform assists, waiting, premature releases, door
+arrival gap, gems and activations per role), and each role's closest distance to its own door,
 both straight-line (px) and walking distance from level_navigation (tiles). train, validation, test and heldout (validation+test) expand to the lists in
-level_sets.json. A checkpoint trained with the ego observation is played with it; random play uses the ego layout too.
+level_sets.json. A checkpoint is played with the observation it was trained with (ego, ego2 or forest01); random play uses ego.
 """
 import json
 import math
 import random
 import sys
 
-from features import ROLES, egocentric_names, level_grid
+from cooperation import CooperationTracker
+from features import REWARD_V8, ROLES, level_grid, observation_of
 from workflow_utils import URL, game_environment
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
-MAX_STEPS = 2000
+MAX_STEPS = 2000   # random play and checkpoints without a recorded limit
 
 
 def forest_levels():
@@ -42,24 +49,47 @@ def door_distance(snapshot, level, role):
 
 
 def main():
-    source, episodes, out, files = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4:]
+    argv = sys.argv[1:];max_steps = None
+    if '--max-steps' in argv:
+        i = argv.index('--max-steps');max_steps = int(argv[i + 1]);del argv[i:i + 2]
+    water_source = None
+    if '--watergirl' in argv:
+        i = argv.index('--watergirl');water_source = argv[i + 1];del argv[i:i + 2]
+    source, episodes, out, files = argv[0], int(argv[1]), argv[2], argv[3:]
     sets = json.load(open('level_sets.json', encoding='utf-8'))
     files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in SET_NAMES else [name])]
     files = files or forest_levels()
     rng = random.Random(13026)
-    pair = None;observation = 'ego'
-    if source != 'random':
+    pair = None;water = None;observation = 'ego'
+    if source != 'random' or water_source not in (None, 'random'):
         import torch
         from ippo_core import IndependentPPO
-        torch.manual_seed(13026)
-        pair, _ = IndependentPPO.load(source)
-        observation = 'ego' if list(pair.feature_names) == egocentric_names() else 'forest01'
+        torch.manual_seed(13026);torch.set_num_threads(1)  # a tiny net: more threads only spin and starve the parallel Chromes
+    if source != 'random':
+        pair, data = IndependentPPO.load(source)
+        max_steps = max_steps or (data.get('run_config') or {}).get('max_steps')
+    if water_source not in (None, 'random'):
+        water, water_data = IndependentPPO.load(water_source)
+        max_steps = max_steps or (water_data.get('run_config') or {}).get('max_steps')
+    layouts = {observation_of(m.feature_names) for m in (pair, water) if m}
+    if len(layouts) > 1:raise SystemExit('Both checkpoints must use the same observation.')
+    observation = layouts.pop() if layouts else 'ego'
+    water_model = water if water_source not in (None, 'random') else (pair if water_source is None else None)
+
+    def act(obs):
+        fire = pair.act(obs)[0][0] if pair else rng.randrange(6)
+        wet = water_model.act(obs)[0][1] if water_model else rng.randrange(6)
+        return fire, wet
+    max_steps = int(max_steps or MAX_STEPS)
     results = []
     for file in files:
         level_result = {'level': file, 'episodes': []}
-        try:
-            with game_environment(max_steps=MAX_STEPS, action_repeat=8, on_error=lambda e, d: None, headless=True,
-                                  level_file=file, observation=observation) as env:
+        for attempt in range(3):  # several browsers loading the online game at once can time out before episode 1
+          if attempt:
+              print(file, f'retry {attempt} after', level_result.pop('error'), flush=True)
+          try:
+            with game_environment(max_steps=max_steps, action_repeat=8, on_error=lambda e, d: None, headless=True,
+                                  level_file=file, observation=observation, reward_condition=REWARD_V8) as env:
                 grid = level_grid(env.level)
                 def path(snapshot, role):
                     p = snapshot['actors'][role]['body']['position'];return grid.door_distance(role, p['x'], p['y'])
@@ -73,21 +103,27 @@ def main():
                     closest = {r: door_distance(info['snapshot'], env.level, r) for r in ROLES}
                     start = dict(closest);steps = 0
                     path_start = {r: path(info['snapshot'], r) for r in ROLES};path_best = dict(path_start)
+                    tracker = CooperationTracker(env.level);episode_return = 0.
                     while True:
-                        action = pair.act(obs)[0] if pair else (rng.randrange(6), rng.randrange(6))
-                        obs, _, terminated, truncated, info = env.step(action);steps += 1
+                        obs, reward, terminated, truncated, info = env.step(act(obs));steps += 1
+                        episode_return += reward;tracker.observe(info['snapshot'])
                         for r in ROLES:
                             closest[r] = min(closest[r], door_distance(info['snapshot'], env.level, r))
                             path_best[r] = min(path_best[r], path(info['snapshot'], r))
                         if terminated or truncated:
                             break
                     success = info.get('success') is True
+                    actors = (info['snapshot'] or {}).get('actors') or {}
+                    gems_by_role = {r: (actors.get(r) or {}).get('collected_diamonds') for r in ROLES}
                     level_result['episodes'].append({'success': success, 'died': bool(terminated and not success), 'steps': steps,
                         'gems': info.get('gems_collected'), 'start_door_px': {r: round(start[r]) for r in ROLES},
                         'closest_door_px': {r: round(closest[r]) for r in ROLES},
-                        'start_path_tiles': {r: path_start[r] for r in ROLES}, 'closest_path_tiles': {r: path_best[r] for r in ROLES}})
-        except Exception as error:
+                        'start_path_tiles': {r: path_start[r] for r in ROLES}, 'closest_path_tiles': {r: path_best[r] for r in ROLES},
+                        'return': round(episode_return, 3), 'cooperation': tracker.summary(success, gems_by_role)})
+          except Exception as error:
             level_result['error'] = f'{type(error).__name__}: {error}'
+          if 'error' not in level_result or level_result['episodes']:
+              break
         e = level_result['episodes']
         level_result['summary'] = {'episodes': len(e), 'success': sum(x['success'] for x in e), 'died': sum(x['died'] for x in e),
             'mean_steps': round(sum(x['steps'] for x in e) / len(e)) if e else None,
@@ -98,7 +134,7 @@ def main():
         results.append(level_result)
         print(file, level_result['summary'], level_result.get('error', ''), flush=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'source': source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': MAX_STEPS, 'levels': results}, f, indent=1)
+            json.dump({'source': source, 'watergirl_source': water_source or source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': max_steps, 'levels': results}, f, indent=1)
 
 
 if __name__ == '__main__':

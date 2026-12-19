@@ -21,8 +21,12 @@ REWARD_V5 = 'shared_switch_exit_route_reward_v5'
 REWARD_V6 = 'shared_novelty_explore_reward_v6'
 REWARD_V7 = 'shared_switch_exit_door_reward_v7'
 REWARD_V8 = 'generic_door_distance_reward_v8'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8)
-OBSERVATIONS = ('forest01', 'ego')
+REWARD_V9 = 'generic_door_novelty_reward_v9'
+REWARD_V10 = 'generic_device_door_reward_v10'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8, REWARD_V9, REWARD_V10)
+GENERIC_REWARDS = (REWARD_V8, REWARD_V9, REWARD_V10)
+EPISODE_NOVELTY_BETA = 0.02
+OBSERVATIONS = ('forest01', 'ego', 'ego2')
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
 FIRST_MILESTONE_REWARD = 3.0
@@ -176,7 +180,30 @@ def level_grid(level):
     return _GRIDS[key]
 
 
-def egocentric_names():
+_ROUTES = {}
+
+
+def device_routes(level):
+    """Device-aware walking distances (level_navigation.DeviceRoutes) for a captured level, cached by level path."""
+    from level_navigation import DeviceRoutes
+    key = level['level_path']
+    if key not in _ROUTES:_ROUTES[key] = DeviceRoutes(level, level_grid(level))
+    return _ROUTES[key]
+
+
+SUBGOAL_SWITCHES = 2
+SWITCH_FIELDS = ('waypoint_dx', 'waypoint_dy', 'path_tiles', 'on', 'present')
+
+
+def subgoal_names():
+    """The ego2 additions: walking routes to levers and pushers (see EgocentricEncoder)."""
+    names = [f'switch_near{i}.{n}' for i in range(SUBGOAL_SWITCHES) for n in SWITCH_FIELDS]
+    names += ['partner_switch.' + n for n in SWITCH_FIELDS]
+    names += ['own_block.' + n for n in ('present', 'on', 'partner_path_tiles')]
+    return names
+
+
+def egocentric_names(subgoals=False):
     names = ['self.' + n for n in ('vx', 'vy', 'alive', 'is_fire', 'is_water')]
     names += ['partner.' + n for n in ('dx', 'dy', 'vx', 'vy', 'alive')]
     names += ['own_door.' + n for n in ('dx', 'dy', 'path_tiles', 'waypoint_dx', 'waypoint_dy')]
@@ -187,8 +214,15 @@ def egocentric_names():
               for n in ('dx', 'dy', 'vx', 'vy', 'state', *('is_' + k for k in EGO_DEVICE_TYPES))]
     names += [f'gem_near{i}.{n}' for i in range(EGO_GEMS) for n in ('dx', 'dy', 'present')]
     names += [f'ray_{direction}.{channel}' for direction in RAY_NAMES for channel in CHANNELS]
+    if subgoals:names += subgoal_names()
     names.append('steps_remaining_fraction')
     return names
+
+
+def observation_of(feature_names):
+    """'ego', 'ego2' or 'forest01' for a checkpoint's feature names."""
+    names = list(feature_names)
+    return 'ego' if names == egocentric_names() else 'ego2' if names == egocentric_names(True) else 'forest01'
 
 
 class EgocentricEncoder(ObservationEncoder):
@@ -197,14 +231,27 @@ class EgocentricEncoder(ObservationEncoder):
     A 9x7 tile window around the role's feet (ground and the three liquids), the walking distance and
     a waypoint towards its own door from level_navigation, the partner and the nearest devices and
     collectible gems as offsets, and the same eight rays (which also see moving solids).
+
+    With subgoals (the ego2 observation) it adds walking routes to levers and pushers, from the same tile model
+    as the door route (level_navigation.LevelGrid.target_distance; the role stands at the switch):
+    - switch_near0/1: waypoint, walking distance, whether its group is switched on, present; the two switches
+      nearest by walking distance.
+    - partner_switch: the nearest switch whose group's platforms lie on the partner's route to its door, i.e.
+      a switch that would let the partner through (route tiles inside a platform's start box, or the tile above).
+    - own_block: whether the role's own door route crosses such a platform, whether that group is on, and the
+      partner's walking distance to the nearest switch of that group.
+    Moving platforms are ignored by the routes themselves, so a closed gate shows up as a platform on the route.
+    Pulleys, fans, hanging platforms and boxes are not covered.
     """
 
-    def __init__(self, level, velocity_scale=512., ray_limit=256.):
+    def __init__(self, level, velocity_scale=512., ray_limit=256., subgoals=False):
         super().__init__(level, velocity_scale, ray_limit)
         self.grid = level_grid(level)
         self.devices = [e for e in level['entities'] if e.get('layer') == 'Objects']
         self.gems = [e for e in level['entities'] if e['type'] == 'diamond']
-        self.names = egocentric_names();self.size = len(self.names)
+        self.subgoals = subgoals
+        self.names = egocentric_names(subgoals);self.size = len(self.names)
+        if subgoals:self._init_subgoals()
         g = self.grid;pad = 6
         layers = [g.solid] + [g.liquid[k] for k in ('fire', 'water', 'green')]
         self.padded = [np.pad(layer.astype(np.float32), pad, constant_values=1. if i == 0 else 0.) for i, layer in enumerate(layers)]
@@ -256,31 +303,96 @@ class EgocentricEncoder(ObservationEncoder):
             for channel in CHANNELS:
                 distance = min((ray_distance((p['x'], p['y']), direction, poly, self.ray_limit) for poly in polygons[channel]), default=self.ray_limit)
                 values.append(distance / self.ray_limit)
+        if self.subgoals:values += self._subgoals(state, role, partner, p, q, devices)
         values.append(remaining)
         out = np.asarray(values, dtype=np.float32)
         if out.shape != (self.size,) or not np.isfinite(out).all():raise ValueError('Invalid observation values.')
         return np.clip(out, -1., 1.)
 
+    def _init_subgoals(self):
+        g = self.grid;t = g.tile
+        groups = {}
+        for e in self.devices:
+            group = (e.get('properties') or {}).get('group')
+            if group is None or e['type'] not in SWITCH_TYPES + ('platform',):continue
+            entry = groups.setdefault(group, {'switches': [], 'platforms': [], 'tiles': set()})
+            if e['type'] == 'platform':
+                entry['platforms'].append(e['id'])
+                xs = [v['x'] for f in e.get('collision_fixture_snapshot', []) for v in f.get('vertices_map_pixels', [])]
+                ys = [v['y'] for f in e.get('collision_fixture_snapshot', []) for v in f.get('vertices_map_pixels', [])]
+                if xs:
+                    # Tiles of the start box, plus the row above it (where a role standing on it is counted).
+                    for r in range(int(min(ys) // t) - 1, int((max(ys) - 1) // t) + 1):
+                        for c in range(int(min(xs) // t), int((max(xs) - 1) // t) + 1):entry['tiles'].add((r, c))
+            else:
+                a = e['authored_center']
+                entry['switches'].append({'id': e['id'], 'x': a['x'], 'y': a['y'] - 32.,
+                                          'distance': {r: g.target_distance(r, a['x'], a['y'] - 32.) for r in ROLES}})
+        self.switch_groups = {k: v for k, v in groups.items() if v['switches']}
+
+    def _group_on(self, entry, devices):
+        if entry['platforms']:
+            return float(any((devices.get(i) or {}).get('raw_state') == 1 for i in entry['platforms']))
+        return float(any((devices.get(s['id']) or {}).get('raw_state') not in (0, None) for s in entry['switches']))
+
+    def _switch_fields(self, switch, role, p, on):
+        g = self.grid;d = g.map_distance(switch['distance'][role], p['x'], p['y'])
+        wx, wy = g.map_waypoint(switch['distance'][role], p['x'], p['y'])
+        return [wx / (4 * g.tile), wy / (4 * g.tile), min(d, NAV_NORM_TILES) / NAV_NORM_TILES, on, 1.]
+
+    def _subgoals(self, state, role, partner, p, q, devices):
+        g = self.grid;empty = [0., 0., 1., 0., 0.];values = []
+        def own(s):return g.map_distance(s['distance'][role], p['x'], p['y'])
+        switches = sorted(((own(s), id(s), s, k) for k, entry in self.switch_groups.items() for s in entry['switches']),
+                          key=lambda item: item[:2])
+        for i in range(SUBGOAL_SWITCHES):
+            if i < len(switches):
+                _, _, s, k = switches[i];values += self._switch_fields(s, role, p, self._group_on(self.switch_groups[k], devices))
+            else:values += empty
+        def blocking(who, at):
+            route = set(g.path(g.distance[who], at['x'], at['y']))
+            return [k for k, entry in self.switch_groups.items() if route & entry['tiles']]
+        helps = [(own(s), id(s), s, k) for k in blocking(partner, q) for s in self.switch_groups[k]['switches']]
+        if helps:
+            _, _, s, k = min(helps, key=lambda item: item[:2])
+            values += self._switch_fields(s, role, p, self._group_on(self.switch_groups[k], devices))
+        else:values += empty
+        mine = blocking(role, p)
+        if mine:
+            def partner_distance(k):
+                return min(g.map_distance(s['distance'][partner], q['x'], q['y']) for s in self.switch_groups[k]['switches'])
+            k = min(mine, key=partner_distance)
+            values += [1., self._group_on(self.switch_groups[k], devices), min(partner_distance(k), NAV_NORM_TILES) / NAV_NORM_TILES]
+        else:values += [0., 0., 1.]
+        return values
+
 
 def make_encoder(level, observation='forest01'):
     if observation not in OBSERVATIONS:raise ValueError(f'Unknown observation: {observation}')
-    return EgocentricEncoder(level) if observation == 'ego' else ObservationEncoder(level)
+    if observation == 'forest01':return ObservationEncoder(level)
+    return EgocentricEncoder(level, subgoals=observation == 'ego2')
 
 
 class DoorDistance:
     """V8 shaping: NAV_REWARD_PER_TILE for every tile of walking distance a living role gains towards its own door
     (and the same lost when it moves away), plus the V7 door-standing potential using each level's door anchor."""
 
-    def __init__(self, level):
+    def __init__(self, level, devices=False):
         self.grid = level_grid(level)
+        self.routes = device_routes(level) if devices else None  # V10: distance in the live device layer
         self.reset_distances = {}
+
+    def _distance(self, snapshot, role):
+        p = snapshot['actors'][role]['body']['position']
+        if self.routes is None:return self.grid.door_distance(role, p['x'], p['y'])
+        return self.routes.door_distance(role, p['x'], p['y'], self.routes.layer(snapshot))
 
     def _here(self, actor, role):
         p = actor['body']['position'];door = self.grid.doors[role]
         return abs(p['x'] - door['x']) <= DOOR_HALF_WIDTH and abs(p['y'] - (door['y'] - 32.)) <= 16.
 
     def reset(self, snapshot):
-        self.distance = {r: self.grid.door_distance(r, snapshot['actors'][r]['body']['position']['x'], snapshot['actors'][r]['body']['position']['y']) for r in ROLES}
+        self.distance = {r: self._distance(snapshot, r) for r in ROLES}
         self.at_door = {r: self._here(snapshot['actors'][r], r) for r in ROLES}
 
     def evaluate(self, snapshot):
@@ -288,7 +400,7 @@ class DoorDistance:
         for role in ROLES:
             actor = snapshot['actors'][role]
             if actor.get('alive') is not True or actor.get('is_dead') is True:continue
-            p = actor['body']['position'];now = self.grid.door_distance(role, p['x'], p['y'])
+            now = self._distance(snapshot, role)
             before = self.distance[role]
             if math.isfinite(now) and math.isfinite(before):
                 nav += NAV_REWARD_PER_TILE * max(-NAV_STEP_CLIP_TILES, min(NAV_STEP_CLIP_TILES, before - now))
@@ -444,6 +556,42 @@ class PositionNovelty:
         return {role: len(cells) for role, cells in self.counts.items()}
 
 
+class EpisodeNovelty:
+    """V9 exploration bonus: beta / n each time a living role enters a 32 px tile for the n-th time this episode.
+
+    Counts restart every episode, so the bonus pushes a role away from the few tiles it keeps pacing
+    over instead of rewarding the same level layout forever. Standing still earns nothing.
+    """
+
+    def __init__(self, grid, beta=EPISODE_NOVELTY_BETA):
+        self.grid = grid;self.beta = beta
+        self.reset()
+
+    def reset(self, snapshot=None):
+        self.counts = {role: {} for role in ROLES};self.cell = dict.fromkeys(ROLES)
+        if snapshot:
+            for role in ROLES:
+                p = snapshot['actors'][role]['body']['position'];cell = self.grid.cell(p['x'], p['y'])
+                self.cell[role] = cell;self.counts[role][cell] = 1
+
+    def evaluate(self, snapshot):
+        bonus = 0.0
+        for role in ROLES:
+            actor = snapshot['actors'][role]
+            if actor.get('alive') is not True or actor.get('is_dead') is True:
+                continue
+            p = actor['body']['position'];cell = self.grid.cell(p['x'], p['y'])
+            if cell == self.cell[role]:
+                continue
+            self.cell[role] = cell
+            visits = self.counts[role][cell] = self.counts[role].get(cell, 0) + 1
+            bonus += self.beta / visits
+        return bonus
+
+    def cells_visited(self):
+        return {role: len(cells) for role, cells in self.counts.items()}
+
+
 class TeamReward:
     """Shared task reward with optional starting progress, safe pool crossings, exit route or novelty."""
 
@@ -462,7 +610,8 @@ class TeamReward:
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition in (REWARD_V5, REWARD_V7) else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
-        self.door_distance = DoorDistance(level) if reward_condition == REWARD_V8 else None
+        self.door_distance = DoorDistance(level, devices=reward_condition == REWARD_V10) if reward_condition in GENERIC_REWARDS else None
+        self.episode_novelty = EpisodeNovelty(self.door_distance.grid) if reward_condition == REWARD_V9 else None
         self.switch_ids = tuple(e['id'] for e in (level or {}).get('entities', ()) if e['type'] in SWITCH_TYPES)
         self.initial_switch_state = {}
         # Shaped rewards (V2 and later) end a failed episode with -death_penalty.
@@ -486,6 +635,8 @@ class TeamReward:
             self.route.reset()
         if self.door_distance:
             self.door_distance.reset(snapshot)
+            if self.episode_novelty:
+                self.episode_novelty.reset(snapshot)
             self.initial_switch_state = {d['id']: d.get('raw_state') for d in snapshot['devices'] if d['id'] in self.switch_ids}
         for role,crossing in zip(ROLES,(self.water_crossing,self.lava_crossing)):
             if crossing:
@@ -535,6 +686,8 @@ class TeamReward:
             parts['progress'] = progress_reward
         if self.door_distance and not terminated:
             parts['nav'], parts['door'] = self.door_distance.evaluate(snapshot)
+            if self.episode_novelty:
+                parts['explore'] = self.episode_novelty.evaluate(snapshot)
         if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
             parts['fireboy_water_crossing'] = WATER_CROSSING_REWARD if new_crossing else 0.0
         if self.reward_condition in (REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):

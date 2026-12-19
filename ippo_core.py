@@ -170,6 +170,22 @@ class IndependentPPO:
         with path.open('xb') as stream:torch.save(payload,stream)
         return path
 
+    def copy_weights_from(self,source):
+        """Copy another pair's weights; inputs are matched by feature name, and inputs the source does not have
+        get zero first-layer weights, so the copied policy and values are unchanged at the start."""
+        index={n:i for i,n in enumerate(source.feature_names)}
+        with torch.no_grad():
+            for role in ROLES:
+                target=self.models[role].state_dict();state=source.models[role].state_dict()
+                for key,value in state.items():
+                    if target[key].shape==value.shape:target[key].copy_(value)
+                    else:
+                        if not key.endswith('0.weight'):raise ValueError(f'Cannot copy {key}: shapes differ.')
+                        target[key].zero_()
+                        for j,name in enumerate(self.feature_names):
+                            if name in index:target[key][:,j]=value[:,index[name]]
+                self.models[role].load_state_dict(target)
+
     @classmethod
     def load(cls,path,*,device='cpu',restore_rng=False):
         data=torch.load(path,map_location='cpu',weights_only=True)
