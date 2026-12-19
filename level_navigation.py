@@ -85,8 +85,55 @@ class LevelGrid:
         return near
 
     def _distances(self, role):
+        door = self.doors[role]
+        distance, reachable = self._distances_to(role, self.cell(door['x'], door['y'] - 32.))
+        self.reachable = getattr(self, 'reachable', {});self.reachable[role] = reachable
+        return distance
+
+    def target_distance(self, role, x, y):
+        """Walking-distance map (tiles) from every tile to the spot where a role stands with its body centre at
+        (x, y), e.g. at a lever; the nearest tile open to the role (within two tiles) when that tile is closed.
+        Cached per role and target tile."""
+        cache = self.__dict__.setdefault('_targets', {})
+        goal = self.cell(x, y);key = (role, goal)
+        if key not in cache:
+            closed = self._closed(role)
+            if closed[goal]:
+                options = sorted((abs(dr) + abs(dc), goal[0] + dr, goal[1] + dc) for dr in range(-2, 3) for dc in range(-2, 3)
+                                 if 0 <= goal[0] + dr < self.rows and 0 <= goal[1] + dc < self.cols and not closed[goal[0] + dr, goal[1] + dc])
+                goal = (options[0][1], options[0][2]) if options else goal
+            cache[key] = self._distances_to(role, goal)[0]
+        return cache[key]
+
+    def map_distance(self, distance, x, y):
+        """door_distance for any distance map."""
+        r, c = self.cell(x, y)
+        if np.isfinite(distance[r, c]):return float(distance[r, c])
+        return float(min((distance[rr, cc] + 1 for rr in (r - 1, r, r + 1) for cc in (c - 1, c, c + 1)
+                          if 0 <= rr < self.rows and 0 <= cc < self.cols), default=np.inf))
+
+    def map_waypoint(self, distance, x, y, steps=3):
+        """waypoint for any distance map."""
+        r, c = self._downhill(distance, *self.cell(x, y), steps)[-1]
+        return (c + .5) * self.tile - x, (r + .5) * self.tile - FOOT_OFFSET - y
+
+    def path(self, distance, x, y, limit=200):
+        """Tiles visited when following a distance map downhill from (x, y) to its goal (at most `limit`)."""
+        return self._downhill(distance, *self.cell(x, y), limit)
+
+    def _downhill(self, d, r, c, steps):
+        cells = [(r, c)]
+        for _ in range(steps):
+            options = [(d[rr, cc], rr, cc) for rr, cc in ((r, c - 1), (r, c + 1), (r - 1, c), (r + 1, c))
+                       if 0 <= rr < self.rows and 0 <= cc < self.cols and np.isfinite(d[rr, cc])]
+            if not options:break
+            best = min(options)
+            if np.isfinite(d[r, c]) and best[0] >= d[r, c]:break
+            r, c = best[1], best[2];cells.append((r, c))
+        return cells
+
+    def _distances_to(self, role, goal):
         closed = self._closed(role);grounded = self._height_above_floor() <= JUMP_TILES
-        door = self.doors[role];goal = self.cell(door['x'], door['y'] - 32.)
         def moves(r, c):
             steps = ((0, -1), (0, 1), (-1, 0), (1, 0)) if grounded[r, c] else ((1, 0), (1, -1), (1, 1))
             for dr, dc in steps:
@@ -118,8 +165,7 @@ class LevelGrid:
                 rr, cc = r + dr, c + dc
                 if 0 <= rr < self.rows and 0 <= cc < self.cols and not closed[rr, cc] and plain[rr, cc] == np.inf:
                     plain[rr, cc] = plain[r, c] + 1;queue.append((rr, cc))
-        self.reachable = getattr(self, 'reachable', {});self.reachable[role] = np.isfinite(distance)
-        return np.where(np.isfinite(distance), distance, plain)
+        return np.where(np.isfinite(distance), distance, plain), np.isfinite(distance)
 
     def door_distance(self, role, x, y):
         """Tiles to the role's door from a body centre; the nearest finite tile within one step if its own tile is closed."""
@@ -134,15 +180,7 @@ class LevelGrid:
 
     def waypoint(self, role, x, y, steps=3):
         """Tile-centre offset (px) of the tile reached by following the distance map downhill for `steps` tiles."""
-        r, c = self.cell(x, y);d = self.distance[role]
-        for _ in range(steps):
-            options = [(d[rr, cc], rr, cc) for rr, cc in ((r, c - 1), (r, c + 1), (r - 1, c), (r + 1, c))
-                       if 0 <= rr < self.rows and 0 <= cc < self.cols and np.isfinite(d[rr, cc])]
-            if not options:break
-            best = min(options)
-            if np.isfinite(d[r, c]) and best[0] >= d[r, c]:break
-            r, c = best[1], best[2]
-        return (c + .5) * self.tile - x, (r + .5) * self.tile - FOOT_OFFSET - y
+        return self.map_waypoint(self.distance[role], x, y, steps)
 
     def ascii(self, role, start=None):
         d = self.distance[role];lines = []
