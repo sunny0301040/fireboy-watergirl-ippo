@@ -2,6 +2,8 @@
 
 2026-12-20
 
+數字和訓練紀錄的 Excel 總表：[summary.xlsx](summary.xlsx)（說明見文末「這個資料夾」）。
+
 ## 結論
 
 兩條線都還沒學會通用的過關能力：所有評估過的模型在 validation 關都是 0 通關。
@@ -147,6 +149,8 @@ SHA-256：
 
 ## 這個資料夾
 
+- `summary.xlsx`：這份報告的數字和 `data/` 裡的訓練紀錄整理成的 Excel 總表。第一頁「說明」列出每張工作表的內容和來源，最後兩頁是各次訓練的每局紀錄和每次更新。
+- `build_summary.py`：從 `data/` 和 `level_evaluation/coop_diag/analysis.json` 產生 `summary.xlsx` 的程式，需要先 `pip install openpyxl`。
 - `README.md`：上面這份報告，從 Claude 文件匯出；原文件裡的一張圖表在這裡只留說明文字。
 - `data/`：「資料來源」裡各訓練資料夾的副本，2026-12-20 21:10 的快照。原資料夾被 `.gitignore` 的 `/ippo_levels_run_*/` 排除，所以另外放一份。
   - 不含 `checkpoints/` 和 `*.pt`（模型權重；兩條主線各約 130 個，合計約 750 MB）、`*.zip`（同一批檔案和部分權重的打包副本），也不含 `maps/`（抓下來的關卡地圖，和 `parsed_level/` 一樣不放進 repo）。
