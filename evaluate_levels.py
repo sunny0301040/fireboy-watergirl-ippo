@@ -2,13 +2,14 @@
 
 Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|validation|test|heldout ...]
                                  [--max-steps N] [--watergirl CHECKPOINT|random]
-                                 [--temperature T] [--seed N]
+                                 [--temperature T] [--seed N] [--mirror]
 
 --watergirl plays Watergirl with another checkpoint's Watergirl policy (cross-play); CHECKPOINT then only
 supplies Fireboy (and the episode limit).
 
 --temperature T divides the action logits before sampling (1 = as trained, below 1 = less random, 0 = always the
 most likely action). --seed N replaces the default sampling seed 13026.
+--mirror plays the levels left-right mirrored (mirror.py).
 
 Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
@@ -56,7 +57,8 @@ def main():
     argv = sys.argv[1:];max_steps = None
     if '--max-steps' in argv:
         i = argv.index('--max-steps');max_steps = int(argv[i + 1]);del argv[i:i + 2]
-    temperature = 1.;seed = 13026
+    temperature = 1.;seed = 13026;mirrored = '--mirror' in argv
+    if mirrored:argv.remove('--mirror')
     if '--temperature' in argv:
         i = argv.index('--temperature');temperature = float(argv[i + 1]);del argv[i:i + 2]
     if '--seed' in argv:
@@ -86,10 +88,17 @@ def main():
     observation = layouts.pop() if layouts else 'ego'
     water_model = water if water_source not in (None, 'random') else (pair if water_source is None else None)
 
+    flip = None
+    if mirrored:
+        from features import egocentric_names
+        from mirror import Mirror
+        flip = Mirror(egocentric_names(observation == 'ego2'))
+
     def act(obs):
+        if flip:obs = flip.observations(obs)
         fire = pair.act(obs, temperature=temperature)[0][0] if pair else rng.randrange(6)
         wet = water_model.act(obs, temperature=temperature)[0][1] if water_model else rng.randrange(6)
-        return fire, wet
+        return flip.actions((fire, wet)) if flip else (fire, wet)
     max_steps = int(max_steps or MAX_STEPS)
     results = []
     for file in files:
@@ -144,7 +153,7 @@ def main():
         results.append(level_result)
         print(file, level_result['summary'], level_result.get('error', ''), flush=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'source': source, 'watergirl_source': water_source or source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': max_steps, 'temperature': temperature, 'seed': seed, 'levels': results}, f, indent=1)
+            json.dump({'source': source, 'watergirl_source': water_source or source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': max_steps, 'temperature': temperature, 'seed': seed, 'mirrored': mirrored, 'levels': results}, f, indent=1)
 
 
 if __name__ == '__main__':

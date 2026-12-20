@@ -291,8 +291,8 @@ class EgocentricEncoder(ObservationEncoder):
                        float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else 0.]
             values += [float(kind == t) for t in EGO_DEVICE_TYPES]
         present = {gem['id'] for gem in state['gems'] if gem_present(gem)}
-        mine = sorted(((e['authored_center']['x'] - p['x']) ** 2 + (e['authored_center']['y'] - p['y']) ** 2, e)
-                      for e in self.gems if e['id'] in present and e.get('role') in (role, 'silver'))
+        mine = sorted((((e['authored_center']['x'] - p['x']) ** 2 + (e['authored_center']['y'] - p['y']) ** 2, e)
+                       for e in self.gems if e['id'] in present and e.get('role') in (role, 'silver')), key=lambda item: item[0])
         for i in range(EGO_GEMS):
             if i >= len(mine):
                 values += [0., 0., 0.];continue
