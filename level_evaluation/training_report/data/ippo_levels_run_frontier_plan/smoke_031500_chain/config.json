@@ -1,0 +1,78 @@
+{
+  "trainer": "frontier_ippo.train",
+  "levels": [
+    "forest/levels/forest_03.json",
+    "forest/levels/forest_06_1.json"
+  ],
+  "targets": [
+    "forest/levels/forest_03.json"
+  ],
+  "review": [
+    "forest/levels/forest_06_1.json"
+  ],
+  "action_repeat": 8,
+  "max_steps": 300,
+  "stall_steps": 100,
+  "level_switch_every": 2,
+  "rollout": 64,
+  "seed": 2029,
+  "observation": "ego",
+  "observation_size": 354,
+  "reward_condition": "joint_progress_v1",
+  "reward_scale": 0.1,
+  "ppo": {
+    "hidden_size": 128,
+    "learning_rate": 0.0001,
+    "gamma": 0.997,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "epochs": 4,
+    "minibatch_size": 32,
+    "target_kl": 0.03
+  },
+  "entropy_coef": 0.01,
+  "envs": 1,
+  "explorers": 0,
+  "explore_steps": 40,
+  "target_share": 0.7,
+  "start_share": 0.8,
+  "start_budget": 100,
+  "critic_warmup": 0,
+  "stop_win": 0.6,
+  "pure_origin_sha256": "f3f84cdf81bc46bb81e69007c13da78735f8db8dc6f8a7edf40478085fa2cf45",
+  "pool_demo_episodes": 0,
+  "demo_actions": 0,
+  "init": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\smoke_031500\\checkpoints\\step_001829440_u02405_final.pt",
+  "parent_sha256": "06814ea9c86d4a3f3982f9a0b07a1078165196cb4db3d815ba53f7f6915a9e64",
+  "parent_trainer": "frontier_ippo.train",
+  "start_steps": 1829440,
+  "start_updates": 2405,
+  "total_steps": 1829696,
+  "archive_source": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\smoke_031500\\archive.json",
+  "source_sha256": {
+    "archive.py": "37c71b97aab4e1ebb6b271ddaa6c013b29b3a752f81ef27e869e0ccec9b19785",
+    "cells.py": "15dcfde6b14917ff16226ebe02f7e2cf5600076d59df9a0fcde2804656da6757",
+    "check_replay.py": "31b6c13af660667603c434f51365c70e6dbcdaad370d54c06ab07c180bc17f17",
+    "collect.py": "76ed74a60a03074d3ab578a05baf30d0f1f767b6ff27caccf8547424a5c3886c",
+    "enabling.py": "4c1b14fdfaa388493ca257544eebad4864c756180719b5d854b9acd1bed4e969",
+    "evaluate.py": "ae34a2388f30f3a89ba033d7efaf05d9edcb838fb4f66ba887fe25fa8ddb71a6",
+    "games.py": "65aabb442146bddb65ca249ef95e5a3719669f9250d4e78e67c2dd08ccabe96a",
+    "plan.py": "541bc1997ceb0086c4605f8abf8040816ef0bb0876436dea0af5ee055f286cbd",
+    "ppo.py": "c5cf0690bca418d4eb28e7b2bf2f4efd361ec86625f2548e0a4a6ad10061d429",
+    "test_frontier.py": "d9735dcfdd5d1c8bf85dcc023648ac77709fe6bf18a8e951d3ecbe5f73bce225",
+    "train.py": "cdff848d999f980eb58c52c618c99ec93c63fb8bc4cbb58ee693a3e4dc81599e",
+    "__init__.py": "bfe54936a354e4320db0a33233e5e9ce23f2d06cbbbb2c96ecbf715548a297aa"
+  },
+  "environment_fingerprint": {
+    "controlled_driver.js": "a1ffc9dc2558ae976207ce3f3cb022a4a28100fce2df76ad4ceeea6432ee408d",
+    "features.py": "e3c5062c29d42cbd82f824bb8a216aa67fdb463e07bb37f0a9e02f7571ee77f3",
+    "firewater_env.py": "5d8e36a7d9d50bdbf9120a61a45e3b2f97eb74caedeec0f95f38c3090ba88235",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "parsed_level/level_map.json": "26c6842319b9e8c803612bba1aa699d078da60165deafc273c05c343ccf990b7"
+  },
+  "run_directory": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\smoke_031500_chain",
+  "checkpoint_every": 8
+}

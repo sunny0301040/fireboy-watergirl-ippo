@@ -1,0 +1,211 @@
+{
+ "steps": {
+  "smoke": {
+   "started": "2026-12-20T03:15:00",
+   "finished": "2026-12-20T03:15:00",
+   "directories": [
+    "ippo_levels_run_frontier_plan\\smoke_031500",
+    "ippo_levels_run_frontier_plan\\smoke_031500_chain"
+   ],
+   "starts": {
+    "match": 2
+   },
+   "replay_steps": 134,
+   "explore_reports": 29,
+   "episodes": 6,
+   "worker_errors": 0,
+   "steps_per_second": 5.2,
+   "archive": {
+    "forest_03": {
+     "cells": 75,
+     "best_score": 0.5169,
+     "best_progress": [
+      0.3407,
+      0.375
+     ],
+     "pool_mean_prefix": 95,
+     "failed": 0,
+     "mismatched": 0
+    },
+    "forest_06_1": {
+     "cells": 41,
+     "best_score": 1.5,
+     "best_progress": [
+      1.0,
+      1.0
+     ],
+     "pool_mean_prefix": 233,
+     "failed": 0,
+     "mismatched": 0
+    }
+   },
+   "chained_starts": {
+    "match": 1
+   }
+  },
+  "baseline": {
+   "finished": "2026-12-20T04:23:58",
+   "overall": {
+    "mixed/sample": {
+     "episodes": 28,
+     "wins": 16,
+     "deaths": 9,
+     "timeouts": 3,
+     "mean_path_progress": 0.8226,
+     "mean_joint_progress": 0.7808,
+     "levels_cleared_half": 4,
+     "levels_cleared_once": 4
+    },
+    "mixed/greedy": {
+     "episodes": 28,
+     "wins": 0,
+     "deaths": 4,
+     "timeouts": 24,
+     "mean_path_progress": 0.351,
+     "mean_joint_progress": 0.1362,
+     "levels_cleared_half": 0,
+     "levels_cleared_once": 0
+    }
+   }
+  },
+  "A_finish": {
+   "finished": "2026-12-20T08:37:33",
+   "final": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\A_finish\\checkpoints\\step_002028864_u02695_stopped.pt",
+   "archive": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\A_finish\\archive.json",
+   "cleared": [],
+   "overall": {
+    "frontier/sample": {
+     "episodes": 28,
+     "wins": 3,
+     "deaths": 1,
+     "timeouts": 24,
+     "mean_path_progress": 0.9766,
+     "mean_joint_progress": 0.9593,
+     "mean_nowall_path_progress": 0.9745,
+     "mean_nowall_joint_progress": 0.9508,
+     "nowall_leak_steps": 130,
+     "episodes_with_nowall_leak": 14,
+     "levels_cleared_half": 1,
+     "levels_cleared_once": 2
+    }
+   }
+  },
+  "smoke_enabling": {
+   "finished": "2026-12-20T08:37:33",
+   "directory": "ippo_levels_run_frontier_plan\\smoke_enabling_083733",
+   "episodes": 2,
+   "enabling": {
+    "fireboy": 0.0,
+    "watergirl": 0.0,
+    "assists": 0,
+    "holds": 0,
+    "failures": 0,
+    "episodes_with_assist": 0
+   },
+   "nowall": {
+    "capped_fireboy": 11,
+    "capped_watergirl": 5,
+    "leaks_fireboy": 7,
+    "leaks_watergirl": 1,
+    "episodes_with_leak": 2
+   },
+   "worker_errors": 0
+  },
+  "demo_control": {
+   "finished": "2026-12-20T08:43:30",
+   "returncode": 0,
+   "summary": {
+    "files": 6,
+    "replayed": 6,
+    "reproduced": 3,
+    "files_with_groups": 2,
+    "activations": 7,
+    "assists": 3,
+    "files_with_assist": 2
+   }
+  },
+  "C_enabling": {
+   "finished": "2026-12-20T13:22:14",
+   "final": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_enabling\\checkpoints\\step_002278864_u03086_final.pt",
+   "archive": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_enabling\\archive.json",
+   "reward": "enabling",
+   "distance": "no-wall"
+  },
+  "C_control": {
+   "finished": "2026-12-20T16:21:46",
+   "final": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_control\\checkpoints\\step_002278864_u03086_final.pt",
+   "archive": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_control\\archive.json",
+   "reward": "team",
+   "distance": "no-wall"
+  },
+  "C_selection": {
+   "finished": "2026-12-20T19:26:42",
+   "scores": {
+    "enabling": [
+     0,
+     0,
+     2.9405
+    ],
+    "control": [
+     0,
+     0,
+     2.4994
+    ]
+   },
+   "winner": "enabling",
+   "final": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_enabling\\checkpoints\\step_002278864_u03086_final.pt",
+   "archive": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\C_enabling\\archive.json",
+   "extra": [
+    "--enabling"
+   ],
+   "cleared": [],
+   "overall": {
+    "enabling/sample": {
+     "episodes": 36,
+     "wins": 12,
+     "deaths": 1,
+     "timeouts": 23,
+     "mean_path_progress": 0.7979,
+     "mean_joint_progress": 0.769,
+     "mean_nowall_path_progress": 0.7977,
+     "mean_nowall_joint_progress": 0.768,
+     "nowall_leak_steps": 34,
+     "episodes_with_nowall_leak": 7,
+     "activations": 14,
+     "assists": 4,
+     "episodes_with_assist": 4,
+     "premature_releases": 0,
+     "coordination_failures": 0,
+     "levels_cleared_half": 3,
+     "levels_cleared_once": 3
+    },
+    "control/sample": {
+     "episodes": 36,
+     "wins": 12,
+     "deaths": 0,
+     "timeouts": 24,
+     "mean_path_progress": 0.748,
+     "mean_joint_progress": 0.6642,
+     "mean_nowall_path_progress": 0.7423,
+     "mean_nowall_joint_progress": 0.6528,
+     "nowall_leak_steps": 51,
+     "episodes_with_nowall_leak": 4,
+     "activations": 10,
+     "assists": 4,
+     "episodes_with_assist": 4,
+     "premature_releases": 0,
+     "coordination_failures": 0,
+     "levels_cleared_half": 3,
+     "levels_cleared_once": 4
+    }
+   }
+  }
+ },
+ "review": [
+  "forest_06_1",
+  "forest_12",
+  "forest_26",
+  "forest_07"
+ ],
+ "started": "2026-12-20T03:15:00"
+}

@@ -1,0 +1,69 @@
+{
+  "method": "BC + IPPO",
+  "seed": 2029,
+  "branch": "feature/ippo_init",
+  "base_commit": "84eb8984e60fa55aacd0ffbdc17a7b21fe4a3278",
+  "command": "python -u train_levels.py --levels train --envs 6 --total-steps 1000000 --max-steps 2000 --rollout 128 --action-repeat 8 --level-switch-every 3 --weight-levels --weight-floor 0.25 --reward-condition generic_door_distance_reward_v8 --entropy-coef 0.02 --seed 2029 --checkpoint-every 10 --pool-demo-episodes 10",
+  "baseline_run": "ippo_levels_run_20261217_213957_902102",
+  "source_sha256": {
+    "train_levels.py": "cba020873149c14ee392fd6554efc9883c0e6dc9fad02aae1c683cc3e6239a8c",
+    "vector_env.py": "1da9c9d6371914d34cdbdc9ff9fb6fc2b976807da75dab502070df254b8b4335",
+    "features.py": "52d87b344feb2dac8771488487b6c80609f4f83077c9893bd4f53c0e992afc6d",
+    "level_navigation.py": "10bbe9be6aa0a1dcc64c9adbb444a3b37afa2b0c6a1723a6a9fb11438a6b0cae",
+    "level_sets.json": "866f031f1bfe5b70058354df8f3c1a0a3a4d5fe658770aebb8e3a6a4194716b0",
+    "ippo_core.py": "4d981fb69336b089b80f028afedeb939d448113fc77677d0deb88a438287b200",
+    "firewater_env.py": "5d8e36a7d9d50bdbf9120a61a45e3b2f97eb74caedeec0f95f38c3090ba88235",
+    "workflow_utils.py": "ca131a2dc03fd927c4c27dc41d17a9e3c0e79384b91f216a287798e00540756d",
+    "level_capture.js": "69fe8dbc7f3e2091dde87c7779c3aba73da35a017ea18a2ffff0dcda99e1ce68",
+    "controlled_driver.js": "a1ffc9dc2558ae976207ce3f3cb022a4a28100fce2df76ad4ceeea6432ee408d",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "evaluate_levels.py": "1e32812b2c48659e3e161547d5a3653560789d49c5315e0e6fd67c03c08e479b",
+    "plot_training.py": "864f5f12f5ca8df26cfe65a445ef8ba332da392637e7c5212869b7613a219ede",
+    "pool_demonstrations.py": "d198a5d73362adf326058cf8f1537f7cbf965dc7d1cee95cdd2cd952a248e9b4",
+    "evaluate_pools.py": "a2a2c3c0ea4d0161759c50b4f76de22427fe959f9198a8ac32c7792623c4cfb5"
+  },
+  "demo_episodes": 20,
+  "demo_actions": 540,
+  "demo_level": "tutorials/levels/forest_01.json",
+  "training_levels": 36,
+  "heldout_overlap": [],
+  "initial_weights": "random",
+  "initial_checkpoint_sha256": "686433573b0613b89cc31ca9b30d32e6ee0141b31d85248b6874afbf4d49b68e",
+  "pretraining_sha256": {
+    "step_000000000_u00000_demo_pretrained.pt": "ce0dbcdc142ad3ec6a360a4eacb151db67e350d108bad37308198ab4150b3bcc",
+    "bc_fireboy.npz": "6010b46cb83ecd3c8f62da9089aefe43f2eb8c736a202dc960a1d166fdf07617",
+    "bc_watergirl.npz": "00e98fe9a885968bd76b3cfbee4624fc5702bdfd5ccb0cadf9832145937d7276"
+  },
+  "verified_against_pure_initial": {
+    "initial_parameters_equal": true,
+    "ppo_config_equal": true,
+    "post_bc_critics_equal": true,
+    "post_bc_ppo_optimizers_equal": true,
+    "post_bc_torch_rng_equal": true,
+    "post_bc_parent_python_rng_equal": false,
+    "ppo_rng_note": "Torch samples actions and PPO minibatches. Level selection uses per-worker random.Random instances seeded before BC. The browser and timing of parallel workers are uncontrolled."
+  },
+  "stopping_rule": {
+    "joint_steps": 1000000,
+    "per_episode_max_steps": 2000,
+    "early_end": "game end with success or failure",
+    "performance_based_early_stop": false
+  },
+  "evaluation": {
+    "seeded_per_episode": true,
+    "train": {
+      "first_seed": 14026,
+      "episodes_per_level": 3
+    },
+    "validation": {
+      "first_seed": 13026,
+      "episodes_per_level": 5
+    },
+    "forest_01_pools": {
+      "first_seed": 13026,
+      "episodes": 20,
+      "max_steps": 150
+    },
+    "test": null
+  }
+}

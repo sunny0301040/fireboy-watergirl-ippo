@@ -1,0 +1,140 @@
+{
+  "broad": {
+    "diagnostics": {
+      "baseline": {
+        "episodes": 30,
+        "wins": 17,
+        "deaths": 0,
+        "timeouts": 13,
+        "mean_path_progress": 0.8529328971740896,
+        "mean_joint_progress": 0.775040107577206,
+        "mean_gems": 7.966666666666667
+      },
+      "refined": {
+        "episodes": 30,
+        "wins": 14,
+        "deaths": 0,
+        "timeouts": 16,
+        "mean_path_progress": 0.8324748674604328,
+        "mean_joint_progress": 0.7366316926140913,
+        "mean_gems": 8.333333333333334
+      },
+      "gained": 0,
+      "lost": 3
+    },
+    "validation": {
+      "baseline": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 9,
+        "timeouts": 21,
+        "mean_path_progress": 0.3051013287710758,
+        "mean_joint_progress": 0.2566143460336883,
+        "mean_gems": 0.8666666666666667
+      },
+      "refined": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 9,
+        "timeouts": 21,
+        "mean_path_progress": 0.29133556127766697,
+        "mean_joint_progress": 0.24845040774059649,
+        "mean_gems": 0.9666666666666667
+      },
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "mixed": {
+    "diagnostics": {
+      "baseline": {
+        "episodes": 30,
+        "wins": 17,
+        "deaths": 0,
+        "timeouts": 13,
+        "mean_path_progress": 0.8529328971740896,
+        "mean_joint_progress": 0.775040107577206,
+        "mean_gems": 7.966666666666667
+      },
+      "refined": {
+        "episodes": 30,
+        "wins": 19,
+        "deaths": 1,
+        "timeouts": 10,
+        "mean_path_progress": 0.8574993954905878,
+        "mean_joint_progress": 0.7629521274168971,
+        "mean_gems": 7.966666666666667
+      },
+      "gained": 3,
+      "lost": 1
+    },
+    "validation": {
+      "baseline": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 9,
+        "timeouts": 21,
+        "mean_path_progress": 0.3051013287710758,
+        "mean_joint_progress": 0.2566143460336883,
+        "mean_gems": 0.8666666666666667
+      },
+      "refined": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 9,
+        "timeouts": 21,
+        "mean_path_progress": 0.2989309040361164,
+        "mean_joint_progress": 0.2527893241288721,
+        "mean_gems": 0.9666666666666667
+      },
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "fresh": {
+    "diagnostics": {
+      "baseline": {
+        "episodes": 18,
+        "wins": 12,
+        "deaths": 2,
+        "timeouts": 4,
+        "mean_path_progress": 0.8510668450539725,
+        "mean_joint_progress": 0.7884937526423524,
+        "mean_gems": 8.38888888888889
+      },
+      "refined": {
+        "episodes": 18,
+        "wins": 12,
+        "deaths": 0,
+        "timeouts": 6,
+        "mean_path_progress": 0.8455963200204393,
+        "mean_joint_progress": 0.7398271331198161,
+        "mean_gems": 7.722222222222222
+      },
+      "gained": 0,
+      "lost": 0
+    },
+    "validation": {
+      "baseline": {
+        "episodes": 18,
+        "wins": 0,
+        "deaths": 5,
+        "timeouts": 13,
+        "mean_path_progress": 0.2988443687635974,
+        "mean_joint_progress": 0.25572621682788993,
+        "mean_gems": 0.7777777777777778
+      },
+      "refined": {
+        "episodes": 18,
+        "wins": 0,
+        "deaths": 6,
+        "timeouts": 12,
+        "mean_path_progress": 0.29678601046753234,
+        "mean_joint_progress": 0.2535665135403671,
+        "mean_gems": 0.8888888888888888
+      },
+      "gained": 0,
+      "lost": 0
+    }
+  }
+}

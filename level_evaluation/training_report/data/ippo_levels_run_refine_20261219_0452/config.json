@@ -1,0 +1,94 @@
+{
+  "pure_origin_sha256": "f3f84cdf81bc46bb81e69007c13da78735f8db8dc6f8a7edf40478085fa2cf45",
+  "seed": 2029,
+  "observation": "ego",
+  "observation_size": 354,
+  "max_steps": 2000,
+  "action_repeat": 8,
+  "reward_condition": "joint_progress_v1",
+  "environment_fingerprint": {
+    "controlled_driver.js": "a1ffc9dc2558ae976207ce3f3cb022a4a28100fce2df76ad4ceeea6432ee408d",
+    "features.py": "52d87b344feb2dac8771488487b6c80609f4f83077c9893bd4f53c0e992afc6d",
+    "firewater_env.py": "5d8e36a7d9d50bdbf9120a61a45e3b2f97eb74caedeec0f95f38c3090ba88235",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "parsed_level/level_map.json": "26c6842319b9e8c803612bba1aa699d078da60165deafc273c05c343ccf990b7"
+  },
+  "trainer": "refine_ippo.train",
+  "resume": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_finish_20261218_1834\\results\\control\\checkpoints\\step_001766464_u02301_final.pt",
+  "parent_sha256": "a72f8ce83ac3ed143790069276c617729e5f63ab3da780f9c6b77a585cf78316",
+  "refine_origin_sha256": "a72f8ce83ac3ed143790069276c617729e5f63ab3da780f9c6b77a585cf78316",
+  "arm": "control",
+  "levels": [
+    "forest/levels/forest_06_1.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_12.json",
+    "forest/levels/forest_12_1.json",
+    "forest/levels/forest_26.json",
+    "forest/levels/forest_27.json",
+    "forest/levels/forest_27_1.json"
+  ],
+  "schedule": [
+    [
+      "forest/levels/forest_07.json",
+      "forest/levels/forest_12.json",
+      "forest/levels/forest_26.json"
+    ],
+    [
+      "forest/levels/forest_06_1.json",
+      "forest/levels/forest_27.json",
+      "forest/levels/forest_08.json"
+    ],
+    [
+      "forest/levels/forest_07.json",
+      "forest/levels/forest_06_1.json",
+      "forest/levels/forest_27_1.json"
+    ],
+    [
+      "forest/levels/forest_12.json",
+      "forest/levels/forest_26.json",
+      "forest/levels/forest_12_1.json"
+    ],
+    [
+      "forest/levels/forest_07.json",
+      "forest/levels/forest_12.json",
+      "forest/levels/forest_06_1.json"
+    ],
+    [
+      "forest/levels/forest_26.json",
+      "forest/levels/forest_12.json",
+      "forest/levels/forest_07.json"
+    ]
+  ],
+  "envs": 3,
+  "rollout": 256,
+  "block_steps": 4096,
+  "start_steps": 1766464,
+  "start_updates": 2301,
+  "total_steps": 1840192,
+  "ppo": {
+    "hidden_size": 128,
+    "learning_rate": 2e-05,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "epochs": 4,
+    "minibatch_size": 128,
+    "target_kl": 0.03
+  },
+  "entropy_coef": 0.01,
+  "stall_steps": 400,
+  "stall_disabled_at_joint": 0.8,
+  "demo_actions": 0,
+  "pool_demo_episodes": 0,
+  "training_source": {
+    "refine_ippo\\train.py": "a2bf0795e5a48cd459a513f9b439fa62433f22384983f03ebf4ae31c63a12be9",
+    "finish_ippo\\workers.py": "0b42d9d2870d41ee55db3cdf5fd01cbe9cec20664b8bb30de39140c03fd595f3",
+    "finish_ippo\\train.py": "36277cbee5410cc593a9fa2c2cc623709f580b5fddd9c19d7ba88841633c83ba",
+    "team_ippo\\reward.py": "98fe128b970dc6aa68a8f076f4686ddcfcab0d856e60c29516a079c68d27d71d",
+    "team_ippo\\games.py": "bb8ba9199299043fc182371aa1b530a7f138de1f03acc6bccdbb3bcc840c0baa"
+  }
+}
