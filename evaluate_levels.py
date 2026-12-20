@@ -2,13 +2,17 @@
 
 Usage: python evaluate_levels.py CHECKPOINT|random EPISODES OUT.json [LEVEL_FILE|train|validation|test|heldout ...]
                                  [--max-steps N] [--watergirl CHECKPOINT|random]
+                                 [--temperature T] [--seed N]
 
 --watergirl plays Watergirl with another checkpoint's Watergirl policy (cross-play); CHECKPOINT then only
 supplies Fireboy (and the episode limit).
 
+--temperature T divides the action logits before sampling (1 = as trained, below 1 = less random, 0 = always the
+most likely action). --seed N replaces the default sampling seed 13026.
+
 Without LEVEL_FILE every level of the forest temple is played (forest_01 included, opened through the same
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
-parsed_level/levels/. Episodes last as long as the checkpoint's training limit (run_config max_steps, else 2,000; --max-steps N overrides; action_repeat 8, as in training), torch seed 13026.
+parsed_level/levels/. Episodes last as long as the checkpoint's training limit (run_config max_steps, else 2,000; --max-steps N overrides; action_repeat 8, as in training), torch seed 13026 unless --seed is given.
 Recorded per episode: success, death, steps, gems collected, the V8 reward summed over both roles, the
 cooperation events of cooperation.py (lever/pusher -> platform assists, waiting, premature releases, door
 arrival gap, gems and activations per role), and each role's closest distance to its own door,
@@ -52,6 +56,12 @@ def main():
     argv = sys.argv[1:];max_steps = None
     if '--max-steps' in argv:
         i = argv.index('--max-steps');max_steps = int(argv[i + 1]);del argv[i:i + 2]
+    temperature = 1.;seed = 13026
+    if '--temperature' in argv:
+        i = argv.index('--temperature');temperature = float(argv[i + 1]);del argv[i:i + 2]
+    if '--seed' in argv:
+        i = argv.index('--seed');seed = int(argv[i + 1]);del argv[i:i + 2]
+    if temperature < 0:raise SystemExit('--temperature must be 0 or more.')
     water_source = None
     if '--watergirl' in argv:
         i = argv.index('--watergirl');water_source = argv[i + 1];del argv[i:i + 2]
@@ -59,12 +69,12 @@ def main():
     sets = json.load(open('level_sets.json', encoding='utf-8'))
     files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in SET_NAMES else [name])]
     files = files or forest_levels()
-    rng = random.Random(13026)
+    rng = random.Random(seed)
     pair = None;water = None;observation = 'ego'
     if source != 'random' or water_source not in (None, 'random'):
         import torch
         from ippo_core import IndependentPPO
-        torch.manual_seed(13026);torch.set_num_threads(1)  # a tiny net: more threads only spin and starve the parallel Chromes
+        torch.manual_seed(seed);torch.set_num_threads(1)  # a tiny net: more threads only spin and starve the parallel Chromes
     if source != 'random':
         pair, data = IndependentPPO.load(source)
         max_steps = max_steps or (data.get('run_config') or {}).get('max_steps')
@@ -77,8 +87,8 @@ def main():
     water_model = water if water_source not in (None, 'random') else (pair if water_source is None else None)
 
     def act(obs):
-        fire = pair.act(obs)[0][0] if pair else rng.randrange(6)
-        wet = water_model.act(obs)[0][1] if water_model else rng.randrange(6)
+        fire = pair.act(obs, temperature=temperature)[0][0] if pair else rng.randrange(6)
+        wet = water_model.act(obs, temperature=temperature)[0][1] if water_model else rng.randrange(6)
         return fire, wet
     max_steps = int(max_steps or MAX_STEPS)
     results = []
@@ -134,7 +144,7 @@ def main():
         results.append(level_result)
         print(file, level_result['summary'], level_result.get('error', ''), flush=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'source': source, 'watergirl_source': water_source or source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': max_steps, 'levels': results}, f, indent=1)
+            json.dump({'source': source, 'watergirl_source': water_source or source, 'observation': observation, 'episodes_per_level': episodes, 'max_steps': max_steps, 'temperature': temperature, 'seed': seed, 'levels': results}, f, indent=1)
 
 
 if __name__ == '__main__':
