@@ -123,6 +123,28 @@ IPPO only 和 BC＋IPPO 也看不到實際合作：validation 50 局中有協助
 - 合作評估一：`level_evaluation/coop_diag/analysis.md`
 - frontier 計畫：`ippo_levels_run_frontier_plan/A_finish.log`、`plan_status.json`
 
+## 共用 checkpoint
+
+放在 `checkpoints/shared/`，命名照專案 README「保存並分享最終 checkpoint」：`{方法標記}_{訓練資料夾}_step{步數}_{final|periodic}.pt`，`periodic` 表示中途存檔。三個都是 seed 2029、每局上限 2,000 步；frontier 計畫（A、B、C 批次）的模型還沒放。
+
+| 檔案 | 方法 | 用途與表現 |
+| --- | --- | --- |
+| `joint_progress_v1_pure_ippo_ippo_levels_run_mixed_20261219_1119_step1827904_final.pt` | 純 IPPO：從零訓練線續訓到 1,827,904 步，續訓途中獎勵從 V8 換成 joint_progress_v1 | 目前最好的純 IPPO（mixed）：指定訓練關 31/48、validation 0/48 |
+| `v8_pure_ippo_ippo_levels_run_20261217_213957_902102_step960000_periodic.pt` | 純 IPPO：隨機初始化，V8 獎勵，960,000 步的中途存檔（這次訓練跑完 1,000,000 步） | 和 BC＋IPPO 同步數的對照（合作評估的 pure960k） |
+| `v8_bc_ippo_ippo_levels_run_20261218_073525_477484_step960000_periodic.pt` | BC＋IPPO：forest_01 示範預訓練（火人 280 筆、水人 260 筆）後用 V8 獎勵練到 960,000 步；這次訓練停在 963,072 步，沒有最終存檔 | 合作評估的 bc960k |
+
+SHA-256：
+
+- mixed：`0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a`
+- pure960k：`5e456c5ecd34b254f65ba1572352a3e0ba85801f57e599f1616e47e6e2011d75`
+- bc960k：`aebeba2bde16d5f327a66f8478752acfc3eca0115b160c5a488f570cdb6b7ff3`
+
+訓練設定、程式版本和摘要在 `data/<訓練資料夾>/` 的 `config.json`、`provenance.json`、`training_summary.json`。評估方式和合作評估一相同，例如：
+
+```powershell
+.venv\Scripts\python.exe evaluate_levels.py checkpoints\shared\joint_progress_v1_pure_ippo_ippo_levels_run_mixed_20261219_1119_step1827904_final.pt 5 out.json validation --max-steps 2000
+```
+
 ## 這個資料夾
 
 - `README.md`：上面這份報告，從 Claude 文件匯出；原文件裡的一張圖表在這裡只留說明文字。
