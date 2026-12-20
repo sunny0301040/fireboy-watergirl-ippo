@@ -29,7 +29,42 @@ def _progress(start,closest):
     return sum(values)/len(values) if values else None
 
 
-def _worker(conn,index,config,weights):
+NEAR_DOOR_SETTLE_STEPS=2
+
+
+def near_door_start(env,reach,rng):
+    """Move both roles to standing tiles about `reach` walking tiles from their own doors (LevelGrid distance),
+    let them land, and restart the episode there: a reverse curriculum that starts near the goal.
+    Where no standing tile lies in [reach-4, reach], the tiles closest to that distance are used instead.
+    Devices stay in their initial state. Returns the new (obs, snapshot), or None when no start fits."""
+    import numpy as np
+    from features import ROLES,level_grid
+    grid=level_grid(env.level);spots={};farthest=reach
+    below=np.vstack([grid.solid[1:],np.ones((1,grid.cols),bool)])
+    for role in ROLES:
+        d=grid.distance[role]
+        standing=grid.open&below&np.isfinite(d)&(d>=2)
+        if not standing.any():return None
+        ok=standing&(d<=reach)&(d>=reach-4)
+        if not ok.any():
+            nearest=min(d[standing],key=lambda v:abs(v-reach));ok=standing&(abs(d-nearest)<=2)
+        cells=list(zip(*np.nonzero(ok)));farthest=max(farthest,float(d[ok].max()))
+        r,c=rng.choice(cells)
+        spots[role]=((c+.5)*grid.tile,(r+.5)*grid.tile-16.-4.)
+    env.page.evaluate("""(spots) => {const st=Phaser.GAMES.find(Boolean).state.getCurrentState();
+        for (const [key,[x,y]] of [['pers1',spots.fireboy],['pers2',spots.watergirl]]) {
+            const b=st[key].body||st[key].sprite.body;b.x=x;b.y=y;b.setZeroVelocity();}}""",spots)
+    for _ in range(NEAR_DOOR_SETTLE_STEPS):
+        obs,_,terminated,truncated,info=env.step((0,0))
+        if terminated or truncated:return None
+    snapshot=info['snapshot']
+    if any(snapshot['actors'][r]['alive'] is not True for r in ROLES):return None
+    env.rewards.reset(snapshot);env.steps=0;env.episode_physics_frames=0;env.episode_physics_seconds=0.
+    env._episode_step_limit=min(env.max_steps,int(30*farthest)+150)
+    return obs,snapshot
+
+
+def _worker(conn,index,config,weights,reach):
     from workflow_utils import game_environment,switch_level
     rng=random.Random(config['seed']*1000+index)
     levels=config['levels'];failures=0;pending=None;last_obs=None;episode=None;announced=False
@@ -37,9 +72,20 @@ def _worker(conn,index,config,weights):
     def draw():
         return rng.choices(levels,weights=list(weights))[0]
 
-    def new_episode(env,snapshot):
+    def new_episode(env,snapshot,near=None,frontier=False):
         start=_path_tiles(env,snapshot)
-        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start)}
+        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start),'near':near,'frontier':frontier}
+
+    def start_episode(env,obs,snapshot):
+        # With probability near_door_prob, restart near the doors at this level's current reach.
+        if config['near_door_prob'] and rng.random()<config['near_door_prob']:
+            # near_door_mix of these episodes review a distance between the minimum and the reach; only the others move the reach.
+            k=levels.index(env.level_file);r=reach[k];frontier=not (config['near_door_mix'] and rng.random()<config['near_door_mix'])
+            if not frontier:r=rng.uniform(config['near_door_min'],r)
+            moved=near_door_start(env,r,rng)
+            if moved:return moved[0],new_episode(env,moved[1],near=r,frontier=frontier)
+            obs,info=env.reset();snapshot=info['snapshot']
+        return obs,new_episode(env,snapshot)
 
     while True:
         try:
@@ -55,7 +101,7 @@ def _worker(conn,index,config,weights):
                         'episode':{'level':(episode or {}).get('level'),'return':(episode or {}).get('return',0.),'steps':None,
                                    'success':False,'gems':None,'switches':None,'wall_seconds':None,'progress':None,'error':pending_error}}))
                     pending=None
-                episode=new_episode(env,reset_info['snapshot']);last_obs=obs;failures=0
+                obs,episode=start_episode(env,obs,reset_info['snapshot']);last_obs=obs;failures=0
                 while True:
                     command,data=conn.recv()
                     if command=='close':return
@@ -68,11 +114,17 @@ def _worker(conn,index,config,weights):
                         message['episode']={'level':episode['level'],'return':episode['return'],'steps':info['episode_steps'],
                             'success':bool(terminated and info['success'] is True),'gems':info['gems_collected'],
                             'switches':len(env.rewards.activated),'wall_seconds':time.perf_counter()-episode['started'],
-                            'progress':1. if terminated and info['success'] is True else _progress(episode['start'],episode['closest']),'error':None}
+                            'progress':1. if terminated and info['success'] is True else _progress(episode['start'],episode['closest']),'error':None,
+                            'near_door':episode['near']}
+                        if episode['frontier']:
+                            # Reverse curriculum: a clear moves this level's start further out, a failure closer. The reach settles
+                            # where the clear rate is back/(step+back).
+                            k=levels.index(episode['level']);won=message['episode']['success']
+                            reach[k]=min(config['near_door_max'],reach[k]+config['near_door_step']) if won else max(config['near_door_min'],reach[k]-config['near_door_back'])
                         on_level+=1
                         if on_level>=config['level_switch_every']:
                             switch_level(env,draw());on_level=0
-                        next_obs,reset_info=env.reset();episode=new_episode(env,reset_info['snapshot'])
+                        next_obs,reset_info=env.reset();next_obs,episode=start_episode(env,next_obs,reset_info['snapshot'])
                     message['obs']=next_obs;last_obs=next_obs
                     conn.send(('step',message));pending=None
         except (EOFError,BrokenPipeError,KeyboardInterrupt):
@@ -88,14 +140,20 @@ def _worker(conn,index,config,weights):
 class GameWorkers:
     """Start n game workers. Each draws levels in proportion to self.weights, which the trainer may change."""
 
-    def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every):
+    def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every,
+                 near_door_prob=0.,near_door_start=8.,near_door_step=4.,near_door_back=1.,near_door_mix=0.,
+                 near_door_min=4.,near_door_max=300.):
         config=dict(levels=list(levels),seed=seed,max_steps=max_steps,action_repeat=action_repeat,
-            reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every)
+            reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every,
+            near_door_prob=near_door_prob,near_door_step=near_door_step,near_door_back=near_door_back,near_door_mix=near_door_mix,
+            near_door_min=near_door_min,near_door_max=near_door_max)
         context=mp.get_context('spawn');self.connections=[];self.processes=[]
         self.levels=list(levels);self.weights=context.Array('d',[1.]*len(self.levels),lock=False)
+        # Per-level start distance (walking tiles from the doors) of near-door episodes, shared by all games.
+        self.reach=context.Array('d',[near_door_start]*len(self.levels),lock=False)
         for i in range(n):
             parent,child=context.Pipe()
-            process=context.Process(target=_worker,args=(child,i,config,self.weights),daemon=True);process.start()
+            process=context.Process(target=_worker,args=(child,i,config,self.weights,self.reach),daemon=True);process.start()
             child.close();self.connections.append(parent);self.processes.append(process)
         ready=[self._receive(i,'ready') for i in range(n)]
         self.size=ready[0]['size'];self.names=ready[0]['names'];self.observations=[r['obs'] for r in ready]

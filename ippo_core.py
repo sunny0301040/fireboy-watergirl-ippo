@@ -140,12 +140,14 @@ class IndependentPPO:
         self.optimizers={role:torch.optim.Adam(self.models[role].parameters(),lr=self.cfg.learning_rate,eps=1e-5) for role in ROLES}
 
     @torch.no_grad()
-    def act(self,observations,deterministic=False):
+    def act(self,observations,deterministic=False,temperature=1.):
+        # temperature other than 1 is for evaluation only: PPO needs actions sampled from the trained distribution
         actions=[];log_probs={};values={}
         for role in ROLES:
             obs=torch.as_tensor(observations[role],dtype=torch.float32,device=self.device).unsqueeze(0)
             model=self.models[role];distribution=model.distribution(obs)
-            action=distribution.logits.argmax(-1) if deterministic else distribution.sample()
+            if temperature not in (0,1):distribution=Categorical(logits=distribution.logits/temperature)
+            action=distribution.logits.argmax(-1) if deterministic or temperature==0 else distribution.sample()
             actions.append(int(action.item()));log_probs[role]=float(distribution.log_prob(action).item());values[role]=float(model.value(obs).item())
         return tuple(actions),log_probs,values
 

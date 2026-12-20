@@ -24,7 +24,7 @@ from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_direct
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 EPISODE_FIELDS=('episode','worker','env_steps','episode_steps','team_return','success','gems_collected',
-    'switches_activated','wall_seconds','progress','level','error')
+    'switches_activated','wall_seconds','progress','level','error','near_door')
 UPDATE_FIELDS=('update','env_steps','rollout_steps','role','policy_loss','value_loss','entropy','approx_kl',
     'clip_fraction','grad_norm','minibatches','early_stop','actor_parameter_change','critic_parameter_change')
 
@@ -41,9 +41,20 @@ def main():
     parser.add_argument('--weight-levels',action='store_true',
         help='Draw levels with weight floor + (1 - recent door progress), so weak levels get more episodes and cleared ones fewer.')
     parser.add_argument('--weight-floor',type=float,default=.25,help='--weight-levels: weight of a level with full progress (default 0.25).')
+    parser.add_argument('--near-door-prob',type=float,default=0.,help='Reverse curriculum: share of episodes that start with both roles moved near their doors '
+                        '(vector_env.near_door_start). Each level keeps its own start distance in walking tiles: a clear from there moves it '
+                        '--near-door-step tiles further out, a failure --near-door-back tiles closer. Default 0 (off).')
+    parser.add_argument('--near-door-start',type=float,default=8.,help='--near-door-prob: first start distance in walking tiles (default 8).')
+    parser.add_argument('--near-door-step',type=float,default=4.,help='--near-door-prob: tiles added after a clear (default 4).')
+    parser.add_argument('--near-door-back',type=float,default=1.,help='--near-door-prob: tiles removed after a failure (default 1). The start distance '
+                        'settles where the clear rate is back/(step+back): 0.2 with the defaults, 0.5 when both are equal.')
+    parser.add_argument('--near-door-mix',type=float,default=0.,help='--near-door-prob: share of near-door episodes that start at a random distance between '
+                        'the minimum (4) and the current one, to keep practising the closer starts; they do not move the distance. Default 0.')
+    parser.add_argument('--lr-final-fraction',type=float,default=1.,help='Lower the learning rate linearly over the run to this fraction of its start value (default 1: constant).')
     parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V10,REWARD_V1),default=REWARD_V8,
         help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, V10 = V8 with device-aware walking distance (levers, pushers, platforms, fans, pulleys), or V1.')
     parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
+    parser.add_argument('--entropy-final',type=float,help='Change the entropy bonus linearly over the run to this value (default: constant), so the policy can settle, e.g. to stand still at a door.')
     parser.add_argument('--seed',type=int,default=2026)
     parser.add_argument('--checkpoint-every',type=int,default=10,help='Save every N paired PPO updates, plus initial and final.')
     parser.add_argument('--resume',type=Path,help='Continue a checkpoint with its optimizers and step count.')
@@ -59,6 +70,10 @@ def main():
         parser.error('--envs, --checkpoint-every and --level-switch-every must be >=1; --rollout and --total-steps >=2.')
     if args.resume and args.init_weights_from:parser.error('Use either --resume or --init-weights-from.')
     if args.entropy_coef is not None and args.entropy_coef<0:parser.error('--entropy-coef must be nonnegative.')
+    if not 0<=args.near_door_prob<=1 or not 0<=args.near_door_mix<=1 or args.near_door_step<0 or args.near_door_back<0:
+        parser.error('--near-door-prob and --near-door-mix must be between 0 and 1; --near-door-step and --near-door-back nonnegative.')
+    if args.entropy_final is not None and args.entropy_final<0:parser.error('--entropy-final must be nonnegative.')
+    if not 0<args.lr_final_fraction<=1:parser.error('--lr-final-fraction must be above 0 and at most 1.')
     if args.bc_pretrain_updates<0 or args.bc_coef<0:parser.error('--bc-pretrain-updates and --bc-coef must be nonnegative.')
     sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
     args.levels=[f for name in args.levels for f in (sets[name] if name in SET_NAMES else [name])]
@@ -86,7 +101,9 @@ def main():
 
     try:
         workers=GameWorkers(args.envs,levels=args.levels,seed=args.seed,max_steps=args.max_steps,action_repeat=args.action_repeat,
-            reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every)
+            reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every,
+            near_door_prob=args.near_door_prob,near_door_start=args.near_door_start,near_door_step=args.near_door_step,
+            near_door_back=args.near_door_back,near_door_mix=args.near_door_mix)
         if args.resume or args.init_weights_from:
             source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
             if args.resume and source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from --observation.')
@@ -121,6 +138,7 @@ def main():
         run_config['ppo']=asdict(pair.cfg);run_config['observation_size']=workers.size
         save_json_new(out/'config.json',run_config)
         checkpoint('initial');summary['status']='running'
+        first_step=summary['env_steps'];first_entropy=pair.cfg.entropy_coef
         recent=[];session_steps=0;collect_started=time.perf_counter();episode=0
         with CsvLog(out/'episodes.csv',EPISODE_FIELDS) as episode_log,CsvLog(out/'updates.csv',UPDATE_FIELDS) as update_log,StopRequest() as stop:
             while summary['env_steps']<args.total_steps and not stop.requested:
@@ -150,16 +168,29 @@ def main():
                             summary['worker_errors']=workers.errors
                             episode_log.write({'episode':episode,'worker':i,'env_steps':summary['env_steps'],'episode_steps':ep['steps'],
                                 'team_return':ep['return'],'success':int(ep['success']),'gems_collected':ep['gems'],
-                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'progress':ep['progress'],'level':level,'error':ep['error'] or ''})
-                            if ep['progress'] is not None:reweight(level,ep['progress'])
+                                'switches_activated':ep['switches'],'wall_seconds':ep['wall_seconds'],'progress':ep['progress'],'level':level,'error':ep['error'] or '',
+                                'near_door':'' if ep.get('near_door') is None else ep['near_door']})
+                            # Near-door episodes start part of the way in, so they do not count toward level weights.
+                            if ep['progress'] is not None and ep.get('near_door') is None:reweight(level,ep['progress'])
+                            if ep.get('near_door') is not None:
+                                summary['near_door_episodes']=summary.get('near_door_episodes',0)+1
+                                summary['near_door_successes']=summary.get('near_door_successes',0)+int(ep['success'])
+                                summary['near_door_reach']={Path(l).stem:round(r,1) for l,r in zip(workers.levels,workers.reach)}
                             recent.append(ep['return']);recent=recent[-40:]
                             note=f", error={ep['error']}" if ep['error'] else ''
                             progress='-' if ep['progress'] is None else f"{ep['progress']:.2f}"
-                            print(f"Episode {episode} (game {i}, {stem}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
+                            print(f"Episode {episode} (game {i}, {stem}{'' if ep.get('near_door') is None else ', near door '+format(ep['near_door'],'.0f')}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
                             episode+=1
                         if not stop.requested and collected+len(in_flight)<target:launch(i)
                 merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}
                 if merged[ROLES[0]].size>=2:
+                    done=min(1.,(summary['env_steps']-first_step)/(args.total_steps-first_step))
+                    if args.entropy_final is not None:
+                        summary['entropy_coef']=pair.cfg.entropy_coef=first_entropy+(args.entropy_final-first_entropy)*done
+                    if args.lr_final_fraction<1:
+                        rate=summary['learning_rate']=pair.cfg.learning_rate*(1-(1-args.lr_final_fraction)*done)
+                        for optimizer in pair.optimizers.values():
+                            for group in optimizer.param_groups:group['lr']=rate
                     statistics=pair.update(merged,anchors,args.bc_coef)
                     summary['updates_completed']+=1
                     for role in ROLES:update_log.write({'update':summary['updates_completed'],'env_steps':summary['env_steps'],
