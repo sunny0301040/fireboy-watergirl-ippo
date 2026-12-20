@@ -7,6 +7,8 @@ LevelGrid breaks two kinds of ties towards one side: a 45 degree slope through a
 centred on a tile boundary (left or right tile). The check nudges both off the tie, so it tests the flip itself. In play
 these ties stay, so a mirrored slope tile can read as open where the flipped map would call it solid, and distances can
 differ by a few tiles.
+A third tie is counted instead: when the tiles left and right of the route are equally close to the door, the waypoint
+always takes the left one, so there the flipped map may give the other, equally short, route.
 """
 import copy
 import glob
@@ -57,11 +59,22 @@ def flip_state(state, width):
     return out
 
 
+def left_right_tie(distance, cells):
+    """True if any step of this downhill route could equally well have gone left or right."""
+    for (r, c), following in zip(cells, cells[1:]):
+        if following[0] == r and 0 < c < distance.shape[1] - 1 and distance[r, c - 1] == distance[r, c + 1]:return True
+    return False
+
+
 def main():
+    ties = [];downhill = level_navigation.LevelGrid._downhill
+    def recorded(self, distance, r, c, steps):
+        cells = downhill(self, distance, r, c, steps);ties.append(left_right_tie(distance, cells));return cells
+    level_navigation.LevelGrid._downhill = recorded
     inside = level_navigation.inside
     level_navigation.inside = lambda point, polygon: inside((point[0], point[1] - .01), polygon)
     paths = sys.argv[1:] or sorted(glob.glob('parsed_level/levels/*.json'))
-    rng = random.Random(0);worst = {};total = 0
+    rng = random.Random(0);worst = {};total = tied = 0
     assert all(MIRROR_ACTION[MIRROR_ACTION[a]] == a for a in range(6))
     for path in paths:
         level = json.load(open(path, encoding='utf-8'));width = level['map']['width_px']
@@ -72,13 +85,15 @@ def main():
         grid = level_grid(level);plain = make_encoder(level, 'ego');other = make_encoder(flipped, 'ego');mirror = Mirror(plain.names)
         for _ in range(20):
             state = state_for(level, grid, rng);mirrored = flip_state(state, width)
-            got = mirror.observations({r: plain.encode(state, r, .5) for r in ROLES})
             for role in ROLES:
+                ties.clear();got = mirror.observations({role: plain.encode(state, role, .5)});tie = any(ties)
                 want = other.encode(mirrored, role, .5);total += 1
                 back = mirror.observations(mirror.observations({role: want}))[role]
                 assert np.array_equal(back, want)
-                for i in np.flatnonzero(np.abs(got[role] - want) > 1e-3):worst[plain.names[i]] = worst.get(plain.names[i], 0) + 1
-    print(f'{len(paths)} levels, {total} observations, inputs that differ:', dict(sorted(worst.items(), key=lambda kv: -kv[1])[:15]))
+                for i in np.flatnonzero(np.abs(got[role] - want) > 1e-3):
+                    if tie and 'waypoint' in plain.names[i]:tied += 1;continue
+                    worst[plain.names[i]] = worst.get(plain.names[i], 0) + 1
+    print(f'{len(paths)} levels, {total} observations, waypoint inputs on equally short routes: {tied}, other inputs that differ:', dict(sorted(worst.items(), key=lambda kv: -kv[1])[:15]))
     if worst:raise SystemExit('FAILED')
     print('OK')
 
