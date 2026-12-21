@@ -1,0 +1,81 @@
+{
+  "steps": 1792,
+  "updates": 7,
+  "episodes": 194,
+  "partial_steps": 59,
+  "counts": {
+    "0": 94,
+    "0.5": 145,
+    "1": 331,
+    "1.1": 130,
+    "1.2": 218,
+    "2": 874
+  },
+  "duration": 863.6943807601929,
+  "reason": "update cap",
+  "validation": [
+    {
+      "update": 4,
+      "old_max": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "rank": [
+        1,
+        0,
+        0,
+        0,
+        3,
+        0,
+        12
+      ],
+      "weights": {
+        "fireboy": "a41e4f0a708c1daebed954877ed65de5e3cb9b3b1d82a27234e13fffbf223901",
+        "watergirl": "815790e3c93dd2d3928c3a6bbeb96f7810b445ea3d1516a8789f4962a1202b2a"
+      }
+    },
+    {
+      "update": 7,
+      "old_max": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "rank": [
+        1,
+        0,
+        1,
+        1,
+        6,
+        0,
+        12
+      ],
+      "weights": {
+        "fireboy": "950bc524c4a684fa4c2ffd1284c6761f31e078b835acaa26ff81d1f061fd8620",
+        "watergirl": "91d7f52bb5bc4c479c2e8ba4c5120d2609683e3714d9006d19919064399b0334"
+      }
+    }
+  ],
+  "selected": {
+    "checkpoint": 7,
+    "last": 7,
+    "weights": {
+      "fireboy": "950bc524c4a684fa4c2ffd1284c6761f31e078b835acaa26ff81d1f061fd8620",
+      "watergirl": "91d7f52bb5bc4c479c2e8ba4c5120d2609683e3714d9006d19919064399b0334"
+    },
+    "sha": "d168db8764eae2526e51405db4d109f63cbf4620f4b1abd419ae31fd894efb0c",
+    "test": 212026,
+    "rank": [
+      1,
+      0,
+      1,
+      1,
+      6,
+      0,
+      12
+    ]
+  }
+}

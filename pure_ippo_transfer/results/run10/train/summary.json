@@ -1,0 +1,115 @@
+{
+  "steps": 8192,
+  "updates": 32,
+  "completed": 186,
+  "counts": {
+    "pool": 1553,
+    "origin": 3404,
+    "early": 1210,
+    "full": 2025
+  },
+  "validation": [
+    {
+      "update": 8,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0.7856
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "1e9cc68a99387058030c663d361d57e4b90aa4940088fa34911e2b7f13291b81",
+        "watergirl": "ecbd1788540ed23d477573cd608aa62541b2bf418103e80340bcd243865da041"
+      }
+    },
+    {
+      "update": 16,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        6,
+        0,
+        4.2898
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "c749dd9680098918c3e16b8df6a1fc20ccd92b780e571f1fdad0358ca133e974",
+        "watergirl": "41ac74975237bc2df5f3abe7faf34db606b280f738c5bff780f20605951a419d"
+      }
+    },
+    {
+      "update": 24,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4.0583
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "b773237541707c7eff6f493e078f6ca926b7a779949ed01a062877fbf2169315",
+        "watergirl": "9869d99bb49a27986085c6f81ff0e51ce10c4d45b0700987495b7ea8b293b4cc"
+      }
+    },
+    {
+      "update": 32,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4.8909
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "9af3761b269abaef162425938209bf0e75358ec17e179d88db6b15f47a361fd8",
+        "watergirl": "adc0bc711671e965d20da29d5a9c600e3ad0b5b72efa103fc54b1603bdefdcd0"
+      }
+    }
+  ],
+  "reason": "plateau",
+  "partial": {
+    "episode": 187,
+    "mode": "origin",
+    "seed": 2224,
+    "steps": 68,
+    "frames": 544,
+    "fireboy": 0,
+    "watergirl": 0,
+    "both": 0,
+    "death": 0,
+    "timeout": 0,
+    "win": 0,
+    "fmax": 768.4450667603187,
+    "wmax": 312.29606887052057,
+    "fgoo": 0,
+    "wgoo": 0,
+    "operations": 0,
+    "reason": "",
+    "fbank2": 0,
+    "wbank2": 0,
+    "both2": 0,
+    "fupper": 0,
+    "wupper": 0,
+    "assists_strict": 0,
+    "ret_f": 8.7334001565239,
+    "ret_w": 4.881546237165009,
+    "reset_frames": 0
+  },
+  "elapsed": 1062.252473115921
+}
