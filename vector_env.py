@@ -32,19 +32,22 @@ def _progress(start,closest):
 NEAR_DOOR_SETTLE_STEPS=2
 
 
-def near_door_start(env,reach,rng):
+def near_door_start(env,reach,rng,scatter=False):
     """Move both roles to standing tiles about `reach` walking tiles from their own doors (LevelGrid distance),
     let them land, and restart the episode there: a reverse curriculum that starts near the goal.
     Where no standing tile lies in [reach-4, reach], the tiles closest to that distance are used instead.
+    With scatter, reach is ignored and each role gets its own distance, uniform between 2 tiles and the level's farthest
+    standing tile, so episodes start all over the level and one role often waits for the other.
     Devices stay in their initial state. Returns the new (obs, snapshot), or None when no start fits."""
     import numpy as np
     from features import ROLES,level_grid
-    grid=level_grid(env.level);spots={};farthest=reach
+    grid=level_grid(env.level);spots={};farthest=0. if scatter else reach
     below=np.vstack([grid.solid[1:],np.ones((1,grid.cols),bool)])
     for role in ROLES:
         d=grid.distance[role]
         standing=grid.open&below&np.isfinite(d)&(d>=2)
         if not standing.any():return None
+        if scatter:reach=rng.uniform(2.,float(d[standing].max()))
         ok=standing&(d<=reach)&(d>=reach-4)
         if not ok.any():
             nearest=min(d[standing],key=lambda v:abs(v-reach));ok=standing&(abs(d-nearest)<=2)
@@ -66,24 +69,37 @@ def near_door_start(env,reach,rng):
 
 def _worker(conn,index,config,weights,reach):
     from workflow_utils import game_environment,switch_level
+    from mirror import Mirror
     rng=random.Random(config['seed']*1000+index)
-    levels=config['levels'];failures=0;pending=None;last_obs=None;episode=None;announced=False
+    levels=config['levels'];failures=0;pending=None;last_obs=None;episode=None;announced=False;mirror=None
 
     def draw():
         return rng.choices(levels,weights=list(weights))[0]
 
-    def new_episode(env,snapshot,near=None,frontier=False):
+    def new_episode(env,snapshot,near=None,frontier=False,kind='normal'):
         start=_path_tiles(env,snapshot)
-        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start),'near':near,'frontier':frontier}
+        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start),'near':near,'frontier':frontier,'kind':kind,
+            'mirrored':bool(config['mirror_prob']) and rng.random()<config['mirror_prob']}
+
+    def seen(obs):
+        # What the policy sees: the flipped observation in a mirrored episode.
+        return mirror.observations(obs) if episode['mirrored'] else obs
 
     def start_episode(env,obs,snapshot):
         # With probability near_door_prob, restart near the doors at this level's current reach.
-        if config['near_door_prob'] and rng.random()<config['near_door_prob']:
+        draw_start=rng.random() if config['near_door_prob'] or config['scatter_prob'] else 1.
+        if config['scatter_prob'] and draw_start>=1-config['scatter_prob']:
+            moved=near_door_start(env,0.,rng,scatter=True)
+            if moved:
+                tiles=[t for t in _path_tiles(env,moved[1]).values() if math.isfinite(t)]
+                return moved[0],new_episode(env,moved[1],near=max(tiles,default=0.),kind='scatter')
+            obs,info=env.reset();snapshot=info['snapshot']
+        elif draw_start<config['near_door_prob']:
             # near_door_mix of these episodes review a distance between the minimum and the reach; only the others move the reach.
             k=levels.index(env.level_file);r=reach[k];frontier=not (config['near_door_mix'] and rng.random()<config['near_door_mix'])
             if not frontier:r=rng.uniform(config['near_door_min'],r)
             moved=near_door_start(env,r,rng)
-            if moved:return moved[0],new_episode(env,moved[1],near=r,frontier=frontier)
+            if moved:return moved[0],new_episode(env,moved[1],near=r,frontier=frontier,kind='near' if frontier else 'review')
             obs,info=env.reset();snapshot=info['snapshot']
         return obs,new_episode(env,snapshot)
 
@@ -93,20 +109,23 @@ def _worker(conn,index,config,weights,reach):
                     close_on_error=True,headless=True,reward_condition=config['reward_condition'],
                     observation=config['observation'],level_file=draw()) as env:
                 obs,reset_info=env.reset();on_level=0
+                if mirror is None and config['mirror_prob']:mirror=Mirror(env.encoder.names)
+                failed=episode
+                obs,episode=start_episode(env,obs,reset_info['snapshot']);obs=seen(obs)
                 if not announced:
                     conn.send(('ready',{'size':env.encoder.size,'names':env.encoder.names,'obs':obs}));announced=True
                 elif pending is not None:
                     # The step that broke the browser ends its episode as truncated, bootstrapped from the last observation.
                     conn.send(('step',{'final_obs':last_obs,'obs':obs,'reward':0.,'terminated':False,'truncated':True,
-                        'episode':{'level':(episode or {}).get('level'),'return':(episode or {}).get('return',0.),'steps':None,
+                        'episode':{'level':(failed or {}).get('level'),'return':(failed or {}).get('return',0.),'steps':None,
                                    'success':False,'gems':None,'switches':None,'wall_seconds':None,'progress':None,'error':pending_error}}))
                     pending=None
-                obs,episode=start_episode(env,obs,reset_info['snapshot']);last_obs=obs;failures=0
+                last_obs=obs;failures=0
                 while True:
                     command,data=conn.recv()
                     if command=='close':return
                     pending=data
-                    next_obs,reward,terminated,truncated,info=env.step(data)
+                    next_obs,reward,terminated,truncated,info=env.step(mirror.actions(data) if episode['mirrored'] else data);next_obs=seen(next_obs)
                     episode['return']+=reward
                     for role,tiles in _path_tiles(env,info['snapshot']).items():episode['closest'][role]=min(episode['closest'][role],tiles)
                     message={'final_obs':next_obs,'reward':reward,'terminated':terminated,'truncated':truncated,'episode':None}
@@ -115,7 +134,7 @@ def _worker(conn,index,config,weights,reach):
                             'success':bool(terminated and info['success'] is True),'gems':info['gems_collected'],
                             'switches':len(env.rewards.activated),'wall_seconds':time.perf_counter()-episode['started'],
                             'progress':1. if terminated and info['success'] is True else _progress(episode['start'],episode['closest']),'error':None,
-                            'near_door':episode['near']}
+                            'near_door':episode['near'],'start':episode['kind'],'mirrored':episode['mirrored']}
                         if episode['frontier']:
                             # Reverse curriculum: a clear moves this level's start further out, a failure closer. The reach settles
                             # where the clear rate is back/(step+back).
@@ -124,7 +143,7 @@ def _worker(conn,index,config,weights,reach):
                         on_level+=1
                         if on_level>=config['level_switch_every']:
                             switch_level(env,draw());on_level=0
-                        next_obs,reset_info=env.reset();next_obs,episode=start_episode(env,next_obs,reset_info['snapshot'])
+                        next_obs,reset_info=env.reset();next_obs,episode=start_episode(env,next_obs,reset_info['snapshot']);next_obs=seen(next_obs)
                     message['obs']=next_obs;last_obs=next_obs
                     conn.send(('step',message));pending=None
         except (EOFError,BrokenPipeError,KeyboardInterrupt):
@@ -142,11 +161,12 @@ class GameWorkers:
 
     def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every,
                  near_door_prob=0.,near_door_start=8.,near_door_step=4.,near_door_back=1.,near_door_mix=0.,
-                 near_door_min=4.,near_door_max=300.):
+                 near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.):
         config=dict(levels=list(levels),seed=seed,max_steps=max_steps,action_repeat=action_repeat,
             reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every,
             near_door_prob=near_door_prob,near_door_step=near_door_step,near_door_back=near_door_back,near_door_mix=near_door_mix,
-            near_door_min=near_door_min,near_door_max=near_door_max)
+            near_door_min=near_door_min,near_door_max=near_door_max,
+            scatter_prob=scatter_prob,mirror_prob=mirror_prob)
         context=mp.get_context('spawn');self.connections=[];self.processes=[]
         self.levels=list(levels);self.weights=context.Array('d',[1.]*len(self.levels),lock=False)
         # Per-level start distance (walking tiles from the doors) of near-door episodes, shared by all games.
