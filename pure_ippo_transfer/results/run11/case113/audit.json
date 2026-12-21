@@ -1,0 +1,48 @@
+{
+  "sha": "fab40c0646265fe78639c72e6d60066fcf2083c7b56b486ec34f0775624d8290",
+  "unchanged": true,
+  "checkpoint": 13,
+  "weights": {
+    "fireboy": "1ec9f37a5c90830c2ba782355cf23c3ac33e80cd724c36769a431ffc8aef73b2",
+    "watergirl": "842f1a3d80c2402227fcd64e5de49b626f2733c2204207e4dc75d2357b937ae4"
+  },
+  "offset": 169,
+  "reference_steps": 87,
+  "same_actions": 87,
+  "position_delta": 0.005270399999972142,
+  "events": {
+    "wbank2": 33,
+    "fbank2": 94,
+    "wupper": 567,
+    "fupper": 915
+  },
+  "result": {
+    "episode": 113,
+    "mode": "full",
+    "seed": 320112,
+    "steps": 1098,
+    "frames": 8777,
+    "fireboy": 0,
+    "watergirl": 0,
+    "both": 0,
+    "death": 1,
+    "timeout": 0,
+    "win": 0,
+    "fmax": 1104.8644668464294,
+    "wmax": 1104.9563188495135,
+    "fgoo": 0,
+    "wgoo": 0,
+    "operations": 0,
+    "reason": "dead_fireboy",
+    "fbank2": 1,
+    "wbank2": 1,
+    "both2": 1,
+    "fupper": 1,
+    "wupper": 1,
+    "assists_strict": 0,
+    "ret_f": 26.069393026340954,
+    "ret_w": 24.88272755222762,
+    "reset_frames": 0
+  },
+  "note": "post-hoc training RNG, frozen after step 87 as well, do not add to held-out statistics"
+}

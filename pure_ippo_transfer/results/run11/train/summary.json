@@ -1,0 +1,80 @@
+{
+  "steps": 4096,
+  "updates": 16,
+  "completed": 112,
+  "counts": {
+    "launch": 949,
+    "origin": 1108,
+    "pool": 618,
+    "early": 344,
+    "full": 1077
+  },
+  "validation": [
+    {
+      "update": 8,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        5,
+        0,
+        4.2562
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "cdeeca6debb5d21925c57dcc4c728d4edf58aff3801c0553da1a1fb4fcc41bd0",
+        "watergirl": "185504239921437080da58fae0cf2d2a0c16cd9b54354a44b9dfc9bc439c5853"
+      }
+    },
+    {
+      "update": 16,
+      "rank": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        5,
+        0,
+        4.2554
+      ],
+      "lift": 2,
+      "weights": {
+        "fireboy": "16cf7083ba5c7f3effaf1c4c46165d4c17f7efbd651a1055edc41b0d5dcf97ce",
+        "watergirl": "9a5cc4914d9ff5c0d87e9dcc7f3d823efa76763bd25913028d15379384a653b3"
+      }
+    }
+  ],
+  "reason": "budget",
+  "partial": {
+    "episode": 113,
+    "mode": "full",
+    "seed": 320112,
+    "steps": 599,
+    "frames": 4792,
+    "fireboy": 0,
+    "watergirl": 0,
+    "both": 0,
+    "death": 0,
+    "timeout": 0,
+    "win": 0,
+    "fmax": 1104.6080576154461,
+    "wmax": 1104.6461905150293,
+    "fgoo": 0,
+    "wgoo": 0,
+    "operations": 0,
+    "reason": "",
+    "fbank2": 1,
+    "wbank2": 1,
+    "both2": 1,
+    "fupper": 1,
+    "wupper": 1,
+    "assists_strict": 0,
+    "ret_f": 31.449233863921926,
+    "ret_w": 30.416566660974375,
+    "reset_frames": 0
+  },
+  "elapsed": 891.5016314983368
+}
