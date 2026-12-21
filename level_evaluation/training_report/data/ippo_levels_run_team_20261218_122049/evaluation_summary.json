@@ -1,0 +1,433 @@
+{
+  "models": {
+    "v8": {
+      "steps": 1000000,
+      "name": "step_001000000_u01303_final.pt",
+      "sha256": "f3f84cdf81bc46bb81e69007c13da78735f8db8dc6f8a7edf40478085fa2cf45"
+    },
+    "middle": {
+      "steps": 1668160,
+      "name": "step_001668160_u02173_periodic.pt",
+      "sha256": "a6f6f532ca94fc8d0a2f02092888132305bdb6a441419808feb9bd036624fa4e"
+    },
+    "continued": {
+      "steps": 2000000,
+      "name": "step_002000000_u02606_final.pt",
+      "sha256": "861d3a8abef02c6525f4f346e97a3979dc1fbf40e74d57e632ad6301ccd411ab"
+    }
+  },
+  "summary": {
+    "validation": {
+      "v8": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 0,
+        "timeouts": 30,
+        "mean_path_progress": 0.31934638330083587,
+        "mean_joint_progress": 0.2810502498800796,
+        "mean_gems": 1.1
+      },
+      "middle": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 8,
+        "timeouts": 22,
+        "mean_path_progress": 0.3116181238679401,
+        "mean_joint_progress": 0.26444294913484784,
+        "mean_gems": 1.0666666666666667
+      },
+      "continued": {
+        "episodes": 30,
+        "wins": 0,
+        "deaths": 7,
+        "timeouts": 23,
+        "mean_path_progress": 0.3035996466076355,
+        "mean_joint_progress": 0.25991681006923506,
+        "mean_gems": 0.8666666666666667
+      }
+    },
+    "diagnostics": {
+      "v8": {
+        "episodes": 18,
+        "wins": 0,
+        "deaths": 1,
+        "timeouts": 17,
+        "mean_path_progress": 0.7229044102282827,
+        "mean_joint_progress": 0.5940457292786954,
+        "mean_gems": 8.222222222222221
+      },
+      "middle": {
+        "episodes": 18,
+        "wins": 6,
+        "deaths": 0,
+        "timeouts": 12,
+        "mean_path_progress": 0.849820472110445,
+        "mean_joint_progress": 0.7350594928508207,
+        "mean_gems": 8.222222222222221
+      },
+      "continued": {
+        "episodes": 18,
+        "wins": 0,
+        "deaths": 3,
+        "timeouts": 15,
+        "mean_path_progress": 0.7866610645993045,
+        "mean_joint_progress": 0.6873082870736558,
+        "mean_gems": 7.722222222222222
+      }
+    }
+  },
+  "levels": {
+    "validation": {
+      "forest_05": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.21932839767318876,
+          "mean_joint_progress": 0.12903225806451613,
+          "mean_gems": 0.6
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.18225806451612903,
+          "mean_joint_progress": 0.12903225806451613,
+          "mean_gems": 0
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.19185616076150183,
+          "mean_joint_progress": 0.12903225806451613,
+          "mean_gems": 0.4
+        }
+      },
+      "forest_13": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5474400286430361,
+          "mean_joint_progress": 0.5288936627282492,
+          "mean_gems": 0
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5316505549588256,
+          "mean_joint_progress": 0.4909416398138203,
+          "mean_gems": 0
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5436448263515933,
+          "mean_joint_progress": 0.5090583601861798,
+          "mean_gems": 0
+        }
+      },
+      "forest_13_1": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5474400286430361,
+          "mean_joint_progress": 0.537701396348013,
+          "mean_gems": 0
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5334049409237379,
+          "mean_joint_progress": 0.4909416398138203,
+          "mean_gems": 0
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.5456856426781238,
+          "mean_joint_progress": 0.5099176512710347,
+          "mean_gems": 0
+        }
+      },
+      "forest_21": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.11110061407652339,
+          "mean_joint_progress": 0.04137931034482756,
+          "mean_gems": 2
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.11861124232404345,
+          "mean_joint_progress": 0.03448275862068961,
+          "mean_gems": 1.6
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.12272083136513934,
+          "mean_joint_progress": 0.03448275862068961,
+          "mean_gems": 2
+        }
+      },
+      "forest_25": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.24410256410256406,
+          "mean_joint_progress": 0.22224358974358974,
+          "mean_gems": 4
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 5,
+          "timeouts": 0,
+          "mean_path_progress": 0.22137820512820514,
+          "mean_joint_progress": 0.1966025641025641,
+          "mean_gems": 3.6
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 5,
+          "timeouts": 0,
+          "mean_path_progress": 0.24054487179487183,
+          "mean_joint_progress": 0.20852564102564103,
+          "mean_gems": 4
+        }
+      },
+      "forest_25_1": {
+        "v8": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 5,
+          "mean_path_progress": 0.24666666666666665,
+          "mean_joint_progress": 0.22705128205128203,
+          "mean_gems": 0
+        },
+        "continued": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 2,
+          "timeouts": 3,
+          "mean_path_progress": 0.2342948717948718,
+          "mean_joint_progress": 0.2175,
+          "mean_gems": 0
+        },
+        "middle": {
+          "episodes": 5,
+          "wins": 0,
+          "deaths": 3,
+          "timeouts": 2,
+          "mean_path_progress": 0.22525641025641027,
+          "mean_joint_progress": 0.19564102564102565,
+          "mean_gems": 0
+        }
+      }
+    },
+    "diagnostics": {
+      "forest_07": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.506578947368421,
+          "mean_joint_progress": 0.013157894736842146,
+          "mean_gems": 0
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.9013157894736842,
+          "mean_joint_progress": 0.8026315789473685,
+          "mean_gems": 0
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 1,
+          "deaths": 0,
+          "timeouts": 2,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 0
+        }
+      },
+      "forest_12": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 5.666666666666667
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 3,
+          "timeouts": 0,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 0.9249382716049382,
+          "mean_gems": 5.666666666666667
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 3,
+          "deaths": 0,
+          "timeouts": 0,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 5.333333333333333
+        }
+      },
+      "forest_16": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 1,
+          "timeouts": 2,
+          "mean_path_progress": 0.5037878787878788,
+          "mean_joint_progress": 0.30176767676767674,
+          "mean_gems": 7
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.5113636363636364,
+          "mean_joint_progress": 0.17676767676767677,
+          "mean_gems": 4.666666666666667
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.7550505050505051,
+          "mean_joint_progress": 0.14898989898989898,
+          "mean_gems": 6
+        }
+      },
+      "forest_26": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.9466019417475728,
+          "mean_joint_progress": 0.883495145631068,
+          "mean_gems": 22.333333333333332
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 23
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 2,
+          "deaths": 0,
+          "timeouts": 1,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 24.666666666666668
+        }
+      },
+      "forest_06_1": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 13.333333333333334
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 12.666666666666666
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 1.0,
+          "mean_joint_progress": 1.0,
+          "mean_gems": 12.666666666666666
+        }
+      },
+      "forest_bonus_3": {
+        "v8": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.38045769346582353,
+          "mean_joint_progress": 0.36585365853658536,
+          "mean_gems": 1
+        },
+        "continued": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.30728696175850645,
+          "mean_joint_progress": 0.21951219512195122,
+          "mean_gems": 0.3333333333333333
+        },
+        "middle": {
+          "episodes": 3,
+          "wins": 0,
+          "deaths": 0,
+          "timeouts": 3,
+          "mean_path_progress": 0.343872327612165,
+          "mean_joint_progress": 0.2613670581150256,
+          "mean_gems": 0.6666666666666666
+        }
+      }
+    }
+  }
+}

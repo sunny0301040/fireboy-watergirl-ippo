@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "env_steps": 1829696,
+  "updates_completed": 2409,
+  "steps_added": 256,
+  "worker_errors": 0,
+  "episodes_completed": 1,
+  "successful_episodes": 0,
+  "outcomes": {
+    "stall": 1
+  },
+  "starts": {
+    "match": 1
+  },
+  "replay_steps": 125,
+  "explore_reports": 0,
+  "explore_steps": 0,
+  "explore_replay_steps": 0,
+  "explore_successes": 0,
+  "levels": {
+    "forest_03": {
+      "spawn_episodes": 1,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.19780219780219777
+    },
+    "forest_06_1": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    }
+  },
+  "latest_checkpoint": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\smoke_031500_chain\\checkpoints\\step_001829696_u02409_final.pt",
+  "stopped_early": false,
+  "elapsed_seconds": 59.40116440001293,
+  "steps_per_second": 4.309679828430169,
+  "archive": {
+    "forest_03": {
+      "cells": 90,
+      "best_score": 0.5169,
+      "best_progress": [
+        0.3407,
+        0.375
+      ],
+      "pool_mean_prefix": 113,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_06_1": {
+      "cells": 41,
+      "best_score": 1.5,
+      "best_progress": [
+        1.0,
+        1.0
+      ],
+      "pool_mean_prefix": 233,
+      "failed": 0,
+      "mismatched": 0
+    }
+  }
+}

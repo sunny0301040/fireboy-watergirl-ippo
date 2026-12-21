@@ -1,0 +1,89 @@
+{
+  "trainer": "frontier_ippo.train",
+  "levels": [
+    "forest/levels/forest_20.json",
+    "forest/levels/forest_06_1.json"
+  ],
+  "targets": [
+    "forest/levels/forest_20.json"
+  ],
+  "review": [
+    "forest/levels/forest_06_1.json"
+  ],
+  "action_repeat": 8,
+  "max_steps": 300,
+  "stall_steps": 100,
+  "level_switch_every": 2,
+  "rollout": 64,
+  "seed": 2029,
+  "observation": "ego",
+  "observation_size": 354,
+  "reward_condition": "joint_progress_v1_nowall",
+  "nowall": true,
+  "nowall_leak_tiles": 10,
+  "reward_scale": 0.1,
+  "ppo": {
+    "hidden_size": 128,
+    "learning_rate": 0.0001,
+    "gamma": 0.997,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "entropy_coef": 0.01,
+    "value_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "epochs": 4,
+    "minibatch_size": 32,
+    "target_kl": 0.03
+  },
+  "entropy_coef": 0.01,
+  "envs": 1,
+  "explorers": 0,
+  "explore_steps": 40,
+  "target_share": 0.7,
+  "start_share": 0.8,
+  "start_budget": 100,
+  "critic_warmup": 256,
+  "stop_win": 0.6,
+  "pure_origin_sha256": "f3f84cdf81bc46bb81e69007c13da78735f8db8dc6f8a7edf40478085fa2cf45",
+  "pool_demo_episodes": 0,
+  "demo_actions": 0,
+  "init": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt",
+  "parent_sha256": "0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a",
+  "parent_trainer": "transfer_ippo.train",
+  "start_steps": 1827904,
+  "start_updates": 2381,
+  "total_steps": 1828672,
+  "archive_source": null,
+  "source_sha256": {
+    "archive.py": "37c71b97aab4e1ebb6b271ddaa6c013b29b3a752f81ef27e869e0ccec9b19785",
+    "cells.py": "15dcfde6b14917ff16226ebe02f7e2cf5600076d59df9a0fcde2804656da6757",
+    "check_replay.py": "31b6c13af660667603c434f51365c70e6dbcdaad370d54c06ab07c180bc17f17",
+    "collect.py": "350d46e3baad3a51ea947ecb6f8188adfc7048f36cdd7ae48ae609af1ee3a597",
+    "enabling.py": "4c1b14fdfaa388493ca257544eebad4864c756180719b5d854b9acd1bed4e969",
+    "evaluate.py": "382ec1c22b85f3decbb512800202d3cfe6a6dd50b69e02483b7bc4ac3670db38",
+    "games.py": "d5ec2303a11fb11e56498d26405e6bfb677e648023115042f832a8fa260595c1",
+    "nowall.py": "a4fd56453a4838e1ebd63256de042908c33faefd8fb34ff3e5fa5f2dda7d0914",
+    "plan.py": "17f85819fc29d596d0ea08c719570e41f3da0e678dc5b69993cc60f556b31e7d",
+    "ppo.py": "c5cf0690bca418d4eb28e7b2bf2f4efd361ec86625f2548e0a4a6ad10061d429",
+    "test_frontier.py": "ea77d4a63856184e5db49b1df37ca15a3241ce5c9db52cf8f628d5196db1a30e",
+    "train.py": "1647873cfee920465ad3355b4a3fb0f66ecab0a66845fd88cfa85375be9e8798",
+    "__init__.py": "bfe54936a354e4320db0a33233e5e9ce23f2d06cbbbb2c96ecbf715548a297aa"
+  },
+  "environment_fingerprint": {
+    "controlled_driver.js": "a1ffc9dc2558ae976207ce3f3cb022a4a28100fce2df76ad4ceeea6432ee408d",
+    "features.py": "e3c5062c29d42cbd82f824bb8a216aa67fdb463e07bb37f0a9e02f7571ee77f3",
+    "firewater_env.py": "5d8e36a7d9d50bdbf9120a61a45e3b2f97eb74caedeec0f95f38c3090ba88235",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "parsed_level/level_map.json": "26c6842319b9e8c803612bba1aa699d078da60165deafc273c05c343ccf990b7"
+  },
+  "run_directory": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\smoke_enabling_083733",
+  "checkpoint_every": 8,
+  "enabling": true,
+  "enabling_credit": {
+    "assist": 2.0,
+    "hold": 0.05,
+    "hold_cap": 1.0,
+    "failure": -2.0,
+    "cap": 6.0
+  }
+}

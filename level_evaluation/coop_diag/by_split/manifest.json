@@ -1,0 +1,190 @@
+{
+ "created": "2026-12-20T19:27:33",
+ "git_head": "13201621be2219d05f551b305a99a3874508a6cc",
+ "episodes_per_level": 5,
+ "max_steps": 2000,
+ "workers": 4,
+ "levels": [
+  "forest/levels/forest_13_1.json",
+  "forest/levels/forest_25.json",
+  "forest/levels/forest_17.json",
+  "forest/levels/forest_17_1.json",
+  "forest/levels/forest_29.json",
+  "forest/levels/forest_bonus_2.json"
+ ],
+ "checkpoints": {
+  "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt": "5e456c5ecd34b254f65ba1572352a3e0ba85801f57e599f1616e47e6e2011d75",
+  "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt": "aebeba2bde16d5f327a66f8478752acfc3eca0115b160c5a488f570cdb6b7ff3",
+  "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt": "0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a"
+ },
+ "runs": [
+  {
+   "name": "mixed_mixed",
+   "fireboy": "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+   "watergirl": "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+    "5",
+    "mixed_mixed.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt"
+   ]
+  },
+  {
+   "name": "pure960k_pure960k",
+   "fireboy": "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+   "watergirl": "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "pure960k_pure960k.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "bc960k_bc960k",
+   "fireboy": "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+   "watergirl": "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "bc960k_bc960k.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "pure960k_bc960k",
+   "fireboy": "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+   "watergirl": "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "pure960k_bc960k.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "bc960k_pure960k",
+   "fireboy": "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+   "watergirl": "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "bc960k_pure960k.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "mixed_random",
+   "fireboy": "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+   "watergirl": "random",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+    "5",
+    "mixed_random.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "random"
+   ]
+  },
+  {
+   "name": "random_mixed",
+   "fireboy": "random",
+   "watergirl": "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+   "command": [
+    "evaluate_levels.py",
+    "random",
+    "5",
+    "random_mixed.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt"
+   ]
+  },
+  {
+   "name": "random_random",
+   "fireboy": "random",
+   "watergirl": "random",
+   "command": [
+    "evaluate_levels.py",
+    "random",
+    "5",
+    "random_random.json",
+    "forest/levels/forest_13_1.json",
+    "forest/levels/forest_25.json",
+    "forest/levels/forest_17.json",
+    "forest/levels/forest_17_1.json",
+    "forest/levels/forest_29.json",
+    "forest/levels/forest_bonus_2.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "random"
+   ]
+  }
+ ]
+}

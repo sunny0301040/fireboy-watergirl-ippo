@@ -1,0 +1,212 @@
+{
+ "created": "2026-12-20T00:44:27",
+ "git_head": "13201621be2219d05f551b305a99a3874508a6cc",
+ "git_dirty": [
+  " M .gitignore",
+  " M pool_demonstrations.py",
+  "?? level_evaluation/coop_diag/"
+ ],
+ "episodes_per_level": 5,
+ "max_steps": 2000,
+ "workers": 4,
+ "levels": [
+  "forest/levels/forest_07.json",
+  "forest/levels/forest_13.json",
+  "forest/levels/forest_16.json",
+  "forest/levels/forest_10.json",
+  "forest/levels/forest_08.json",
+  "forest/levels/forest_05.json"
+ ],
+ "checkpoints": {
+  "mixed": {
+   "path": "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+   "sha256": "0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a"
+  },
+  "pure960k": {
+   "path": "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+   "sha256": "5e456c5ecd34b254f65ba1572352a3e0ba85801f57e599f1616e47e6e2011d75"
+  },
+  "bc960k": {
+   "path": "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+   "sha256": "aebeba2bde16d5f327a66f8478752acfc3eca0115b160c5a488f570cdb6b7ff3"
+  }
+ },
+ "runs": [
+  {
+   "name": "mixed_mixed",
+   "fireboy": "mixed",
+   "watergirl": "mixed",
+   "question": "self-play of the best model: any cooperation events?",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+    "5",
+    "level_evaluation/coop_diag/mixed_mixed.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt"
+   ]
+  },
+  {
+   "name": "pure960k_pure960k",
+   "fireboy": "pure960k",
+   "watergirl": "pure960k",
+   "question": "960k pair: pure IPPO",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "level_evaluation/coop_diag/pure960k_pure960k.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "bc960k_bc960k",
+   "fireboy": "bc960k",
+   "watergirl": "bc960k",
+   "question": "960k pair: BC+IPPO",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "level_evaluation/coop_diag/bc960k_bc960k.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "pure960k_bc960k",
+   "fireboy": "pure960k",
+   "watergirl": "bc960k",
+   "question": "cross-play: pure Fireboy with BC+IPPO Watergirl",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "level_evaluation/coop_diag/pure960k_bc960k.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "bc960k_pure960k",
+   "fireboy": "bc960k",
+   "watergirl": "pure960k",
+   "question": "cross-play: BC+IPPO Fireboy with pure Watergirl",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_20261218_073525_477484/checkpoints/step_000960000_u01250_periodic.pt",
+    "5",
+    "level_evaluation/coop_diag/bc960k_pure960k.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_20261217_213957_902102/checkpoints/step_000960000_u01250_periodic.pt"
+   ]
+  },
+  {
+   "name": "mixed_random",
+   "fireboy": "mixed",
+   "watergirl": "random",
+   "question": "does mixed Fireboy depend on its partner?",
+   "command": [
+    "evaluate_levels.py",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt",
+    "5",
+    "level_evaluation/coop_diag/mixed_random.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "random"
+   ]
+  },
+  {
+   "name": "random_mixed",
+   "fireboy": "random",
+   "watergirl": "mixed",
+   "question": "does mixed Watergirl depend on its partner?",
+   "command": [
+    "evaluate_levels.py",
+    "random",
+    "5",
+    "level_evaluation/coop_diag/random_mixed.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "ippo_levels_run_mixed_20261219_1119/checkpoints/step_001827904_u02381_final.pt"
+   ]
+  },
+  {
+   "name": "random_random",
+   "fireboy": "random",
+   "watergirl": "random",
+   "question": "false-positive rate of the cooperation metrics",
+   "command": [
+    "evaluate_levels.py",
+    "random",
+    "5",
+    "level_evaluation/coop_diag/random_random.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_16.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "random"
+   ]
+  }
+ ]
+}

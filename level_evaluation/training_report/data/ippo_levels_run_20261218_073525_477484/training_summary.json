@@ -1,0 +1,325 @@
+{
+  "schema_version": "firewater.levels_training_summary.v1",
+  "status": "running",
+  "run_directory": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_20261218_073525_477484",
+  "env_steps": 963072,
+  "updates_completed": 1254,
+  "episodes_completed": 1074,
+  "successful_episodes": 5,
+  "worker_errors": 0,
+  "level_episodes": {
+    "forest_07": 24,
+    "forest_32": 27,
+    "forest_03": 33,
+    "forest_12_1": 33,
+    "forest_18": 24,
+    "forest_20": 36,
+    "forest_bonus_3": 30,
+    "forest_11": 15,
+    "forest_23": 39,
+    "forest_24": 45,
+    "forest_19_1": 39,
+    "forest_14": 42,
+    "forest_16": 18,
+    "forest_15": 57,
+    "forest_24_1": 44,
+    "forest_04": 15,
+    "forest_01": 24,
+    "forest_02": 42,
+    "forest_28": 39,
+    "forest_19": 45,
+    "forest_26": 18,
+    "forest_27_1": 17,
+    "forest_31": 30,
+    "forest_04_1": 30,
+    "forest_08": 15,
+    "forest_27": 9,
+    "forest_22": 40,
+    "forest_30": 33,
+    "forest_06_1": 13,
+    "forest_06": 36,
+    "forest_bonus_1": 39,
+    "forest_10": 42,
+    "forest_12": 12,
+    "forest_14_1": 24,
+    "forest_03_1": 18,
+    "forest_32_1": 27
+  },
+  "level_successes": {
+    "forest_26": 4,
+    "forest_12": 1
+  },
+  "latest_checkpoint": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_20261218_073525_477484\\checkpoints\\step_000960000_u01250_periodic.pt",
+  "elapsed_seconds": 17007.686772300003,
+  "level_progress": {
+    "forest_07": 0.8845832706214911,
+    "forest_32": 0.12107653600142279,
+    "forest_03": 0.27151804843785976,
+    "forest_12_1": 0.6798254482867468,
+    "forest_18": 0.4569689999548142,
+    "forest_20": 0.7522138254391839,
+    "forest_bonus_3": 0.35659532609819955,
+    "forest_11": 0.38684941860507843,
+    "forest_23": 0.15606768496782517,
+    "forest_24": 0.09277074417099312,
+    "forest_19_1": 0.12223790173904231,
+    "forest_14": 0.1506553753031171,
+    "forest_16": 0.588071186796152,
+    "forest_15": 0.04945053339009191,
+    "forest_24_1": 0.09277528266909149,
+    "forest_04": 0.3765591128691178,
+    "forest_01": 0.09551742422554921,
+    "forest_02": 0.12658554166973088,
+    "forest_28": 0.11571208426500294,
+    "forest_19": 0.15368152353614514,
+    "forest_26": 1.0,
+    "forest_27_1": 0.7584879906249096,
+    "forest_31": 0.5366616193831305,
+    "forest_04_1": 0.4654835894429308,
+    "forest_08": 0.6968248111668102,
+    "forest_27": 0.7909142319296188,
+    "forest_22": 0.1893059654993887,
+    "forest_30": 0.30669834178726646,
+    "forest_06_1": 0.9377127006091686,
+    "forest_06": 0.08747277598893102,
+    "forest_bonus_1": 0.0887550615176718,
+    "forest_10": 0.09154183639051014,
+    "forest_12": 1.0,
+    "forest_14_1": 0.12634034801782046,
+    "forest_03_1": 0.7359701548028511,
+    "forest_32_1": 0.09076550978952388
+  },
+  "demonstration_pretraining": {
+    "method": "behavior_cloning",
+    "level": "tutorials/levels/forest_01.json",
+    "roles": {
+      "fireboy": {
+        "method": "behavior_cloning",
+        "role": "fireboy",
+        "requested_episodes": 10,
+        "attempt_limit": 40,
+        "attempted_episodes": 10,
+        "successful_episodes": 10,
+        "attempted_transitions": 280,
+        "demonstration_transitions": 280,
+        "successful_attempts": [
+          {
+            "attempt": 1,
+            "steps": 28,
+            "watergirl_policy": "argmax"
+          },
+          {
+            "attempt": 2,
+            "steps": 28,
+            "watergirl_policy": "sample"
+          },
+          {
+            "attempt": 3,
+            "steps": 28,
+            "watergirl_policy": "argmax"
+          },
+          {
+            "attempt": 4,
+            "steps": 28,
+            "watergirl_policy": "sample"
+          },
+          {
+            "attempt": 5,
+            "steps": 28,
+            "watergirl_policy": "argmax"
+          },
+          {
+            "attempt": 6,
+            "steps": 28,
+            "watergirl_policy": "sample"
+          },
+          {
+            "attempt": 7,
+            "steps": 28,
+            "watergirl_policy": "argmax"
+          },
+          {
+            "attempt": 8,
+            "steps": 28,
+            "watergirl_policy": "sample"
+          },
+          {
+            "attempt": 9,
+            "steps": 28,
+            "watergirl_policy": "argmax"
+          },
+          {
+            "attempt": 10,
+            "steps": 28,
+            "watergirl_policy": "sample"
+          }
+        ],
+        "approach_steps": 21,
+        "approach_actions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "max_episode_steps": 36,
+        "confidence_target": 0.98,
+        "collection_seconds": 45.745810299995355,
+        "fitting_seconds": 0.3906875999964541,
+        "actor_updates": 31,
+        "loss": 0.003105894895270467,
+        "accuracy": 1.0,
+        "minimum_confidence": 0.9810512065887451,
+        "dataset": "bc_fireboy.npz"
+      },
+      "watergirl": {
+        "method": "behavior_cloning",
+        "role": "watergirl",
+        "requested_episodes": 10,
+        "attempt_limit": 40,
+        "attempted_episodes": 10,
+        "successful_episodes": 10,
+        "attempted_transitions": 260,
+        "demonstration_transitions": 260,
+        "successful_attempts": [
+          {
+            "attempt": 1,
+            "steps": 26,
+            "fireboy_policy": "argmax"
+          },
+          {
+            "attempt": 2,
+            "steps": 26,
+            "fireboy_policy": "sample"
+          },
+          {
+            "attempt": 3,
+            "steps": 26,
+            "fireboy_policy": "argmax"
+          },
+          {
+            "attempt": 4,
+            "steps": 26,
+            "fireboy_policy": "sample"
+          },
+          {
+            "attempt": 5,
+            "steps": 26,
+            "fireboy_policy": "argmax"
+          },
+          {
+            "attempt": 6,
+            "steps": 26,
+            "fireboy_policy": "sample"
+          },
+          {
+            "attempt": 7,
+            "steps": 26,
+            "fireboy_policy": "argmax"
+          },
+          {
+            "attempt": 8,
+            "steps": 26,
+            "fireboy_policy": "sample"
+          },
+          {
+            "attempt": 9,
+            "steps": 26,
+            "fireboy_policy": "argmax"
+          },
+          {
+            "attempt": 10,
+            "steps": 26,
+            "fireboy_policy": "sample"
+          }
+        ],
+        "approach_steps": 19,
+        "approach_actions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "max_episode_steps": 36,
+        "confidence_target": 0.98,
+        "collection_seconds": 45.97851800000353,
+        "fitting_seconds": 0.22403539999504574,
+        "actor_updates": 47,
+        "loss": 0.002983956364914775,
+        "accuracy": 1.0,
+        "minimum_confidence": 0.980168342590332,
+        "dataset": "bc_watergirl.npz"
+      }
+    }
+  },
+  "level_weights": {
+    "forest_01": 1.154,
+    "forest_02": 1.123,
+    "forest_03": 0.978,
+    "forest_04": 0.873,
+    "forest_06": 1.163,
+    "forest_07": 0.365,
+    "forest_30": 0.943,
+    "forest_31": 0.713,
+    "forest_32": 1.129,
+    "forest_08": 0.553,
+    "forest_10": 1.158,
+    "forest_11": 0.863,
+    "forest_12": 0.25,
+    "forest_14": 1.099,
+    "forest_15": 1.201,
+    "forest_16": 0.662,
+    "forest_18": 0.793,
+    "forest_19": 1.096,
+    "forest_20": 0.498,
+    "forest_22": 1.061,
+    "forest_23": 1.094,
+    "forest_24": 1.157,
+    "forest_26": 0.25,
+    "forest_27": 0.459,
+    "forest_28": 1.134,
+    "forest_03_1": 0.514,
+    "forest_04_1": 0.785,
+    "forest_06_1": 0.312,
+    "forest_12_1": 0.57,
+    "forest_14_1": 1.124,
+    "forest_19_1": 1.128,
+    "forest_27_1": 0.492,
+    "forest_24_1": 1.157,
+    "forest_32_1": 1.159,
+    "forest_bonus_1": 1.161,
+    "forest_bonus_3": 0.893
+  },
+  "steps_per_second": 57.0942367938687
+}

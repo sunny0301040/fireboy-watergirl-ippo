@@ -1,0 +1,39 @@
+{
+  "method": "pure IPPO",
+  "seed": 2029,
+  "branch": "feature/ippo_init",
+  "commit": "84eb8984e60fa55aacd0ffbdc17a7b21fe4a3278",
+  "source_sha256": {
+    "train_levels.py": "1f5e62e6619d73c8c595a87865adb2df4fb8dec57e089cd45debf60b414dd97c",
+    "vector_env.py": "1da9c9d6371914d34cdbdc9ff9fb6fc2b976807da75dab502070df254b8b4335",
+    "features.py": "52d87b344feb2dac8771488487b6c80609f4f83077c9893bd4f53c0e992afc6d",
+    "level_navigation.py": "10bbe9be6aa0a1dcc64c9adbb444a3b37afa2b0c6a1723a6a9fb11438a6b0cae",
+    "level_sets.json": "866f031f1bfe5b70058354df8f3c1a0a3a4d5fe658770aebb8e3a6a4194716b0",
+    "ippo_core.py": "4d981fb69336b089b80f028afedeb939d448113fc77677d0deb88a438287b200",
+    "firewater_env.py": "5d8e36a7d9d50bdbf9120a61a45e3b2f97eb74caedeec0f95f38c3090ba88235",
+    "workflow_utils.py": "ca131a2dc03fd927c4c27dc41d17a9e3c0e79384b91f216a287798e00540756d",
+    "level_capture.js": "69fe8dbc7f3e2091dde87c7779c3aba73da35a017ea18a2ffff0dcda99e1ce68",
+    "controlled_driver.js": "a1ffc9dc2558ae976207ce3f3cb022a4a28100fce2df76ad4ceeea6432ee408d",
+    "firewater_state_reader.js": "dfcb0618de1a8dc091dbefe55449e025ab29ceb80c939bac361ed382251eb442",
+    "evaluate_levels.py": "b97cfb84c94f332fe97289d66c52a774412526d85b3123142e41dbf299a629d3",
+    "plot_training.py": "864f5f12f5ca8df26cfe65a445ef8ba332da392637e7c5212869b7613a219ede"
+  },
+  "initial_weights": "random",
+  "reproduced_initial_weights_with_torch_seed": true,
+  "initial_checkpoint_sha256": "56fa50cbebe70cb826297f71c6ef577263df92cefb8185f4b27ef4d6f74f2676",
+  "demo_episodes": 0,
+  "demo_actions": 0,
+  "training_levels": 36,
+  "heldout_overlap": [],
+  "stopping_rule": {
+    "joint_steps": 1000000,
+    "per_episode_max_steps": 2000,
+    "early_end": "game end with success or failure",
+    "performance_based_early_stop": false
+  },
+  "command": "python -u train_levels.py --levels train --envs 6 --total-steps 1000000 --max-steps 2000 --rollout 128 --action-repeat 8 --level-switch-every 3 --weight-levels --weight-floor 0.25 --reward-condition generic_door_distance_reward_v8 --entropy-coef 0.02 --seed 2029 --checkpoint-every 10",
+  "logs": [
+    "../training-background-pure-ippo-2029-20261217_213952_337761.log",
+    "../training-background-pure-ippo-2029-20261217_213952_337761-error.log"
+  ]
+}
