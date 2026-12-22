@@ -126,16 +126,24 @@ class FirewaterEnv(gym.Env):
         if seed is not None:self.action_space.seed(seed)
         self._needs_reset=True
         self._release()
-        if self._first_reset:
-            snapshot=self.page.evaluate('() => window.__fwEnv.freeze()');self._first_reset=False
-        else:
-            self.page.evaluate('() => window.__fwEnv.beginReset()')
-            self.page.wait_for_function('() => window.__fwEnv.error || window.__fwEnv.ready()',timeout=30000)
-            snapshot=self.page.evaluate('() => window.__fwEnv.freeze()')
-        if snapshot.get('error') or snapshot.get('game_state')!='level':raise RuntimeError('Reset did not produce a valid level snapshot.')
-        self.rewards.reset(snapshot)
         expected={e['id'] for e in self.level['entities'] if e['type']=='diamond'}
-        if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh episode of the level.')
+        # Under heavy load Retry can report ready while the old level's gems are still in the scene (two bodies at a
+        # gem: ambiguous binding) or the new ones are not all there yet; retrying the reset clears it.
+        for attempt in range(4):
+            if self._first_reset:
+                snapshot=self.page.evaluate('() => window.__fwEnv.freeze()');self._first_reset=False
+            else:
+                self.page.evaluate('() => window.__fwEnv.beginReset()')
+                self.page.wait_for_function('() => window.__fwEnv.error || window.__fwEnv.ready()',timeout=30000)
+                snapshot=self.page.evaluate('() => window.__fwEnv.freeze()')
+            if snapshot.get('error') or snapshot.get('game_state')!='level':raise RuntimeError('Reset did not produce a valid level snapshot.')
+            try:
+                self.rewards.reset(snapshot)
+                if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh episode of the level.')
+                break
+            except (ValueError,RuntimeError) as error:
+                if attempt==3 or not ('Ambiguous gem binding' in str(error) or 'missing initial gems' in str(error)):raise
+                self.reset_retries=getattr(self,'reset_retries',0)+1
         near_water=bool(options and options.get('start_near_water'))
         on_stairs=bool(options and options.get('start_on_stairs'))
         explored=options.get('start_actions') if options else None
