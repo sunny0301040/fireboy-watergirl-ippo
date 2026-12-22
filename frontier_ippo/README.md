@@ -142,6 +142,8 @@ better than random play in assists, and replacing either partner made no signifi
 The plan finished on 2026-12-22 at 02:07. The full write-up is in
 [level_evaluation/training_report/README.md](../level_evaluation/training_report/README.md) (sections "frontier 計畫" and
 "合作評估三"), and the run files are in `level_evaluation/training_report/data/ippo_levels_run_frontier_plan/`.
+The checkpoints at the end of A, both C arms and B are shared in `checkpoints/shared/` (names containing
+`ippo_levels_run_frontier_plan_`); their SHA-256 hashes are in the training report's "共用 checkpoint" section.
 
 - **Batches.** A trained 200,960 steps, each C arm 250,000 and B 250,000, so the final checkpoint is at 2,528,864 steps.
   B ran in two parts (183,040 steps, then 66,960 from its checkpoint) because the machine was only available until 09:30.

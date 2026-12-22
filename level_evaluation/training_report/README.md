@@ -181,19 +181,27 @@ IPPO only 和 BC＋IPPO 也看不到實際合作：validation 50 局中有協助
 
 ## 共用 checkpoint
 
-放在 `checkpoints/shared/`，命名照專案 README「保存並分享最終 checkpoint」：`{方法標記}_{訓練資料夾}_step{步數}_{final|periodic}.pt`，`periodic` 表示中途存檔。三個都是 seed 2029、每局上限 2,000 步；frontier 計畫（A、B、C 批次）的模型沒有放進來。
+放在 `checkpoints/shared/`，命名照專案 README「保存並分享最終 checkpoint」：`{方法標記}_{訓練資料夾}_step{步數}_{final|periodic}.pt`，`periodic` 表示中途存檔。七個都是 seed 2029、每局上限 2,000 步、354 維 ego 觀測。後四個是 frontier 計畫各批次練完的權重，方法標記裡的 `nowall` 是不穿牆的距離，`enabling` 是替隊友開路的額外功勞。
 
 | 檔案 | 方法 | 用途與表現 |
 | --- | --- | --- |
 | `joint_progress_v1_pure_ippo_ippo_levels_run_mixed_20261219_1119_step1827904_final.pt` | 純 IPPO：從零訓練線續訓到 1,827,904 步，續訓途中獎勵從 V8 換成 joint_progress_v1 | 目前最好的純 IPPO（mixed）：指定訓練關 31/48、validation 0/48 |
 | `v8_pure_ippo_ippo_levels_run_20261217_213957_902102_step960000_periodic.pt` | 純 IPPO：隨機初始化，V8 獎勵，960,000 步的中途存檔（這次訓練跑完 1,000,000 步） | 和 BC＋IPPO 同步數的對照（合作評估的 pure960k） |
 | `v8_bc_ippo_ippo_levels_run_20261218_073525_477484_step960000_periodic.pt` | BC＋IPPO：forest_01 示範預訓練（火人 280 筆、水人 260 筆）後用 V8 獎勵練到 960,000 步；這次訓練停在 963,072 步，沒有最終存檔 | 合作評估的 bc960k |
+| `joint_progress_v1_nowall_enabling_pure_ippo_ippo_levels_run_frontier_plan_B_hazards_resumed_step2528864_final.pt` | 純 IPPO：frontier 計畫的最終模型，從 mixed 經 A、C（有額外功勞那組）、B 練到 2,528,864 步 | 19 個訓練關 18/76（mixed 14/76）、validation 0/24；合作評估三的「最終」 |
+| `joint_progress_v1_nowall_enabling_pure_ippo_ippo_levels_run_frontier_plan_C_enabling_step2278864_final.pt` | 純 IPPO：C 批次有額外功勞那組，從 A 再練 250,000 步 | 額外功勞比較：C 的 9 關 12/36；B 批次的起點 |
+| `joint_progress_v1_nowall_pure_ippo_ippo_levels_run_frontier_plan_C_control_step2278864_final.pt` | 純 IPPO：C 批次對照組，從 A 再練 250,000 步，沒有額外功勞 | 額外功勞比較的對照：C 的 9 關 12/36 |
+| `joint_progress_v1_pure_ippo_ippo_levels_run_frontier_plan_A_finish_step2028864_final.pt` | 純 IPPO：A 批次，從 mixed 再練 200,960 步；計畫在預算用完時停下，原檔名是 `step_002028864_u02695_stopped.pt` | C 兩組的共同起點；A 的 7 關 3/28 |
 
 SHA-256：
 
 - mixed：`0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a`
 - pure960k：`5e456c5ecd34b254f65ba1572352a3e0ba85801f57e599f1616e47e6e2011d75`
 - bc960k：`aebeba2bde16d5f327a66f8478752acfc3eca0115b160c5a488f570cdb6b7ff3`
+- frontier 最終模型（B_hazards_resumed）：`6a152edd2337bab2c9b7bb9288e0d06b18e5a957afdada49bd126efeba331e94`
+- frontier C_enabling：`112243f9ff109c418a866a6804978035065569a5ffb99fd8220528b721d983b7`
+- frontier C_control：`bb1994e4d849f1428f1a5a6c70c22a3fec3ab9df4b4f758b5e4f1e1286245cf5`
+- frontier A_finish：`b7dc4c79d77e7dd9fe96cb1e4611c66488872264e116c43bcbf6005f5447173b`
 
 訓練設定、程式版本和摘要在 `data/<訓練資料夾>/` 的 `config.json`、`provenance.json`、`training_summary.json`。評估方式和合作評估一相同，例如：
 
