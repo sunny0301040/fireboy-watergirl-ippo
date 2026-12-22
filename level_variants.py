@@ -40,9 +40,10 @@ GID_MASK = 0x1FFFFFFF
 SOLID = 1
 SLOPES = {2, 3, 4, 5}
 LIQUID_GID = {'water': 6, 'fire': 7, 'green': 8}
-SPAWN_GID = {'fireboy': 16, 'watergirl': 17}
-DOOR_GID = {'fireboy': 18, 'watergirl': 19}
-GEM_GIDS = {20, 21, 22}
+# Tiles of the Chars tileset, counted from its firstgid (which differs between maps).
+SPAWN_GID = {'fireboy': 0, 'watergirl': 1}
+DOOR_GID = {'fireboy': 2, 'watergirl': 3}
+GEM_GIDS = {4, 5, 6}
 DEVICE_CLEARANCE = 3
 ROOM_BASE = 'forest/levels/forest_02.json'  # any level of the menu; a room replaces its whole map
 
@@ -65,6 +66,7 @@ class Map:
         self.chars = next(l for l in tiled['layers'] if l['name'] == 'Chars')
         objects = next((l for l in tiled['layers'] if l['name'] == 'Objects'), {'objects': []})['objects']
         self.devices = [(o['x'] / 32, o['y'] / 32) for o in objects]
+        self.chars_first = next(s['firstgid'] for s in tiled['tilesets'] if s.get('source', '').endswith('Chars.json'))
         self.reserved = []  # (column, row) of spawns and doors placed or kept
 
     def get(self, r, c):
@@ -73,7 +75,8 @@ class Map:
 
     def set(self, r, c, gid):self.ground['data'][r * self.w + c] = gid
 
-    def objects(self, gids):return [o for o in self.chars['objects'] if (o.get('gid', 0) & GID_MASK) in gids]
+    def objects(self, local_ids):
+        return [o for o in self.chars['objects'] if 'gid' in o and (o['gid'] & GID_MASK) - self.chars_first in local_ids]
 
     def near_device(self, r, c, margin=DEVICE_CLEARANCE):
         return any(abs(c - x) <= margin + 2 and abs(r - y) <= margin + 2 for x, y in self.devices)
