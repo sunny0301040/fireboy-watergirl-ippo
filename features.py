@@ -26,7 +26,7 @@ REWARD_V10 = 'generic_device_door_reward_v10'
 REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8, REWARD_V9, REWARD_V10)
 GENERIC_REWARDS = (REWARD_V8, REWARD_V9, REWARD_V10)
 EPISODE_NOVELTY_BETA = 0.02
-OBSERVATIONS = ('forest01', 'ego', 'ego2')
+OBSERVATIONS = ('forest01', 'ego', 'ego2', 'ego3')
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
 FIRST_MILESTONE_X = 320.0
 FIRST_MILESTONE_REWARD = 3.0
@@ -53,6 +53,13 @@ EGO_GRID_ROWS = (-4, 2)
 EGO_DEVICES = 4
 EGO_DEVICE_TYPES = ('pusher', 'lever', 'platform', 'box', 'hanging', 'other')
 EGO_GEMS = 3
+# ego3: six nearest devices instead of four, the device types that ego folds into 'other', and for each device where
+# it moves (a platform's travel) and what it is linked to (a switch's platforms, wind or windows, or a platform's switch).
+EGO3_DEVICES = 6
+EGO3_EXTRA_TYPES = ('boxheavy', 'wind', 'ball', 'pulley')
+EGO3_DEVICE_FIELDS = (*('is_' + k for k in EGO3_EXTRA_TYPES), 'travel.dx', 'travel.dy', 'link.dx', 'link.dy', 'link.state', 'link.present')
+SWITCHES = ('lever', 'pusher')
+SWITCHED = ('platform', 'wind', 'window')
 NAV_NORM_TILES = 160.0
 NAV_REWARD_PER_TILE = 0.1
 NAV_STEP_CLIP_TILES = 3.0
@@ -75,6 +82,35 @@ def ray_distance(origin, direction, polygon, limit):
         delta=(a[0]-x,a[1]-y);t=cross(delta,edge)/denom;u=cross(delta,direction)/denom
         if t>=0 and -.000001<=u<=1.000001:answer=min(answer,t)
     return answer
+
+
+RAY_DIRECTIONS = np.array([(math.cos(i * math.pi / 4), math.sin(i * math.pi / 4)) for i in range(8)])
+
+
+def polygon_edges(polygons):
+    """(start points, end points, polygon index) of every edge, for ray_distances."""
+    a, b, owner = [], [], []
+    for k, polygon in enumerate(polygons):
+        points = [(q['x'], q['y']) for q in polygon]
+        a += points;b += points[1:] + points[:1];owner += [k] * len(points)
+    return np.array(a, float).reshape(-1, 2), np.array(b, float).reshape(-1, 2), np.array(owner, int), len(polygons)
+
+
+def ray_distances(origin, edges, limit):
+    """ray_distance along the eight RAY_DIRECTIONS against all polygons at once (min over polygons, 0 inside any)."""
+    a, b, owner, count = edges
+    if not len(a):return np.full(8, limit)
+    x, y = origin
+    with np.errstate(divide='ignore', invalid='ignore'):
+        crossing = ((a[:, 1] > y) != (b[:, 1] > y)) & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1]) + a[:, 0])
+    if (np.bincount(owner[crossing], minlength=count) % 2).any():return np.zeros(8)
+    edge = b - a;delta = a - np.array(origin, float);d = RAY_DIRECTIONS
+    denom = d[:, :1] * edge[None, :, 1] - d[:, 1:] * edge[None, :, 0]
+    valid = np.abs(denom) >= 1e-10;safe = np.where(valid, denom, 1.)
+    t = (delta[None, :, 0] * edge[None, :, 1] - delta[None, :, 1] * edge[None, :, 0]) / safe
+    u = (delta[None, :, 0] * d[:, 1:] - delta[None, :, 1] * d[:, :1]) / safe
+    hit = valid & (t >= 0) & (u >= -.000001) & (u <= 1.000001)
+    return np.minimum(np.where(hit, t, limit).min(axis=1), limit)
 
 
 def gem_present(gem):
@@ -173,9 +209,9 @@ _GRIDS = {}
 
 
 def level_grid(level):
-    """Navigation grid for a captured level, cached by level path."""
+    """Navigation grid for a captured level, cached by level path (variants: by variant name)."""
     from level_navigation import LevelGrid
-    key = level['level_path']
+    key = level.get('variant') or level['level_path']
     if key not in _GRIDS:_GRIDS[key] = LevelGrid(level)
     return _GRIDS[key]
 
@@ -186,7 +222,7 @@ _ROUTES = {}
 def device_routes(level):
     """Device-aware walking distances (level_navigation.DeviceRoutes) for a captured level, cached by level path."""
     from level_navigation import DeviceRoutes
-    key = level['level_path']
+    key = level.get('variant') or level['level_path']
     if key not in _ROUTES:_ROUTES[key] = DeviceRoutes(level, level_grid(level))
     return _ROUTES[key]
 
@@ -203,7 +239,21 @@ def subgoal_names():
     return names
 
 
-def egocentric_names(subgoals=False):
+def device_names():
+    """The inputs ego3 adds to ego (features.EgocentricEncoder with devices=True)."""
+    base = ('dx', 'dy', 'vx', 'vy', 'state', *('is_' + k for k in EGO_DEVICE_TYPES))
+    names = []
+    for i in range(EGO3_DEVICES):
+        if i >= EGO_DEVICES:names += [f'device_near{i}.{n}' for n in base]
+        names += [f'device_near{i}.{n}' for n in EGO3_DEVICE_FIELDS]
+    return names
+
+
+def observation_names(observation):
+    return egocentric_names(observation == 'ego2', observation == 'ego3')
+
+
+def egocentric_names(subgoals=False, devices=False):
     names = ['self.' + n for n in ('vx', 'vy', 'alive', 'is_fire', 'is_water')]
     names += ['partner.' + n for n in ('dx', 'dy', 'vx', 'vy', 'alive')]
     names += ['own_door.' + n for n in ('dx', 'dy', 'path_tiles', 'waypoint_dx', 'waypoint_dy')]
@@ -215,14 +265,15 @@ def egocentric_names(subgoals=False):
     names += [f'gem_near{i}.{n}' for i in range(EGO_GEMS) for n in ('dx', 'dy', 'present')]
     names += [f'ray_{direction}.{channel}' for direction in RAY_NAMES for channel in CHANNELS]
     if subgoals:names += subgoal_names()
+    if devices:names += device_names()
     names.append('steps_remaining_fraction')
     return names
 
 
 def observation_of(feature_names):
-    """'ego', 'ego2' or 'forest01' for a checkpoint's feature names."""
+    """'ego', 'ego2', 'ego3' or 'forest01' for a checkpoint's feature names."""
     names = list(feature_names)
-    return 'ego' if names == egocentric_names() else 'ego2' if names == egocentric_names(True) else 'forest01'
+    return next((o for o in ('ego', 'ego2', 'ego3') if names == observation_names(o)), 'forest01')
 
 
 class EgocentricEncoder(ObservationEncoder):
@@ -244,18 +295,28 @@ class EgocentricEncoder(ObservationEncoder):
     Pulleys, fans, hanging platforms and boxes are not covered.
     """
 
-    def __init__(self, level, velocity_scale=512., ray_limit=256., subgoals=False):
+    def __init__(self, level, velocity_scale=512., ray_limit=256., subgoals=False, devices=False):
         super().__init__(level, velocity_scale, ray_limit)
         self.grid = level_grid(level)
         self.devices = [e for e in level['entities'] if e.get('layer') == 'Objects']
         self.gems = [e for e in level['entities'] if e['type'] == 'diamond']
         self.subgoals = subgoals
-        self.names = egocentric_names(subgoals);self.size = len(self.names)
+        self.device_inputs = devices
+        self.names = egocentric_names(subgoals, devices);self.size = len(self.names)
         if subgoals:self._init_subgoals()
         g = self.grid;pad = 6
         layers = [g.solid] + [g.liquid[k] for k in ('fire', 'water', 'green')]
         self.padded = [np.pad(layer.astype(np.float32), pad, constant_values=1. if i == 0 else 0.) for i, layer in enumerate(layers)]
         self.pad = pad
+        self.static_edges = {channel: polygon_edges(self.solids if channel == 'solid' else self.hazards[channel]) for channel in CHANNELS}
+
+    def _ray_values(self, origin, devices):
+        """The 8 x 4 ray inputs, ordered by direction, then channel (the same values as ray_distance)."""
+        a, b, owner, count = self.static_edges['solid'];ma, mb, mo, mc = polygon_edges(self._moving_solids(devices))
+        solid = (np.vstack([a, ma]), np.vstack([b, mb]), np.concatenate([owner, mo + count]), count + mc)
+        columns = [ray_distances(origin, solid, self.ray_limit)]
+        columns += [ray_distances(origin, self.static_edges[channel], self.ray_limit) for channel in CHANNELS[1:]]
+        return list((np.stack(columns, axis=1) / self.ray_limit).ravel())
 
     def encode(self, state, role, remaining):
         if role not in ROLES:raise ValueError('Unknown role')
@@ -281,12 +342,13 @@ class EgocentricEncoder(ObservationEncoder):
             d = devices.get(e['id'])
             if not d or not d.get('body'):continue
             b = d['body'];dx, dy = b['position']['x'] - p['x'], b['position']['y'] - p['y']
-            nearby.append((dx * dx + dy * dy, dx, dy, b['velocity'], d.get('raw_state'), e['type']))
+            nearby.append((dx * dx + dy * dy, dx, dy, b['velocity'], d.get('raw_state'), e['type'], e))
         nearby.sort(key=lambda item: item[0])
+        self._nearby = nearby
         for i in range(EGO_DEVICES):
             if i >= len(nearby):
                 values += [0.] * (5 + len(EGO_DEVICE_TYPES));continue
-            _, dx, dy, vel, raw, kind = nearby[i];kind = kind if kind in EGO_DEVICE_TYPES else 'other'
+            _, dx, dy, vel, raw, kind, _ = nearby[i];kind = kind if kind in EGO_DEVICE_TYPES else 'other'
             values += [dx / self.width, dy / self.height, vel['x'] / self.velocity_scale, vel['y'] / self.velocity_scale,
                        float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else 0.]
             values += [float(kind == t) for t in EGO_DEVICE_TYPES]
@@ -297,17 +359,45 @@ class EgocentricEncoder(ObservationEncoder):
             if i >= len(mine):
                 values += [0., 0., 0.];continue
             e = mine[i][1];values += [(e['authored_center']['x'] - p['x']) / self.width, (e['authored_center']['y'] - p['y']) / self.height, 1.]
-        polygons = {'solid': self.solids + self._moving_solids(devices), **self.hazards}
-        for angle in (i * math.pi / 4 for i in range(8)):
-            direction = (math.cos(angle), math.sin(angle))
-            for channel in CHANNELS:
-                distance = min((ray_distance((p['x'], p['y']), direction, poly, self.ray_limit) for poly in polygons[channel]), default=self.ray_limit)
-                values.append(distance / self.ray_limit)
+        values += self._ray_values((p['x'], p['y']), devices)
         if self.subgoals:values += self._subgoals(state, role, partner, p, q, devices)
+        if self.device_inputs:values += self._device_values(nearby, devices, p)
         values.append(remaining)
         out = np.asarray(values, dtype=np.float32)
         if out.shape != (self.size,) or not np.isfinite(out).all():raise ValueError('Invalid observation values.')
         return np.clip(out, -1., 1.)
+
+    def _device_values(self, nearby, devices, p):
+        def number(raw):return float(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else 0.
+        values = []
+        for i in range(EGO3_DEVICES):
+            if i >= len(nearby):
+                values += [0.] * ((5 + len(EGO_DEVICE_TYPES) if i >= EGO_DEVICES else 0) + len(EGO3_DEVICE_FIELDS));continue
+            _, dx, dy, vel, raw, kind, entity = nearby[i]
+            if i >= EGO_DEVICES:
+                values += [dx / self.width, dy / self.height, vel['x'] / self.velocity_scale, vel['y'] / self.velocity_scale, number(raw)]
+                values += [float((kind if kind in EGO_DEVICE_TYPES else 'other') == t) for t in EGO_DEVICE_TYPES]
+            values += [float(kind == t) for t in EGO3_EXTRA_TYPES]
+            props = entity.get('properties') or {}
+            moves = kind == 'platform' and isinstance(props.get('dx', 0), (int, float)) and isinstance(props.get('dy', 0), (int, float))
+            values += [props.get('dx', 0) / 8 if moves else 0., props.get('dy', 0) / 8 if moves else 0.]
+            values += self._link(entity, kind, devices, p, number)
+        return values
+
+    def _link(self, entity, kind, devices, p, number):
+        """Offset (from the role) and state of the nearest device this one switches or is switched by (same group)."""
+        group = (entity.get('properties') or {}).get('group')
+        wanted = SWITCHED if kind in SWITCHES else SWITCHES if kind in SWITCHED else ()
+        if group is None or not wanted:return [0., 0., 0., 0.]
+        here = devices[entity['id']]['body']['position'];best = None
+        for other in self.devices:
+            if other['type'] not in wanted or (other.get('properties') or {}).get('group') != group:continue
+            d = devices.get(other['id'])
+            if not d or not d.get('body'):continue
+            q = d['body']['position'];far = (q['x'] - here['x']) ** 2 + (q['y'] - here['y']) ** 2
+            if best is None or far < best[0]:best = (far, q, d.get('raw_state'))
+        if best is None:return [0., 0., 0., 0.]
+        return [(best[1]['x'] - p['x']) / self.width, (best[1]['y'] - p['y']) / self.height, number(best[2]), 1.]
 
     def _init_subgoals(self):
         g = self.grid;t = g.tile
@@ -370,7 +460,7 @@ class EgocentricEncoder(ObservationEncoder):
 def make_encoder(level, observation='forest01'):
     if observation not in OBSERVATIONS:raise ValueError(f'Unknown observation: {observation}')
     if observation == 'forest01':return ObservationEncoder(level)
-    return EgocentricEncoder(level, subgoals=observation == 'ego2')
+    return EgocentricEncoder(level, subgoals=observation == 'ego2', devices=observation == 'ego3')
 
 
 class DoorDistance:

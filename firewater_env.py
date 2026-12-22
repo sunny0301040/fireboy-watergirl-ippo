@@ -36,6 +36,9 @@ class FirewaterEnv(gym.Env):
         self.observation_space=spaces.Dict({role:spaces.Box(-1.,1.,shape=(self.encoder.size,),dtype=np.float32) for role in ROLES})
         self.steps=0;self.episode_physics_frames=0;self.episode_physics_seconds=0.
         self.start_mode='normal'
+        # 'page' delivers the key events inside the game page (one round trip a step); 'keyboard' sends them
+        # through the browser keyboard, as before. Both give the same transitions (test_fast_step.py).
+        self.input_mode='page'
         self._episode_step_limit=max_steps
 
     def load_level(self,page,level_path):
@@ -159,18 +162,25 @@ class FirewaterEnv(gym.Env):
         if self._needs_reset:raise RuntimeError('Call reset() before the next step.')
         if len(actions)!=2 or any(not isinstance(a,Integral) or isinstance(a,bool) or not 0<=a<6 for a in actions):
             raise ValueError('Expected two integer actions in [0,5], ordered fireboy, watergirl.')
-        before=self.page.evaluate('() => window.__fwEnv.status()')
-        if before['mode']!='frozen' or before['game_state']!='level':raise RuntimeError('Environment is not ready for an action.')
+        page_input=self.input_mode=='page'
+        if not page_input:
+            before=self.page.evaluate('() => window.__fwEnv.status()')
+            if before['mode']!='frozen' or before['game_state']!='level':raise RuntimeError('Environment is not ready for an action.')
         try:
-            self._release()
-            for group,action in zip(KEYS,actions):
-                for index in ACTION_KEYS[int(action)]:self.page.keyboard.down(group[index])
-            result=self.page.evaluate('(n) => window.__fwEnv.advance(n)',self.action_repeat)
+            if page_input:
+                keys=[group[index] for group,action in zip(KEYS,actions) for index in ACTION_KEYS[int(action)]]
+                result=self.page.evaluate('([keys,n]) => window.__fwEnv.act(keys,n)',[keys,self.action_repeat])
+                before={'physics_frames':result['before_physics_frames']}
+            else:
+                self._release()
+                for group,action in zip(KEYS,actions):
+                    for index in ACTION_KEYS[int(action)]:self.page.keyboard.down(group[index])
+                result=self.page.evaluate('(n) => window.__fwEnv.advance(n)',self.action_repeat)
             if result['ending']:
                 self.page.wait_for_function("() => window.__fwEnv.error || Phaser.GAMES.find(Boolean).state.current === 'endGame'",timeout=8000)
                 final=self.page.evaluate('() => window.__fwEnv.freeze()')
-            else:final=result['snapshot']
-            status=self.page.evaluate('() => window.__fwEnv.status()')
+                status=self.page.evaluate('() => window.__fwEnv.status()')
+            else:final=result['snapshot'];status=result['status']
             # Ending animations must not silently add extra physical transitions.
             if status['physics_frames']-before['physics_frames']!=result['physics_frames']:
                 raise RuntimeError('Physics advanced while waiting for a terminal animation.')
@@ -198,7 +208,9 @@ class FirewaterEnv(gym.Env):
         except BaseException:
             self._needs_reset=True
             raise
-        finally:self._release(suppress=True)
+        finally:
+            if page_input:self._release_errors=[]
+            else:self._release(suppress=True)
         if self._release_errors:
             self._needs_reset=True
             raise RuntimeError('Could not release keyboard: '+self._release_errors[0])
