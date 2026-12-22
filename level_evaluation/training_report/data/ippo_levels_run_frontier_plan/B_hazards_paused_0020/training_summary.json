@@ -1,0 +1,251 @@
+{
+  "status": "stopped",
+  "env_steps": 2280144,
+  "updates_completed": 3088,
+  "steps_added": 1280,
+  "worker_errors": 0,
+  "episodes_completed": 6,
+  "successful_episodes": 1,
+  "outcomes": {
+    "death": 5,
+    "win": 1
+  },
+  "starts": {},
+  "replay_steps": 0,
+  "explore_reports": 8,
+  "explore_steps": 223,
+  "explore_replay_steps": 0,
+  "explore_successes": 0,
+  "levels": {
+    "forest_01": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_06": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_10": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_14": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_23": {
+      "spawn_episodes": 5,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.125
+    },
+    "forest_28": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_32_1": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_06_1": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_12": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    },
+    "forest_26": {
+      "spawn_episodes": 1,
+      "spawn_wins": 1,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.2,
+      "best_joint": 0.9902912621359223
+    },
+    "forest_07": {
+      "spawn_episodes": 0,
+      "spawn_wins": 0,
+      "archive_episodes": 0,
+      "archive_wins": 0,
+      "spawn_win_rate": 0.0,
+      "best_joint": 0.0
+    }
+  },
+  "latest_checkpoint": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards\\checkpoints\\step_002280144_u03088_stopped.pt",
+  "stopped_early": false,
+  "enabling": {
+    "fireboy": 0.0,
+    "watergirl": 0.0,
+    "assists": 0,
+    "holds": 0,
+    "failures": 0,
+    "episodes_with_assist": 0
+  },
+  "nowall": {
+    "capped_fireboy": 71,
+    "capped_watergirl": 7,
+    "leaks_fireboy": 0,
+    "leaks_watergirl": 0,
+    "episodes_with_leak": 0
+  },
+  "elapsed_seconds": 88.76814739999827,
+  "steps_per_second": 14.41958672666886,
+  "archive": {
+    "forest_01": {
+      "cells": 0,
+      "best_score": 0.0,
+      "best_progress": [
+        0.0,
+        0.0
+      ],
+      "pool_mean_prefix": 0,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_06": {
+      "cells": 0,
+      "best_score": 0.0,
+      "best_progress": [
+        0.0,
+        0.0
+      ],
+      "pool_mean_prefix": 0,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_10": {
+      "cells": 0,
+      "best_score": 0.0,
+      "best_progress": [
+        0.0,
+        0.0
+      ],
+      "pool_mean_prefix": 0,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_14": {
+      "cells": 15,
+      "best_score": 0.0697,
+      "best_progress": [
+        0.0424,
+        0.0885
+      ],
+      "pool_mean_prefix": 15,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_23": {
+      "cells": 4,
+      "best_score": 0.075,
+      "best_progress": [
+        0.15,
+        0.0
+      ],
+      "pool_mean_prefix": 24,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_28": {
+      "cells": 0,
+      "best_score": 0.0,
+      "best_progress": [
+        0.0,
+        0.0
+      ],
+      "pool_mean_prefix": 0,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_32_1": {
+      "cells": 0,
+      "best_score": 0.0,
+      "best_progress": [
+        0.0,
+        0.0
+      ],
+      "pool_mean_prefix": 0,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_06_1": {
+      "cells": 74,
+      "best_score": 1.5,
+      "best_progress": [
+        1.0,
+        1.0
+      ],
+      "pool_mean_prefix": 188,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_12": {
+      "cells": 136,
+      "best_score": 1.48,
+      "best_progress": [
+        1.0,
+        1.0
+      ],
+      "pool_mean_prefix": 175,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_26": {
+      "cells": 266,
+      "best_score": 1.4903,
+      "best_progress": [
+        1.0,
+        1.0
+      ],
+      "pool_mean_prefix": 202,
+      "failed": 0,
+      "mismatched": 0
+    },
+    "forest_07": {
+      "cells": 486,
+      "best_score": 1.5,
+      "best_progress": [
+        1.0,
+        1.0
+      ],
+      "pool_mean_prefix": 684,
+      "failed": 0,
+      "mismatched": 0
+    }
+  }
+}

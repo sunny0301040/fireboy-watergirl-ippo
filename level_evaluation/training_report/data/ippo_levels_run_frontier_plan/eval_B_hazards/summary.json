@@ -1,0 +1,254 @@
+{
+ "models": {
+  "frontier": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt"
+ },
+ "episodes_per_level": 4,
+ "modes": [
+  "sample"
+ ],
+ "levels": [
+  "tutorials/levels/forest_01.json",
+  "forest/levels/forest_06.json",
+  "forest/levels/forest_10.json",
+  "forest/levels/forest_14.json",
+  "forest/levels/forest_23.json",
+  "forest/levels/forest_28.json",
+  "forest/levels/forest_32_1.json",
+  "forest/levels/forest_06_1.json",
+  "forest/levels/forest_12.json",
+  "forest/levels/forest_26.json",
+  "forest/levels/forest_07.json"
+ ],
+ "per_level": {
+  "forest_01": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.1255,
+    "mean_joint_progress": 0.0784,
+    "mean_nowall_path_progress": 0.1255,
+    "mean_nowall_joint_progress": 0.0784,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_06": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.1539,
+    "mean_joint_progress": 0.0932,
+    "mean_nowall_path_progress": 0.1351,
+    "mean_nowall_joint_progress": 0.0845,
+    "nowall_leak_steps": 1,
+    "episodes_with_nowall_leak": 1,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_10": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.0353,
+    "mean_joint_progress": 0.0183,
+    "mean_nowall_path_progress": 0.0333,
+    "mean_nowall_joint_progress": 0.0183,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_14": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.0637,
+    "mean_joint_progress": 0.0506,
+    "mean_nowall_path_progress": 0.0615,
+    "mean_nowall_joint_progress": 0.0462,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_23": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.4221,
+    "mean_joint_progress": 0.125,
+    "mean_nowall_path_progress": 0.4204,
+    "mean_nowall_joint_progress": 0.125,
+    "nowall_leak_steps": 2,
+    "episodes_with_nowall_leak": 2,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_28": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 4,
+    "timeouts": 0,
+    "mean_path_progress": 0.1821,
+    "mean_joint_progress": 0.1417,
+    "mean_nowall_path_progress": 0.1821,
+    "mean_nowall_joint_progress": 0.1417,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_32_1": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 0,
+    "deaths": 1,
+    "timeouts": 3,
+    "mean_path_progress": 0.0964,
+    "mean_joint_progress": 0.0106,
+    "mean_nowall_path_progress": 0.0964,
+    "mean_nowall_joint_progress": 0.0106,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 10,
+    "assists": 6,
+    "episodes_with_assist": 3,
+    "premature_releases": 2,
+    "coordination_failures": 0
+   }
+  },
+  "forest_06_1": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 4,
+    "deaths": 0,
+    "timeouts": 0,
+    "mean_path_progress": 1.0,
+    "mean_joint_progress": 0.9971,
+    "mean_nowall_path_progress": 1.0,
+    "mean_nowall_joint_progress": 0.9971,
+    "nowall_leak_steps": 12,
+    "episodes_with_nowall_leak": 4,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_12": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 4,
+    "deaths": 0,
+    "timeouts": 0,
+    "mean_path_progress": 1.0,
+    "mean_joint_progress": 1.0,
+    "mean_nowall_path_progress": 1.0,
+    "mean_nowall_joint_progress": 1.0,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_26": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 4,
+    "deaths": 0,
+    "timeouts": 0,
+    "mean_path_progress": 1.0,
+    "mean_joint_progress": 0.9976,
+    "mean_nowall_path_progress": 1.0,
+    "mean_nowall_joint_progress": 0.9976,
+    "nowall_leak_steps": 4,
+    "episodes_with_nowall_leak": 2,
+    "activations": 0,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  },
+  "forest_07": {
+   "frontier/sample": {
+    "episodes": 4,
+    "wins": 4,
+    "deaths": 0,
+    "timeouts": 0,
+    "mean_path_progress": 1.0,
+    "mean_joint_progress": 1.0,
+    "mean_nowall_path_progress": 1.0,
+    "mean_nowall_joint_progress": 1.0,
+    "nowall_leak_steps": 0,
+    "episodes_with_nowall_leak": 0,
+    "activations": 2,
+    "assists": 0,
+    "episodes_with_assist": 0,
+    "premature_releases": 0,
+    "coordination_failures": 0
+   }
+  }
+ },
+ "overall": {
+  "frontier/sample": {
+   "episodes": 44,
+   "wins": 16,
+   "deaths": 25,
+   "timeouts": 3,
+   "mean_path_progress": 0.4617,
+   "mean_joint_progress": 0.4102,
+   "mean_nowall_path_progress": 0.4595,
+   "mean_nowall_joint_progress": 0.409,
+   "nowall_leak_steps": 19,
+   "episodes_with_nowall_leak": 9,
+   "activations": 12,
+   "assists": 6,
+   "episodes_with_assist": 3,
+   "premature_releases": 2,
+   "coordination_failures": 0,
+   "levels_cleared_half": 4,
+   "levels_cleared_once": 4
+  }
+ }
+}

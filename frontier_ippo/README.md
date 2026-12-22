@@ -83,6 +83,7 @@ centralized critic or shared parameters, and the no-wall distance only changes w
 | `train.py` | One training batch (`--enabling` adds the enabling credit, `--no-wall` the no-wall distance) |
 | `evaluate.py` | Frozen evaluation from the spawn, sampled or greedy actions, several checkpoints on the same seeds; every episode also gets the no-wall progress; `--cooperation` adds cooperation.py's events |
 | `plan.py` | Smoke tests, baseline, A, the two C arms and the choice between them, B, final comparison, cooperation checks |
+| `run_until.py` | Runs the plan until a deadline: a step starts only if it can still finish, and a training batch still running is asked to stop and save before the deadline |
 | `check_replay.py` | Checks that replays restore the recorded state and measures replay speed |
 | `test_frontier.py` | Unit tests without a browser |
 
@@ -135,6 +136,27 @@ For the enabling arm, assists are what the credit pays for, so their count is a 
 independent evidence; clears on mechanism levels and the partner-replacement drop remain independent. The diagnosis
 of the existing checkpoints (`level_evaluation/coop_diag/analysis.md`) found no evidence of cooperation: mixed was no
 better than random play in assists, and replacing either partner made no significant difference.
+
+## Results
+
+The plan finished on 2026-12-22 at 02:07. The full write-up is in
+[level_evaluation/training_report/README.md](../level_evaluation/training_report/README.md) (sections "frontier 計畫" and
+"合作評估三"), and the run files are in `level_evaluation/training_report/data/ippo_levels_run_frontier_plan/`.
+
+- **Batches.** A trained 200,960 steps, each C arm 250,000 and B 250,000, so the final checkpoint is at 2,528,864 steps.
+  B ran in two parts (183,040 steps, then 66,960 from its checkpoint) because the machine was only available until 09:30.
+- **Clears from the spawn.** Of the 15 target levels, only forest_06 was ever cleared from the spawn during training
+  (once in 33 spawn episodes, late in B). Every batch evaluation cleared 0 target episodes; all its clears were on the
+  review levels.
+- **Enabling credit.** The two C arms tied at 12/36 clears with 4 episodes with an assist each; neither cleared a
+  mechanism target. The credit was paid in 20 of 401 C episodes (all forest_20) and 66 of 1,302 B episodes (64 on
+  forest_32_1, which was never cleared).
+- **Final comparison** (4 sampled episodes per level). Frontier 18/76 against mixed 14/76 on the 19 training levels
+  (p = 0.55), 2/60 against 1/60 on the targets, and 0/24 for both on validation.
+- **Cooperation checks** (5 levels x 5 episodes). Self-play 5/25 clears, all on forest_07; two random roles 0/25.
+  Episodes with an assist: 5/25, the same as two random roles. With an idle partner, the remaining role's own progress
+  did not drop (Fireboy 0.47 -> 0.50, Watergirl 0.48 -> 0.52). In every frontier evaluation that records cooperation
+  events, none of the 77 clears had an assist.
 
 ## Notes
 
