@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import csv
 from datetime import datetime
 import hashlib
-import json
+import json,re
 from pathlib import Path
 import signal
 
@@ -149,16 +149,29 @@ def variant_document(level_file):
     return json.loads((HERE/'level_variants'/level_file[len(VARIANT_PREFIX):]).read_text(encoding='utf-8'))
 
 
+# Installed once per page, runs before the game's scripts: when sessionStorage holds a variant, requests for its base
+# level file (XMLHttpRequest or fetch) get the variant's map from a blob URL instead. page.route would do the same but
+# turns off the browser cache, so every reload downloaded all game assets again (about 12 s per level switch, not 3 s).
+VARIANT_INIT_JS="""(() => {
+  let v=null;try{v=JSON.parse(sessionStorage.getItem('__fwVariant')||'null');}catch(e){}
+  if(!v)return;
+  const blob=URL.createObjectURL(new Blob([JSON.stringify(v.tiled)],{type:'application/json'}));
+  const hit=u=>{try{return new URL(String(u),location.href).pathname.endsWith('/data/'+v.base);}catch(e){return false;}};
+  const open=XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open=function(m,u,...rest){return open.call(this,m,hit(u)?blob:u,...rest);};
+  if(window.fetch){const f=window.fetch.bind(window);window.fetch=(u,...rest)=>f(hit(typeof u==='string'?u:u&&u.url)?blob:u,...rest);}
+})()"""
+
+
 def serve_variant(page,base,tiled):
-    """Make the page receive the variant's Tiled map instead of the base level's file (None: the original file)."""
-    previous=getattr(page,'_fw_variant_route',None)
-    if previous:page.unroute(*previous);page._fw_variant_route=None
-    if tiled is None:return
-    body=json.dumps(tiled)
-    def handler(route):route.fulfill(status=200,content_type='application/json',body=body)
-    # The game asks for data/<level file>?v=<build>, so match the path and ignore the query.
-    def matches(url):return url.split('?')[0].endswith('/data/'+base)
-    page.route(matches,handler);page._fw_variant_route=(matches,handler)
+    """Make the next load of the game give the variant's Tiled map for the base level's file (None: the original file)."""
+    if not getattr(page,'_fw_variant_init',False):page.add_init_script(VARIANT_INIT_JS);page._fw_variant_init=True
+    origin=URL.split('/fireboy-and-watergirl/')[0]
+    if not page.url.startswith(origin):
+        if tiled is None:return
+        page.goto(URL,wait_until='domcontentloaded')
+    if tiled is None:page.evaluate("() => sessionStorage.removeItem('__fwVariant')")
+    else:page.evaluate("v => sessionStorage.setItem('__fwVariant',JSON.stringify(v))",{'base':base,'tiled':tiled})
 
 
 def capture_level(page,filename,variant=None):

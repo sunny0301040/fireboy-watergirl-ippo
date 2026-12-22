@@ -1,7 +1,7 @@
 """Level variants: new layouts made from the original Tiled maps, to train and measure generalization on more than 36 maps.
 
 The game is not changed. A variant is a Tiled map that the browser receives instead of its base level's file
-(workflow_utils.open_level_page routes the request), so the game builds its physics, liquids and devices from it as usual.
+(workflow_utils.open_level_page swaps the file in the page), so the game builds its physics, liquids and devices from it as usual.
 
 Two kinds:
 - edit: a training level with some of these changes: a role's spawn or door moved to another standing spot, pools
