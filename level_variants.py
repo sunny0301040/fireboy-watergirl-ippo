@@ -130,13 +130,38 @@ def add_ledge(m, rng):
     return {'row': r, 'columns': [c, c + length - 1]}
 
 
+GEM_SPAWN_CLEARANCE = 96  # px between a gem and a spawn; original levels keep at least this, and a gem on a spawn is gone at reset
+
+
+def _gem_spots(m, taken):
+    """Free 2x2 tiles for a gem away from devices, spawns and the gems already at taken (bottom-left pixels)."""
+    spawns = [(o['x'], o['y']) for o in m.objects(set(SPAWN_GID.values()))]
+    return [(r, c) for r in range(1, m.h - 1) for c in range(1, m.w - 2)
+            if all(m.get(rr, k) == 0 for rr in (r - 1, r) for k in (c, c + 1)) and not m.near_device(r, c, 0)
+            and all(max(abs(c * 32 - x), abs((r + 1) * 32 - y)) >= GEM_SPAWN_CLEARANCE for x, y in spawns)
+            and all(max(abs(c * 32 - x), abs((r + 1) * 32 - y)) >= 64 for x, y in taken)]
+
+
 def move_gems(m, rng):
-    gems = m.objects(GEM_GIDS);moved = 0
+    gems = m.objects(GEM_GIDS);moved = 0;taken = []
     for gem in gems:
-        free = [(r, c) for r in range(1, m.h - 1) for c in range(1, m.w - 2)
-                if all(m.get(rr, k) == 0 for rr in (r - 1, r) for k in (c, c + 1)) and not m.near_device(r, c, 0)]
+        free = _gem_spots(m, taken)
         if free:r, c = rng.choice(free);gem['x'] = c * 32;gem['y'] = (r + 1) * 32;moved += 1
+        taken.append((gem['x'], gem['y']))
     return {'gems': moved} if moved else None
+
+
+def fix_gems(m, rng):
+    """Move gems that share a spot with another gem or sit near a spawn (moved spawns can land on gems); returns how many."""
+    spawns = [(o['x'], o['y']) for o in m.objects(set(SPAWN_GID.values()))];taken = [];fixed = 0
+    for gem in m.objects(GEM_GIDS):
+        bad = any(max(abs(gem['x'] - x), abs(gem['y'] - y)) < GEM_SPAWN_CLEARANCE for x, y in spawns) or \
+              any(max(abs(gem['x'] - x), abs(gem['y'] - y)) < 64 for x, y in taken)
+        if bad:
+            free = _gem_spots(m, taken)
+            if free:r, c = rng.choice(free);gem['x'] = c * 32;gem['y'] = (r + 1) * 32;fixed += 1
+        taken.append((gem['x'], gem['y']))
+    return fixed
 
 
 def edit_variant(base, rng):
@@ -158,6 +183,7 @@ def edit_variant(base, rng):
             done = move_role_object(m, rng, SPAWN_GID if kind == 'spawn' else DOOR_GID, role)
         else:done = {'pool': add_pool, 'ledge': add_ledge, 'gems': move_gems}[kind](m, rng)
         if done:changes.append({'change': kind, **done})
+    fix_gems(m, rng)
     return tiled, changes
 
 
@@ -195,7 +221,7 @@ def room_variant(rng):
             spots = m.standing_spots(margin=1)
             if not spots:return tiled, None
             r, c = rng.choice(spots);m.place(m.objects({gids[role]})[0], r, c)
-    done = move_gems(m, rng)
+    done = move_gems(m, rng);fix_gems(m, rng)
     return tiled, changes
 
 
