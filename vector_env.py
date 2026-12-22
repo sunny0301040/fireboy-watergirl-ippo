@@ -6,6 +6,7 @@ The main process sends joint actions to all workers at once and then collects th
 the browsers advance in parallel.
 """
 from __future__ import annotations
+from pathlib import Path
 import math
 import multiprocessing as mp
 import random
@@ -149,7 +150,8 @@ def _worker(conn,index,config,weights,reach):
         except (EOFError,BrokenPipeError,KeyboardInterrupt):
             return
         except Exception as error:
-            failures+=1;pending_error=f'{type(error).__name__}: {error}'
+            failures+=1;where=' < '.join(f'{Path(f.filename).name}:{f.lineno}' for f in reversed(traceback.extract_tb(error.__traceback__)[-5:]))
+            pending_error=f'{type(error).__name__}: {error} [at {where}]'
             if failures>=MAX_CONSECUTIVE_FAILURES or (not announced and failures>=2):
                 try:conn.send(('fatal',traceback.format_exc()))
                 except Exception:pass

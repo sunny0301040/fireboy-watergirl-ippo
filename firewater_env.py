@@ -126,10 +126,9 @@ class FirewaterEnv(gym.Env):
         if seed is not None:self.action_space.seed(seed)
         self._needs_reset=True
         self._release()
-        expected={e['id'] for e in self.level['entities'] if e['type']=='diamond'}
-        # Under heavy load Retry can report ready while the old level's gems are still in the scene (two bodies at a
-        # gem: ambiguous binding) or the new ones are not all there yet; retrying the reset clears it.
-        for attempt in range(4):
+        # About 5% of Retries under 16 games leave a second body at a gem (ambiguous binding) or miss a gem, and further
+        # Retries keep it; a fresh load of the level clears it, so reload the page once or twice before giving up.
+        for attempt in range(3):
             if self._first_reset:
                 snapshot=self.page.evaluate('() => window.__fwEnv.freeze()');self._first_reset=False
             else:
@@ -137,13 +136,16 @@ class FirewaterEnv(gym.Env):
                 self.page.wait_for_function('() => window.__fwEnv.error || window.__fwEnv.ready()',timeout=30000)
                 snapshot=self.page.evaluate('() => window.__fwEnv.freeze()')
             if snapshot.get('error') or snapshot.get('game_state')!='level':raise RuntimeError('Reset did not produce a valid level snapshot.')
+            expected={e['id'] for e in self.level['entities'] if e['type']=='diamond'}
             try:
                 self.rewards.reset(snapshot)
                 if self.rewards.initial_gems!=expected:raise RuntimeError('Reset is missing initial gems; start a fresh episode of the level.')
                 break
             except (ValueError,RuntimeError) as error:
-                if attempt==3 or not ('Ambiguous gem binding' in str(error) or 'missing initial gems' in str(error)):raise
-                self.reset_retries=getattr(self,'reset_retries',0)+1
+                if attempt==2 or not getattr(self,'level_file',None) or not ('Ambiguous gem binding' in str(error) or 'missing initial gems' in str(error)):raise
+                self.reset_reloads=getattr(self,'reset_reloads',0)+1
+                from workflow_utils import switch_level
+                level_file=self.level_file;self.level_file=None;switch_level(self,level_file)
         near_water=bool(options and options.get('start_near_water'))
         on_stairs=bool(options and options.get('start_on_stairs'))
         explored=options.get('start_actions') if options else None
