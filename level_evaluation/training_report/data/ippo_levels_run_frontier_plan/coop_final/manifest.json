@@ -1,0 +1,160 @@
+{
+ "created": "2026-12-21T22:48:46",
+ "git_head": "8571429b830d3e5146afc77e7e77d6fe26e7b5c4",
+ "episodes_per_level": 5,
+ "max_steps": 2000,
+ "workers": 4,
+ "levels": [
+  "forest/levels/forest_07.json",
+  "forest/levels/forest_13.json",
+  "forest/levels/forest_10.json",
+  "forest/levels/forest_08.json",
+  "forest/levels/forest_05.json"
+ ],
+ "checkpoints": {
+  "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt": "6a152edd2337bab2c9b7bb9288e0d06b18e5a957afdada49bd126efeba331e94",
+  "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt": "0db84665d726ae9641e3a4cb8e85d0c5363a646b1e11f541213f995ba0035f0a"
+ },
+ "runs": [
+  {
+   "name": "final_final",
+   "fireboy": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "watergirl": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "command": [
+    "evaluate_levels.py",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+    "5",
+    "final_final.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt"
+   ]
+  },
+  {
+   "name": "final_random",
+   "fireboy": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "watergirl": "random",
+   "command": [
+    "evaluate_levels.py",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+    "5",
+    "final_random.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "random"
+   ]
+  },
+  {
+   "name": "random_final",
+   "fireboy": "random",
+   "watergirl": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "command": [
+    "evaluate_levels.py",
+    "random",
+    "5",
+    "random_final.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt"
+   ]
+  },
+  {
+   "name": "final_idle",
+   "fireboy": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "watergirl": "idle",
+   "command": [
+    "level_evaluation/coop_diag/evaluate_idle.py",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+    "5",
+    "final_idle.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "idle"
+   ]
+  },
+  {
+   "name": "idle_final",
+   "fireboy": "idle",
+   "watergirl": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt",
+   "command": [
+    "level_evaluation/coop_diag/evaluate_idle.py",
+    "idle",
+    "5",
+    "idle_final.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_frontier_plan\\B_hazards_resumed\\checkpoints\\step_002528864_u03477_final.pt"
+   ]
+  },
+  {
+   "name": "mixed_idle",
+   "fireboy": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt",
+   "watergirl": "idle",
+   "command": [
+    "level_evaluation/coop_diag/evaluate_idle.py",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt",
+    "5",
+    "mixed_idle.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "idle"
+   ]
+  },
+  {
+   "name": "idle_mixed",
+   "fireboy": "idle",
+   "watergirl": "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt",
+   "command": [
+    "level_evaluation/coop_diag/evaluate_idle.py",
+    "idle",
+    "5",
+    "idle_mixed.json",
+    "forest/levels/forest_07.json",
+    "forest/levels/forest_13.json",
+    "forest/levels/forest_10.json",
+    "forest/levels/forest_08.json",
+    "forest/levels/forest_05.json",
+    "--max-steps",
+    "2000",
+    "--watergirl",
+    "C:\\Users\\sunny\\RL_Test\\ippo_levels_run_mixed_20261219_1119\\checkpoints\\step_001827904_u02381_final.pt"
+   ]
+  }
+ ]
+}

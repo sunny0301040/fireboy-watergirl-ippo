@@ -1,0 +1,545 @@
+{
+ "levels": [
+  "forest_07",
+  "forest_13",
+  "forest_10",
+  "forest_08",
+  "forest_05"
+ ],
+ "runs": {
+  "bc960k_bc960k": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 9,
+   "mean_steps": 1291,
+   "progress_fireboy": 0.417,
+   "progress_watergirl": 0.482,
+   "activations": 10,
+   "activations_fireboy": 5,
+   "activations_watergirl": 0,
+   "activations_no_operator": 5,
+   "assists": 5,
+   "assists_per_activation": 0.5,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 6
+  },
+  "bc960k_pure960k": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 8,
+   "mean_steps": 1367,
+   "progress_fireboy": 0.438,
+   "progress_watergirl": 0.472,
+   "activations": 13,
+   "activations_fireboy": 5,
+   "activations_watergirl": 7,
+   "activations_no_operator": 1,
+   "assists": 5,
+   "assists_per_activation": 0.385,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 22
+  },
+  "final_final": {
+   "episodes": 25,
+   "wins": 5,
+   "deaths": 7,
+   "mean_steps": 1093,
+   "progress_fireboy": 0.472,
+   "progress_watergirl": 0.477,
+   "activations": 20,
+   "activations_fireboy": 15,
+   "activations_watergirl": 4,
+   "activations_no_operator": 1,
+   "assists": 5,
+   "assists_per_activation": 0.25,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 50
+  },
+  "final_idle": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 6,
+   "mean_steps": 1525,
+   "progress_fireboy": 0.497,
+   "progress_watergirl": 0.0,
+   "activations": 28,
+   "activations_fireboy": 26,
+   "activations_watergirl": 0,
+   "activations_no_operator": 2,
+   "assists": 0,
+   "assists_per_activation": 0.0,
+   "episodes_with_assist": 0,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": null
+  },
+  "final_random": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 15,
+   "mean_steps": 895,
+   "progress_fireboy": 0.313,
+   "progress_watergirl": 0.251,
+   "activations": 28,
+   "activations_fireboy": 20,
+   "activations_watergirl": 5,
+   "activations_no_operator": 3,
+   "assists": 3,
+   "assists_per_activation": 0.107,
+   "episodes_with_assist": 3,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 10
+  },
+  "idle_final": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 5,
+   "mean_steps": 1616,
+   "progress_fireboy": 0.0,
+   "progress_watergirl": 0.524,
+   "activations": 4,
+   "activations_fireboy": 0,
+   "activations_watergirl": 4,
+   "activations_no_operator": 0,
+   "assists": 0,
+   "assists_per_activation": 0.0,
+   "episodes_with_assist": 0,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": null
+  },
+  "idle_mixed": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 5,
+   "mean_steps": 1608,
+   "progress_fireboy": 0.0,
+   "progress_watergirl": 0.527,
+   "activations": 10,
+   "activations_fireboy": 0,
+   "activations_watergirl": 10,
+   "activations_no_operator": 0,
+   "assists": 0,
+   "assists_per_activation": 0.0,
+   "episodes_with_assist": 0,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": null
+  },
+  "mixed_idle": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 7,
+   "mean_steps": 1456,
+   "progress_fireboy": 0.477,
+   "progress_watergirl": 0.0,
+   "activations": 21,
+   "activations_fireboy": 18,
+   "activations_watergirl": 0,
+   "activations_no_operator": 3,
+   "assists": 0,
+   "assists_per_activation": 0.0,
+   "episodes_with_assist": 0,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": null
+  },
+  "mixed_mixed": {
+   "episodes": 25,
+   "wins": 3,
+   "deaths": 9,
+   "mean_steps": 1231,
+   "progress_fireboy": 0.403,
+   "progress_watergirl": 0.461,
+   "activations": 31,
+   "activations_fireboy": 8,
+   "activations_watergirl": 18,
+   "activations_no_operator": 5,
+   "assists": 3,
+   "assists_per_activation": 0.097,
+   "episodes_with_assist": 3,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 77
+  },
+  "mixed_random": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 14,
+   "mean_steps": 931,
+   "progress_fireboy": 0.357,
+   "progress_watergirl": 0.214,
+   "activations": 22,
+   "activations_fireboy": 17,
+   "activations_watergirl": 4,
+   "activations_no_operator": 1,
+   "assists": 1,
+   "assists_per_activation": 0.045,
+   "episodes_with_assist": 1,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 109
+  },
+  "pure960k_bc960k": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 9,
+   "mean_steps": 1291,
+   "progress_fireboy": 0.216,
+   "progress_watergirl": 0.468,
+   "activations": 17,
+   "activations_fireboy": 7,
+   "activations_watergirl": 1,
+   "activations_no_operator": 9,
+   "assists": 2,
+   "assists_per_activation": 0.118,
+   "episodes_with_assist": 2,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 78
+  },
+  "pure960k_pure960k": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 7,
+   "mean_steps": 1457,
+   "progress_fireboy": 0.267,
+   "progress_watergirl": 0.499,
+   "activations": 16,
+   "activations_fireboy": 5,
+   "activations_watergirl": 7,
+   "activations_no_operator": 4,
+   "assists": 2,
+   "assists_per_activation": 0.125,
+   "episodes_with_assist": 2,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 32
+  },
+  "random_final": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 13,
+   "mean_steps": 1113,
+   "progress_fireboy": 0.261,
+   "progress_watergirl": 0.487,
+   "activations": 13,
+   "activations_fireboy": 8,
+   "activations_watergirl": 2,
+   "activations_no_operator": 3,
+   "assists": 5,
+   "assists_per_activation": 0.385,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 2
+  },
+  "random_mixed": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 11,
+   "mean_steps": 1206,
+   "progress_fireboy": 0.271,
+   "progress_watergirl": 0.479,
+   "activations": 32,
+   "activations_fireboy": 9,
+   "activations_watergirl": 17,
+   "activations_no_operator": 6,
+   "assists": 5,
+   "assists_per_activation": 0.156,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 44
+  },
+  "random_random": {
+   "episodes": 25,
+   "wins": 0,
+   "deaths": 14,
+   "mean_steps": 922,
+   "progress_fireboy": 0.274,
+   "progress_watergirl": 0.269,
+   "activations": 18,
+   "activations_fireboy": 9,
+   "activations_watergirl": 7,
+   "activations_no_operator": 2,
+   "assists": 5,
+   "assists_per_activation": 0.278,
+   "episodes_with_assist": 5,
+   "premature_releases": 0,
+   "coordination_failures": 0,
+   "median_response_steps": 20
+  }
+ },
+ "comparisons": [
+  {
+   "comparison": "bc960k: against two random roles (chance)",
+   "a": "bc960k_bc960k",
+   "b": "random_random",
+   "progress fireboy": "0.417 vs 0.274 (p=0.1174)",
+   "progress watergirl": "0.482 vs 0.269 (p=0.0102)",
+   "episodes with assist": "5/25 vs 5/25 (p=1.0)",
+   "wins": "0/25 vs 0/25 (p=1.0)"
+  },
+  {
+   "comparison": "final: against two random roles (chance)",
+   "a": "final_final",
+   "b": "random_random",
+   "progress fireboy": "0.472 vs 0.274 (p=0.0361)",
+   "progress watergirl": "0.477 vs 0.269 (p=0.0234)",
+   "episodes with assist": "5/25 vs 5/25 (p=1.0)",
+   "wins": "5/25 vs 0/25 (p=0.0502)"
+  },
+  {
+   "comparison": "final Fireboy: partner final -> random",
+   "a": "final_final",
+   "b": "final_random",
+   "progress fireboy": "0.472 vs 0.313 (p=0.1083)",
+   "episodes with assist": "5/25 vs 3/25 (p=0.7019)",
+   "wins": "5/25 vs 0/25 (p=0.0502)"
+  },
+  {
+   "comparison": "final Watergirl: partner final -> random",
+   "a": "final_final",
+   "b": "random_final",
+   "progress watergirl": "0.477 vs 0.487 (p=0.9241)",
+   "episodes with assist": "5/25 vs 5/25 (p=1.0)",
+   "wins": "5/25 vs 0/25 (p=0.0502)"
+  },
+  {
+   "comparison": "final Fireboy: partner final -> idle",
+   "a": "final_final",
+   "b": "final_idle",
+   "progress fireboy": "0.472 vs 0.497 (p=0.8265)",
+   "episodes with assist": "5/25 vs 0/25 (p=0.0502)",
+   "wins": "5/25 vs 0/25 (p=0.0502)"
+  },
+  {
+   "comparison": "final Watergirl: partner final -> idle",
+   "a": "final_final",
+   "b": "idle_final",
+   "progress watergirl": "0.477 vs 0.524 (p=0.665)",
+   "episodes with assist": "5/25 vs 0/25 (p=0.0502)",
+   "wins": "5/25 vs 0/25 (p=0.0502)"
+  },
+  {
+   "comparison": "mixed: against two random roles (chance)",
+   "a": "mixed_mixed",
+   "b": "random_random",
+   "progress fireboy": "0.403 vs 0.274 (p=0.1611)",
+   "progress watergirl": "0.461 vs 0.269 (p=0.0242)",
+   "episodes with assist": "3/25 vs 5/25 (p=0.7019)",
+   "wins": "3/25 vs 0/25 (p=0.2347)"
+  },
+  {
+   "comparison": "mixed Fireboy: partner mixed -> random",
+   "a": "mixed_mixed",
+   "b": "mixed_random",
+   "progress fireboy": "0.403 vs 0.357 (p=0.633)",
+   "episodes with assist": "3/25 vs 1/25 (p=0.6092)",
+   "wins": "3/25 vs 0/25 (p=0.2347)"
+  },
+  {
+   "comparison": "mixed Watergirl: partner mixed -> random",
+   "a": "mixed_mixed",
+   "b": "random_mixed",
+   "progress watergirl": "0.461 vs 0.479 (p=0.8582)",
+   "episodes with assist": "3/25 vs 5/25 (p=0.7019)",
+   "wins": "3/25 vs 0/25 (p=0.2347)"
+  },
+  {
+   "comparison": "mixed Fireboy: partner mixed -> idle",
+   "a": "mixed_mixed",
+   "b": "mixed_idle",
+   "progress fireboy": "0.403 vs 0.477 (p=0.4883)",
+   "episodes with assist": "3/25 vs 0/25 (p=0.2347)",
+   "wins": "3/25 vs 0/25 (p=0.2347)"
+  },
+  {
+   "comparison": "mixed Watergirl: partner mixed -> idle",
+   "a": "mixed_mixed",
+   "b": "idle_mixed",
+   "progress watergirl": "0.461 vs 0.527 (p=0.5193)",
+   "episodes with assist": "3/25 vs 0/25 (p=0.2347)",
+   "wins": "3/25 vs 0/25 (p=0.2347)"
+  },
+  {
+   "comparison": "pure960k: against two random roles (chance)",
+   "a": "pure960k_pure960k",
+   "b": "random_random",
+   "progress fireboy": "0.267 vs 0.274 (p=0.9266)",
+   "progress watergirl": "0.499 vs 0.269 (p=0.0094)",
+   "episodes with assist": "2/25 vs 5/25 (p=0.4174)",
+   "wins": "0/25 vs 0/25 (p=1.0)"
+  }
+ ],
+ "demos": {
+  "overall": {
+   "files": 6,
+   "replayed": 6,
+   "reproduced": 3,
+   "files_with_groups": 2,
+   "activations": 7,
+   "assists": 3,
+   "files_with_assist": 2
+  },
+  "files": [
+   {
+    "file": "forest_01_20261218_084145.npz",
+    "level": "forest_01",
+    "source": "replay:demonstrations\\full_clear.json",
+    "recorded_success": true,
+    "recorded_steps": 1559,
+    "replay_success": true,
+    "replay_steps": 1559,
+    "reproduced": true,
+    "groups": 2,
+    "activations": 5,
+    "activations_by_role": {
+     "fireboy": 2,
+     "watergirl": 3
+    },
+    "assists": 1,
+    "assists_by_operator": {
+     "fireboy": 1,
+     "watergirl": 0
+    },
+    "response_steps": [
+     50
+    ],
+    "premature_releases": 0,
+    "door_arrival_gap": 41
+   },
+   {
+    "file": "forest_04_20261218_091134.npz",
+    "level": "forest_04",
+    "source": "keyboard",
+    "recorded_success": true,
+    "recorded_steps": 458,
+    "replay_success": true,
+    "replay_steps": 458,
+    "reproduced": true,
+    "groups": 2,
+    "activations": 2,
+    "activations_by_role": {
+     "fireboy": 1,
+     "watergirl": 1
+    },
+    "assists": 2,
+    "assists_by_operator": {
+     "fireboy": 1,
+     "watergirl": 1
+    },
+    "response_steps": [
+     72,
+     276
+    ],
+    "premature_releases": 0,
+    "door_arrival_gap": 94
+   },
+   {
+    "file": "forest_12_20261219_004634.npz",
+    "level": "forest_12",
+    "source": "policy:ippo_levels_run_20261218_120820_916737\\checkpoints\\step_000400000_u00782_final.pt",
+    "recorded_success": true,
+    "recorded_steps": 606,
+    "replay_success": true,
+    "replay_steps": 606,
+    "reproduced": true,
+    "groups": 0,
+    "activations": 0,
+    "activations_by_role": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "assists": 0,
+    "assists_by_operator": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "response_steps": [],
+    "premature_releases": 0,
+    "door_arrival_gap": 372
+   },
+   {
+    "file": "forest_12_20261219_004727.npz",
+    "level": "forest_12",
+    "source": "policy:ippo_levels_run_20261218_120820_916737\\checkpoints\\step_000400000_u00782_final.pt",
+    "recorded_success": true,
+    "recorded_steps": 474,
+    "replay_success": false,
+    "replay_steps": 474,
+    "reproduced": false,
+    "groups": 0,
+    "activations": 0,
+    "activations_by_role": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "assists": 0,
+    "assists_by_operator": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "response_steps": [],
+    "premature_releases": 0,
+    "door_arrival_gap": 8
+   },
+   {
+    "file": "forest_12_20261219_004748.npz",
+    "level": "forest_12",
+    "source": "policy:ippo_levels_run_20261218_120820_916737\\checkpoints\\step_000400000_u00782_final.pt",
+    "recorded_success": true,
+    "recorded_steps": 581,
+    "replay_success": false,
+    "replay_steps": 581,
+    "reproduced": false,
+    "groups": 0,
+    "activations": 0,
+    "activations_by_role": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "assists": 0,
+    "assists_by_operator": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "response_steps": [],
+    "premature_releases": 0,
+    "door_arrival_gap": null
+   },
+   {
+    "file": "forest_14_20261218_090741.npz",
+    "level": "forest_14",
+    "source": "keyboard",
+    "recorded_success": true,
+    "recorded_steps": 618,
+    "replay_success": false,
+    "replay_steps": 618,
+    "reproduced": false,
+    "groups": 0,
+    "activations": 0,
+    "activations_by_role": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "assists": 0,
+    "assists_by_operator": {
+     "fireboy": 0,
+     "watergirl": 0
+    },
+    "response_steps": [],
+    "premature_releases": 0,
+    "door_arrival_gap": null
+   }
+  ]
+ }
+}
