@@ -3,13 +3,15 @@
 The game is not changed. A variant is a Tiled map that the browser receives instead of its base level's file
 (workflow_utils.open_level_page swaps the file in the page), so the game builds its physics, liquids and devices from it as usual.
 
-Two kinds:
+Three kinds:
 - edit: a training level with some of these changes: a role's spawn or door moved to another standing spot, pools
   (fire, water or green) cut into flat floor, short ledges added in open space, gems moved.
 - room: a new map built from scratch: a walled room with random floors, ledges, slopes and pools, spawns and doors on
   them, no devices. These are the small single-skill levels: walking, jumping to ledges and over pools of each colour.
+- device room (droom): 1 to 4 storeys with levers, pushers, boxes, gates, bridges and lifts (device_rooms.py). Each comes with a
+  plan that clears it, and is kept only when playing that plan in the game clears the level; the actions are stored with it.
 
-Every candidate is loaded in the browser and captured (level_capture.js); it is kept only when the captured map
+Every edit and room is loaded in the browser and captured (level_capture.js); it is kept only when the captured map
 gives both roles a finite walking distance from their spawn to their own door (level_navigation.LevelGrid, which
 knows jumps, slopes and which liquids kill which role). LevelGrid ignores devices, so an edit can still put a spawn or
 door behind a gate that cannot be opened from that side; the original levels' devices are left where they are and
@@ -17,10 +19,10 @@ spawns, doors, pools and ledges are kept at least DEVICE_CLEARANCE tiles away fr
 the check does not prove that a variant can be cleared.
 
 Usage:
-  python level_variants.py make NAME [--from train|LEVEL_FILE ...] [--edits N] [--rooms N] [--seed S] [--workers W]
+  python level_variants.py make NAME [--from train|LEVEL_FILE ...] [--edits N] [--rooms N] [--device-rooms N] [--exclude SET ...] [--seed S] [--workers W]
 Writes level_variants/NAME/*.json (base level, changes, seed, Tiled map) and level_variants/NAME/index.json (kept
 variants with their walking distances, and the rejected ones with the reason). Use the set as
---levels variants/NAME in train_levels.py and evaluate_levels.py, or one variant as variants/NAME/FILE.json.
+--levels variants/NAME (not level_variants/NAME) in train_levels.py and evaluate_levels.py, or one variant as variants/NAME/FILE.json.
 The original maps are downloaded once into level_variants/original/.
 """
 from __future__ import annotations
@@ -225,7 +227,31 @@ def room_variant(rng):
     return tiled, changes
 
 
-def make_candidates(name, bases, edits, rooms, seed):
+def device_room_variant(rng):
+    from device_rooms import build
+    tiled = copy.deepcopy(original(ROOM_BASE));m = Map(tiled);changes, plan = build(tiled, m, rng, SPAWN_GID, DOOR_GID, GEM_GIDS)
+    move_gems(m, rng);fix_gems(m, rng)
+    return tiled, changes, plan
+
+
+def layout_key(tiled, mirrored=False):
+    """Ground and devices of a map (not spawns, doors or gems), optionally mirrored, to find rooms with the same layout."""
+    m = Map(tiled);first = next((s['firstgid'] for s in tiled['tilesets'] if s.get('source', '').endswith('/Objects.json')), 0)
+    rows = [m.ground['data'][r * m.w:(r + 1) * m.w] for r in range(m.h)];objects = []
+    for o in next((l for l in tiled['layers'] if l['name'] == 'Objects'), {'objects': []})['objects']:
+        local = o['gid'] - first if 'gid' in o else None;x = o['x']
+        if mirrored:x = m.w * 32 - x - o['width'];local = {1: 2, 2: 1}.get(local, local)  # the two lever directions
+        objects.append((str(local), x, o['y'], o['width'], o['height'], json.dumps(o.get('properties'), sort_keys=True)))
+    return json.dumps([[row[::-1] for row in rows] if mirrored else rows, sorted(objects)])
+
+
+def set_layouts(names):
+    """Layouts of the device rooms in other sets, and their mirror images."""
+    docs = [json.loads(p.read_text(encoding='utf-8')) for n in names for p in sorted((ROOT / n).glob('droom_*.json'))]
+    return {layout_key(d['tiled'], mirrored) for d in docs for mirrored in (False, True)}
+
+
+def make_candidates(name, bases, edits, rooms, device_rooms, seed, exclude=()):
     out = ROOT / name;out.mkdir(parents=True, exist_ok=True);made = []
     for i, base in enumerate(bases):
         for k in range(edits):
@@ -235,6 +261,12 @@ def make_candidates(name, bases, edits, rooms, seed):
         rng = random.Random(f'{seed}/room/{k}');tiled, changes = room_variant(rng)
         if changes is None:continue
         made.append((f'room_{k:04d}.json', {'kind': 'room', 'base': ROOM_BASE, 'seed': f'{seed}/room/{k}', 'changes': changes, 'tiled': tiled}))
+    seen = set_layouts(exclude)
+    for k in range(device_rooms):
+        rng = random.Random(f'{seed}/droom/{k}');tiled, changes, plan = device_room_variant(rng);key = layout_key(tiled)
+        if key in seen:continue  # few single-storey layouts exist, so repeats are common
+        seen.add(key)
+        made.append((f'droom_{k:04d}.json', {'kind': 'device_room', 'base': ROOM_BASE, 'seed': f'{seed}/droom/{k}', 'changes': changes, 'plan': plan, 'tiled': tiled}))
     for filename, doc in made:(out / filename).write_text(json.dumps(doc, separators=(',', ':')), encoding='utf-8')
     return [f'variants/{name}/{filename}' for filename, _ in made]
 
@@ -261,9 +293,33 @@ def _check(level_files, queue):
         browser.close()
 
 
+def _check_device_rooms(level_files, queue):
+    """Play each room's plan in one browser; keep the rooms it clears and store its actions in the variant file."""
+    from device_rooms import play_plan
+    from features import REWARD_V8, ROLES
+    from workflow_utils import game_environment, switch_level, variant_document
+    left = list(level_files)
+    while left:
+        try:
+            with game_environment(max_steps=1200, action_repeat=8, on_error=lambda *_: None, headless=True,
+                                  reward_condition=REWARD_V8, level_file=left[0], observation='ego3') as env:
+                while left:
+                    level_file = left[0];switch_level(env, level_file);doc = variant_document(level_file)
+                    grid = env.rewards.door_distance.grid
+                    distance = {role: grid.door_distance(role, env.level['starts'][role]['x'], env.level['starts'][role]['y']) for role in ROLES}
+                    ok, actions, reason = play_plan(env, doc['plan'], doc['tiled'])
+                    if ok and not all(math.isfinite(d) for d in distance.values()):ok, reason = False, 'no finite door distance'
+                    if ok:
+                        doc['solution'] = dict(zip(('fireboy', 'watergirl'), actions))
+                        (ROOT / level_file[len('variants/'):]).write_text(json.dumps(doc, separators=(',', ':')), encoding='utf-8')
+                    queue.put((level_file, ok, {r: (d if math.isfinite(d) else None) for r, d in distance.items()}, reason));left.pop(0)
+        except Exception as error:queue.put((left.pop(0), False, None, f'{type(error).__name__}: {str(error)[:200]}'))
+
+
 def check(level_files, workers):
-    queue = mp.Queue();chunks = [level_files[i::workers] for i in range(workers)]
-    procs = [mp.Process(target=_check, args=(chunk, queue)) for chunk in chunks if chunk]
+    queue = mp.Queue();procs = []
+    for target, files in ((_check, [f for f in level_files if '/droom_' not in f]), (_check_device_rooms, [f for f in level_files if '/droom_' in f])):
+        procs += [mp.Process(target=target, args=(files[i::workers], queue)) for i in range(workers) if files[i::workers]]
     for p in procs:p.start()
     results = {}
     for i in range(len(level_files)):
@@ -280,16 +336,18 @@ def main():
     make.add_argument('--from', dest='bases', nargs='+', default=['train'], help='Base levels: train (level_sets.json) or level files.')
     make.add_argument('--edits', type=int, default=10, help='Edited variants per base level.')
     make.add_argument('--rooms', type=int, default=0, help='Rooms built from scratch.')
+    make.add_argument('--device-rooms', type=int, default=0, help='Rooms with devices, checked by playing their plan.')
+    make.add_argument('--exclude', nargs='+', default=[], help='Sets whose device rooms (and their mirror images) must not appear, such as a probe set.')
     make.add_argument('--seed', default='0');make.add_argument('--workers', type=int, default=6)
     args = parser.parse_args()
     sets = json.loads((HERE / 'level_sets.json').read_text(encoding='utf-8'))
     bases = [f for b in args.bases for f in (sets[b] if b in sets and isinstance(sets[b], list) else [b])]
     if any(b not in sets['train'] for b in bases) and args.edits:parser.error('Edit only training levels, so validation and test layouts stay unseen.')
-    files = make_candidates(args.name, bases if args.edits else [], args.edits, args.rooms, args.seed)
+    files = make_candidates(args.name, bases if args.edits else [], args.edits, args.rooms, args.device_rooms, args.seed, args.exclude)
     print(f'{len(files)} candidates; loading each in the browser', flush=True)
     results = check(files, args.workers)
     kept = {f: v[1] for f, v in results.items() if v[0]};rejected = {f: v[2] for f, v in results.items() if not v[0]}
-    index = {'description': 'Variants that passed the walking-route check (level_variants.py).', 'seed': args.seed,
+    index = {'description': 'Variants that passed the check (level_variants.py): a walking route to both doors, or for device rooms a played clear.', 'seed': args.seed,
              'kept': {f: kept[f] for f in files if f in kept}, 'rejected': {f: rejected[f] for f in files if f in rejected}}
     (ROOT / args.name / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding='utf-8')
     from collections import Counter

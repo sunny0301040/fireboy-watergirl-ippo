@@ -570,7 +570,7 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
 
   - `train_mix`：從 1,680 個候選保留 1,510 個（935 個 edit、575 個 room），用來訓練。
   - `probe`：從 168 個候選保留 155 個（96 個 edit、59 個 room），種子不同，不拿來訓練，只用來量通關率。
-  - `--edits` 只接受訓練關卡。訓練和評估時用 `--levels level_variants/train_mix` 指定整組，或指定單一檔案。
+  - `--edits` 只接受訓練關卡。訓練和評估時用 `--levels variants/train_mix` 指定整組，或用 `variants/train_mix/檔名.json` 指定單一變體（檔案放在 `level_variants/`，但參數的開頭是 `variants/`）。
 - **變體的已知限制**：
   - `LevelGrid` 不考慮機關，所以 edit 仍可能把出生點或門放到只能從另一側打開的閘門後面。生成時會讓新東西離原有機關至少幾格，但這個檢查不能證明每個變體都過得了。
   - probe 的 edit 和訓練用的 edit 來自同樣 36 張底圖，所以 probe 的 edit 只能算「同一張圖改過」的泛化；room 才是真正沒看過的地形。
@@ -609,11 +609,11 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 從改良版課程（v2，`ippo_levels_run_20261220_070526_734570` 的 final）的權重開始，改用 ego3。
   - 關卡是 36 個訓練關卡各重複 10 次，加上 1,510 個 train_mix 變體，共 1,870 項，所以原版關卡約佔 19%。
   - 前 204.8 萬步分兩段跑（中途因寶石錯誤停下修正）。之後從 u1000 續訓到 1,000 萬步（`ippo_levels_run_20261222_233653_731471`，seed 2030）。
-  - 總計 13,835 局，3,550 局通關，其中大多是從門附近出發的課程局。
+  - 總計 13,835 局，3,550 局通關：正常起點 1,684／9,693 局、門附近起點 1,587／2,788 局、隨機起點 279／1,288 局，另有 66 局因錯誤中止。
   - 熵在最後降到約 0.40／0.35。
 
   ```powershell
-  & $python train_levels.py --levels train train train train train train train train train train level_variants/train_mix --observation ego3 --envs 16 --total-steps 10000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --checkpoint-every 100 --seed 2030 --resume <u1000 checkpoint>
+  & $python train_levels.py --levels train train train train train train train train train train variants/train_mix --observation ego3 --envs 16 --total-steps 10000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --checkpoint-every 100 --seed 2030 --resume <u1000 checkpoint>
   ```
 
   訓練中從原始出生點出發的通關率如下，三類在 300 萬步之後都大致持平：
@@ -645,7 +645,32 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 原版 validation 仍是 0 通關，路徑進度也沒有比 v2 好。
   - 也就是說，模型學到了更多單純地形的走法，但還不會應付沒看過的機關組合。原版關卡過關需要兩人配合機關，這正是 room 沒有、edit 只能沿用原關卡的部分。
   - 只有一個訓練種子，每個 probe 變體只跑 2 局，幾個百分點的差距不足以排名。
-- **可能的下一步**：生成含機關的 room（拉桿＋平台、推桿＋門、箱子），讓機關組合也有大量變化；或用 BC 示範加上機關的課程。
+- **帶機關的 room（`device_rooms.py`，`droom_*`）**：上面的 room 沒有機關，所以另外生成有機關的房間。每個房間 1–4 層，兩個角色從最下層蛇形往上走，每層中間放一種機關：
+  - `lever_gate`：拉桿打開閘門。
+  - `pusher_gate`：閘門兩側各一個推桿，要壓著才會開，兩人輪流替對方開門。
+  - `box_gate`：把箱子推到推桿上，讓閘門保持打開。
+  - `bridge`：10 格寬的綠池跳不過去，要用拉桿放下平台當橋。
+  - `plain`：沒有機關，最多兩個水池。
+
+  層與層之間是樓梯或升降梯。升降梯上下各有一個推桿，壓著才會升起，兩人要輪流替對方壓。左右方向、位置、層數和誰先走都是隨機的。
+
+  每個房間生成時會附一份解法（`plan`），檢查時由腳本依解法在遊戲裡實際操作兩個角色，**遊戲判定通關才保留**，所以保留的房間都確定過得了。通關動作存在變體檔的 `solution`，每人一串 0–5 的動作。
+
+  ```powershell
+  & $python level_variants.py make probe_devices --edits 0 --device-rooms 60 --seed devprobe1 --workers 4
+  & $python level_variants.py make train_devices --edits 0 --device-rooms 600 --exclude probe_devices --seed dev1 --workers 12
+  ```
+
+  | 組別 | 用途 | 保留 | 解法沒走完而刷掉 | 1／2／3／4 層 |
+  |---|---|---:|---:|---:|
+  | `train_devices` | 訓練 | 372 | 110 | 90／162／55／65 |
+  | `probe_devices` | 只用來量泛化 | 48 | 9 | 19／22／3／4 |
+
+  - 五種機關（含升降梯）在訓練組各出現在 127–200 個房間。刷掉的房間不一定過不了，多半是腳本沒走完，而且多層的比較容易被刷掉。
+  - 單層房間的變化不多，第一次生成時 probe 有 12 個房間和訓練組完全相同。現在同一組內不會有重複的地形與機關，`--exclude` 會再排除和 probe 相同或左右鏡像的房間；兩組目前沒有重疊，但用的是同一套機關樣板。
+  - 每次載入後角色位置會差約 0.02 px，搭升降梯時會放大，所以存下的動作不一定能原樣重播；`plan` 會依當下狀態反應。`python test_device_rooms.py [組別] [數量]` 先重播動作，失敗再用 `plan` 最多試 3 次；兩組各抽 6 個都能通關，其中 1 個要靠 `plan`。
+
+  限制：機關只有拉桿、推桿、箱子、閘門、橋和升降梯，沒有風、球、滑輪和吊掛平台；每層的結構固定，比原版關卡規律。這些房間**還沒有拿來訓練**，對泛化有沒有幫助要等訓練後才知道。
 
 ### 其他關卡評估
 
