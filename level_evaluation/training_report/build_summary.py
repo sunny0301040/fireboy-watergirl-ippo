@@ -45,9 +45,14 @@ RUNS = [  # (name, method, folder under data/, note); smoke tests are left out
     ('frontier C_enabling', '純 IPPO 續訓（frontier C 批次：替隊友開路的一方有額外功勞）',
      'ippo_levels_run_frontier_plan/C_enabling', 'C 批次勝出，是 B 批次的起點'),
     ('frontier C_control', '純 IPPO 續訓（frontier C 批次：對照組）', 'ippo_levels_run_frontier_plan/C_control', ''),
+    ('frontier B_hazards', '純 IPPO 續訓（frontier B 批次第一段，沿用替隊友開路的功勞）',
+     'ippo_levels_run_frontier_plan/B_hazards', '12-21 03:23–09:19；電腦只能跑到 9:30，所以在 183,040 步存檔停下'),
+    ('frontier B_hazards_resumed', '純 IPPO 續訓（frontier B 批次續練）', 'ippo_levels_run_frontier_plan/B_hazards_resumed',
+     '12-21 15:44–18:56，從第一段的存檔練完剩下的 66,960 步；最後的權重是 frontier 計畫的最終模型'),
 ]
 A_TARGETS = ['forest_03', 'forest_03_1', 'forest_12_1']
 C_TARGETS = ['forest_20', 'forest_27', 'forest_27_1', 'forest_31', 'forest_11']
+B_TARGETS = ['forest_01', 'forest_06', 'forest_10', 'forest_14', 'forest_23', 'forest_28', 'forest_32_1']
 
 TITLE = Font(bold=True, size=13)
 NOTE = Font(italic=True, color='555555')
@@ -176,7 +181,8 @@ def overview(wb):
                                   '平行環境數', '完成步數（累計）', '這次新增步數', '狀態', '更新次數', '打完的局', '區塊結束時被切斷的局',
                                   '從 archive 中途開始的局', '訓練中通關局', '訓練時間（小時）', '備註'],
                 rows, note='續訓的步數接著起點往下算。局數和通關取自 episodes.csv；refine、mixed、skills、consolidation 分區塊訓練，每個區塊結束時沒打完的局另外列。'
-                           'frontier 批次有些局從 archive 裡的中途狀態開始。各次訓練的關卡組合和設定不同，訓練中通關數不能互相比較，比較模型請看評估。smoke 測試沒有列入。',
+                           'frontier 批次有些局從 archive 裡的中途狀態開始。各次訓練的關卡組合和設定不同，訓練中通關數不能互相比較，比較模型請看評估。smoke 測試沒有列入。'
+                           'B_hazards_paused_0020 是 12-21 00:19 開始、跑了 1,280 步就暫停的嘗試；B 批次 03:23 從 C 的權重重新開始，沒有沿用它，所以也沒有列入。',
                 formats={'起點步數': STEPS, '完成步數（累計）': STEPS, '這次新增步數': STEPS, '更新次數': STEPS, '打完的局': STEPS,
                          '訓練時間（小時）': HOURS})
     sheet.ws.freeze_panes = 'B4'
@@ -389,7 +395,7 @@ COOP_FIELDS = [('局數', 'episodes', None), ('通關', 'wins', None), ('死亡�
 
 def pair_roles(name):
     fireboy, watergirl = name.split('_')
-    return [{'random': 'Random'}.get(m, m) for m in (fireboy, watergirl)]
+    return [{'random': 'Random', 'idle': '不動'}.get(m, m) for m in (fireboy, watergirl)]
 
 
 def cooperation(wb):
@@ -417,7 +423,9 @@ def cooperation(wb):
 
 def frontier(wb):
     evals = [('eval_baseline', '開跑前基準（mixed）', A_TARGETS), ('eval_A_finish', 'A 批次之後', A_TARGETS),
-             ('eval_C', 'C 批次之後', C_TARGETS)]
+             ('eval_C', 'C 批次之後', C_TARGETS), ('eval_B_hazards', 'B 批次之後', B_TARGETS),
+             ('eval_final_train', '最終：訓練關', A_TARGETS + C_TARGETS + B_TARGETS),
+             ('eval_final_validation', '最終：validation', None)]
     keys = [('局數', 'episodes'), ('通關', 'wins'), ('死亡', 'deaths'), ('超時', 'timeouts'), ('平均路徑進度', 'mean_path_progress'),
             ('平均兩人進度', 'mean_joint_progress'), ('不穿牆路徑進度', 'mean_nowall_path_progress'),
             ('不穿牆兩人進度', 'mean_nowall_joint_progress'), ('機關啟動', 'activations'), ('協助', 'assists'),
@@ -429,16 +437,45 @@ def frontier(wb):
             rows.append([label, model, '全部', ''] + [stats.get(k) for _, k in keys])
         for level, models in summary['per_level'].items():
             for model, stats in models.items():
-                rows.append([label, model, level, '目標關' if level in targets else '複習關'] + [stats.get(k) for _, k in keys])
+                kind = 'validation' if targets is None else '目標關' if level in targets else '複習關'
+                rows.append([label, model, level, kind] + [stats.get(k) for _, k in keys])
     sheet = Sheet(wb, 'frontier評估')
     header = ['評估', '模型／選動作方式', '關卡', '類型'] + [label for label, _ in keys]
-    sheet.table('frontier 計畫各批次的評估（每關 4 局）', header, rows,
+    sheet.table('frontier 計畫各批次與最終的評估（每關 4 局）', header, rows,
                 note='sample＝依機率選動作，greedy＝每步選機率最高的動作。A 批次的目標關是 forest_03、03_1、12_1；C 批次是 forest_20、27、27_1、31、11；'
-                     '其餘是複習關。舊的評估檔沒有不穿牆進度和合作欄位，那幾格空白。B 批次和之後的結果還沒跑完，沒有列入。',
+                     'B 批次是 forest_01、06、10、14、23、28、32_1；其餘是複習關（forest_06_1、12、26、07）。「最終」比較 mixed 和 frontier 的最終模型'
+                     '（B 批次續練的最後權重），訓練關是三批的目標關加複習關共 19 關，validation 是 6 個沒看過的關。'
+                     '舊的評估檔沒有不穿牆進度和合作欄位，那幾格空白。',
                 formats={h: PROGRESS for h in header if '進度' in h})
     sheet.ws.freeze_panes = 'D4'
     sheet.size()
     return rows
+
+
+def frontier_cooperation(wb):
+    report = load(PLAN / 'coop_final' / 'report.json')
+    header = ['配對', 'Fireboy', 'Watergirl'] + [label for label, _, _ in COOP_FIELDS]
+    formats = {label: fmt for label, _, fmt in COOP_FIELDS if fmt}
+    runs = [[name, *pair_roles(name)] + [stats.get(key) for _, key, _ in COOP_FIELDS] for name, stats in report['runs'].items()]
+    sheet = Sheet(wb, 'frontier合作檢查')
+    sheet.table('frontier 最終模型的換隊友檢查（5 關合計）', header, runs, formats=formats,
+                note='5 關（forest_07、13、10、08、05）各 5 局，每局上限 2,000 步，依機率選動作。final 是 frontier 的最終模型，'
+                     '不動＝每步都不按鍵的隊友。final 和不動的配對是這次新跑的；mixed、pure960k、bc960k 和 Random 的配對沿用合作評估一的局，'
+                     '只留這 5 關（去掉 forest_16）。來源：data/ippo_levels_run_frontier_plan/coop_final/report.json（partner_report.py）。')
+    comparisons = report.get('comparisons') or []
+    keys = []
+    for item in comparisons:
+        keys += [k for k in item if k not in keys]
+    sheet.table('統計比較（partner_report.py 算的 p 值）', keys, [[item.get(k) for k in keys] for item in comparisons],
+                note='每格是「a 的值 vs b 的值 (p=…)」。進度用 permutation test，有協助的局和通關用 Fisher 檢定。'
+                     '隊友不動時兩人不可能一起到門口，所以通關一定是 0；看依不依賴隊友，要看留下的角色自己的進度。', cap=40)
+    demo_keys = ['file', 'level', 'source', 'reproduced', 'groups', 'activations', 'assists', 'premature_releases', 'door_arrival_gap']
+    demos = report.get('demos') or {}
+    sheet.table('人類示範重播（會合作的玩法拿來對照）', demo_keys,
+                [[item.get(k) for k in demo_keys] for item in demos.get('files', [])],
+                note='有拉桿或推桿的 2 份示範（forest_01、forest_04）都測到協助，表示指標抓得到真正的合作。door_arrival_gap 是兩人到門口相差的步數。')
+    sheet.size()
+    return runs
 
 
 def raw(wb, title, filename, note):
@@ -472,7 +509,9 @@ SHEETS = [
     ('seed2028對照', '組員從 seed 2028 權重續訓 40 萬步的 IPPO only 與 BC＋IPPO', '取自 README.md（原始：專案 README）'),
     ('合作評估一', '8 種配對在 6 關的合作指標、各關明細與統計比較', 'level_evaluation/coop_diag/analysis.json'),
     ('合作評估二', '組員的四種模型合作評估', '取自 README.md（原始：專案 README）'),
-    ('frontier評估', 'frontier 計畫各批次的評估', 'data/ippo_levels_run_frontier_plan/eval_*/summary.json'),
+    ('frontier評估', 'frontier 計畫各批次與最終的評估', 'data/ippo_levels_run_frontier_plan/eval_*/summary.json'),
+    ('frontier合作檢查', 'frontier 最終模型的換隊友檢查（隊友換成 Random 或不動）與人類示範對照',
+     'data/ippo_levels_run_frontier_plan/coop_final/report.json'),
     ('每局紀錄', '各次訓練的 episodes.csv 合在一起，一列一局', 'data/*/episodes.csv（不含 smoke 測試）'),
     ('每次更新', '各次訓練的 updates.csv 合在一起，一列是一次更新的一個角色', 'data/*/updates.csv（不含 smoke 測試）'),
 ]
@@ -483,7 +522,7 @@ NOTES = [
     'BC＋IPPO 主線停在 963,072 步，沒有最終存檔，也沒有做 validation。',
     '路徑進度沿用 door_distance，在有封閉格的地圖可能讀到牆後較近的距離而偏高；通關數不受影響。frontier 的 C 批次起改用不穿牆的獎勵，評估另列不穿牆進度。',
     '「續訓評估」「seed2028對照」「合作評估二」三張表是照抄的數字，其餘由 build_summary.py 從資料檔算出。',
-    '還沒放進來：正在跑的分組合作評估（validation、test 關）和 frontier B 批次之後的結果，跑完會再更新。',
+    '分組合作評估（訓練、validation、test 各 4 關）的完整報告在 level_evaluation/coop_diag/README.md，不在這個活頁簿裡。',
     '資料檔裡的存檔路徑是訓練機器上的絕對路徑，表中改成從訓練資料夾開始的相對路徑。',
 ]
 FIELDS = [
@@ -520,7 +559,7 @@ def readme_sheet(wb):
     sheet = Sheet(wb, '說明', first=True)
     sheet.line('訓練數據總表：純 IPPO、BC＋IPPO 與續訓', TITLE)
     sheet.line('對應報告：level_evaluation/training_report/README.md（純 IPPO 與 BC＋IPPO 訓練程度報告）')
-    sheet.line('資料：同資料夾的 data/（2026-12-20 21:10 的快照）和 level_evaluation/coop_diag/analysis.json；'
+    sheet.line('資料：同資料夾的 data/（2026-12-20 21:10 的快照，2026-12-23 補上 frontier 計畫 B 批次之後的結果）和 level_evaluation/coop_diag/analysis.json；'
                f'本檔由同資料夾的 build_summary.py 在 {datetime.date.today().isoformat()} 產生。')
     sheet.row += 1
     sheet.line('注意', TITLE)
@@ -543,6 +582,7 @@ def main():
     analysis = cooperation(wb)
     copied_cooperation(wb)
     frontier_rows = frontier(wb)
+    frontier_coop_rows = frontier_cooperation(wb)
     n_episodes, episode_header = raw(wb, '每局紀錄', 'episodes.csv',
                                      '各次訓練的 episodes.csv 合在一起，一列一局；欄位意思見「說明」。可以用標題列的篩選按鈕挑訓練或關卡。')
     n_updates, update_header = raw(wb, '每次更新', 'updates.csv',
@@ -561,7 +601,8 @@ def main():
     print('pools both crossed:', [(r[0], r[1], r[4]) for r in pool_rows])
     print('coop assists vs episodes_with_assist:',
           {k: (v['assists'], v['episodes_with_assist']) for k, v in analysis['per_run'].items()})
-    print('frontier rows', len(frontier_rows), '| episodes rows', n_episodes, '| updates rows', n_updates)
+    print('frontier rows', len(frontier_rows), '| frontier cooperation rows', len(frontier_coop_rows),
+          '| episodes rows', n_episodes, '| updates rows', n_updates)
     print('episode columns', episode_header)
     print('update columns', update_header)
 
