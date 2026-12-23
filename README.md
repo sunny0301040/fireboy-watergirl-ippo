@@ -670,7 +670,38 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 單層房間的變化不多，第一次生成時 probe 有 12 個房間和訓練組完全相同。現在同一組內不會有重複的地形與機關，`--exclude` 會再排除和 probe 相同或左右鏡像的房間；兩組目前沒有重疊，但用的是同一套機關樣板。
   - 每次載入後角色位置會差約 0.02 px，搭升降梯時會放大，所以存下的動作不一定能原樣重播；`plan` 會依當下狀態反應。`python test_device_rooms.py [組別] [數量]` 先重播動作，失敗再用 `plan` 最多試 3 次；兩組各抽 6 個都能通關，其中 1 個要靠 `plan`。
 
-  限制：機關只有拉桿、推桿、箱子、閘門、橋和升降梯，沒有風、球、滑輪和吊掛平台；每層的結構固定，比原版關卡規律。這些房間**還沒有拿來訓練**，對泛化有沒有幫助要等訓練後才知道。
+  限制：機關只有拉桿、推桿、箱子、閘門、橋和升降梯，沒有風、球、滑輪和吊掛平台；每層的結構固定，比原版關卡規律。結果見下一段。
+
+- **加入帶機關 room 的續訓（2026-12-24）**：
+  - 從上面 1,000 萬步的 ego3 模型接著練 500 萬步（`ippo_levels_run_20261223_205027_324751`，seed 2031），每秒約 181 步，約 7.7 小時，沒有 worker 錯誤。
+  - 關卡是 36 個訓練關卡 × 10、`train_mix`、`train_devices` × 2，共 2,614 項，抽到帶機關 room 約 28%。
+  - 熵係數從 0.01 降到 0.003（上一輪固定用預設值），讓模型多試新機關；熵先升到約 0.7，最後回到約 0.41／0.50。
+
+  ```powershell
+  & $python train_levels.py --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2031 --init-weights-from ippo_levels_run_20261222_233653_731471/checkpoints/step_010000000_u04883_final.pt
+  ```
+
+  訓練中從原始出生點出發的通關率（共 8,535 局）：
+
+  | 區段 | 帶機關 room | room | 原版關卡 | edit |
+  |---|---:|---:|---:|---:|
+  | 前半 | 86/836（10%） | 277/692（40%） | 45/359（13%） | 94/1,069（9%） |
+  | 後半 | 110/887（12%） | 284/719（39%） | 49/377（13%） | 62/1,010（6%） |
+
+  評估設定和上面相同（上限 1,200 步、種子 13026；`probe_devices` 48 個房間各 2 局），檔案是 `level_evaluation/variants/devices_final_*.json`、`ego3mix_final_probe_devices.json`、`v2_probe_devices.json`。沒有跑 test。
+
+  | 模型 | validation 通關 | validation 路徑進度 | probe edit 通關 | probe room 通關 | probe_devices 通關 | probe_devices 路徑進度 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | v2（改良版課程，ego） | 0/120 | 0.324 | 17/192（8.9%） | 33/118（28.0%） | 8/96（8.3%） | 0.545 |
+  | ego3＋變體，1,000 萬步 | 0/120 | 0.296 | 18/192（9.4%） | 44/118（37.3%） | 10/96（10.4%） | 0.505 |
+  | ＋帶機關 room 續訓 500 萬步 | 0/120 | 0.307 | 21/192（10.9%） | 43/118（36.4%） | 14/96（14.6%） | 0.532 |
+
+  - 有通關的 `probe_devices` 房間數：v2 6／48、1,000 萬步 5／48、續訓後 9／48。死亡局數三者差不多（21、23、20）。
+  - probe 的 room 持平，edit 略升（有通關的變體 10 → 12 個），但差距都在雜訊範圍內。
+  - validation 仍是 0 通關；各關路徑進度和之前幾乎一樣（forest_13 約 0.54，forest_21 約 0.12）。
+- **結論（帶機關 room）**：
+  - 沒看過的帶機關 room 通關從 10% 升到 15%，訓練中也從 10% 升到 12%，方向是對的，但只有 96 局、一個種子，幅度還小。
+  - 其他能力沒有因此退步，原版 validation 也還是沒有起色。原版關卡的機關組合（多組連動、風、球、滑輪）和這些固定樣板差距仍大。
 
 ### 其他關卡評估
 
