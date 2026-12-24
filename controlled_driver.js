@@ -131,6 +131,23 @@
       physics_frames:env.physicsFrames-before,physics_seconds:env.physicsSeconds-seconds,
       logic_ticks:env.ticks-ticks,status:env.status()};
   };
+  // act(): the same key events FirewaterEnv used to send through the browser keyboard (release all six keys,
+  // press the chosen ones, advance, release all six), delivered to Phaser's keyboard handlers inside the page
+  // so a step costs one round trip.
+  const keyboard=game.input.keyboard;
+  const KEY_CODES={ArrowLeft:37,ArrowUp:38,ArrowRight:39,a:65,d:68,w:87};
+  const keyEvent=(key)=>({key,code:key.length===1?'Key'+key.toUpperCase():key,keyCode:KEY_CODES[key],which:KEY_CODES[key],
+    altKey:false,ctrlKey:false,shiftKey:false,metaKey:false,repeat:false,preventDefault(){},stopPropagation(){}});
+  const releaseAll=()=>{for(const key of Object.keys(KEY_CODES)) keyboard.processKeyUp(keyEvent(key));};
+  env.act=function(keys,frames) {
+    if(!keys.every(key=>key in KEY_CODES)) throw new Error('Unknown key.');
+    const before=env.physicsFrames;
+    releaseAll();
+    try {
+      for(const key of keys) keyboard.processKeyDown(keyEvent(key));
+      return {...env.advance(frames),before_physics_frames:before};
+    } finally {releaseAll();}
+  };
   env.beginReset=function() {
     if(env.mode!=='frozen') throw new Error('Cannot reset an active transition.');
     const state=getState();env.resetFromRoot=state.root;env.mode='resetting';env.error=null;env.errorContext=null;

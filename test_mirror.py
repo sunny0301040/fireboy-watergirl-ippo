@@ -1,6 +1,6 @@
 """Check mirror.py: encoding a level whose geometry is flipped must equal the flipped encoding of the original level.
 
-Usage: python test_mirror.py [LEVEL_MAP.json ...]   (default: every captured map in parsed_level/levels)
+Usage: python test_mirror.py [--observation ego|ego2|ego3] [LEVEL_MAP.json ...]   (default: every captured map in parsed_level/levels)
 States are synthetic: roles on random open tiles, random velocities, devices at their captured poses.
 
 LevelGrid breaks two kinds of ties towards one side: a 45 degree slope through a tile centre (solid or not) and a door
@@ -32,6 +32,7 @@ def flip_level(node, width, key=None):
     if isinstance(node.get('x'), (int, float)) and 'y' in node:
         out['x'] = width - node['x'] - (node['width'] if isinstance(node.get('width'), (int, float)) else 0)
     if isinstance(node.get('angle_rad'), (int, float)):out['angle_rad'] = -node['angle_rad']
+    if key == 'properties' and isinstance(node.get('dx'), (int, float)):out['dx'] = -node['dx']  # a platform's travel
     return out
 
 
@@ -73,7 +74,9 @@ def main():
     level_navigation.LevelGrid._downhill = recorded
     inside = level_navigation.inside
     level_navigation.inside = lambda point, polygon: inside((point[0], point[1] - .01), polygon)
-    paths = sys.argv[1:] or sorted(glob.glob('parsed_level/levels/*.json'))
+    args = sys.argv[1:];observation = 'ego'
+    if '--observation' in args:i = args.index('--observation');observation = args[i + 1];del args[i:i + 2]
+    paths = args or sorted(glob.glob('parsed_level/levels/*.json'))
     rng = random.Random(0);worst = {};total = tied = 0
     assert all(MIRROR_ACTION[MIRROR_ACTION[a]] == a for a in range(6))
     for path in paths:
@@ -82,7 +85,7 @@ def main():
             if e['type'] == 'door':e['goal_anchor']['x'] += .01
         flipped = flip_level(level, width)
         flipped['level_path'] += '#mirrored'  # level_grid caches by path
-        grid = level_grid(level);plain = make_encoder(level, 'ego');other = make_encoder(flipped, 'ego');mirror = Mirror(plain.names)
+        grid = level_grid(level);plain = make_encoder(level, observation);other = make_encoder(flipped, observation);mirror = Mirror(plain.names)
         for _ in range(20):
             state = state_for(level, grid, rng);mirrored = flip_state(state, width)
             for role in ROLES:
