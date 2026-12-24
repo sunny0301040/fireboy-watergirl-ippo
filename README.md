@@ -716,11 +716,16 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
 
 | 檢查 | 原觀測 | ego_obs_v2 |
 |---|---|---|
-| 會動的機關，觀測有沒有跟著變 | 519 個裡 55 個看不到或看不全，分布在 27 關（球 20、吊台 19、滑輪 11、翹翹板 5） | 520 個，0 個問題 |
+| 會動的機關，觀測有沒有跟著變 | 519 個裡 55 個看不到或看不全，分布在 27 關（球 20、吊台 19、滑輪 11、翹翹板 5） | 521 個，0 個問題（其中 1 個是移開擋住它的箱子後補檢查） |
 | 射線和遊戲的實心物是否一致 | 18 關共 1,376 個檢查點不同（風扇本體、翹翹板底座、窗框被當成空地） | 0 個不同 |
 | 9×7 格子 | 機關的固定實心物都當成空格 | 補成實心 58 格，0 錯 |
 
-- 兩次動態檢查的機關都是 521 個，會動的數目不同（519、520），是因為 forest_25_1 的吊台 111 在原觀測那次沒有被推動。兩次都沒動的是 forest_24_1 被箱子壓住的翹翹板 105。
+- 兩次動態檢查的機關都是 521 個，會動的數目不同（519、520），是因為 forest_25_1 的吊台 111 在原觀測那次沒有被推動。
+- 兩次都推不動的是 forest_24_1 的翹翹板 105：橫桿一端靠在地面，另一個方向被箱子 106 擋住。`map_check/blocked_check.py` 另外補檢查：
+  - 把箱子 106 移出物理世界後，橫桿往兩個方向各翻轉一次（0.285 ↔ −0.285 rad）。
+  - 新觀測每一步的角度、位置、射線形狀，和遊戲的誤差都是 0。旁邊的機關欄位和射線跟著變，原觀測完全沒變。
+  - 箱子是直接在物理引擎裡停用的；實際遊玩時要先把箱子推開，這一點沒有測。
+  - 結果：[forest_24_1_105.json](map_check/results/observation_live_blocked/forest_24_1_105.json)。
 - 詳細結果：
   - [observation_summary.md](map_check/results/observation_summary.md)（原觀測）
   - [observation_live_summary.md](map_check/results/observation_live_summary.md)（ego_obs_v2）
@@ -831,7 +836,6 @@ env = LiveEgoEnv(page, level_path=path, action_repeat=8, max_steps=600)
 - **和 ego3 的重疊還沒比較。** ego3 也把風、球、滑輪加進機關欄位，和 ego_obs_v2 有部分重疊；兩者能看到的範圍還沒比較過。
 - **環境指紋分不出兩種觀測。** 環境指紋沒有包含 `ego_obs_v2/` 的檔案，所以其他訓練程式的續訓檢查分不出原觀測和 ego_obs_v2，要用 check_checkpoint 判斷。
 - **拉桿的桿身不在射線裡。** 拉桿的狀態從機關欄位讀到，這點和原觀測相同。
-- **forest_24_1 的翹翹板 105 被箱子壓住，** 在遊戲裡推不動，所以沒有驗證到它擺動時的觀測。
 - **還沒有用 ego_obs_v2 實際訓練過，** 不知道它對通關率有沒有幫助。
 
 #### ego_obs_v2 的速度
@@ -849,6 +853,9 @@ env = LiveEgoEnv(page, level_path=path, action_repeat=8, max_steps=600)
 #### 重跑逐關檢查
 
 ```powershell
+# 先從網頁遊戲下載關卡到 map_check/web/（這個資料夾不在 git 裡）；只要幾關時加 --levels forest_14 forest_21
+& $python map_check\collect_web.py
+
 # 動態：逐一推動每個機關，確認觀測跟著變。加 --live 檢查 ego_obs_v2，不加則檢查原觀測
 & $python map_check\observation_check.py --live forest_14 forest_21
 & $python map_check\observation_check.py --live --summary
@@ -856,11 +863,15 @@ env = LiveEgoEnv(page, level_path=path, action_repeat=8, max_steps=600)
 # 靜態：地形、液體、門、機關固定實心物、9×7 格子和射線
 & $python map_check\static_check.py forest_14
 & $python map_check\static_check.py --summary
+
+# 被擋住的機關：移開擋住它的物體再推（預設 forest_24_1 的翹翹板 105 和箱子 106）
+& $python map_check\blocked_check.py forest_24_1 105 106
 ```
 
 - 不給關卡名稱時跑全部 48 關。
 - 每關的結果寫到 `map_check/results/observation_live/`（不加 `--live` 時是 `observation/`）和 `map_check/results/static/`；`--summary` 會重寫總表的 .md 和 .json。
-- 兩個檢查都不會寫入 `parsed_level/`。
+- `blocked_check.py` 的結果寫到 `map_check/results/observation_live_blocked/<關卡>_<機關>.json`，總表不會改。
+- 這些檢查都不會寫入 `parsed_level/`。
 - 動態檢查加 `--live` 時，也會用原觀測重新計算同一批狀態，並在每關的結果裡列出兩者不同的欄位（`identity`）。
 
 ### 其他關卡評估
