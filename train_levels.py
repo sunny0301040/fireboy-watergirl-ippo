@@ -20,7 +20,7 @@ import torch
 from features import REWARD_V1, REWARD_V8, REWARD_V9, REWARD_V10
 from ippo_core import IndependentPPO,ROLES,Rollout
 from vector_env import GameWorkers
-from workflow_utils import CsvLog,StopRequest,environment_fingerprint,new_directory,save_json_new
+from workflow_utils import CsvLog,StopRequest,environment_fingerprint,expand_levels,new_directory,save_json_new
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 EPISODE_FIELDS=('episode','worker','env_steps','episode_steps','team_return','success','gems_collected',
@@ -64,7 +64,7 @@ def main():
     parser.add_argument('--resume',type=Path,help='Continue a checkpoint with its optimizers and step count.')
     parser.add_argument('--init-weights-from',type=Path,help='Start from a checkpoint\'s weights with fresh optimizers and steps '
                         '(an ego checkpoint can start an ego2 run: the subgoal inputs start with zero weights).')
-    parser.add_argument('--observation',choices=('ego','ego2'),default='ego',help='ego2 adds walking routes to levers and pushers (features.EgocentricEncoder).')
+    parser.add_argument('--observation',choices=('ego','ego2','ego3'),default='ego',help='ego2 adds walking routes to levers and pushers; ego3 adds six devices with their types, travel and switch links (features.EgocentricEncoder).')
     parser.add_argument('--bc-demos',nargs='+',type=Path,help='record_demo.py files or folders: fit both actors to them before PPO and keep a cross-entropy term during PPO (level_demos.py).')
     parser.add_argument('--bc-pretrain-updates',type=int,default=1000,help='--bc-demos: minibatches of behaviour cloning before PPO (default 1000; 0 skips).')
     parser.add_argument('--bc-coef',type=float,default=.1,help='--bc-demos: weight of the demonstration cross-entropy in every PPO minibatch (default 0.1; 0 turns it off).')
@@ -81,8 +81,7 @@ def main():
     if args.entropy_final is not None and args.entropy_final<0:parser.error('--entropy-final must be nonnegative.')
     if not 0<args.lr_final_fraction<=1:parser.error('--lr-final-fraction must be above 0 and at most 1.')
     if args.bc_pretrain_updates<0 or args.bc_coef<0:parser.error('--bc-pretrain-updates and --bc-coef must be nonnegative.')
-    sets=json.loads((Path(__file__).resolve().parent/'level_sets.json').read_text(encoding='utf-8'))
-    args.levels=[f for name in args.levels for f in (sets[name] if name in SET_NAMES else [name])]
+    args.levels=expand_levels(args.levels)
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
 
     out=new_directory('ippo_levels_run');summary_path=out/'training_summary.json'

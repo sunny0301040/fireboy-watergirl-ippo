@@ -1,0 +1,6724 @@
+{
+ "source": "C:/Users/abbyt/AppData/Local/Temp/claude/s/294207181223/scratchpad/wt_gen/ippo_levels_run_20261222_233653_731471/checkpoints/step_004096000_u02000_periodic.pt",
+ "watergirl_source": "C:/Users/abbyt/AppData/Local/Temp/claude/s/294207181223/scratchpad/wt_gen/ippo_levels_run_20261222_233653_731471/checkpoints/step_004096000_u02000_periodic.pt",
+ "observation": "ego3",
+ "episodes_per_level": 20,
+ "max_steps": 1200,
+ "temperature": 1.0,
+ "seed": 13026,
+ "mirrored": false,
+ "levels": [
+  {
+   "level": "forest/levels/forest_05.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 425,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 52.0,
+      "watergirl": 54.0
+     },
+     "return": -0.4,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 56.0,
+      "watergirl": 54.0
+     },
+     "return": -0.5,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 405,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 52.0,
+      "watergirl": 54.0
+     },
+     "return": 0.0,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 468,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     },
+     "return": 0.0,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 434,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 51.0,
+      "watergirl": 54.0
+     },
+     "return": -0.3,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 465,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 460,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 54.0,
+      "watergirl": 54.0
+     },
+     "return": -0.4,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 449,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 54.0,
+      "watergirl": 54.0
+     },
+     "return": -0.6,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 414,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 51.0,
+      "watergirl": 54.0
+     },
+     "return": -0.1,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 461,
+      "watergirl": 416
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 54.0,
+      "watergirl": 54.0
+     },
+     "return": -0.4,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 400,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 52.0,
+      "watergirl": 54.0
+     },
+     "return": -0.5,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 475,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     },
+     "return": -0.6,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 401,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 52.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 400,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 52.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 459,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 54.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 413,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 51.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 397,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 53.0,
+      "watergirl": 54.0
+     },
+     "return": -0.2,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 458,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 55.0,
+      "watergirl": 54.0
+     },
+     "return": -0.4,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 430,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 51.0,
+      "watergirl": 54.0
+     },
+     "return": -0.4,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 636,
+      "watergirl": 633
+     },
+     "closest_door_px": {
+      "fireboy": 443,
+      "watergirl": 417
+     },
+     "start_path_tiles": {
+      "fireboy": 61.0,
+      "watergirl": 62.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 54.0,
+      "watergirl": 54.0
+     },
+     "return": 0.0,
+     "cooperation": {
+      "device_groups": 3,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 14,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    100,
+    null,
+    103
+   ],
+   "devices": [
+    "platform",
+    "lever",
+    "lever",
+    "platform",
+    "platform",
+    "lever",
+    "pulley"
+   ],
+   "gems": 14,
+   "liquids": [
+    "water",
+    "fire",
+    "fire",
+    "water"
+   ],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 1200,
+    "mean_door_progress": 0.327,
+    "mean_path_progress": 0.129
+   }
+  },
+  {
+   "level": "forest/levels/forest_13.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.7,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 1,
+      "activations_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.6,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.7,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 1,
+      "activations_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.6,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 1,
+      "activations_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    105,
+    106,
+    100,
+    111,
+    107,
+    112
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "pusher",
+    "pusher",
+    "box",
+    "box",
+    "box",
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 1200,
+    "mean_door_progress": 0.0,
+    "mean_path_progress": 0.547
+   }
+  },
+  {
+   "level": "forest/levels/forest_13_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.6,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 1,
+      "activations_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.7,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 1,
+      "activations_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.4,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "closest_door_px": {
+      "fireboy": 163,
+      "watergirl": 163
+     },
+     "start_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 49.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 26.0,
+      "watergirl": 22.0
+     },
+     "return": 4.5,
+     "cooperation": {
+      "device_groups": 6,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    105,
+    106,
+    100,
+    108,
+    107,
+    109
+   ],
+   "devices": [
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "lever",
+    "pusher",
+    "pusher",
+    "box",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "platform",
+    "box",
+    "box",
+    "box"
+   ],
+   "gems": 1,
+   "liquids": [],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 1200,
+    "mean_door_progress": 0.0,
+    "mean_path_progress": 0.547
+   }
+  },
+  {
+   "level": "forest/levels/forest_21.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 256
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 57.0
+     },
+     "return": -1.2,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 426
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": 0.2,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 230
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -1.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 498,
+      "watergirl": 420
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": -0.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 498,
+      "watergirl": 421
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -0.3,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 231
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": -0.5,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 499,
+      "watergirl": 426
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": 0.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 237
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -1.0,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 237
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 57.0,
+      "watergirl": 56.0
+     },
+     "return": -1.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 237
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -0.8,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 232
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     },
+     "return": -0.6,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 329
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": -0.5,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 228
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     },
+     "return": -1.0,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 235
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": -0.8,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 498,
+      "watergirl": 230
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     },
+     "return": -0.7,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 499,
+      "watergirl": 230
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     },
+     "return": -1.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 496,
+      "watergirl": 420
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -0.1,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 237
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 58.0,
+      "watergirl": 56.0
+     },
+     "return": -0.8,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 497,
+      "watergirl": 237
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 56.0
+     },
+     "return": -0.9,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 1,
+     "start_door_px": {
+      "fireboy": 675,
+      "watergirl": 548
+     },
+     "closest_door_px": {
+      "fireboy": 499,
+      "watergirl": 426
+     },
+     "start_path_tiles": {
+      "fireboy": 73.0,
+      "watergirl": 58.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 56.0
+     },
+     "return": 0.4,
+     "cooperation": {
+      "device_groups": 0,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 0
+      },
+      "gems_total": 10,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    null,
+    null,
+    101,
+    null,
+    100,
+    null
+   ],
+   "devices": [
+    "box",
+    "lever",
+    "lever",
+    "lever",
+    "wind",
+    "wind",
+    "wind",
+    "pulley"
+   ],
+   "gems": 10,
+   "liquids": [
+    "water"
+   ],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 0,
+    "mean_steps": 1200,
+    "mean_door_progress": 0.361,
+    "mean_path_progress": 0.113
+   }
+  },
+  {
+   "level": "forest/levels/forest_25.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 904,
+      "watergirl": 866
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.6,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 925,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.7,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 868,
+      "watergirl": 869
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 60.0
+     },
+     "return": 2.7,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 784,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 837,
+      "watergirl": 868
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 0.616,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 867,
+      "watergirl": 881
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 60.0
+     },
+     "return": 3.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 334,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 851,
+      "watergirl": 866
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.066,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 882,
+      "watergirl": 844
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.7,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 913,
+      "watergirl": 870
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 3.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 861,
+      "watergirl": 881
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.6,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 910,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 906,
+      "watergirl": 869
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 26,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 855,
+      "watergirl": 835
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 69.0,
+      "watergirl": 63.0
+     },
+     "return": 0.974,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 1
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 899,
+      "watergirl": 822
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 3.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 874,
+      "watergirl": 850
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.7,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 866,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.6,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 901,
+      "watergirl": 832
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 61.0
+     },
+     "return": 2.9,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 27,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 837,
+      "watergirl": 856
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 68.0,
+      "watergirl": 63.0
+     },
+     "return": 0.873,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 1
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 210,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 850,
+      "watergirl": 830
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 62.0,
+      "watergirl": 60.0
+     },
+     "return": 1.29,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 28,
+     "gems": 2,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 834,
+      "watergirl": 817
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 68.0,
+      "watergirl": 62.0
+     },
+     "return": 0.872,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 1,
+       "watergirl": 1
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 4,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 885,
+      "watergirl": 866
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.7,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 2,
+       "watergirl": 2
+      },
+      "gems_total": 12,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    103,
+    null,
+    101,
+    104,
+    null,
+    105
+   ],
+   "devices": [
+    "wind",
+    "lever",
+    "lever",
+    "pusher",
+    "platform",
+    "platform",
+    "hanging"
+   ],
+   "gems": 12,
+   "liquids": [
+    "green",
+    "water"
+   ],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 6,
+    "mean_steps": 910,
+    "mean_door_progress": 0.302,
+    "mean_path_progress": 0.231
+   }
+  },
+  {
+   "level": "forest/levels/forest_25_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 909,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 916,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 869,
+      "watergirl": 868
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 870,
+      "watergirl": 849
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 926,
+      "watergirl": 865
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 915,
+      "watergirl": 886
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.2,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 877,
+      "watergirl": 888
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.1,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 58,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 853,
+      "watergirl": 866
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 64.0,
+      "watergirl": 61.0
+     },
+     "return": 0.642,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 864,
+      "watergirl": 852
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 27,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 845,
+      "watergirl": 851
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 69.0,
+      "watergirl": 63.0
+     },
+     "return": 0.573,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 906,
+      "watergirl": 860
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 885,
+      "watergirl": 872
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.3,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 904,
+      "watergirl": 866
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 60.0,
+      "watergirl": 60.0
+     },
+     "return": 1.9,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 907,
+      "watergirl": 830
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.8,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 895,
+      "watergirl": 882
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 60.0
+     },
+     "return": 2.3,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 27,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 819,
+      "watergirl": 843
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 69.0,
+      "watergirl": 63.0
+     },
+     "return": 0.473,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 27,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 821,
+      "watergirl": 864
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 69.0,
+      "watergirl": 62.0
+     },
+     "return": 0.473,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 918,
+      "watergirl": 860
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 2.0,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 27,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 849,
+      "watergirl": 863
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 69.0,
+      "watergirl": 63.0
+     },
+     "return": 0.573,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "gems": 0,
+     "start_door_px": {
+      "fireboy": 1265,
+      "watergirl": 1219
+     },
+     "closest_door_px": {
+      "fireboy": 880,
+      "watergirl": 867
+     },
+     "start_path_tiles": {
+      "fireboy": 78.0,
+      "watergirl": 80.0
+     },
+     "closest_path_tiles": {
+      "fireboy": 59.0,
+      "watergirl": 61.0
+     },
+     "return": 1.9,
+     "cooperation": {
+      "device_groups": 2,
+      "activations": 0,
+      "activations_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "activations_without_operator": 0,
+      "toggles": 0,
+      "assists": 0,
+      "assists_by_operator": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "response_steps": [],
+      "wait_steps": [],
+      "premature_releases": 0,
+      "coordination_failures": 0,
+      "door_arrival_step": {
+       "fireboy": null,
+       "watergirl": null
+      },
+      "door_arrival_gap": null,
+      "gems_by_role": {
+       "fireboy": 0,
+       "watergirl": 0
+      },
+      "gems_total": 1,
+      "disturbed": false,
+      "recovered": false
+     }
+    }
+   ],
+   "device_slots": [
+    103,
+    null,
+    101,
+    104,
+    null,
+    105
+   ],
+   "devices": [
+    "wind",
+    "lever",
+    "lever",
+    "pusher",
+    "platform",
+    "platform",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging",
+    "hanging"
+   ],
+   "gems": 1,
+   "liquids": [
+    "green",
+    "water"
+   ],
+   "summary": {
+    "episodes": 20,
+    "success": 0,
+    "died": 5,
+    "mean_steps": 908,
+    "mean_door_progress": 0.298,
+    "mean_path_progress": 0.225
+   }
+  }
+ ]
+}

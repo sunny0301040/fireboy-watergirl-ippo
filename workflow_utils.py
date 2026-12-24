@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import csv
 from datetime import datetime
 import hashlib
-import json
+import json,re
 from pathlib import Path
 import signal
 
@@ -129,11 +129,60 @@ def open_forest_level(page,filename=FOREST_01_FILE):
     }""",filename)
 
 
-def capture_level(page,filename):
-    """Capture the running level's map (level_capture.js) into parsed_level/levels/ and return its path."""
+VARIANT_PREFIX='variants/'
+SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
+
+
+def expand_levels(names):
+    """Level files for names of level_sets.json lists, variant sets (variants/NAME: the kept variants of
+    level_variants/NAME/index.json) and single level or variant files."""
+    sets=json.loads((HERE/'level_sets.json').read_text(encoding='utf-8'));files=[]
+    for name in (n.strip() for n in names):
+        if name in SET_NAMES:files+=sets[name]
+        elif name.startswith(VARIANT_PREFIX) and not name.endswith('.json'):
+            files+=list(json.loads((HERE/'level_variants'/name[len(VARIANT_PREFIX):]/'index.json').read_text(encoding='utf-8'))['kept'])
+        else:files.append(name)
+    return files
+
+
+def variant_document(level_file):
+    return json.loads((HERE/'level_variants'/level_file[len(VARIANT_PREFIX):]).read_text(encoding='utf-8'))
+
+
+# Installed once per page, runs before the game's scripts: when sessionStorage holds a variant, requests for its base
+# level file (XMLHttpRequest or fetch) get the variant's map from a blob URL instead. page.route would do the same but
+# turns off the browser cache, so every reload downloaded all game assets again (about 12 s per level switch, not 3 s).
+VARIANT_INIT_JS="""(() => {
+  let v=null;try{v=JSON.parse(sessionStorage.getItem('__fwVariant')||'null');}catch(e){}
+  if(!v)return;
+  const blob=URL.createObjectURL(new Blob([JSON.stringify(v.tiled)],{type:'application/json'}));
+  const hit=u=>{try{return new URL(String(u),location.href).pathname.endsWith('/data/'+v.base);}catch(e){return false;}};
+  const open=XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open=function(m,u,...rest){return open.call(this,m,hit(u)?blob:u,...rest);};
+  if(window.fetch){const f=window.fetch.bind(window);window.fetch=(u,...rest)=>f(hit(typeof u==='string'?u:u&&u.url)?blob:u,...rest);}
+})()"""
+
+
+def serve_variant(page,base,tiled):
+    """Make the next load of the game give the variant's Tiled map for the base level's file (None: the original file)."""
+    if not getattr(page,'_fw_variant_init',False):page.add_init_script(VARIANT_INIT_JS);page._fw_variant_init=True
+    origin=URL.split('/fireboy-and-watergirl/')[0]
+    if not page.url.startswith(origin):
+        if tiled is None:return
+        page.goto(URL,wait_until='domcontentloaded')
+    if tiled is None:page.evaluate("() => sessionStorage.removeItem('__fwVariant')")
+    else:page.evaluate("v => sessionStorage.setItem('__fwVariant',JSON.stringify(v))",{'base':base,'tiled':tiled})
+
+
+def capture_level(page,filename,variant=None):
+    """Capture the running level's map (level_capture.js) into parsed_level/levels/ (variants: parsed_level/variants/)
+    and return its path."""
     level=page.evaluate((HERE/'level_capture.js').read_text(encoding='utf-8'))
     if level['level_path']!='data/'+filename:raise RuntimeError(f"Captured {level['level_path']}, expected {filename}.")
-    path=HERE/'parsed_level'/'levels'/(Path(filename).stem+'.json');path.parent.mkdir(parents=True,exist_ok=True)
+    if variant:
+        level['variant']=variant;path=HERE/'parsed_level'/'variants'/variant[len(VARIANT_PREFIX):]
+    else:path=HERE/'parsed_level'/'levels'/(Path(filename).stem+'.json')
+    path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(level,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     return path
 
@@ -143,11 +192,15 @@ def wait_level_ready(page,timeout=60000):
 
 
 def open_level_page(page,level_file=None):
-    """Load the game fresh, start level_file (default forest_01) and return the captured map path (None for forest_01)."""
+    """Load the game fresh, start level_file (default forest_01; or a variant, variants/NAME/FILE.json, played on its
+    base level's menu entry) and return the captured map path (None for forest_01)."""
+    base=level_file;document=None
+    if level_file and level_file.startswith(VARIANT_PREFIX):document=variant_document(level_file);base=document['base']
+    serve_variant(page,base,document and document['tiled'])
     page.goto(URL,wait_until='domcontentloaded')
-    open_forest_level(page,level_file or FOREST_01_FILE)
+    open_forest_level(page,base or FOREST_01_FILE)
     wait_level_ready(page)
-    return capture_level(page,level_file) if level_file else None
+    return capture_level(page,base,variant=level_file if document else None) if level_file else None
 
 
 def switch_level(env,level_file):

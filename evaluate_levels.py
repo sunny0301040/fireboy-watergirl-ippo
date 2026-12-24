@@ -27,7 +27,7 @@ import sys
 
 from cooperation import CooperationTracker
 from features import REWARD_V8, ROLES, level_grid, observation_of
-from workflow_utils import URL, game_environment
+from workflow_utils import URL, expand_levels, game_environment
 SET_NAMES=('train','validation','test','heldout')  # list names in level_sets.json; heldout = validation + test
 
 MAX_STEPS = 2000   # random play and checkpoints without a recorded limit
@@ -68,8 +68,7 @@ def main():
     if '--watergirl' in argv:
         i = argv.index('--watergirl');water_source = argv[i + 1];del argv[i:i + 2]
     source, episodes, out, files = argv[0], int(argv[1]), argv[2], argv[3:]
-    sets = json.load(open('level_sets.json', encoding='utf-8'))
-    files = [f for name in (x.strip() for x in files) for f in (sets[name] if name in SET_NAMES else [name])]
+    files = expand_levels(files)
     files = files or forest_levels()
     rng = random.Random(seed)
     pair = None;water = None;observation = 'ego'
@@ -90,9 +89,9 @@ def main():
 
     flip = None
     if mirrored:
-        from features import egocentric_names
+        from features import observation_names
         from mirror import Mirror
-        flip = Mirror(egocentric_names(observation == 'ego2'))
+        flip = Mirror(observation_names(observation))
 
     def act(obs):
         if flip:obs = flip.observations(obs)

@@ -542,6 +542,167 @@ git push -u origin HEAD
 & $python evaluate_levels.py $checkpoint 5 level_evaluation\validation.json validation
 ```
 
+### 關卡變體、ego3 觀測與加速（2026-12-23）
+
+先前的模型在訓練關卡最多通關 20/144，沒看過的關卡一局都沒過。這一輪做了四件事：
+
+1. 用訓練關卡生成大量新地圖。
+2. 讓觀測看得到更多機關。
+3. 加快模擬速度。
+4. 另留一組沒訓練過的變體，用來量泛化。
+
+validation 和 test 關卡維持原本的分法，生成時都不碰。
+
+- **關卡變體 `level_variants.py`**：遊戲本身不改，只把一張新的 Tiled 地圖交給瀏覽器，取代原關卡的檔案。物理、液體和機關都由遊戲照常建立。變體有兩種：
+  - **edit**：拿一個訓練關卡做部分修改：
+    - 把角色出生點或門移到別的可站位置。
+    - 在平地挖火池、水池或綠池。
+    - 在空中加短平台。
+    - 移動寶石。
+  - **room**：從零生成的一個房間，有隨機的地板、平台、斜坡和水池，沒有機關。用來練走路、跳平台、跳過各色水池這些單一技能。
+
+  每個候選地圖都會在瀏覽器裡載入一次並擷取地圖。只有兩個角色都走得到自己的門（`LevelGrid` 的走路距離有限）才保留，結果記在 `level_variants/NAME/index.json`。
+
+  ```powershell
+  & $python level_variants.py make train_mix --edits 30 --rooms 600 --seed mix1
+  & $python level_variants.py make probe --edits 3 --rooms 60 --seed probe1
+  ```
+
+  - `train_mix`：從 1,680 個候選保留 1,510 個（935 個 edit、575 個 room），用來訓練。
+  - `probe`：從 168 個候選保留 155 個（96 個 edit、59 個 room），種子不同，不拿來訓練，只用來量通關率。
+  - `--edits` 只接受訓練關卡。訓練和評估時用 `--levels variants/train_mix` 指定整組，或用 `variants/train_mix/檔名.json` 指定單一變體（檔案放在 `level_variants/`，但參數的開頭是 `variants/`）。
+- **變體的已知限制**：
+  - `LevelGrid` 不考慮機關，所以 edit 仍可能把出生點或門放到只能從另一側打開的閘門後面。生成時會讓新東西離原有機關至少幾格，但這個檢查不能證明每個變體都過得了。
+  - probe 的 edit 和訓練用的 edit 來自同樣 36 張底圖，所以 probe 的 edit 只能算「同一張圖改過」的泛化；room 才是真正沒看過的地形。
+- **換關改由頁面處理**：最早用 Playwright 的 `page.route` 攔截地圖檔，但這會關掉瀏覽器快取，換一次關要約 12 秒。現在改用 `workflow_utils.VARIANT_INIT_JS`：
+  - 頁面初始化時，攔截 `XMLHttpRequest.open` 和 `fetch`。
+  - `sessionStorage.__fwVariant` 有值時，把 `/data/<原關卡>` 換成變體地圖的 blob URL。
+  - 換一次關約 3.3 秒。
+- **加速**：
+  - 按鍵改在頁面內一次送出（`env.act`），不再透過 Playwright 一個一個按。
+  - 射線改成向量化計算（`features.py`，`test_rays.py` 確認和舊版結果相同；`test_fast_step.py` 確認快速步進和原本一致）。
+  - 用變體關卡、1,200 步上限的短測結果：
+
+  | 遊戲數 | 每秒步數 |
+  |---:|---:|
+  | 6 | 105 |
+  | 8 | 131 |
+  | 12 | 146 |
+  | 16 | 157 |
+
+  先前在原始關卡、6 個遊戲時約每秒 83 步。這一輪用 16 個遊戲，長時間訓練約每秒 165–175 步，最後的 795 萬步花了約 13 小時。
+- **ego3 觀測（`--observation ego3`，436 維）**：在 ego（354 維）上加 82 維：
+  - 機關欄位從 4 個增加到 6 個（多 2 × 21 維）。
+  - 6 個機關各加：
+    - 類型旗標：重箱、風、球、滑輪。
+    - 平台的移動量 `travel.dx/dy`（地圖屬性 dx/dy ÷ 8）。
+    - `link.dx/dy/state/present`：開關（拉桿、推桿）與同組被控制機關（平台、風、窗）之間，最近一個的相對位置與狀態。
+  - 從 ego 的 checkpoint 接續時，新增輸入的權重從 0 開始，所以一開始的行為和原模型相同。
+- **修正的錯誤**：
+  - 生成器曾把兩顆寶石放在同一格（177 個 train_mix 變體），或把寶石放在出生點 96 像素內（292 個）。原版關卡兩種情況都沒有。這會讓遊戲 Retry 後寶石對不上，造成約 5% 的重置錯誤。
+    - 現在 `_gem_spots` 會避開實心格、機關、出生點 96 像素內，以及其他寶石 64 像素內的位置。
+    - `fix_gems` 修正了已生成的檔案。
+  - 重置時若仍遇到寶石重複或缺少，`firewater_env.reset` 會重新載入關卡頁，最多試 3 次（`reset_reloads`）。
+  - 子程式的錯誤訊息現在會附上發生位置（最後 5 個呼叫層）。
+  - 修正後重置錯誤沒有再增加：整段訓練共 66 次，都在修正之前。
+- **訓練**：
+  - 從改良版課程（v2，`ippo_levels_run_20261220_070526_734570` 的 final）的權重開始，改用 ego3。
+  - 關卡是 36 個訓練關卡各重複 10 次，加上 1,510 個 train_mix 變體，共 1,870 項，所以原版關卡約佔 19%。
+  - 前 204.8 萬步分兩段跑（中途因寶石錯誤停下修正）。之後從 u1000 續訓到 1,000 萬步（`ippo_levels_run_20261222_233653_731471`，seed 2030）。
+  - 總計 13,835 局，3,550 局通關：正常起點 1,684／9,693 局、門附近起點 1,587／2,788 局、隨機起點 279／1,288 局，另有 66 局因錯誤中止。
+  - 熵在最後降到約 0.40／0.35。
+
+  ```powershell
+  & $python train_levels.py --levels train train train train train train train train train train variants/train_mix --observation ego3 --envs 16 --total-steps 10000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --checkpoint-every 100 --seed 2030 --resume <u1000 checkpoint>
+  ```
+
+  訓練中從原始出生點出發的通關率如下，三類在 300 萬步之後都大致持平：
+
+  | 訓練步數 | 原版關卡 | edit | room |
+  |---|---:|---:|---:|
+  | 205 萬–300 萬 | 9.5% | 5.6% | 32.8% |
+  | 300 萬–400 萬 | 16.1% | 7.1% | 36.3% |
+  | 400 萬–500 萬 | 13.0% | 7.1% | 40.3% |
+  | 500 萬–600 萬 | 12.7% | 9.1% | 33.5% |
+  | 600 萬–700 萬 | 12.6% | 5.7% | 38.8% |
+  | 700 萬以上 | 10.0% | 6.7% | 43.6% |
+
+- **評估（2026-12-23）**：上限 1,200 步、評估種子 13026。validation 6 關各 20 局；probe 155 個變體各 2 局。檔案在 `level_evaluation/variants/`。這一輪沒有跑 test。
+
+  | 模型 | validation 通關 | validation 路徑進度 | probe edit 通關 | probe edit 路徑進度 | probe room 通關 | probe room 路徑進度 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | v2（改良版課程，ego） | 0/120 | 0.324 | 17/192（8.9%） | 0.487 | 33/118（28.0%） | 0.770 |
+  | ego3＋變體，400 萬步 | 0/120 | 0.299 | 15/192（7.8%） | 0.453 | 41/118（34.7%） | 0.754 |
+  | ego3＋變體，700 萬步 | 0/120 | 0.301 | 19/192（9.9%） | 0.444 | 44/118（37.3%） | 0.770 |
+  | ego3＋變體，1,000 萬步 | 0/120 | 0.296 | 18/192（9.4%） | 0.461 | 44/118（37.3%） | 0.771 |
+
+  - 有通關的 probe 變體數：v2 是 edit 9／96、room 18／59；1,000 萬步是 edit 10／96、room 23／59。
+  - probe 的 edit 有一半左右的局死亡（v2 94 次、1,000 萬步 93 次，共 192 局）；room 四個模型都沒有死亡。
+  - validation 各關的路徑進度和 v2 幾乎相同（forest_13 約 0.53–0.55，forest_21 約 0.1）。
+- **結論**：
+  - 變體訓練讓沒看過的簡單 room 通關從 28% 升到 37%。
+  - 改過的原關卡（edit）沒有進步。
+  - 原版 validation 仍是 0 通關，路徑進度也沒有比 v2 好。
+  - 也就是說，模型學到了更多單純地形的走法，但還不會應付沒看過的機關組合。原版關卡過關需要兩人配合機關，這正是 room 沒有、edit 只能沿用原關卡的部分。
+  - 只有一個訓練種子，每個 probe 變體只跑 2 局，幾個百分點的差距不足以排名。
+- **帶機關的 room（`device_rooms.py`，`droom_*`）**：上面的 room 沒有機關，所以另外生成有機關的房間。每個房間 1–4 層，兩個角色從最下層蛇形往上走，每層中間放一種機關：
+  - `lever_gate`：拉桿打開閘門。
+  - `pusher_gate`：閘門兩側各一個推桿，要壓著才會開，兩人輪流替對方開門。
+  - `box_gate`：把箱子推到推桿上，讓閘門保持打開。
+  - `bridge`：10 格寬的綠池跳不過去，要用拉桿放下平台當橋。
+  - `plain`：沒有機關，最多兩個水池。
+
+  層與層之間是樓梯或升降梯。升降梯上下各有一個推桿，壓著才會升起，兩人要輪流替對方壓。左右方向、位置、層數和誰先走都是隨機的。
+
+  每個房間生成時會附一份解法（`plan`），檢查時由腳本依解法在遊戲裡實際操作兩個角色，**遊戲判定通關才保留**，所以保留的房間都確定過得了。通關動作存在變體檔的 `solution`，每人一串 0–5 的動作。
+
+  ```powershell
+  & $python level_variants.py make probe_devices --edits 0 --device-rooms 60 --seed devprobe1 --workers 4
+  & $python level_variants.py make train_devices --edits 0 --device-rooms 600 --exclude probe_devices --seed dev1 --workers 12
+  ```
+
+  | 組別 | 用途 | 保留 | 解法沒走完而刷掉 | 1／2／3／4 層 |
+  |---|---|---:|---:|---:|
+  | `train_devices` | 訓練 | 372 | 110 | 90／162／55／65 |
+  | `probe_devices` | 只用來量泛化 | 48 | 9 | 19／22／3／4 |
+
+  - 五種機關（含升降梯）在訓練組各出現在 127–200 個房間。刷掉的房間不一定過不了，多半是腳本沒走完，而且多層的比較容易被刷掉。
+  - 單層房間的變化不多，第一次生成時 probe 有 12 個房間和訓練組完全相同。現在同一組內不會有重複的地形與機關，`--exclude` 會再排除和 probe 相同或左右鏡像的房間；兩組目前沒有重疊，但用的是同一套機關樣板。
+  - 每次載入後角色位置會差約 0.02 px，搭升降梯時會放大，所以存下的動作不一定能原樣重播；`plan` 會依當下狀態反應。`python test_device_rooms.py [組別] [數量]` 先重播動作，失敗再用 `plan` 最多試 3 次；兩組各抽 6 個都能通關，其中 1 個要靠 `plan`。
+
+  限制：機關只有拉桿、推桿、箱子、閘門、橋和升降梯，沒有風、球、滑輪和吊掛平台；每層的結構固定，比原版關卡規律。結果見下一段。
+
+- **加入帶機關 room 的續訓（2026-12-24）**：
+  - 從上面 1,000 萬步的 ego3 模型接著練 500 萬步（`ippo_levels_run_20261223_205027_324751`，seed 2031），每秒約 181 步，約 7.7 小時，沒有 worker 錯誤。
+  - 關卡是 36 個訓練關卡 × 10、`train_mix`、`train_devices` × 2，共 2,614 項，抽到帶機關 room 約 28%。
+  - 熵係數從 0.01 降到 0.003（上一輪固定用預設值），讓模型多試新機關；熵先升到約 0.7，最後回到約 0.41／0.50。
+
+  ```powershell
+  & $python train_levels.py --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2031 --init-weights-from ippo_levels_run_20261222_233653_731471/checkpoints/step_010000000_u04883_final.pt
+  ```
+
+  訓練中從原始出生點出發的通關率（共 8,535 局）：
+
+  | 區段 | 帶機關 room | room | 原版關卡 | edit |
+  |---|---:|---:|---:|---:|
+  | 前半 | 86/836（10%） | 277/692（40%） | 45/359（13%） | 94/1,069（9%） |
+  | 後半 | 110/887（12%） | 284/719（39%） | 49/377（13%） | 62/1,010（6%） |
+
+  評估設定和上面相同（上限 1,200 步、種子 13026；`probe_devices` 48 個房間各 2 局），檔案是 `level_evaluation/variants/devices_final_*.json`、`ego3mix_final_probe_devices.json`、`v2_probe_devices.json`。沒有跑 test。
+
+  | 模型 | validation 通關 | validation 路徑進度 | probe edit 通關 | probe room 通關 | probe_devices 通關 | probe_devices 路徑進度 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | v2（改良版課程，ego） | 0/120 | 0.324 | 17/192（8.9%） | 33/118（28.0%） | 8/96（8.3%） | 0.545 |
+  | ego3＋變體，1,000 萬步 | 0/120 | 0.296 | 18/192（9.4%） | 44/118（37.3%） | 10/96（10.4%） | 0.505 |
+  | ＋帶機關 room 續訓 500 萬步 | 0/120 | 0.307 | 21/192（10.9%） | 43/118（36.4%） | 14/96（14.6%） | 0.532 |
+
+  - 有通關的 `probe_devices` 房間數：v2 6／48、1,000 萬步 5／48、續訓後 9／48。死亡局數三者差不多（21、23、20）。
+  - probe 的 room 持平，edit 略升（有通關的變體 10 → 12 個），但差距都在雜訊範圍內。
+  - validation 仍是 0 通關；各關路徑進度和之前幾乎一樣（forest_13 約 0.54，forest_21 約 0.12）。
+- **結論（帶機關 room）**：
+  - 沒看過的帶機關 room 通關從 10% 升到 15%，訓練中也從 10% 升到 12%，方向是對的，但只有 96 局、一個種子，幅度還小。
+  - 其他能力沒有因此退步，原版 validation 也還是沒有起色。原版關卡的機關組合（多組連動、風、球、滑輪）和這些固定樣板差距仍大。
+
 ### 其他關卡評估
 
 - `level_capture.js`：在遊戲載入關卡後，從執行中的遊戲讀出寶石、門、機關、液體和地面多邊形，寫成與 `parsed_level/level_map.json` 相同格式的 `parsed_level/levels/<關卡名>.json`。forest_01 讀出的結果與原本的地圖檔一致。`workflow_utils.game_environment(level_file=...)` 會先讀取這個檔案，再把它交給環境。
