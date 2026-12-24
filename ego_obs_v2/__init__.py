@@ -11,7 +11,10 @@ existing file:
                  the 9x7 grid's solid layer;
   env.py         LiveEgoEnv(firewater_env.FirewaterEnv): installs that reader and encoder;
   train.py       python -m ego_obs_v2.train ... = frontier_ippo.train with LiveEgoEnv (records it in config.json);
-  evaluate.py    python -m ego_obs_v2.evaluate ... = frontier_ippo.evaluate with LiveEgoEnv.
+  evaluate.py    python -m ego_obs_v2.evaluate ... = frontier_ippo.evaluate with LiveEgoEnv;
+  check_checkpoint.py  python -m ego_obs_v2.check_checkpoint PATH ... says which observation a checkpoint was
+                 trained with (ego_obs_v2 and which version of it, or the original ego): frontier_ippo.evaluate
+                 cannot tell, since both have the same 354 names and environment fingerprint.
 The observation size and names are unchanged, so existing checkpoints load; levels without these devices (no live
 device and no device static solid) give identical values. Training itself is unchanged (pure IPPO: each role's own actor, critic and optimizer).
 """
