@@ -15,9 +15,11 @@ Without LEVEL_FILE every level of the forest temple is played (forest_01 include
 runtime map capture). Each level gets a fresh browser; its map is captured by level_capture.js into
 parsed_level/levels/. Episodes last as long as the checkpoint's training limit (run_config max_steps, else 2,000; --max-steps N overrides; action_repeat 8, as in training), torch seed 13026 unless --seed is given.
 Recorded per episode: success, death, steps, gems collected, the V8 reward summed over both roles, the
-cooperation events of cooperation.py (lever/pusher -> platform assists, waiting, premature releases, door
+cooperation events of cooperation.py (groups switched on, lever/pusher -> platform assists, waiting, premature releases, door
 arrival gap, gems and activations per role), and each role's closest distance to its own door,
-both straight-line (px) and walking distance from level_navigation (tiles). train, validation, test and heldout (validation+test) expand to the lists in
+both straight-line (px) and walking distance from level_navigation (tiles). Each level's summary adds
+subgoals(): path milestones (share of role-episodes that closed 25/50/75% of the walking distance) and the mean
+share of device groups switched on. train, validation, test and heldout (validation+test) expand to the lists in
 level_sets.json. A checkpoint is played with the observation it was trained with (ego, ego2 or forest01); random play uses ego.
 """
 import json
@@ -51,6 +53,22 @@ def door_distance(snapshot, level, role):
     door = next(e['goal_anchor'] for e in level['entities'] if e['type'] == 'door' and e['role'] == role)
     p = snapshot['actors'][role]['body']['position']
     return math.hypot(p['x'] - door['x'], p['y'] - (door['y'] - 32))
+
+
+MILESTONES = (0.25, 0.5, 0.75)
+
+
+def subgoals(episodes):
+    """Finer progress than clears: the share of role-episodes whose walking distance to their door shrank by at
+    least each MILESTONES fraction, and the mean share of lever/pusher -> platform groups switched on at least
+    once per episode (None on levels without such groups)."""
+    if not episodes:return {}
+    progress = [1 - x['closest_path_tiles'][r] / max(x['start_path_tiles'][r], 1) for x in episodes for r in ROLES]
+    out = {'path_milestones': {f'{m:.2f}': round(sum(p >= m for p in progress) / len(progress), 3) for m in MILESTONES}}
+    groups = episodes[0]['cooperation']['device_groups']
+    out['groups_activated'] = (round(sum(len(x['cooperation']['groups_activated']) for x in episodes) / (groups * len(episodes)), 3)
+                               if groups else None)
+    return out
 
 
 def main():
@@ -148,7 +166,8 @@ def main():
             'mean_door_progress': round(sum(1 - x['closest_door_px'][r] / max(x['start_door_px'][r], 1) for x in e for r in ROLES)
                                         / (2 * len(e)), 3) if e else None,
             'mean_path_progress': round(sum(1 - x['closest_path_tiles'][r] / max(x['start_path_tiles'][r], 1) for x in e for r in ROLES)
-                                        / (2 * len(e)), 3) if e else None}
+                                        / (2 * len(e)), 3) if e else None,
+            **subgoals(e)}
         results.append(level_result)
         print(file, level_result['summary'], level_result.get('error', ''), flush=True)
         with open(out, 'w', encoding='utf-8', newline='\n') as f:

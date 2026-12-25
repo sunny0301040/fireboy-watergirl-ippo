@@ -704,6 +704,129 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 沒看過的帶機關 room 通關從 10% 升到 15%，訓練中也從 10% 升到 12%，方向是對的，但只有 96 局、一個種子，幅度還小。
   - 其他能力沒有因此退步，原版 validation 也還是沒有起色。原版關卡的機關組合（多組連動、風、球、滑輪）和這些固定樣板差距仍大。
 
+### validation 卡關診斷與第二批機關 room（2026-12-26）
+
+#### 卡在哪裡
+
+`diagnose_levels.py` 現在可以用任何觀測（ego、ego3），步數上限跟 checkpoint 一致。每局會記下：
+
+- 最遠走到哪一格、在哪裡死；
+- 最常停下的格子附近 5 格內有哪些機關組（group）；
+- 每組有沒有被打開過（`cooperation.py` 的摘要多了 `groups_activated`）。
+
+`stall_report.py` 把這些整理成表；加 `--train` 會連訓練關卡一起看，並列出各類機關的使用率。
+
+```powershell
+& $python diagnose_levels.py --checkpoint CHECKPOINT --levels validation --episodes 10 --no-trace --output level_evaluation/diag_validation.json
+& $python stall_report.py level_evaluation/diag_validation.json --train level_evaluation/diag_train.json
+```
+
+上面 1,500 萬步的最終模型，validation 每關 10 局、訓練關卡每關 4 局：
+
+| validation 關卡 | 機關組 | 打開過的比例 | 路徑進度 |
+|---|---:|---:|---:|
+| forest_05 | 3 | 0% | 0.17 |
+| forest_13／13_1 | 6 | 2% | 約 0.54 |
+| forest_25／25_1 | 2 | 0% | 約 0.25 |
+| forest_21 | 0 | — | 0.21／0.02 |
+
+- validation 沒有死亡，只是停在第一個需要機關的地方。
+- 訓練關卡上，各類機關組被打開的比例也只有 4–8%。
+- 從出生點能通關的訓練關卡（forest_07、12、26、03_1、06_1、12_1）都不需要拉桿或推桿。
+
+結論：模型幾乎沒學會用機關，問題出在學法，不是關卡不夠多。所以接下來的改動都是讓模型更常碰到機關、更容易嘗到打開機關的好處。
+
+#### 評估多了子目標
+
+`evaluate_levels.py` 的摘要多兩項：
+
+- `path_milestones`：路徑進度到 25%／50%／75% 的局數比例；
+- `groups_activated`：每局打開過的機關組比例（平均）。
+
+通關率是 0 時，可以用這兩項看出有沒有進步。
+
+#### 從機關旁出發
+
+`train_levels.py --device-start-prob P`：比例 P 的局一開始就把一個角色放在拉桿或推桿 3 格內，另一個放在同組平台附近。兩個位置都必須是角色自己走得到的格子，步數上限跟出口附近出發一樣。
+
+- 只用在訓練關卡和變體上；`--levels` 含 validation 或 test 時直接報錯。
+- 這仍是純 IPPO：只換起點，不用示範。
+- 這類局不算進出口附近出發的統計，日誌標成 `at a device`。
+
+#### 第二批機關 room（`--mix devices2`）
+
+全部生成在新資料夾。組員推桿實驗用的 `train_devices`（56 個訓練房間）和 `probe_devices`（8 個測試房間）沒有動，舊種子生成的房間也完全相同（57/57）。
+
+- **兩三個機關連動（`--chained P`，或 mix 內）**：
+  - `lever_pusher`：拉桿開第一道門，推桿要有人壓著，第二道門才會開。
+  - `hold_bridge`：一人壓推桿讓橋留在綠池上，另一人過橋後去壓對面的推桿換人。
+- **只有一個角色碰得到的開關**：`solo_bridge` 的拉桿在一池只有自己能走的液體後面（水給 Watergirl、火給 Fireboy）。拉了才放下橋給另一人。
+- **一開始關著的上吹風扇**：`fan_lift` 連接兩層。下方和上方各有一個推桿，有人壓著風扇才會吹，被吹的人會飄上去。
+
+```powershell
+& $python level_variants.py make probe_devices2 --edits 0 --device-rooms 80 --mix devices2 --exclude probe_devices train_devices --seed dev2probe1 --workers 6
+& $python level_variants.py make train_devices2 --edits 0 --device-rooms 473 --mix devices2 --exclude probe_devices train_devices probe_devices2 --seed dev2 --workers 12
+```
+
+| 組別 | 用途 | 保留 | 1／2／3／4 層 | 新機關出現的房間數 |
+|---|---|---:|---:|---|
+| `train_devices2` | 訓練 | 401／473 | 23／195／89／94 | fan_lift 255、hold_bridge 168、lever_pusher 157、solo_bridge 152 |
+| `probe_devices2` | 只用來量泛化 | 52／66 | 13／23／7／9 | fan_lift 27、lever_pusher 25、hold_bridge 24、solo_bridge 14 |
+
+`map_check/ego3_check.py` 抽 8 個 `probe_devices2` 房間（含四種新機關），原觀測和 `--live` 都是 0 個問題。
+
+#### 滑輪（`--mix devices3`，`pulley_box`）
+
+先在測試房間量了滑輪的物理：
+
+- 兩個角色一樣重。所以一人站一邊，滑輪不會動；落下的衝力會讓另一邊滑走。
+- 箱子比角色重：箱子在一邊時，另一邊站兩個人也不會下沉。
+
+`pulley_box` 依這個設計：
+
+- 一池 8 格寬、跳不過的綠池，滑輪的 B 板平放在池面上。
+- 只踩 B 的話，B 會沉下去，人會掉進池子。
+- 把箱子從 3 格高台推到 2 格高的 A 板上，A 會降到地面、B 升高 2 格。之後兩人可以踩著 B 跳過去。
+- A 右邊有一格矮牆擋住箱子，不讓它被踢下 A。
+- 整組機關都在第 12 欄右邊、下一段推桿（w−9）左邊，所以搭升降梯或風扇上來的人有地方等，過池後的停點也不會壓到推桿。
+
+驗證結果：
+
+- 腳本解法 8/8 通關（含左右鏡像）。
+- 拿掉箱子後，3 個房間 × 3 種走法（踩上 B、從高台助跑、從矮牆助跑）全部死亡，證明機關確實是必要的。
+- 另一個角色站在 A 上也能讓 B 升起，這是合法的另一種解法。
+
+`devices3` = `devices2` 再加 3 份 `pulley_box`；`devices2` 維持原樣，跟已生成的兩組一致。
+
+```powershell
+& $python level_variants.py make probe_devices3 --edits 0 --device-rooms 40 --mix devices3 --exclude probe_devices train_devices probe_devices2 train_devices2 --seed dev3probe1 --workers 8
+```
+
+`probe_devices3` 保留 25／32（1／2／3／4 層：2／15／3／5），其中 14 個有滑輪；刷掉的 7 個裡有 5 個含滑輪，多半是跟樓梯段的位置衝突。還沒有生成 `train_devices3`。
+
+ego3_check 抽了 4 個有滑輪的房間（droom_0000、0001、0005、0031），兩種觀測都是 0 個格子問題，但**兩種觀測看滑輪的結果不一樣**：
+
+| 觀測 | 有讀到滑輪板 | 滑輪板移動 54 px 後跟著動 | 出現在射線裡 |
+|---|---|---|---|
+| 原本的 ego3（`train_levels.py --observation ego3`） | 否 | 否 | 否 |
+| `ego_obs_v2` 的 ego3（`--live`） | 是，位置誤差 0 px | 是 | 是 |
+
+所以有滑輪的房間要用 `ego_obs_v2` 的 ego3 訓練和評估。原本的 ego3 看不到滑輪板，也就看不到 B 有沒有升起。
+
+#### 還沒做到的
+
+- **吊掛平台**：量到的物理如下：
+  - 寬約 3 格，質量約是角色的 2 倍；
+  - 用 160 px 的繩子吊著，平台繞中心轉；
+  - 傾斜角度：沒設 `fullRotation` 時，Box2D 關節限制在 ±76.5°；原版設了 `fullRotation`（forest_02、forest_12），關節不設角度限制（`enableLimit` 為 false），可以整圈轉；
+  - 從平台起跳只有約 1.5 格遠。
+
+  兩種設定、六種擺法都試過（兩塊或三塊、高 1 或 2 格、長繩或短繩，以及在每塊上等平台停穩），腳本都過不了：踩偏一點平台就斜到把人倒進池子。所以沒有放進生成器。
+- **側吹風扇**：風扇本體 3 格高，橫著放會擋住路，試的版本 0/3，已拿掉。
+- **組員的 `plan_control.py`** 還不在任何遠端分支上。目前都用本分支的解法播放器驗證，等它推上來後要用它重驗全部新房間。
+- **方向問題**（模型只會往左走）：用鏡像混合訓練（`--mirror-prob`）處理，不另外多生成門在右邊的房間。
+- **`plan_demos.py`**（依解法錄示範、DAgger、行為複製預訓練）已寫好並做過小測試，但這不是純 IPPO，所以沒有拿來訓練。錄好的 `train_devices` 示範在 `plan_demonstrations/`（不進 git）。
+
 ### ego_obs_v2 觀測與逐關檢查
 
 `ego_obs_v2/` 是 ego（354 維）和 ego3 觀測（`features.EgocentricEncoder`）的補強版：

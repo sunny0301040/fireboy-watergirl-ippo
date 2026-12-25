@@ -188,6 +188,7 @@ class CooperationTracker:
         both = all(self.arrival[r] is not None for r in ROLES)
         return {
             'device_groups': len(self.groups),
+            'groups_activated': sorted({e['group'] for e in events}, key=str),
             'activations': len(events),
             'activations_by_role': {r: sum(e['operator'] == r for e in events) for r in ROLES},
             'activations_without_operator': sum(e['operator'] is None for e in events),

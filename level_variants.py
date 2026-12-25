@@ -19,7 +19,7 @@ spawns, doors, pools and ledges are kept at least DEVICE_CLEARANCE tiles away fr
 the check does not prove that a variant can be cleared.
 
 Usage:
-  python level_variants.py make NAME [--from train|LEVEL_FILE ...] [--edits N] [--rooms N] [--device-rooms N] [--exclude SET ...] [--seed S] [--workers W]
+  python level_variants.py make NAME [--from train|LEVEL_FILE ...] [--edits N] [--rooms N] [--device-rooms N] [--chained P | --mix devices2|devices3] [--exclude SET ...] [--seed S] [--workers W]
 Writes level_variants/NAME/*.json (base level, changes, seed, Tiled map) and level_variants/NAME/index.json (kept
 variants with their walking distances, and the rejected ones with the reason). Use the set as
 --levels variants/NAME (not level_variants/NAME) in train_levels.py and evaluate_levels.py, or one variant as variants/NAME/FILE.json.
@@ -227,9 +227,10 @@ def room_variant(rng):
     return tiled, changes
 
 
-def device_room_variant(rng):
-    from device_rooms import build
-    tiled = copy.deepcopy(original(ROOM_BASE));m = Map(tiled);changes, plan = build(tiled, m, rng, SPAWN_GID, DOOR_GID, GEM_GIDS)
+def device_room_variant(rng, chained=0., mix=None):
+    from device_rooms import MIXES, build
+    tiled = copy.deepcopy(original(ROOM_BASE));m = Map(tiled)
+    changes, plan = build(tiled, m, rng, SPAWN_GID, DOOR_GID, GEM_GIDS, chained, MIXES[mix] if mix else None)
     move_gems(m, rng);fix_gems(m, rng)
     return tiled, changes, plan
 
@@ -251,7 +252,7 @@ def set_layouts(names):
     return {layout_key(d['tiled'], mirrored) for d in docs for mirrored in (False, True)}
 
 
-def make_candidates(name, bases, edits, rooms, device_rooms, seed, exclude=()):
+def make_candidates(name, bases, edits, rooms, device_rooms, seed, exclude=(), chained=0., mix=None):
     out = ROOT / name;out.mkdir(parents=True, exist_ok=True);made = []
     for i, base in enumerate(bases):
         for k in range(edits):
@@ -263,7 +264,7 @@ def make_candidates(name, bases, edits, rooms, device_rooms, seed, exclude=()):
         made.append((f'room_{k:04d}.json', {'kind': 'room', 'base': ROOM_BASE, 'seed': f'{seed}/room/{k}', 'changes': changes, 'tiled': tiled}))
     seen = set_layouts(exclude)
     for k in range(device_rooms):
-        rng = random.Random(f'{seed}/droom/{k}');tiled, changes, plan = device_room_variant(rng);key = layout_key(tiled)
+        rng = random.Random(f'{seed}/droom/{k}');tiled, changes, plan = device_room_variant(rng, chained, mix);key = layout_key(tiled)
         if key in seen:continue  # few single-storey layouts exist, so repeats are common
         seen.add(key)
         made.append((f'droom_{k:04d}.json', {'kind': 'device_room', 'base': ROOM_BASE, 'seed': f'{seed}/droom/{k}', 'changes': changes, 'plan': plan, 'tiled': tiled}))
@@ -337,13 +338,19 @@ def main():
     make.add_argument('--edits', type=int, default=10, help='Edited variants per base level.')
     make.add_argument('--rooms', type=int, default=0, help='Rooms built from scratch.')
     make.add_argument('--device-rooms', type=int, default=0, help='Rooms with devices, checked by playing their plan.')
+    make.add_argument('--chained', type=float, default=0., help='Device rooms: chance that a storey gets a puzzle chaining two devices '
+                      '(lever_pusher, hold_bridge in device_rooms.py). Default 0, which keeps the rooms of earlier seeds.')
+    from device_rooms import MIXES
+    make.add_argument('--mix', choices=tuple(MIXES), help='Device rooms: draw puzzles and links from device_rooms.MIXES[NAME], '
+                      'devices2 adds fan lifts and one-role levers (solo_bridge) to the earlier kinds and chained puzzles; devices3 also the pulley (pulley_box).')
     make.add_argument('--exclude', nargs='+', default=[], help='Sets whose device rooms (and their mirror images) must not appear, such as a probe set.')
     make.add_argument('--seed', default='0');make.add_argument('--workers', type=int, default=6)
     args = parser.parse_args()
     sets = json.loads((HERE / 'level_sets.json').read_text(encoding='utf-8'))
     bases = [f for b in args.bases for f in (sets[b] if b in sets and isinstance(sets[b], list) else [b])]
+    if args.mix and args.chained:parser.error('--mix sets the puzzles itself; leave out --chained.')
     if any(b not in sets['train'] for b in bases) and args.edits:parser.error('Edit only training levels, so validation and test layouts stay unseen.')
-    files = make_candidates(args.name, bases if args.edits else [], args.edits, args.rooms, args.device_rooms, args.seed, args.exclude)
+    files = make_candidates(args.name, bases if args.edits else [], args.edits, args.rooms, args.device_rooms, args.seed, args.exclude, args.chained, args.mix)
     print(f'{len(files)} candidates; loading each in the browser', flush=True)
     results = check(files, args.workers)
     kept = {f: v[1] for f, v in results.items() if v[0]};rejected = {f: v[2] for f, v in results.items() if not v[0]}

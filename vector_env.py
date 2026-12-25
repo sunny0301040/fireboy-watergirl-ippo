@@ -55,6 +55,44 @@ def near_door_start(env,reach,rng,scatter=False):
         cells=list(zip(*np.nonzero(ok)));farthest=max(farthest,float(d[ok].max()))
         r,c=rng.choice(cells)
         spots[role]=((c+.5)*grid.tile,(r+.5)*grid.tile-16.-4.)
+    return _restart_at(env,spots,farthest)
+
+
+DEVICE_START_TILES=3
+
+
+def device_start(env,rng):
+    """Restart around one lever/pusher -> platform group, as if the level were cut down to that device: one role
+    (chosen at random) on a standing tile within DEVICE_START_TILES of one of the group's levers or pushers, the
+    other within DEVICE_START_TILES of one of its platforms (each on a tile its own route reaches, so it can still
+    walk to its door). The episode limit follows the farther role's walking distance to its door, as for near-door
+    starts. Returns (obs, snapshot), or None when the level has no such group or no tile fits."""
+    import numpy as np
+    from cooperation import CONTROLLERS
+    from features import ROLES,level_grid
+    grid=level_grid(env.level);members={}
+    for e in env.level['entities']:
+        g=(e.get('properties') or {}).get('group')
+        if g is not None and e['type'] in CONTROLLERS+('platform',):
+            members.setdefault(g,{'controller':[],'platform':[]})['platform' if e['type']=='platform' else 'controller'].append(e['authored_center'])
+    groups=[v for v in members.values() if v['controller'] and v['platform']]
+    if not groups:return None
+    group=rng.choice(groups);operator=rng.choice(ROLES)
+    below=np.vstack([grid.solid[1:],np.ones((1,grid.cols),bool)])
+    rows,cols=np.indices(grid.solid.shape);spots={};farthest=0.
+    for role in ROLES:
+        anchor=rng.choice(group['controller' if role==operator else 'platform'])
+        r0,c0=anchor['y']/grid.tile,anchor['x']/grid.tile;d=grid.distance[role]
+        ok=grid.open&below&np.isfinite(d)&(d>=2)&(abs(rows+.5-r0)<=DEVICE_START_TILES)&(abs(cols+.5-c0)<=DEVICE_START_TILES)
+        if not ok.any():return None
+        r,c=rng.choice(list(zip(*np.nonzero(ok))));farthest=max(farthest,float(d[r,c]))
+        spots[role]=((c+.5)*grid.tile,(r+.5)*grid.tile-16.-4.)
+    return _restart_at(env,spots,farthest)
+
+
+def _restart_at(env,spots,farthest):
+    """Move the roles to spots ({role: (x, y)} body centres), let them land and restart the episode there."""
+    from features import ROLES
     env.page.evaluate("""(spots) => {const st=Phaser.GAMES.find(Boolean).state.getCurrentState();
         for (const [key,[x,y]] of [['pers1',spots.fireboy],['pers2',spots.watergirl]]) {
             const b=st[key].body||st[key].sprite.body;b.x=x;b.y=y;b.setZeroVelocity();}}""",spots)
@@ -88,8 +126,15 @@ def _worker(conn,index,config,weights,reach):
 
     def start_episode(env,obs,snapshot):
         # With probability near_door_prob, restart near the doors at this level's current reach.
-        draw_start=rng.random() if config['near_door_prob'] or config['scatter_prob'] else 1.
-        if config['scatter_prob'] and draw_start>=1-config['scatter_prob']:
+        draw_start=rng.random() if config['near_door_prob'] or config['scatter_prob'] or config['device_start_prob'] else 1.
+        device_from=config['near_door_prob']  # device starts take the slice right after the near-door one
+        if config['device_start_prob'] and device_from<=draw_start<device_from+config['device_start_prob']:
+            moved=device_start(env,rng)
+            if moved:
+                tiles=[t for t in _path_tiles(env,moved[1]).values() if math.isfinite(t)]
+                return moved[0],new_episode(env,moved[1],near=max(tiles,default=0.),kind='device')
+            obs,info=env.reset();snapshot=info['snapshot']
+        elif config['scatter_prob'] and draw_start>=1-config['scatter_prob']:
             moved=near_door_start(env,0.,rng,scatter=True)
             if moved:
                 tiles=[t for t in _path_tiles(env,moved[1]).values() if math.isfinite(t)]
@@ -163,12 +208,12 @@ class GameWorkers:
 
     def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every,
                  near_door_prob=0.,near_door_start=8.,near_door_step=4.,near_door_back=1.,near_door_mix=0.,
-                 near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.):
+                 near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.,device_start_prob=0.):
         config=dict(levels=list(levels),seed=seed,max_steps=max_steps,action_repeat=action_repeat,
             reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every,
             near_door_prob=near_door_prob,near_door_step=near_door_step,near_door_back=near_door_back,near_door_mix=near_door_mix,
             near_door_min=near_door_min,near_door_max=near_door_max,
-            scatter_prob=scatter_prob,mirror_prob=mirror_prob)
+            scatter_prob=scatter_prob,mirror_prob=mirror_prob,device_start_prob=device_start_prob)
         context=mp.get_context('spawn');self.connections=[];self.processes=[]
         self.levels=list(levels);self.weights=context.Array('d',[1.]*len(self.levels),lock=False)
         # Per-level start distance (walking tiles from the doors) of near-door episodes, shared by all games.
