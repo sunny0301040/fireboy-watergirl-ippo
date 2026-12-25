@@ -2,9 +2,10 @@
 
 Usage: python level_evaluation/pushers/summary.py RESULT.json [RESULT.json ...] [--set variants/probe_pushers]
 
-RESULT.json is an evaluate_levels.py (or ego_obs_v2.evaluate_levels) output. --set keeps only the rooms of that set
+RESULT.json is an evaluate_levels.py (or ego_obs_v2.evaluate_levels, pushers/evaluate_idle.py, pushers/plan_control.py) output. --set keeps only the rooms of that set
 (default: every pusher room in the file, from either set), so a wider evaluation such as one on all of probe_devices can
-be read too. Per file and kind of room: episodes cleared, deaths, path progress, and per episode the cooperation
+be read too. Per file and kind of room: episodes cleared, deaths, path progress (both roles, then Fireboy / Watergirl:
+with a partner replaced by an idle or random one, the other role's own progress is the one to compare), and per episode the cooperation
 measures of cooperation.CooperationTracker (lever/pusher -> platform groups):
   activations  a group switched on (someone stood on a pusher, or a box did);
   assists      while it was on, the partner of the role who switched it entered the platform's area;
@@ -48,14 +49,17 @@ def main():
             label = kind(json.loads((ROOT / 'level_variants' / level['level'][len('variants/'):]).read_text(encoding='utf-8')))[0]
             groups[label] += level['episodes'];groups['all'] += level['episodes']
             per_room.append((Path(level['level']).stem, label, sum(e['success'] for e in level['episodes']), len(level['episodes'])))
-        print(f"== {path}: {result.get('source')} ({result.get('observation')}), {len(per_room)} pusher rooms")
+        water = result.get('watergirl_source', result.get('source'))
+        pair = result.get('source') if water == result.get('source') else f"fireboy {result.get('source')}, watergirl {water}"
+        print(f"== {path}: {pair} ({result.get('observation')}), {len(per_room)} pusher rooms")
         if not per_room:continue
         print('  | rooms | cleared | died | path progress | activations | assists | response | waiting | early | failures |')
         for label in ['all'] + sorted(k for k in groups if k != 'all'):
             E = groups[label];n = len(E);c = [e['cooperation'] for e in E]
-            progress = sum(1 - e['closest_path_tiles'][r] / max(e['start_path_tiles'][r], 1) for e in E for r in ('fireboy', 'watergirl')) / (2 * n)
+            role = {r: sum(1 - e['closest_path_tiles'][r] / max(e['start_path_tiles'][r], 1) for e in E) / n for r in ('fireboy', 'watergirl')}
             response = [s for x in c for s in x.get('response_steps') or []];waiting = [s for x in c for s in x.get('wait_steps') or []]
-            print(f"  | {label} | {sum(e['success'] for e in E)}/{n} | {sum(e['died'] for e in E)} | {progress:.3f} | "
+            print(f"  | {label} | {sum(e['success'] for e in E)}/{n} | {sum(e['died'] for e in E)} | "
+                  f"{(role['fireboy'] + role['watergirl']) / 2:.3f} ({role['fireboy']:.2f} / {role['watergirl']:.2f}) | "
                   f"{sum(x['activations'] for x in c) / n:.2f} | {sum(x['assists'] for x in c) / n:.2f} | "
                   f"{statistics.median(response) if response else '-'} | {round(statistics.mean(waiting), 1) if waiting else '-'} | "
                   f"{sum(x['premature_releases'] for x in c)} | {sum(x['coordination_failures'] for x in c)} |")
