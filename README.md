@@ -1030,6 +1030,217 @@ env = LiveEgoEnv(page, level_path=path, action_repeat=8, max_steps=600)
 - `ego3_check.py` 的結果寫到 `map_check/results/observation_ego3_live/`（不加 `--live` 時是 `observation_ego3/`），變體寫在其中的 `variants/<組名>__<檔名>.json`；總表是 `observation_ego3_live_summary.md`（`observation_ego3_summary.md`），變體排在 48 關後面。
 - 同時開好幾個檢查程式時，遊戲偶爾會出現音效錯誤（`createBufferSource`）或逾時，該關會記成 error（5 組同時跑時 48 關錯了 29 關，2 組時偶爾錯 1、2 關；2 組再加 2 個測試用的遊戲時錯了 8 關）。單獨重跑那幾關即可。
 
+### 推桿房間合作實驗（2026-12-25）
+
+這組實驗回答兩個問題：純 IPPO 學不學得會「一人壓著推桿、另一人通過」這種合作，以及多給推桿手一份功勞（啟用獎勵）有沒有幫助。
+
+- 仍是純 IPPO：每個角色有自己的 actor、critic 和 optimizer，沒有示範資料。腳本解法（`device_rooms.PlanPlayer`）只用在評估。
+- 既有程式都沒改。新增的是 `level_evaluation/pushers/`、`ego_obs_v2/enabling.py`、`ego_obs_v2/train_enabling.py`，以及兩份關卡清單 `level_variants/train_pushers/`、`level_variants/probe_pushers/`。
+
+#### 為什麼做：validation 的卡關診斷
+
+只用現有資料分析：5 個模型（v2 到 1,500 萬步的 ego3）的 validation 評估、沒看過的帶機關 room 評估，以及關卡擷取檔。沒有重跑模型；停的位置是從「兩人離自己的門最近剩幾格」反推的。
+
+- 5 個模型停的位置幾乎一樣，都在不用機關能走到的最遠處。下一步一定要替隊友做事：開關風扇、拉拉桿，或是壓推桿、推箱子把門撐開。
+- forest_21、25、25_1 第一個擋路的是風扇氣流。原本的觀測沒有氣流的方向和推力，ego_obs_v2 的 ego3 已經補上。
+- 需要一人壓著推桿讓另一人通過的合作完全沒學會，練過也一樣（見下面第二張表）。這和觀測無關。
+
+| 關卡 | 停的位置（每個模型都一樣） | 要過去需要 |
+|---|---|---|
+| forest_21 | 火人停在往上吹的風扇 106 的氣流裡 | 水人拉桿 103 關掉風扇 106，火人才下得去；火人再拉桿 101 打開風扇 104，把水人吹上去。兩人要互相開路 |
+| forest_25、25_1 | 兩人停在 (7,31) 一帶，在風扇 100 往左吹的氣流裡 | 多半要先用拉桿 101 關掉風扇；兩人的門在平台 104 下面，還要有人壓著推桿 103 |
+| forest_13、13_1 | 兩人停在 (22,28)，緊貼直立平台 116（13_1 是 113） | 撐開平台的推桿 105、106 在平台另一側，要推箱子 |
+| forest_05 | 火人停在出生區的頂端 | 擋住他的平台 100，只有水人拿得到它的拉桿 105 |
+
+沒看過的帶機關 room（`probe_devices`，每間 2 局）的通關局數：
+
+| 房間裡的機關 | v2 | 1,000 萬步 | 1,500 萬步 |
+|---|---:|---:|---:|
+| 拉桿開閘門 | 4/34 | 10/34 | 12/34 |
+| 箱子壓推桿開閘門 | 4/36 | 0/36 | 2/36 |
+| 拉桿放橋 | 0/30 | 0/30 | 0/30 |
+| 推桿閘門（兩人輪流壓） | 0/34 | 0/34 | 0/34 |
+| 升降梯（兩人輪流壓） | 0/36 | 0/36 | 0/36 |
+
+- 推桿閘門和升降梯在 `train_devices` 裡各出現在 127–200 個房間，所以不是沒練過。
+- 卡住的機關類型在 36 個訓練關裡很少：側吹的風扇只有 2 關（forest_26、28），一開始關著、要別人打開的往上吹風扇只有 3 關（forest_20、27、27_1）。帶機關 room 完全沒有風扇。
+- 走路距離（`LevelGrid`）不考慮機關，會誤導模型：
+  - forest_05 的水人找不到路，只能用直線距離，等於叫她往牆上走；
+  - 關著的推桿閘門被當成通道，所以站在門前看起來已經很接近門。
+
+所以先用最簡單、一定要合作才能過的推桿房間，確認純 IPPO 學不學得會。
+
+#### 關卡清單與評估工具
+
+`level_evaluation/pushers/make_sets.py` 從帶機關 room 挑出符合這些條件的房間：最多 2 層；謎題只有推桿閘門；樓層之間是樓梯或升降梯；至少有一個推桿閘門或升降梯。挑出的房間寫成兩份清單。房間本身沒有複製或修改，清單只指向原本的檔案：
+
+| 清單 | 來源 | 房間 |
+|---|---|---|
+| `variants/train_pushers`（訓練） | `train_devices` | 56 間：1 層 1 道推桿閘門 29、2 層升降梯 8、2 層 1 道推桿閘門 8、2 層推桿閘門加升降梯 6、2 層 2 道推桿閘門加升降梯 3、2 層 2 道推桿閘門 2 |
+| `variants/probe_pushers`（評估，沒練過） | `probe_devices` | 8 間：1 層 1 道推桿閘門 5（droom_0001、0022、0041、0047、0051）、2 層推桿閘門加升降梯 2（0012、0044）、2 層 2 道推桿閘門 1（0048） |
+
+```powershell
+# 評估：和 before.json 相同的設定（每間 5 局、最多 1,200 步）；加 --mirror 是左右翻轉
+& $python -m ego_obs_v2.evaluate_levels <checkpoint.pt> 5 level_evaluation/pushers/<結果>.json variants/probe_pushers --max-steps 1200
+
+# 依房間類型整理通關與合作指標，可以一次給好幾個結果
+& $python level_evaluation/pushers/summary.py level_evaluation/pushers/before.json level_evaluation/pushers/<結果>.json --set variants/probe_pushers
+
+# 腳本照解法玩（只用於評估）：預設是兩份清單共 64 間
+& $python level_evaluation/pushers/plan_control.py level_evaluation/pushers/plan_control.json
+
+# 把一個角色換成不動的隊友（每步都不按鍵）；亂動的隊友改用 ego_obs_v2.evaluate_levels 的 --watergirl random
+& $python level_evaluation/pushers/evaluate_idle.py <checkpoint.pt> 5 <結果>.json variants/probe_pushers --max-steps 1200 --watergirl idle
+```
+
+- `summary.py` 的指標來自 `cooperation.CooperationTracker`：
+  - 路徑進度：兩人合計，括號裡是火人／水人；
+  - 啟動：推桿或拉桿控制的機關組被打開；
+  - 協助：機關開著時，打開它的人的隊友走進平台範圍；
+  - 回應：從打開到隊友進入的步數；
+  - 等待：隊友在平台旁站著等的步數；
+  - 提早放開：隊友還在平台範圍時就關掉；失敗：提早放開後 30 步內隊友死亡。
+- 腳本照解法玩 64 間：64/64 通關、0 錯誤，中位數 86 步。測試的 8 間每局平均 1.62 次啟動、1.38 次協助；1 層的房間是 1 次啟動、1 次協助。這是完美合作時這些指標的參考值。
+- 1 層推桿閘門的交接是兩人輪流壓，但門一直開著，所以追蹤器算成 1 次啟動、1 次協助；有升降梯的房間才會算出 2 次啟動、1 次協助。
+
+#### 啟用獎勵（`ego_obs_v2.train_enabling`）
+
+這是 `ego_obs_v2.train_levels` 加上 frontier_ippo 的啟用獎勵（`frontier_ippo/enabling.py`，沒改），用來做對照實驗：
+
+| 項目 | 分數 | 說明 |
+|---|---|---|
+| 協助 | +2 | 自己打開推桿或拉桿後，隊友走進平台範圍；每組機關每局一次 |
+| 頂住 | 每步 +0.05 | 隊友在平台範圍、機關開著，每組最多 +1 |
+| 提早放開 | −2 | 提早放開後 30 步內隊友死亡 |
+| 上限 | +6 | 每個角色每局 |
+
+- 只加到打開機關的那個角色自己的獎勵；團隊獎勵（V8）兩人照樣共用。
+- 加 `--enabling` 才會加進獎勵。不加時一樣計算並寫進訓練資料夾的 `enabling.csv`，只是不加進獎勵，所以對照組跑的是同一份程式。
+- `config.json` 和每個 checkpoint 的 `run_config` 會多記 `enabling`：是否加入、各項分數，以及 4 個相關檔案的 sha256。
+- 限制：1 層推桿閘門的交接是同一次啟動，所以只有第一個壓推桿的角色拿得到獎勵。
+
+```powershell
+# 參數和 ego_obs_v2.train_levels 完全相同；加 --enabling 是有啟用獎勵的那組
+& $python -m ego_obs_v2.train_enabling --levels variants/train_pushers --observation ego3 <其他參數> --enabling
+```
+
+#### 第一輪結果
+
+兩組都從 1,500 萬步的 ego3 模型（`ippo_levels_run_20261223_205027_324751` 的 final）開始，各練 100 萬步，只差在有沒有 `--enabling`：
+
+```powershell
+& $python -m ego_obs_v2.train_enabling --levels variants/train_pushers --observation ego3 --envs 2 --rollout 256 --total-steps 1000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --entropy-coef 0.01 --checkpoint-every 200 --seed 2032 --init-weights-from ippo_levels_run_20261223_205027_324751/checkpoints/step_005000000_u02442_final.pt --enabling
+```
+
+- 在記憶體 15.6 GB 的電腦上兩組同時跑。每組 2 個遊戲，每個遊戲 256 步更新一次，所以每次更新仍是 512 步。速度約每秒 50–63 步，各花約 5.5 小時，0 個 worker 錯誤。
+
+沒練過的 8 間測試房間，每間 5 局：
+
+| 模型 | 通關 | 路徑進度 | 每局啟動 | 每局協助 | 回應（步） | 等待（步） | 提早放開 |
+|---|---|---|---|---|---|---|---|
+| 訓練前（1,500 萬步） | 0/40 | 0.43 | 1.02 | 0.00 | – | – | 0 |
+| 對照組 | 13/40 | 0.69 | 1.93 | 0.70 | 20.5 | 11.8 | 4 |
+| 啟用獎勵組 | 15/40 | 0.66 | 2.55 | 0.62 | 7 | 1.8 | 2 |
+| 腳本照解法（每間 1 局） | 8/8 | 1.00 | 1.62 | 1.38 | 16 | 8.6 | 0 |
+
+| 房間 | 類型 | 門在 | 訓練前 | 對照組 | 啟用獎勵組 |
+|---|---|---|---|---|---|
+| droom_0001 | 1 層 | 左 | 0/5 | 5/5 | 5/5 |
+| droom_0047 | 1 層 | 左 | 0/5 | 5/5 | 5/5 |
+| droom_0051 | 1 層 | 左 | 0/5 | 3/5 | 5/5 |
+| droom_0022 | 1 層 | 右 | 0/5 | 0/5 | 0/5 |
+| droom_0041 | 1 層 | 右 | 0/5 | 0/5 | 0/5 |
+| droom_0012、0044 | 2 層，推桿閘門加升降梯 | – | 0/10 | 0/10 | 0/10 |
+| droom_0048 | 2 層，2 道推桿閘門 | – | 0/5 | 0/5 | 0/5 |
+
+- 所有模型都是 0 死亡。
+- **純 IPPO 學得會 1 層的推桿交接。** 沒練過的 1 層房間從 0/25 進步到 13–15/25，過關的局都有協助紀錄，大多是水人頂住、火人通過。
+- **啟用獎勵沒有讓通關變多，但交接變快了。**
+  - 通關數：15 對 13，只差在 droom_0051 的 2 局。訓練中從正常起點通關是 282/1,070 對 283/1,075。
+  - 交接：過關的局裡，從打開推桿到隊友進入，啟用獎勵組每局約 6 步，對照組 43–82 步。過關步數是 57、73、135 對 88、97、214。
+  - 每組只有一個種子。
+- **兩組都只會往左邊的門走。**
+  - 訓練後半段的 1 層房間、從正常起點：門在左 169/170（啟用獎勵組）、162/168（對照組）；門在右 40/114、30/112。
+  - 左右翻轉評估（`--mirror`）證實是方向的問題，和房間本身無關：
+
+    | | 原本門在左（翻轉後在右） | 原本門在右（翻轉後在左） |
+    |---|---|---|
+    | 啟用獎勵組 | 15/15 → 4/15 | 0/10 → 10/10 |
+    | 對照組 | 13/15 → 4/15 | 0/10 → 5/10 |
+
+  - 訓練清單裡 1 層的房間有 13 間門在右、16 間門在左，兩種都練過，所以這是起點模型的偏好，不是房間不夠。1,000 萬步和 1,500 萬步那兩輪都沒有開 `--mirror-prob`。
+  - 翻轉評估有兩點還沒查清楚：
+    - 啟用獎勵組翻轉後在 0022、0041 過關 10 局，卻沒有記到協助；
+    - 對照組翻轉後的 0041，兩人都走到了門邊（3–11 px），卻沒有過關。
+- **2 層房間仍然 0 通關，但有進展。**
+  - 推桿閘門加升降梯的房間，路徑進度從 0.26 進步到約 0.49，每局約 1 次協助。
+  - 2 道推桿閘門的 droom_0048，啟用獎勵組每局打開 9.2 次推桿，但 0 次協助。
+- 結果檔都在 `level_evaluation/pushers/`：`before.json`、`after_control.json`、`after_enabling.json`、`after_control_mirror.json`、`after_enabling_mirror.json`、`plan_control.json`。
+- 模型只在訓練用的那台電腦上，沒有放進 git：啟用獎勵組是 `ippo_levels_run_20261225_163820_022613`，對照組是 `ippo_levels_run_20261225_163843_598456`。
+
+#### 第二輪：左右翻轉混練（2026-12-26 執行中）
+
+兩組各從自己第一輪的 final 接著練 100 萬步，一半的局左右翻轉（`--mirror-prob 0.5`），種子 2034，其他參數和第一輪相同：
+
+```powershell
+& $python -m ego_obs_v2.train_enabling --levels variants/train_pushers --observation ego3 --envs 2 --rollout 256 --total-steps 1000000 --near-door-prob 0.2 --scatter-prob 0.1 --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --checkpoint-every 200 --seed 2034 --init-weights-from <第一輪的 final.pt> [--enabling]
+```
+
+- 開始前的檢查：
+  - ego3 的 468 個輸入翻轉後是一一對應的重排，翻兩次會回到原樣；
+  - 50 個輸入會變號（`dx` 27、`vx` 8、`angle` 6、`turn` 6、氣流 `across` 2、`waypoint_dx` 1），推力 `push`、沿氣流的位置 `along` 這類左右不變的輸入不變號；
+  - 3,072 步的短測：兩組各約一半的局是翻轉的，翻轉的局也有過關，0 錯誤。
+- 翻轉只發生在觀測和動作上，遊戲本身不變，所以啟用獎勵讀的是真實的遊戲狀態，不受影響。
+
+#### 接下來的實驗（兩台電腦分工）
+
+`train_levels.py` 是單一程式，兩個角色的網路要在同一個程式裡更新，所以一個訓練沒辦法拆到兩台電腦。兩台電腦各自跑完整的實驗：
+
+- 16 個遊戲的電腦（約每秒 170 步）：跑全部關卡的長訓練；
+- 記憶體 15.6 GB 的電腦（最多兩組，每組約每秒 50 步）：跑推桿房間的小實驗和所有評估。
+
+| 任務 | 在哪跑 | 什麼時候 | 回答的問題 |
+|---|---|---|---|
+| 1. 新觀測的對照續訓 | 16 個遊戲的電腦 | 現在就可以 | 只修正觀測，原版關卡會不會進步？特別是卡在風扇的 forest_21、25、25_1 |
+| 2. 推桿實驗多跑兩個種子 | 16 個遊戲的電腦 | 任務 1 之後 | 啟用獎勵讓交接變快，是不是只是一個種子的運氣？ |
+| 3. 全部關卡的翻轉混練 | 16 個遊戲的電腦 | 任務 1 之後，而且第二輪證實翻轉有效 | 加了翻轉，全部關卡會不會進步？ |
+| 更接近原版的機關房間 | 維護 `device_rooms.py` 的人 | 和任務 1 同時 | 練過風扇、滑輪、多組連動後，卡在這些機關的 validation 關能不能過？ |
+| validation 的子目標評估 | 記憶體 15.6 GB 的電腦 | 現在 | 0 通關之外，看得出哪一關往前推進了嗎？ |
+
+**任務 1：** 和 `ippo_levels_run_20261223_205027_324751`（500 萬步續訓）完全相同的指令和種子，只把入口換成 `ego_obs_v2.train_levels`，所以兩輪唯一的差別就是觀測。1,000 萬步的 checkpoint 是 436 維，載入時會自動轉成 468 維（見[接續現有的 ego3 模型](#接續現有的-ego3-模型)）。用 16 個遊戲約 8 小時。
+
+```powershell
+& $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2031 --init-weights-from ippo_levels_run_20261222_233653_731471/checkpoints/step_010000000_u04883_final.pt
+```
+
+- 要和原本那一輪比，所以訓練完成前不要改 `variants/train_devices`、`variants/train_mix`。
+- 比較：從原本出生點的訓練關通關率、validation 的路徑進度，以及 `probe_devices`。
+
+**任務 2：** 第一輪的指令，種子改成 2035 和 2036，每個種子各跑有、沒有 `--enabling` 兩組，共 4 組，可以同時跑。每組維持 2 個遊戲和 `--rollout 256`，才能和第一輪比。
+
+```powershell
+& $python -m ego_obs_v2.train_enabling --levels variants/train_pushers --observation ego3 --envs 2 --rollout 256 --total-steps 1000000 --near-door-prob 0.2 --scatter-prob 0.1 --lr-final-fraction 0.3 --entropy-coef 0.01 --checkpoint-every 200 --seed 2035 --init-weights-from ippo_levels_run_20261223_205027_324751/checkpoints/step_005000000_u02442_final.pt --enabling
+# 同一個種子的對照組：同一行拿掉 --enabling。再用 --seed 2036 各跑一次
+```
+
+- 4 組同時跑、每組 2 個遊戲時，16 個遊戲的電腦上的速度還沒有實測。
+
+**任務 3：** 任務 1 的指令加 `--mirror-prob 0.5`，和任務 1 比就是翻轉的效果。不要和任務 1 同時跑，因為各分 8 個遊戲就和原本那一輪不一樣了。
+
+**更接近原版的機關房間：**
+- 新房間放在新的資料夾（例如 `level_variants/train_devices2`），不要覆蓋 `train_devices`、`probe_devices`。推桿清單指向裡面的檔名，任務 1 也要用原本的房間。
+- 優先補卡關診斷找到的類型：側吹的風扇、一開始關著要別人打開的往上吹風扇、只有一個角色拿得到但另一個角色需要的開關、一層 2–3 個串聯的機關、滑輪和吊台。
+- 每間附解法（plan），用 `plan_control.py` 確認腳本照解法能過；新的房型用 `map_check/ego3_check.py --live` 檢查觀測。
+- 從原版關卡切區段時只用訓練關，不用 validation 和 test。
+- 門的方向不必另外補：訓練房間裡門在右的已經有 13 間，模型偏左要靠翻轉混練解決。
+
+**兩台電腦共同的約定：**
+- 從同一個 commit 開始，開始前用 `ego_obs_v2.check_checkpoint` 確認起點模型的環境指紋和目前相同。
+- 對照組和實驗組在同一台電腦上同時跑。
+- 評估集中在同一台電腦，用同一個指令和種子。
+- 分享 checkpoint 和之前一樣，放在訓練資料夾原本的路徑（一個約 3.6 MB），只放 final 和需要的。
+- 誰在跑什麼，記在 PR 說明裡。
+
 ### 其他關卡評估
 
 - `level_capture.js`：在遊戲載入關卡後，從執行中的遊戲讀出寶石、門、機關、液體和地面多邊形，寫成與 `parsed_level/level_map.json` 相同格式的 `parsed_level/levels/<關卡名>.json`。forest_01 讀出的結果與原本的地圖檔一致。`workflow_utils.game_environment(level_file=...)` 會先讀取這個檔案，再把它交給環境。
@@ -1371,6 +1582,8 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | `features.py`、`parsed_level/level_map.json` | 編碼 108 維觀測，計算共享獎勵與過池事件。[觀測與獎勵](features.py) · [原版關卡地圖](parsed_level/level_map.json) |
 | `ego_obs_v2/` | 看得到所有會動機關的 ego（354 維）和 ego3（468 維）觀測，含訓練、評估、接續舊 ego3 模型和 checkpoint 檢查入口。[說明](#ego_obs_v2-觀測與逐關檢查) |
 | `map_check/` | 48 個森林關卡和網頁版的逐關比對，以及觀測的靜態和動態檢查。[總表](map_check/results/summary.md) · [說明](#ego_obs_v2-觀測與逐關檢查) |
+| `level_evaluation/pushers/`、`level_variants/train_pushers/`、`level_variants/probe_pushers/` | 推桿房間合作實驗的關卡清單、評估工具（依房間類型整理、腳本解法參考、換成不動的隊友）和結果。[說明](#推桿房間合作實驗2026-12-25) |
+| `ego_obs_v2/enabling.py`、`ego_obs_v2/train_enabling.py` | 啟用獎勵的對照訓練入口，仍是純 IPPO。[說明](#啟用獎勵ego_obs_v2train_enabling) |
 | `pool_demonstrations.py` | 收集原始起點的成功過池示範，訓練指定角色的 actor。[過池示範](pool_demonstrations.py) |
 | `plot_training.py` | 讀取訓練 CSV 並輸出曲線。[繪圖](plot_training.py) |
 | `verify_env.py`、`environment_validation_summary.json` | 環境驗收入口與已保存的固定步進驗收摘要。[驗收入口](verify_env.py) · [驗收摘要](environment_validation_summary.json) |
