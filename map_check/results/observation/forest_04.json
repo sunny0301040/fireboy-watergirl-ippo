@@ -1,0 +1,335 @@
+{
+ "level": "forest_04",
+ "devices": [
+  {
+   "id": 100,
+   "type": "lever",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "body",
+     2
+    ]
+   ],
+   "reader_reads": "body",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 101,
+   "type": "pusher",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 102,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 103,
+   "type": "platform",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 104,
+   "type": "box",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 1.3
+  },
+  {
+   "id": 105,
+   "type": "pulley",
+   "group": null,
+   "bound": true,
+   "reader_body": false,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "platform1",
+     2
+    ],
+    [
+     "platform2",
+     2
+    ]
+   ],
+   "in_rays": false
+  }
+ ],
+ "pokes": [
+  {
+   "poke": {
+    "kind": "lever",
+    "device": 100
+   },
+   "applied": {
+    "flipped": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "lever",
+     "moved_px": 5.4,
+     "turned_rad": 1.198,
+     "moving_body": "body",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "body",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": false,
+     "observer": [
+      144,
+      65
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 103,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      368,
+      698
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 8,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 1040,
+    "y": 391.40000000000003,
+    "device": 101
+   },
+   "applied": {
+    "placed": [
+     1040,
+     391.40000000000003
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 101,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      1040,
+      394
+     ],
+     "obs_changed": {
+      "device_slots": 2,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 102,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      240,
+      89
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 8,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 104
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 104,
+     "type": "box",
+     "moved_px": 32.6,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 1.3,
+     "observer": [
+      1103,
+      65
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "each": [
+     {
+      "vy": 150
+     },
+     {
+      "vy": -150
+     }
+    ],
+    "device": 105
+   },
+   "applied": {
+    "kicked": 2
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 105,
+     "type": "pulley",
+     "moved_px": 11.3,
+     "turned_rad": 0.0,
+     "moving_body": "platform1",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_follows_motion": false,
+     "reader_reads": null,
+     "in_rays": false,
+     "observer": [
+      496,
+      473
+     ],
+     "obs_changed": {
+      "device_slots": 0,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    }
+   ]
+  }
+ ],
+ "seconds": 13.9
+}

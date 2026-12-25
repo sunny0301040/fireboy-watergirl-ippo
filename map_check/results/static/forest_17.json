@@ -1,0 +1,119 @@
+{
+ "level": "forest_17",
+ "map": {
+  "width_px": 1248,
+  "height_px": 928,
+  "tile": 32.0,
+  "rows": 29,
+  "columns": 39
+ },
+ "ground": {
+  "captured_polygons": 130,
+  "live_solid_fixtures": 130,
+  "only_in_capture": [],
+  "only_in_game": [],
+  "ground_fixtures_not_solid": 0,
+  "ground_edge_or_chain_fixtures": 0,
+  "static_solids_without_owner": []
+ },
+ "v2_static_parts": {
+  "probe": 0,
+  "encoder": 0,
+  "only_in_probe": [],
+  "only_in_encoder": []
+ },
+ "tiles": {
+  "solid_with_nothing_there": [],
+  "free_but_fully_solid": [],
+  "centre_test_differs": [],
+  "partial_tiles": 38,
+  "partial_read_solid_under_half": [],
+  "partial_read_free_over_half": [],
+  "mechanism_static_read_free": []
+ },
+ "mechanism_static": [],
+ "tiles_v2": {
+  "added": [],
+  "changed_from_original": 0,
+  "solid_with_nothing_there": [],
+  "free_but_half_or_more": [],
+  "solid_under_half": [],
+  "mechanism_static_read_free": []
+ },
+ "liquids": {
+  "captured_pools": 0,
+  "live_pools": 0,
+  "live_pools_without_kind": [],
+  "sensor_shapes_only_in_capture": 0,
+  "sensor_shapes_only_in_game": 0,
+  "tiles": {
+   "fire": {
+    "tiles": 0,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   },
+   "water": {
+    "tiles": 0,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   },
+   "green": {
+    "tiles": 0,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   }
+  }
+ },
+ "rays": {
+  "spots": 743,
+  "solid_differs": 0,
+  "solid_v2_differs": 0,
+  "liquid_differs": 0,
+  "solid_max_abs_px": 0,
+  "solid_v2_max_abs_px": 0,
+  "solid_rays_over_8px": 0,
+  "solid_v2_rays_over_8px": 0,
+  "examples": {
+   "solid": [],
+   "solid_v2": [],
+   "liquid": []
+  }
+ },
+ "doors": [
+  {
+   "role": "fireboy",
+   "anchor": [
+    96,
+    128
+   ],
+   "sensor_bbox": [
+    64.0,
+    128.0,
+    128.0,
+    136.0
+   ],
+   "anchor_minus_sensor": [
+    0.0,
+    -8.0
+   ]
+  },
+  {
+   "role": "watergirl",
+   "anchor": [
+    192,
+    128
+   ],
+   "sensor_bbox": [
+    160.0,
+    224.0,
+    128.0,
+    136.0
+   ],
+   "anchor_minus_sensor": [
+    0.0,
+    -8.0
+   ]
+  }
+ ],
+ "seconds": 7.5
+}

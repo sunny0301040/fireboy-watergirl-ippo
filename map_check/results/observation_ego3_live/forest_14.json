@@ -1,0 +1,364 @@
+{
+ "level": "forest_14",
+ "file": "forest/levels/forest_14.json",
+ "live": true,
+ "devices": [
+  {
+   "id": 100,
+   "type": "wind",
+   "group": 2,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 101,
+   "type": "box",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 1.3
+  },
+  {
+   "id": 102,
+   "type": "roman",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "joint.A",
+     2
+    ],
+    [
+     "joint.B",
+     0
+    ]
+   ],
+   "reader_reads": "joint.A",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  }
+ ],
+ "spots": {
+  "devices": 3,
+  "by_type": {
+   "wind": 1,
+   "box": 1,
+   "roman": 1
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 9,
+  "problems": []
+ },
+ "platform_start": [],
+ "pokes": [
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 101
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 101,
+     "type": "box",
+     "moved_px": 22.3,
+     "turned_rad": 0.025,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 1.3,
+     "observer": [
+      1097,
+      98
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0078,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "w": 3.0,
+    "device": 102
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 102,
+     "type": "roman",
+     "moved_px": 0.3,
+     "turned_rad": 0.662,
+     "moving_body": "joint.A",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "joint.A",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      848,
+      312
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 5,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.1052,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "group",
+    "group": 2
+   },
+   "applied": {
+    "switched": [
+     "wind"
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      80,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  }
+ ],
+ "links": [],
+ "travel": [],
+ "winds": {
+  "weight_n": 29.837,
+  "fans": [
+   {
+    "id": 100,
+    "length_px": 320.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 10,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       80,
+       544
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -84.755
+      ],
+      "formula_n": 84.755,
+      "formula_after_step_n": 78.922,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3535,
+       "across": 0.0,
+       "push": 0.6613,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       80,
+       464
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -53.811
+      ],
+      "formula_n": 53.811,
+      "formula_after_step_n": 51.233,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5734,
+       "across": 0.0,
+       "push": 0.4293,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       80,
+       384
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -20.645
+      ],
+      "formula_n": 20.645,
+      "formula_after_step_n": 22.015,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7912,
+       "across": 0.0,
+       "push": 0.1845,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.55,
+      "at": [
+       160,
+       464
+      ],
+      "skipped": "in the ground or off the map"
+     }
+    ]
+   }
+  ],
+  "points": 3,
+  "problems": []
+ },
+ "same_as_ego": {
+  "snapshots": 18,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "wind": [
+    100
+   ],
+   "roman": [
+    102
+   ],
+   "box": [
+    101
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 0,
+  "slot_fills": 54,
+  "never_in_slots": []
+ },
+ "seconds": 15.6
+}

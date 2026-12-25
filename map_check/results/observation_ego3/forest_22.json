@@ -1,0 +1,829 @@
+{
+ "level": "forest_22",
+ "live": false,
+ "devices": [
+  {
+   "id": 100,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 101,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 102,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 103,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 104,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 105,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 106,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 107,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 108,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 109,
+   "type": "pusher",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 110,
+   "type": "pusher",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 111,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  }
+ ],
+ "spots": {
+  "devices": 12,
+  "by_type": {
+   "wind": 5,
+   "platform": 5,
+   "pusher": 2
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 72,
+  "problems": []
+ },
+ "platform_start": null,
+ "pokes": [
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 80,
+    "y": 839.4,
+    "device": 109
+   },
+   "applied": {
+    "placed": [
+     80,
+     839.4
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 105,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      379,
+      112
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    },
+    {
+     "id": 109,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      80,
+      842
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 111,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1040,
+      347
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 960,
+    "y": 839.4,
+    "device": 110
+   },
+   "applied": {
+    "placed": [
+     960,
+     839.4
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 106,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      133
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 107,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      69
+     ],
+     "obs_changed": {
+      "device_slots": 3,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 108,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1147,
+      656
+     ],
+     "obs_changed": {
+      "device_slots": 5,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true
+    },
+    {
+     "id": 110,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      960,
+      842
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "group",
+    "group": 4
+   },
+   "applied": {
+    "switched": [
+     "wind",
+     "wind",
+     "wind",
+     "wind",
+     "wind"
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      784,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    },
+    {
+     "id": 101,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      208,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    },
+    {
+     "id": 102,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      656,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    },
+    {
+     "id": 103,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      1168,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    },
+    {
+     "id": 104,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      496,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "switch": 109,
+   "type": "pusher",
+   "group": 5,
+   "acted": [
+    105,
+    111
+   ],
+   "same_group": [
+    105,
+    111
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  },
+  {
+   "switch": 110,
+   "type": "pusher",
+   "group": 0,
+   "acted": [
+    106,
+    107,
+    108
+   ],
+   "same_group": [
+    106,
+    107,
+    108
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  }
+ ],
+ "travel": [
+  {
+   "id": 105,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 5,
+   "dy": 0,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 22,
+   "still_moving": false,
+   "moved_px": [
+    -160.3,
+    0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    160.0,
+    0.0
+   ],
+   "cos_to_ego3_travel": -1.0,
+   "length_ratio": 1.002,
+   "error_px": 320.3,
+   "started_at_rest": null,
+   "back_error_px": null
+  },
+  {
+   "id": 106,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -96.0
+   ],
+   "cos_to_ego3_travel": -1.0,
+   "length_ratio": 1.003,
+   "error_px": 192.3,
+   "started_at_rest": null,
+   "back_error_px": null
+  },
+  {
+   "id": 107,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -96.0
+   ],
+   "cos_to_ego3_travel": -1.0,
+   "length_ratio": 1.003,
+   "error_px": 192.3,
+   "started_at_rest": null,
+   "back_error_px": null
+  },
+  {
+   "id": 108,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 3,
+   "dy": 0,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    -96.3,
+    0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    96.0,
+    0.0
+   ],
+   "cos_to_ego3_travel": -1.0,
+   "length_ratio": 1.003,
+   "error_px": 192.3,
+   "started_at_rest": null,
+   "back_error_px": null
+  },
+  {
+   "id": 111,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": 3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    -96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    96.0
+   ],
+   "cos_to_ego3_travel": -1.0,
+   "length_ratio": 1.003,
+   "error_px": 192.3,
+   "started_at_rest": null,
+   "back_error_px": null
+  }
+ ],
+ "same_as_ego": {
+  "snapshots": 24,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "platform": [
+    105,
+    108,
+    111
+   ],
+   "wind": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ],
+   "pusher": [
+    109,
+    110
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 59,
+  "slot_fills": 144,
+  "never_in_slots": [
+   [
+    106,
+    "platform"
+   ],
+   [
+    107,
+    "platform"
+   ]
+  ]
+ },
+ "seconds": 29.3
+}

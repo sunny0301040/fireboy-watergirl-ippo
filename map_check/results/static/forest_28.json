@@ -1,0 +1,276 @@
+{
+ "level": "forest_28",
+ "map": {
+  "width_px": 1248,
+  "height_px": 928,
+  "tile": 32.0,
+  "rows": 29,
+  "columns": 39
+ },
+ "ground": {
+  "captured_polygons": 133,
+  "live_solid_fixtures": 133,
+  "only_in_capture": [],
+  "only_in_game": [],
+  "ground_fixtures_not_solid": 0,
+  "ground_edge_or_chain_fixtures": 0,
+  "static_solids_without_owner": []
+ },
+ "v2_static_parts": {
+  "probe": 2,
+  "encoder": 2,
+  "only_in_probe": [],
+  "only_in_encoder": []
+ },
+ "tiles": {
+  "solid_with_nothing_there": [],
+  "free_but_fully_solid": [],
+  "centre_test_differs": [],
+  "partial_tiles": 53,
+  "partial_read_solid_under_half": [],
+  "partial_read_free_over_half": [],
+  "mechanism_static_read_free": [
+   [
+    9,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    27,
+    2
+   ]
+  ]
+ },
+ "mechanism_static": [
+  {
+   "type": "wind",
+   "path": "sprite",
+   "bbox": [
+    64.0,
+    83.2,
+    788.8,
+    907.2
+   ],
+   "tiles_at_least_half": 3,
+   "outside_terrain_fraction": 0.975
+  },
+  {
+   "type": "wind",
+   "path": "sprite",
+   "bbox": [
+    384.0,
+    403.2,
+    276.8,
+    395.2
+   ],
+   "tiles_at_least_half": 3,
+   "outside_terrain_fraction": 0.95
+  }
+ ],
+ "tiles_v2": {
+  "added": [
+   [
+    9,
+    12
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    25,
+    2
+   ],
+   [
+    26,
+    2
+   ],
+   [
+    27,
+    2
+   ]
+  ],
+  "changed_from_original": 6,
+  "solid_with_nothing_there": [],
+  "free_but_half_or_more": [],
+  "solid_under_half": [],
+  "mechanism_static_read_free": []
+ },
+ "liquids": {
+  "captured_pools": 8,
+  "live_pools": 8,
+  "live_pools_without_kind": [],
+  "sensor_shapes_only_in_capture": 0,
+  "sensor_shapes_only_in_game": 0,
+  "tiles": {
+   "fire": {
+    "tiles": 22,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   },
+   "water": {
+    "tiles": 23,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   },
+   "green": {
+    "tiles": 0,
+    "marked_without_liquid": [],
+    "liquid_over_half_not_marked": []
+   }
+  }
+ },
+ "rays": {
+  "spots": 830,
+  "solid_differs": 63,
+  "solid_v2_differs": 0,
+  "liquid_differs": 0,
+  "solid_max_abs_px": 91.2,
+  "solid_v2_max_abs_px": 0,
+  "solid_rays_over_8px": 67,
+  "solid_v2_rays_over_8px": 0,
+  "examples": {
+   "solid": [
+    {
+     "spot": [
+      432,
+      304
+     ],
+     "rays": [
+      3,
+      4
+     ],
+     "obs": [
+      67.9,
+      48.0
+     ],
+     "real": [
+      40.7,
+      28.8
+     ]
+    },
+    {
+     "spot": [
+      464,
+      304
+     ],
+     "rays": [
+      3,
+      4
+     ],
+     "obs": [
+      113.1,
+      80.0
+     ],
+     "real": [
+      86.0,
+      60.8
+     ]
+    },
+    {
+     "spot": [
+      496,
+      304
+     ],
+     "rays": [
+      4
+     ],
+     "obs": [
+      112.0
+     ],
+     "real": [
+      92.8
+     ]
+    },
+    {
+     "spot": [
+      528,
+      304
+     ],
+     "rays": [
+      4
+     ],
+     "obs": [
+      144.0
+     ],
+     "real": [
+      124.8
+     ]
+    },
+    {
+     "spot": [
+      560,
+      304
+     ],
+     "rays": [
+      4
+     ],
+     "obs": [
+      176.0
+     ],
+     "real": [
+      156.8
+     ]
+    }
+   ],
+   "solid_v2": [],
+   "liquid": []
+  }
+ },
+ "doors": [
+  {
+   "role": "fireboy",
+   "anchor": [
+    1152,
+    896
+   ],
+   "sensor_bbox": [
+    1120.0,
+    1184.0,
+    896.0,
+    904.0
+   ],
+   "anchor_minus_sensor": [
+    0.0,
+    -8.0
+   ]
+  },
+  {
+   "role": "watergirl",
+   "anchor": [
+    512,
+    704
+   ],
+   "sensor_bbox": [
+    480.0,
+    544.0,
+    704.0,
+    712.0
+   ],
+   "anchor_minus_sensor": [
+    0.0,
+    -8.0
+   ]
+  }
+ ],
+ "seconds": 7.8
+}

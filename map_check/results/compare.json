@@ -1,0 +1,3659 @@
+{
+ "menu_levels": [
+  "tutorials/levels/forest_01.json",
+  "forest/levels/forest_02.json",
+  "forest/levels/forest_03.json",
+  "forest/levels/forest_04.json",
+  "forest/levels/forest_05.json",
+  "forest/levels/forest_06.json",
+  "forest/levels/forest_07.json",
+  "forest/levels/forest_30.json",
+  "forest/levels/forest_31.json",
+  "forest/levels/forest_32.json",
+  "forest/levels/forest_08.json",
+  "forest/levels/forest_09.json",
+  "forest/levels/forest_10.json",
+  "forest/levels/forest_11.json",
+  "forest/levels/forest_12.json",
+  "forest/levels/forest_13.json",
+  "forest/levels/forest_14.json",
+  "forest/levels/forest_15.json",
+  "forest/levels/forest_16.json",
+  "forest/levels/forest_17.json",
+  "forest/levels/forest_18.json",
+  "forest/levels/forest_19.json",
+  "forest/levels/forest_20.json",
+  "forest/levels/forest_21.json",
+  "forest/levels/forest_22.json",
+  "forest/levels/forest_23.json",
+  "forest/levels/forest_24.json",
+  "forest/levels/forest_25.json",
+  "forest/levels/forest_26.json",
+  "forest/levels/forest_27.json",
+  "forest/levels/forest_28.json",
+  "forest/levels/forest_29.json",
+  "forest/levels/forest_03_1.json",
+  "forest/levels/forest_04_1.json",
+  "forest/levels/forest_06_1.json",
+  "forest/levels/forest_09_1.json",
+  "forest/levels/forest_12_1.json",
+  "forest/levels/forest_13_1.json",
+  "forest/levels/forest_14_1.json",
+  "forest/levels/forest_17_1.json",
+  "forest/levels/forest_19_1.json",
+  "forest/levels/forest_25_1.json",
+  "forest/levels/forest_27_1.json",
+  "forest/levels/forest_24_1.json",
+  "forest/levels/forest_32_1.json",
+  "forest/levels/forest_bonus_1.json",
+  "forest/levels/forest_bonus_3.json",
+  "forest/levels/forest_bonus_2.json"
+ ],
+ "menu_vs_level_sets": {
+  "menu_only": [],
+  "level_sets_only": []
+ },
+ "levels": {
+  "forest_01": {
+   "file": "tutorials/levels/forest_01.json",
+   "cached_capture_time": "2026-12-20T00:39:02.677Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 7,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 3,
+    "liquid_pools_captured": 3,
+    "groups": [
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 329,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 769,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 8,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   },
+   "legacy_level_map_vs_raw": []
+  },
+  "forest_02": {
+   "file": "forest/levels/forest_02.json",
+   "cached_capture_time": "2026-12-18T04:10:29.232Z",
+   "cached_vs_runtime": [
+    "entity 100 pusher.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 hanging.initial_state: only in runtime",
+    "entity 107 hanging.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 106 hanging.hanging: only in runtime",
+    "entity 107 hanging.hanging: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 16,
+    "mechanisms_matched": 8,
+    "mechanisms_raw": 8,
+    "liquid_pools_raw": 6,
+    "liquid_pools_captured": 6,
+    "groups": [
+     0,
+     2
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 242,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 832,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 3,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "7": {
+     "tiles": 16,
+     "mean_cover": 0.578,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "1": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 18,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 18,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_03": {
+   "file": "forest/levels/forest_03.json",
+   "cached_capture_time": "2026-12-18T04:10:22.374Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 wind.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 22,
+    "mechanisms_matched": 2,
+    "mechanisms_raw": 2,
+    "liquid_pools_raw": 6,
+    "liquid_pools_captured": 6,
+    "groups": [
+     0
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 271,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 798,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 9,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 9,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 20,
+     "mean_cover": 0.594,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 20,
+     "mean_cover": 0.594,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_04": {
+   "file": "forest/levels/forest_04.json",
+   "cached_capture_time": "2026-12-20T00:40:30.403Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 293,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 806,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "4": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 1,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 17,
+     "mean_cover": 0.537,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_05": {
+   "file": "forest/levels/forest_05.json",
+   "cached_capture_time": "2026-12-21T17:45:39.356Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [
+    "raw Chars object #38 has no tile (type '', at 576, -40); the game ignores it"
+   ],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 7,
+    "mechanisms_raw": 7,
+    "liquid_pools_raw": 4,
+    "liquid_pools_captured": 4,
+    "groups": [
+     0,
+     2,
+     3
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 238,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 839,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "5": {
+     "tiles": 17,
+     "mean_cover": 0.574,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 17,
+     "mean_cover": 0.574,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "3": {
+     "tiles": 4,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 6,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 4,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    }
+   }
+  },
+  "forest_06": {
+   "file": "forest/levels/forest_06.json",
+   "cached_capture_time": "2026-12-18T04:02:42.535Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 16,
+    "mechanisms_matched": 0,
+    "mechanisms_raw": 0,
+    "liquid_pools_raw": 8,
+    "liquid_pools_captured": 8,
+    "groups": []
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 291,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 17,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 718,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 16,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 30,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 29,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 15,
+     "mean_cover": 0.667,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 15,
+     "mean_cover": 0.667,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_07": {
+   "file": "forest/levels/forest_07.json",
+   "cached_capture_time": "2026-12-21T16:24:10.348Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 13,
+    "mechanisms_raw": 13,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 329,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 683,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 23,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 28,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 32,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "4": {
+     "tiles": 26,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "7": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_30": {
+   "file": "forest/levels/forest_30.json",
+   "cached_capture_time": "2026-12-18T04:13:02.562Z",
+   "cached_vs_runtime": [
+    "entity 100 pulley.initial_state: only in runtime",
+    "entity 101 box.initial_state: only in runtime",
+    "entity 102 lever.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 pusher.initial_state: only in runtime",
+    "entity 105 box.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime",
+    "entity 109 box.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 100 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 8,
+    "mechanisms_matched": 10,
+    "mechanisms_raw": 10,
+    "liquid_pools_raw": 5,
+    "liquid_pools_captured": 5,
+    "groups": [
+     0,
+     1,
+     3
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 299,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 793,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "5": {
+     "tiles": 19,
+     "mean_cover": 0.599,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 13,
+     "mean_cover": 0.596,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "2": {
+     "tiles": 4,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 1,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 1,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 1,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_31": {
+   "file": "forest/levels/forest_31.json",
+   "cached_capture_time": "2026-12-18T03:58:29.037Z",
+   "cached_vs_runtime": [
+    "entity 100 pusher.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 lever.initial_state: only in runtime",
+    "entity 103 lever.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 7,
+    "mechanisms_raw": 7,
+    "liquid_pools_raw": 10,
+    "liquid_pools_captured": 10,
+    "groups": [
+     0,
+     1,
+     3
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 306,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 710,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 17,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 26,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 22,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 20,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 13,
+     "mean_cover": 0.692,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 13,
+     "mean_cover": 0.692,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 4,
+     "mean_cover": 0.812,
+     "min": 0.8125,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_32": {
+   "file": "forest/levels/forest_32.json",
+   "cached_capture_time": "2026-12-18T02:47:23.579Z",
+   "cached_vs_runtime": [
+    "entity 100 box.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 ball.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 4,
+    "liquid_pools_captured": 4,
+    "groups": [
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 258,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 785,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 13,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 11,
+     "mean_cover": 0.557,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 25,
+     "mean_cover": 0.55,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 8,
+     "mean_cover": 0.578,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_08": {
+   "file": "forest/levels/forest_08.json",
+   "cached_capture_time": "2026-12-21T17:21:10.936Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 9,
+    "mechanisms_matched": 10,
+    "mechanisms_raw": 10,
+    "liquid_pools_raw": 6,
+    "liquid_pools_captured": 6,
+    "groups": [
+     0,
+     1,
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 335,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 740,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "3": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 16,
+     "mean_cover": 0.617,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 12,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "2": {
+     "tiles": 9,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 3,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    }
+   }
+  },
+  "forest_09": {
+   "file": "forest/levels/forest_09.json",
+   "cached_capture_time": "2026-12-20T08:23:52.503Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 2,
+    "mechanisms_raw": 2,
+    "liquid_pools_raw": 10,
+    "liquid_pools_captured": 10,
+    "groups": [
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 306,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 17,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 718,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 15,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 17,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 19,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 6,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 24,
+     "mean_cover": 0.682,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 9,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_10": {
+   "file": "forest/levels/forest_10.json",
+   "cached_capture_time": "2026-12-21T17:19:47.601Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 4,
+    "mechanisms_raw": 4,
+    "liquid_pools_raw": 10,
+    "liquid_pools_captured": 10,
+    "groups": [
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 271,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 737,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 9,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 15,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 19,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 10,
+     "mean_cover": 0.688,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "2": {
+     "tiles": 15,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 21,
+     "mean_cover": 0.679,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 34,
+     "mean_cover": 0.518,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_11": {
+   "file": "forest/levels/forest_11.json",
+   "cached_capture_time": "2026-12-18T03:47:29.317Z",
+   "cached_vs_runtime": [
+    "entity 100 lever.initial_state: only in runtime",
+    "entity 101 lever.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 4,
+    "liquid_pools_captured": 4,
+    "groups": [
+     2,
+     3,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 376,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 673,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 19,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 12,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 19,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 10,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 8,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_12": {
+   "file": "forest/levels/forest_12.json",
+   "cached_capture_time": "2026-12-20T00:42:22.050Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 20,
+    "mechanisms_matched": 3,
+    "mechanisms_raw": 3,
+    "liquid_pools_raw": 3,
+    "liquid_pools_captured": 3,
+    "groups": []
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 277,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 31,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 727,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 31,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 25,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 25,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 3,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 3,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 9,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_13": {
+   "file": "forest/levels/forest_13.json",
+   "cached_capture_time": "2026-12-21T16:56:26.457Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 17,
+    "mechanisms_raw": 17,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 304,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 806,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 6,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 3,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 4,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_14": {
+   "file": "forest/levels/forest_14.json",
+   "cached_capture_time": "2026-12-20T00:43:01.959Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 15,
+    "mechanisms_matched": 3,
+    "mechanisms_raw": 3,
+    "liquid_pools_raw": 1,
+    "liquid_pools_captured": 1,
+    "groups": [
+     2
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 221,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 836,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 6,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 32,
+     "mean_cover": 0.52,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_15": {
+   "file": "forest/levels/forest_15.json",
+   "cached_capture_time": "2026-12-18T03:53:38.791Z",
+   "cached_vs_runtime": [
+    "entity 100 platform.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime",
+    "entity 109 pusher.initial_state: only in runtime",
+    "entity 110 pusher.initial_state: only in runtime",
+    "entity 111 pusher.initial_state: only in runtime",
+    "entity 112 pusher.initial_state: only in runtime",
+    "entity 113 lever.initial_state: only in runtime",
+    "entity 114 lever.initial_state: only in runtime",
+    "entity 115 lever.initial_state: only in runtime",
+    "entity 116 lever.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 16,
+    "mechanisms_matched": 17,
+    "mechanisms_raw": 17,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     51
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 318,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 798,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 7,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_16": {
+   "file": "forest/levels/forest_16.json",
+   "cached_capture_time": "2026-12-19T21:28:39.496Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 4,
+    "mechanisms_raw": 4,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 313,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 686,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 30,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 35,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 25,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 32,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_17": {
+   "file": "forest/levels/forest_17.json",
+   "cached_capture_time": "2026-12-20T14:33:05.020Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 16,
+    "mechanisms_raw": 16,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 366,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 727,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 16,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 16,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_18": {
+   "file": "forest/levels/forest_18.json",
+   "cached_capture_time": "2026-12-18T04:18:07.073Z",
+   "cached_vs_runtime": [
+    "entity 100 lever.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 pusher.initial_state: only in runtime",
+    "entity 107 lever.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 9,
+    "mechanisms_matched": 9,
+    "mechanisms_raw": 9,
+    "liquid_pools_raw": 7,
+    "liquid_pools_captured": 7,
+    "groups": [
+     0,
+     2,
+     3,
+     8
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 296,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 706,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 33,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 21,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "2": {
+     "tiles": 27,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "7": {
+     "tiles": 7,
+     "mean_cover": 0.589,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "3": {
+     "tiles": 15,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 13,
+     "mean_cover": 0.644,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 13,
+     "mean_cover": 0.644,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_19": {
+   "file": "forest/levels/forest_19.json",
+   "cached_capture_time": "2026-12-18T03:49:50.441Z",
+   "cached_vs_runtime": [
+    "entity 100 ball.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime",
+    "entity 109 pusher.initial_state: only in runtime",
+    "entity 110 platform.initial_state: only in runtime",
+    "entity 111 hanging.initial_state: only in runtime",
+    "entity 112 hanging.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 111 hanging.hanging: only in runtime",
+    "entity 112 hanging.hanging: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 13,
+    "mechanisms_raw": 13,
+    "liquid_pools_raw": 7,
+    "liquid_pools_captured": 7,
+    "groups": [
+     1,
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 278,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 743,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 28,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 12,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "2": {
+     "tiles": 24,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "7": {
+     "tiles": 18,
+     "mean_cover": 0.639,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 14,
+     "mean_cover": 0.634,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "1": {
+     "tiles": 14,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_20": {
+   "file": "forest/levels/forest_20.json",
+   "cached_capture_time": "2026-12-18T03:22:44.785Z",
+   "cached_vs_runtime": [
+    "entity 100 pusher.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 ball.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 ball.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 pusher.initial_state: only in runtime",
+    "entity 107 pusher.initial_state: only in runtime",
+    "entity 108 wind.initial_state: only in runtime",
+    "entity 109 ball.initial_state: only in runtime",
+    "entity 110 platform.initial_state: only in runtime",
+    "entity 111 lever.initial_state: only in runtime",
+    "entity 112 platform.initial_state: only in runtime",
+    "entity 113 pusher.initial_state: only in runtime",
+    "entity 114 pusher.initial_state: only in runtime",
+    "entity 115 lever.initial_state: only in runtime",
+    "entity 116 platform.initial_state: only in runtime",
+    "entity 117 platform.initial_state: only in runtime",
+    "entity 118 platform.initial_state: only in runtime",
+    "entity 119 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 20,
+    "mechanisms_raw": 20,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     21,
+     31
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 357,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 726,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 9,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 15,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 13,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_21": {
+   "file": "forest/levels/forest_21.json",
+   "cached_capture_time": "2026-12-17T22:59:21.548Z",
+   "cached_vs_runtime": [
+    "entity 100 box.initial_state: only in runtime",
+    "entity 101 lever.initial_state: only in runtime",
+    "entity 102 lever.initial_state: only in runtime",
+    "entity 103 lever.initial_state: only in runtime",
+    "entity 104 wind.initial_state: only in runtime",
+    "entity 105 wind.initial_state: only in runtime",
+    "entity 106 wind.initial_state: only in runtime",
+    "entity 107 pulley.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 107 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 10,
+    "mechanisms_matched": 8,
+    "mechanisms_raw": 8,
+    "liquid_pools_raw": 1,
+    "liquid_pools_captured": 1,
+    "groups": [
+     1,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 380,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 16,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 664,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 26,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 20,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 23,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 2,
+     "mean_cover": 0.812,
+     "min": 0.8125,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_22": {
+   "file": "forest/levels/forest_22.json",
+   "cached_capture_time": "2026-12-18T04:10:44.079Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 wind.initial_state: only in runtime",
+    "entity 102 wind.initial_state: only in runtime",
+    "entity 103 wind.initial_state: only in runtime",
+    "entity 104 wind.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime",
+    "entity 109 pusher.initial_state: only in runtime",
+    "entity 110 pusher.initial_state: only in runtime",
+    "entity 111 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 12,
+    "mechanisms_raw": 12,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 336,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 34,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 652,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 41,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 28,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 40,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    }
+   }
+  },
+  "forest_23": {
+   "file": "forest/levels/forest_23.json",
+   "cached_capture_time": "2026-12-18T03:47:09.940Z",
+   "cached_vs_runtime": [
+    "entity 100 platform.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 pusher.initial_state: only in runtime",
+    "entity 105 lever.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 8,
+    "liquid_pools_captured": 8,
+    "groups": [
+     0,
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 267,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 26,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 732,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 33,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 24,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 12,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 20,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 15,
+     "mean_cover": 0.583,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 2,
+     "mean_cover": 0.812,
+     "min": 0.8125,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_24": {
+   "file": "forest/levels/forest_24.json",
+   "cached_capture_time": "2026-12-18T03:58:12.903Z",
+   "cached_vs_runtime": [
+    "entity 100 box.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 pulley.initial_state: only in runtime",
+    "entity 104 roman.initial_state: only in runtime",
+    "entity 105 roman.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 103 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     3
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 265,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 842,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 7,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 5,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 6,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_25": {
+   "file": "forest/levels/forest_25.json",
+   "cached_capture_time": "2026-12-20T14:20:12.335Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 7,
+    "mechanisms_raw": 7,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     0,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 266,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 784,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 10,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 20,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 14,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 18,
+     "mean_cover": 0.535,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_26": {
+   "file": "forest/levels/forest_26.json",
+   "cached_capture_time": "2026-12-18T03:24:14.958Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 wind.initial_state: only in runtime",
+    "entity 102 wind.initial_state: only in runtime",
+    "entity 103 wind.initial_state: only in runtime",
+    "entity 104 wind.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 26,
+    "mechanisms_matched": 5,
+    "mechanisms_raw": 5,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 326,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 31,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 677,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 32,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 26,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 7,
+     "mean_cover": 0.589,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 7,
+     "mean_cover": 0.589,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "2": {
+     "tiles": 25,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    }
+   }
+  },
+  "forest_27": {
+   "file": "forest/levels/forest_27.json",
+   "cached_capture_time": "2026-12-18T01:00:10.564Z",
+   "cached_vs_runtime": [
+    "entity 100 platform.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 wind.initial_state: only in runtime",
+    "entity 104 lever.initial_state: only in runtime",
+    "entity 105 wind.initial_state: only in runtime",
+    "entity 106 pusher.initial_state: only in runtime",
+    "entity 107 wind.initial_state: only in runtime",
+    "entity 108 lever.initial_state: only in runtime",
+    "entity 109 ball.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 10,
+    "mechanisms_raw": 10,
+    "liquid_pools_raw": 4,
+    "liquid_pools_captured": 4,
+    "groups": [
+     0,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 260,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 698,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 61,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 19,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 66,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 17,
+     "mean_cover": 0.647,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_28": {
+   "file": "forest/levels/forest_28.json",
+   "cached_capture_time": "2026-12-18T03:35:33.803Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 wind.initial_state: only in runtime",
+    "entity 102 lever.initial_state: only in runtime",
+    "entity 103 lever.initial_state: only in runtime",
+    "entity 104 lever.initial_state: only in runtime",
+    "entity 105 lever.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 18,
+    "mechanisms_matched": 8,
+    "mechanisms_raw": 8,
+    "liquid_pools_raw": 8,
+    "liquid_pools_captured": 8,
+    "groups": [
+     0,
+     1,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 243,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 835,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 23,
+     "mean_cover": 0.609,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 22,
+     "mean_cover": 0.614,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_29": {
+   "file": "forest/levels/forest_29.json",
+   "cached_capture_time": "2026-12-20T15:33:43.787Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 10,
+    "mechanisms_raw": 10,
+    "liquid_pools_raw": 6,
+    "liquid_pools_captured": 6,
+    "groups": [
+     0,
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 330,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 709,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 20,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 15,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 26,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 10,
+     "mean_cover": 0.688,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 3,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 8,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_03_1": {
+   "file": "forest/levels/forest_03_1.json",
+   "cached_capture_time": "2026-12-18T03:37:12.071Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 wind.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 22,
+    "mechanisms_matched": 2,
+    "mechanisms_raw": 2,
+    "liquid_pools_raw": 6,
+    "liquid_pools_captured": 6,
+    "groups": [
+     0
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 277,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 780,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 14,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "3": {
+     "tiles": 3,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 3,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 20,
+     "mean_cover": 0.594,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 20,
+     "mean_cover": 0.594,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_04_1": {
+   "file": "forest/levels/forest_04_1.json",
+   "cached_capture_time": "2026-12-18T03:36:06.186Z",
+   "cached_vs_runtime": [
+    "entity 100 lever.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 box.initial_state: only in runtime",
+    "entity 105 pulley.initial_state: only in runtime",
+    "entity 106 ball.initial_state: only in runtime",
+    "entity 107 pusher.initial_state: only in runtime",
+    "entity 108 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 105 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 9,
+    "mechanisms_raw": 9,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     2,
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 287,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 812,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 4,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "4": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 17,
+     "mean_cover": 0.537,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_06_1": {
+   "file": "forest/levels/forest_06_1.json",
+   "cached_capture_time": "2026-12-18T04:13:32.605Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 16,
+    "mechanisms_matched": 0,
+    "mechanisms_raw": 0,
+    "liquid_pools_raw": 8,
+    "liquid_pools_captured": 8,
+    "groups": []
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 291,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 17,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 718,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 16,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 30,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 29,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 15,
+     "mean_cover": 0.667,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 15,
+     "mean_cover": 0.667,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_09_1": {
+   "file": "forest/levels/forest_09_1.json",
+   "cached_capture_time": "2026-12-20T08:24:08.415Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 4,
+    "mechanisms_raw": 4,
+    "liquid_pools_raw": 10,
+    "liquid_pools_captured": 10,
+    "groups": [
+     4,
+     6
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 304,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 722,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 15,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 17,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 20,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 6,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 24,
+     "mean_cover": 0.682,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 9,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_12_1": {
+   "file": "forest/levels/forest_12_1.json",
+   "cached_capture_time": "2026-12-18T03:40:06.362Z",
+   "cached_vs_runtime": [
+    "entity 100 hanging.initial_state: only in runtime",
+    "entity 101 hanging.initial_state: only in runtime",
+    "entity 102 hanging.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 100 hanging.hanging: only in runtime",
+    "entity 101 hanging.hanging: only in runtime",
+    "entity 102 hanging.hanging: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 20,
+    "mechanisms_matched": 3,
+    "mechanisms_raw": 3,
+    "liquid_pools_raw": 3,
+    "liquid_pools_captured": 3,
+    "groups": []
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 276,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 33,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 712,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 33,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 31,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 31,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "6": {
+     "tiles": 3,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 3,
+     "mean_cover": 0.708,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 9,
+     "mean_cover": 0.569,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_13_1": {
+   "file": "forest/levels/forest_13_1.json",
+   "cached_capture_time": "2026-12-20T13:57:48.451Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 17,
+    "mechanisms_raw": 17,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 302,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 814,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 5,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_14_1": {
+   "file": "forest/levels/forest_14_1.json",
+   "cached_capture_time": "2026-12-18T03:36:02.316Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 box.initial_state: only in runtime",
+    "entity 102 roman.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 15,
+    "mechanisms_matched": 3,
+    "mechanisms_raw": 3,
+    "liquid_pools_raw": 1,
+    "liquid_pools_captured": 1,
+    "groups": [
+     2
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 218,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 841,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 9,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 6,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 32,
+     "mean_cover": 0.52,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_17_1": {
+   "file": "forest/levels/forest_17_1.json",
+   "cached_capture_time": "2026-12-20T15:03:23.515Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 17,
+    "mechanisms_raw": 17,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 366,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 727,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 16,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 16,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 6,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  },
+  "forest_19_1": {
+   "file": "forest/levels/forest_19_1.json",
+   "cached_capture_time": "2026-12-18T04:09:47.063Z",
+   "cached_vs_runtime": [
+    "entity 100 ball.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 pusher.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 hanging.initial_state: only in runtime",
+    "entity 109 hanging.initial_state: only in runtime",
+    "entity 110 lever.initial_state: only in runtime",
+    "entity 111 lever.initial_state: only in runtime",
+    "entity 112 lever.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 108 hanging.hanging: only in runtime",
+    "entity 109 hanging.hanging: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 12,
+    "mechanisms_matched": 13,
+    "mechanisms_raw": 13,
+    "liquid_pools_raw": 7,
+    "liquid_pools_captured": 7,
+    "groups": [
+     1,
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 280,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 743,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 28,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 12,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "2": {
+     "tiles": 24,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "7": {
+     "tiles": 18,
+     "mean_cover": 0.639,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 8,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "1": {
+     "tiles": 14,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "5": {
+     "tiles": 4,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_25_1": {
+   "file": "forest/levels/forest_25_1.json",
+   "cached_capture_time": "2026-12-17T23:16:56.839Z",
+   "cached_vs_runtime": [
+    "entity 100 wind.initial_state: only in runtime",
+    "entity 101 lever.initial_state: only in runtime",
+    "entity 102 lever.initial_state: only in runtime",
+    "entity 103 pusher.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 hanging.initial_state: only in runtime",
+    "entity 107 hanging.initial_state: only in runtime",
+    "entity 108 hanging.initial_state: only in runtime",
+    "entity 109 hanging.initial_state: only in runtime",
+    "entity 110 hanging.initial_state: only in runtime",
+    "entity 111 hanging.initial_state: only in runtime",
+    "entity 112 hanging.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 106 hanging.hanging: only in runtime",
+    "entity 107 hanging.hanging: only in runtime",
+    "entity 108 hanging.hanging: only in runtime",
+    "entity 109 hanging.hanging: only in runtime",
+    "entity 110 hanging.hanging: only in runtime",
+    "entity 111 hanging.hanging: only in runtime",
+    "entity 112 hanging.hanging: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 13,
+    "mechanisms_raw": 13,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     0,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 266,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 784,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "1": {
+     "tiles": 10,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 20,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 14,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 14,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 5,
+     "mean_cover": 0.625,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 18,
+     "mean_cover": 0.535,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_27_1": {
+   "file": "forest/levels/forest_27_1.json",
+   "cached_capture_time": "2026-12-18T04:07:20.491Z",
+   "cached_vs_runtime": [
+    "entity 100 platform.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 wind.initial_state: only in runtime",
+    "entity 104 lever.initial_state: only in runtime",
+    "entity 105 wind.initial_state: only in runtime",
+    "entity 106 pusher.initial_state: only in runtime",
+    "entity 107 wind.initial_state: only in runtime",
+    "entity 108 lever.initial_state: only in runtime",
+    "entity 109 ball.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 10,
+    "mechanisms_raw": 10,
+    "liquid_pools_raw": 3,
+    "liquid_pools_captured": 3,
+    "groups": [
+     0,
+     3,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 264,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 696,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 61,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 20,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 66,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "4": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 14,
+     "mean_cover": 0.634,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_24_1": {
+   "file": "forest/levels/forest_24_1.json",
+   "cached_capture_time": "2026-12-18T04:11:21.343Z",
+   "cached_vs_runtime": [
+    "entity 100 box.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 pulley.initial_state: only in runtime",
+    "entity 104 roman.initial_state: only in runtime",
+    "entity 105 roman.initial_state: only in runtime",
+    "entity 106 box.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 103 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 14,
+    "mechanisms_matched": 7,
+    "mechanisms_raw": 7,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     3
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 268,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 837,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 7,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "4": {
+     "tiles": 7,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 7,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 5,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    }
+   }
+  },
+  "forest_32_1": {
+   "file": "forest/levels/forest_32_1.json",
+   "cached_capture_time": "2026-12-18T04:03:59.475Z",
+   "cached_vs_runtime": [
+    "entity 100 box.initial_state: only in runtime",
+    "entity 101 pusher.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 ball.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 1,
+    "mechanisms_matched": 6,
+    "mechanisms_raw": 6,
+    "liquid_pools_raw": 4,
+    "liquid_pools_captured": 4,
+    "groups": [
+     2,
+     5
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 257,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 787,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "4": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "3": {
+     "tiles": 11,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 12,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 10,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "5": {
+     "tiles": 23,
+     "mean_cover": 0.554,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "6": {
+     "tiles": 13,
+     "mean_cover": 0.548,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "7": {
+     "tiles": 8,
+     "mean_cover": 0.578,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_bonus_1": {
+   "file": "forest/levels/forest_bonus_1.json",
+   "cached_capture_time": "2026-12-18T03:46:37.370Z",
+   "cached_vs_runtime": [
+    "entity 100 platform.initial_state: only in runtime",
+    "entity 101 platform.initial_state: only in runtime",
+    "entity 102 platform.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 platform.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 lever.initial_state: only in runtime",
+    "entity 109 window.initial_state: only in runtime",
+    "entity 110 window.initial_state: only in runtime",
+    "entity 111 platform.initial_state: only in runtime",
+    "entity 112 platform.initial_state: only in runtime",
+    "entity 113 box.initial_state: only in runtime",
+    "entity 114 platform.initial_state: only in runtime",
+    "entity 115 platform.initial_state: only in runtime",
+    "entity 116 platform.initial_state: only in runtime",
+    "entity 117 platform.initial_state: only in runtime",
+    "entity 118 platform.initial_state: only in runtime",
+    "entity 119 platform.initial_state: only in runtime",
+    "entity 120 platform.initial_state: only in runtime",
+    "entity 121 platform.initial_state: only in runtime",
+    "entity 122 platform.initial_state: only in runtime",
+    "entity 123 platform.initial_state: only in runtime",
+    "entity 124 platform.initial_state: only in runtime",
+    "entity 125 platform.initial_state: only in runtime",
+    "entity 126 platform.initial_state: only in runtime",
+    "entity 127 platform.initial_state: only in runtime",
+    "entity 128 platform.initial_state: only in runtime",
+    "entity 129 platform.initial_state: only in runtime",
+    "entity 130 pusher.initial_state: only in runtime",
+    "entity 131 platform.initial_state: only in runtime",
+    "entity 132 platform.initial_state: only in runtime",
+    "entity 133 platform.initial_state: only in runtime",
+    "entity 134 platform.initial_state: only in runtime",
+    "entity 135 platform.initial_state: only in runtime",
+    "entity 136 platform.initial_state: only in runtime",
+    "entity 137 platform.initial_state: only in runtime",
+    "entity 138 pulley.initial_state: only in runtime",
+    "entity 139 platform.initial_state: only in runtime",
+    "entity 140 platform.initial_state: only in runtime",
+    "entity 141 ball.initial_state: only in runtime",
+    "entity 142 platform.initial_state: only in runtime",
+    "entity 143 platform.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [
+    "entity 138 pulley.pulley: only in runtime"
+   ],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 10,
+    "mechanisms_matched": 44,
+    "mechanisms_raw": 44,
+    "liquid_pools_raw": 2,
+    "liquid_pools_captured": 2,
+    "groups": [
+     0,
+     2,
+     4
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 275,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 20,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 775,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 8,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "1": {
+     "tiles": 25,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 12,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "6": {
+     "tiles": 8,
+     "mean_cover": 0.578,
+     "min": 0.5,
+     "max": 0.8125
+    },
+    "5": {
+     "tiles": 8,
+     "mean_cover": 0.578,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_bonus_3": {
+   "file": "forest/levels/forest_bonus_3.json",
+   "cached_capture_time": "2026-12-18T03:47:52.952Z",
+   "cached_vs_runtime": [
+    "entity 100 ball.initial_state: only in runtime",
+    "entity 101 ball.initial_state: only in runtime",
+    "entity 102 pusher.initial_state: only in runtime",
+    "entity 103 platform.initial_state: only in runtime",
+    "entity 104 platform.initial_state: only in runtime",
+    "entity 105 pusher.initial_state: only in runtime",
+    "entity 106 platform.initial_state: only in runtime",
+    "entity 107 platform.initial_state: only in runtime",
+    "entity 108 lever.initial_state: only in runtime",
+    "entity 109 platform.initial_state: only in runtime",
+    "entity 110 ball.initial_state: only in runtime",
+    "entity 111 platform.initial_state: only in runtime",
+    "entity 112 pusher.initial_state: only in runtime",
+    "entity 113 lever.initial_state: only in runtime"
+   ],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 6,
+    "mechanisms_matched": 14,
+    "mechanisms_raw": 14,
+    "liquid_pools_raw": 1,
+    "liquid_pools_captured": 1,
+    "groups": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 209,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "4": {
+     "tiles": 54,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "None": {
+     "tiles": 685,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "3": {
+     "tiles": 64,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "2": {
+     "tiles": 70,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 45,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    },
+    "7": {
+     "tiles": 4,
+     "mean_cover": 0.656,
+     "min": 0.5,
+     "max": 0.8125
+    }
+   }
+  },
+  "forest_bonus_2": {
+   "file": "forest/levels/forest_bonus_2.json",
+   "cached_capture_time": "2026-12-20T15:35:42.997Z",
+   "cached_vs_runtime": [],
+   "dynamic_drift": [],
+   "raw_vs_runtime": [],
+   "raw_notes": [],
+   "summary": {
+    "gems": 4,
+    "mechanisms_matched": 98,
+    "mechanisms_raw": 98,
+    "liquid_pools_raw": 0,
+    "liquid_pools_captured": 0,
+    "groups": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     7,
+     11,
+     12,
+     13,
+     14,
+     61,
+     62,
+     63,
+     64,
+     91,
+     96
+    ]
+   },
+   "terrain_cover_by_tile_type": {
+    "0": {
+     "tiles": 427,
+     "mean_cover": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    },
+    "None": {
+     "tiles": 934,
+     "mean_cover": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "2": {
+     "tiles": 2,
+     "mean_cover": 0.375,
+     "min": 0.375,
+     "max": 0.375
+    },
+    "1": {
+     "tiles": 2,
+     "mean_cover": 0.625,
+     "min": 0.625,
+     "max": 0.625
+    }
+   }
+  }
+ },
+ "terrain_cover_all_levels": {
+  "0": {
+   "tiles": 14114,
+   "mean_cover": 1.0
+  },
+  "1": {
+   "tiles": 764,
+   "mean_cover": 0.625
+  },
+  "2": {
+   "tiles": 881,
+   "mean_cover": 0.375
+  },
+  "3": {
+   "tiles": 770,
+   "mean_cover": 0.625
+  },
+  "4": {
+   "tiles": 628,
+   "mean_cover": 0.375
+  },
+  "5": {
+   "tiles": 407,
+   "mean_cover": 0.629
+  },
+  "6": {
+   "tiles": 327,
+   "mean_cover": 0.622
+  },
+  "7": {
+   "tiles": 315,
+   "mean_cover": 0.564
+  },
+  "None": {
+   "tiles": 36316,
+   "mean_cover": 0.0
+  }
+ }
+}

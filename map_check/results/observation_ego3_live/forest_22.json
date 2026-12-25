@@ -1,0 +1,1598 @@
+{
+ "level": "forest_22",
+ "file": "forest/levels/forest_22.json",
+ "live": true,
+ "devices": [
+  {
+   "id": 100,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 101,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 102,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 103,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 104,
+   "type": "wind",
+   "group": 4,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 105,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 106,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 107,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 108,
+   "type": "platform",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 109,
+   "type": "pusher",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 110,
+   "type": "pusher",
+   "group": 0,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 111,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  }
+ ],
+ "spots": {
+  "devices": 12,
+  "by_type": {
+   "wind": 5,
+   "platform": 5,
+   "pusher": 2
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 72,
+  "problems": []
+ },
+ "platform_start": [
+  [
+   105,
+   0.0
+  ],
+  [
+   106,
+   0.0
+  ],
+  [
+   107,
+   0.0
+  ],
+  [
+   108,
+   0.0
+  ],
+  [
+   111,
+   0.0
+  ]
+ ],
+ "pokes": [
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 80,
+    "y": 839.4,
+    "device": 109
+   },
+   "applied": {
+    "placed": [
+     80,
+     839.4
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 105,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      379,
+      112
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 109,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      80,
+      842
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 111,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1040,
+      347
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 960,
+    "y": 839.4,
+    "device": 110
+   },
+   "applied": {
+    "placed": [
+     960,
+     839.4
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 106,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      133
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 107,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      69
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 108,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1147,
+      656
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 110,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      960,
+      842
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "group",
+    "group": 4
+   },
+   "applied": {
+    "switched": [
+     "wind",
+     "wind",
+     "wind",
+     "wind",
+     "wind"
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      784,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 101,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      208,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 102,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      656,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 103,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 104,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      496,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "switch": 109,
+   "type": "pusher",
+   "group": 5,
+   "acted": [
+    105,
+    111
+   ],
+   "same_group": [
+    105,
+    111
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  },
+  {
+   "switch": 110,
+   "type": "pusher",
+   "group": 0,
+   "acted": [
+    106,
+    107,
+    108
+   ],
+   "same_group": [
+    106,
+    107,
+    108
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  }
+ ],
+ "travel": [
+  {
+   "id": 105,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 5,
+   "dy": 0,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 22,
+   "still_moving": false,
+   "moved_px": [
+    -160.3,
+    0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    -160.0,
+    0.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.002,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 106,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    96.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.003,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 107,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    96.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.003,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 108,
+   "group": 0,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 3,
+   "dy": 0,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    -96.3,
+    0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    -96.0,
+    0.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.003,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 111,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": 3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    -96.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -96.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.003,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  }
+ ],
+ "winds": {
+  "weight_n": 29.837,
+  "fans": [
+   {
+    "id": 100,
+    "length_px": 288.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 9,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       784,
+       778
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -66.016
+      ],
+      "formula_n": 66.016,
+      "formula_after_step_n": 61.446,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3387,
+       "across": 0.0,
+       "push": 0.5148,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       784,
+       706
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -39.656
+      ],
+      "formula_n": 39.656,
+      "formula_after_step_n": 38.444,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5605,
+       "across": 0.0,
+       "push": 0.3221,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       784,
+       634
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -14.446
+      ],
+      "formula_n": 14.446,
+      "formula_after_step_n": 16.139,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7834,
+       "across": 0.0,
+       "push": 0.1352,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.55,
+      "at": [
+       864,
+       706
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 37.207,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.5153,
+       "across": 1.0,
+       "push": 0.3117,
+       "gap.dx": -0.0304,
+       "gap.dy": -0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 101,
+    "length_px": 256.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 8,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       208,
+       787
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -65.75
+      ],
+      "formula_n": 65.75,
+      "formula_after_step_n": 62.049,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3438,
+       "across": 0.0,
+       "push": 0.5199,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       208,
+       723
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -41.295
+      ],
+      "formula_n": 41.295,
+      "formula_after_step_n": 40.468,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5641,
+       "across": 0.0,
+       "push": 0.3391,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       208,
+       659
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -15.255
+      ],
+      "formula_n": 15.255,
+      "formula_after_step_n": 17.525,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7825,
+       "across": 0.0,
+       "push": 0.1468,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.3,
+      "at": [
+       128,
+       787
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 65.209,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.2609,
+       "across": -1.0,
+       "push": 0.5464,
+       "gap.dx": 0.0304,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 102,
+    "length_px": 256.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 8,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       656,
+       563
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -77.31
+      ],
+      "formula_n": 77.31,
+      "formula_after_step_n": 71.647,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3578,
+       "across": 0.0,
+       "push": 0.6003,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       656,
+       499
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -49.013
+      ],
+      "formula_n": 49.013,
+      "formula_after_step_n": 46.838,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5734,
+       "across": 0.0,
+       "push": 0.3924,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       656,
+       435
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -18.046
+      ],
+      "formula_n": 18.046,
+      "formula_after_step_n": 20.171,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7859,
+       "across": 0.0,
+       "push": 0.169,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.55,
+      "at": [
+       736,
+       499
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 47.498,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.5109,
+       "across": 1.0,
+       "push": 0.398,
+       "gap.dx": -0.0304,
+       "gap.dy": -0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 103,
+    "length_px": 256.0,
+    "start_px": 16.0,
+    "width_px": 48.0,
+    "length_m": 8,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       1168,
+       787
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -88.033
+      ],
+      "formula_n": 88.033,
+      "formula_after_step_n": 78.851,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3701,
+       "across": 0.0,
+       "push": 0.6607,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       1168,
+       723
+      ],
+      "free": false,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -30.013
+      ],
+      "formula_n": 54.133,
+      "formula_after_step_n": 54.384,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.549,
+       "across": 0.0,
+       "push": 0.4557,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       1168,
+       659
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -19.238
+      ],
+      "formula_n": 19.238,
+      "formula_after_step_n": 20.967,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7873,
+       "across": 0.0,
+       "push": 0.1757,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.3,
+      "at": [
+       1106,
+       787
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 82.106,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.2609,
+       "across": -1.0,
+       "push": 0.6879,
+       "gap.dx": 0.0304,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 104,
+    "length_px": 256.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 8,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       496,
+       563
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -86.831
+      ],
+      "formula_n": 86.831,
+      "formula_after_step_n": 76.723,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.368,
+       "across": 0.0,
+       "push": 0.6428,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       496,
+       499
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -51.361
+      ],
+      "formula_n": 51.361,
+      "formula_after_step_n": 47.286,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5756,
+       "across": 0.0,
+       "push": 0.3962,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       496,
+       435
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -17.6
+      ],
+      "formula_n": 17.6,
+      "formula_after_step_n": 19.166,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7852,
+       "across": 0.0,
+       "push": 0.1606,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.55,
+      "at": [
+       416,
+       499
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 41.917,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.5109,
+       "across": -1.0,
+       "push": 0.3512,
+       "gap.dx": 0.0304,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     }
+    ]
+   }
+  ],
+  "points": 20,
+  "problems": []
+ },
+ "same_as_ego": {
+  "snapshots": 28,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "platform": [
+    105,
+    108,
+    111
+   ],
+   "wind": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ],
+   "pusher": [
+    109,
+    110
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 69,
+  "slot_fills": 168,
+  "never_in_slots": [
+   [
+    106,
+    "platform"
+   ],
+   [
+    107,
+    "platform"
+   ]
+  ]
+ },
+ "seconds": 45.5
+}

@@ -596,6 +596,7 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 6 個機關各加：
     - 類型旗標：重箱、風、球、滑輪。
     - 平台的移動量 `travel.dx/dy`（地圖屬性 dx/dy ÷ 8）。
+      - 這個值的方向和平台實際移動相反，旋轉平台也不會這樣平移；ego_obs_v2 的 ego3 已改正，見 [ego3 的平台移動量](#ego3-的平台移動量)。
     - `link.dx/dy/state/present`：開關（拉桿、推桿）與同組被控制機關（平台、風、窗）之間，最近一個的相對位置與狀態。
   - 從 ego 的 checkpoint 接續時，新增輸入的權重從 0 開始，所以一開始的行為和原模型相同。
 - **修正的錯誤**：
@@ -702,6 +703,332 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
 - **結論（帶機關 room）**：
   - 沒看過的帶機關 room 通關從 10% 升到 15%，訓練中也從 10% 升到 12%，方向是對的，但只有 96 局、一個種子，幅度還小。
   - 其他能力沒有因此退步，原版 validation 也還是沒有起色。原版關卡的機關組合（多組連動、風、球、滑輪）和這些固定樣板差距仍大。
+
+### ego_obs_v2 觀測與逐關檢查
+
+`ego_obs_v2/` 是 ego（354 維）和 ego3 觀測（`features.EgocentricEncoder`）的補強版：
+
+- ego 的欄位名稱和維度都不變（354 維）。
+- ego3 保留原本的 436 個欄位，6 個機關欄位各加角度 `angle` 和旋轉量 `turn`（12 維），再加最近 2 個風扇的氣流（20 維），共 468 維，見 [ego3 的機關角度](#ego3-的機關角度)、[ego3 的風扇氣流](#ego3-的風扇氣流)。
+- 原本看不到的機關，改成每一步從遊戲的 Box2D 物體即時讀取。
+- ego3 的平台移動量 `travel` 改照遊戲實際的移動計算，見 [ego3 的平台移動量](#ego3-的平台移動量)。
+- 原本的 ego3 checkpoint 可以直接接續訓練：載入時自動轉成 468 維，見 [接續現有的 ego3 模型](#接續現有的-ego3-模型)。
+- 既有程式都沒改，只用 import 和繼承接上 `FirewaterEnv`、`EgocentricEncoder`、frontier_ippo，以及 `train_levels.py`、`evaluate_levels.py`。
+- 訓練方法不變，仍是純 IPPO：每個角色有自己的 actor、critic 和 optimizer，沒有示範資料。
+
+`map_check/` 在網頁遊戲裡逐關檢查 48 個森林關卡：推動每個機關，再比對觀測和遊戲：
+
+| 檢查 | 原觀測 | ego_obs_v2 |
+|---|---|---|
+| 會動的機關，觀測有沒有跟著變 | 519 個裡 55 個看不到或看不全，分布在 27 關（球 20、吊台 19、滑輪 11、翹翹板 5） | 521 個，0 個問題（其中 1 個是移開擋住它的箱子後補檢查） |
+| 射線和遊戲的實心物是否一致 | 18 關共 1,376 個檢查點不同（風扇本體、翹翹板底座、窗框被當成空地） | 0 個不同 |
+| 9×7 格子 | 機關的固定實心物都當成空格 | 補成實心 58 格，0 錯 |
+
+- 兩次動態檢查的機關都是 521 個，會動的數目不同（519、520），是因為 forest_25_1 的吊台 111 在原觀測那次沒有被推動。
+- 兩次都推不動的是 forest_24_1 的翹翹板 105：橫桿一端靠在地面，另一個方向被箱子 106 擋住。`map_check/blocked_check.py` 另外補檢查：
+  - 把箱子 106 移出物理世界後，橫桿往兩個方向各翻轉一次（0.285 ↔ −0.285 rad）。
+  - 新觀測每一步的角度、位置、射線形狀，和遊戲的誤差都是 0。旁邊的機關欄位和射線跟著變，原觀測完全沒變。
+  - 箱子是直接在物理引擎裡停用的；實際遊玩時要先把箱子推開，這一點沒有測。
+  - 結果：[forest_24_1_105.json](map_check/results/observation_live_blocked/forest_24_1_105.json)。
+- 詳細結果：
+  - [observation_summary.md](map_check/results/observation_summary.md)（原觀測）
+  - [observation_live_summary.md](map_check/results/observation_live_summary.md)（ego_obs_v2）
+  - [static_summary.md](map_check/results/static_summary.md)（靜態檢查）
+  - [summary.md](map_check/results/summary.md)（地圖和網頁版是否相符、路線）
+
+ego3 另外用 `map_check/ego3_check.py` 檢查（原本的 436 維；加 `--live` 時檢查 ego_obs_v2 的 468 維）：
+
+| 檢查 | 原本的 ego3（features.py） | ego_obs_v2 的 ego3 |
+|---|---|---|
+| 和 ego 共有的 354 個值 | 和原觀測的 ego 完全相同 | 和 ego_obs_v2 的 ego 完全相同（1,698 次編碼） |
+| 會動的機關，觀測有沒有跟著變 | 521 個裡 57 個看不到或看不全（球 20、吊台 20、滑輪 11、翹翹板 6），和原觀測同一批 | 521 個，0 個問題 |
+| 角色站到每個機關旁邊，6 個機關欄位逐欄和遊戲比對 | 滑輪、吊台、翹翹板共 37 個進不了欄位；其餘 484 個 0 錯 | 521 個都進得了，3,037 次比對（含角度）0 錯 |
+| 推動機關後，機關欄位的 `angle`、`turn` 和遊戲物體的角度 | 沒有這兩個欄位 | 2,078 次比對 0 錯 |
+| 風扇的氣流：角色放在氣流裡和旁邊，比對遊戲實際的推力 | 沒有這些欄位 | 15 關 33 個風扇、101 個點，0 錯 |
+| 撥動開關後，平台的實際位移和 `travel` | 172 個方向相反；14 個旋轉平台給了不會發生的平移 | 190 個一致（14 個旋轉平台的 `turn` 也一致）；另有 25 個被擋住沒走完 |
+| 開關連動 `link` | 147 次撥動 0 不符 | 147 次撥動 0 不符 |
+
+- 欄位比對包括位置（誤差 4 px 以內）、狀態、類型旗標、`travel`、`link`（同組最近的開關或被控機關：位置、狀態、有無），ego_obs_v2 另比對 `angle`、`turn`（誤差 0.01 rad 以內）。forest_bonus_2 有 24 個機關旁邊沒有空位，改站在機關上方比對。
+- ego3 的訓練也用變體關卡，所以另外抽 29 個變體，用同樣的方式檢查 ego_obs_v2 的 ego3。它們和訓練一樣從 `workflow_utils.open_level_page` 開啟：
+  - 抽樣：12 個帶機關 room（`train_devices` 10 個、`probe_devices` 2 個，涵蓋拉桿門、推桿門、箱子門、橋、升降梯和 1–4 層）、14 個 edit（以有吊台、滑輪、翹翹板、旋轉平台、風扇、窗戶的關卡為底）、3 個 room。
+  - 結果：
+    - 227 個機關，0 個問題；
+    - 和 ego 共有的值，732 次編碼都相同；
+    - 欄位比對 1,289 次、推動後的角度比對 274 次，都是 0 錯；
+    - 有風扇的 4 個 edit（以 forest_14、26、27、28 為底）：11 個風扇、31 個點的氣流比對，0 錯；
+    - 平台 95 個：94 個一致（含 11 個旋轉平台），沒動的 1 個是 forest_bonus_1 edit 裡同樣被擋住的平台 129；
+    - `link` 77 次，0 不符。
+  - 唯一推不動的機關是 forest_24_1 edit 的翹翹板 105，和原關卡相同。
+- 原本的 ego3 那次是 57 個，原觀測的 ego 是 55 個：差在 forest_25_1 的吊台 111 這次有被推動，以及推不動的 forest_24_1 翹翹板 105 也算進去。
+- `travel` 的細節見下面的 [ego3 的平台移動量](#ego3-的平台移動量)。
+- 詳細結果：[observation_ego3_summary.md](map_check/results/observation_ego3_summary.md)（原本的 ego3）、[observation_ego3_live_summary.md](map_check/results/observation_ego3_live_summary.md)（ego_obs_v2 的 ego3，48 關後面是 29 個變體）。
+
+#### 新觀測看得到什麼
+
+| 機關 | 原觀測 | ego_obs_v2 |
+|---|---|---|
+| 滑輪 pulley | 看不到 | 機關欄位讀離自己較近的平台，射線看得到兩個平台 |
+| 吊台 hanging | 看不到 | 機關欄位讀平台，射線看得到平台 |
+| 翹翹板 roman | 看不到 | 機關欄位讀橫桿，射線看得到橫桿的傾斜和底座 |
+| 球 ball | 只在機關欄位 | 另外加進射線（圓形以 12 邊形近似） |
+| 窗 window | 只在機關欄位 | 另外加進射線，窗框也加進 9×7 格子 |
+| 風扇 wind | 只在機關欄位 | 風扇本體另外加進射線和 9×7 格子 |
+
+- 機關欄位的類型旗標沿用 features.py：吊台是 `hanging`，滑輪、翹翹板、球、窗都是 `other`。ego3 另有重箱、風、球、滑輪的旗標；滑輪原本進不了機關欄位，所以 `is_pulley` 要用 ego_obs_v2 才會是 1。
+- 9×7 格子只會增加實心格。一格原本是空的時候，要同時符合兩個條件才改成實心：
+  - 有機關的固定實心物碰到它；
+  - 地形加上機關固定實心物蓋住這格至少一半（每格取 8×8 個點量測）。
+- 以下都照原觀測計算：
+  - 其他機關（平台、箱子、重箱、拉桿、推桿、按鈕等）。例外：關卡擷取時沒抓到實心形狀的平台、箱子等，也改成即時讀取；
+  - 寶石、液體；
+  - 導航特徵（到門的距離、路標）。
+- 關卡裡沒有上表這些機關時，數值和原觀測完全相同（ego3 的 `travel` 除外，見下一節）。
+
+#### ego3 的平台移動量
+
+遊戲裡平台怎麼動（讀遊戲原始碼確認，並在 48 關實測）：
+
+- 一般平台裝在方向 (dx, dy) 的滑軌上。狀態 0 時停在原位（關卡擺放的位置），狀態 1 時移到「原位 − (dx, dy) 格」。
+- 有 `dtheta` 的平台繞轉軸旋轉，遊戲不用它的 dx、dy。轉軸在原位中心 + (offsetX, offsetY) 格，狀態 1 時轉 dtheta 度。森林關卡的 14 個都是直立的柱子，轉 90° 後變橫的，中心移動 (32, −32) 或 (48, −48) px。
+
+| | 原本的 ego3（features.py） | ego_obs_v2 的 ego3 |
+|---|---|---|
+| `travel.dx/dy` 的意思 | 地圖屬性 dx/dy ÷ 8，固定不變 | 現在撥動開關（狀態翻轉）後平台會去的位置，減去平台目前的位置；256 px（8 格）為 1，截在 ±1 |
+| 平移平台 | 方向和實際移動相反 | 方向和距離都和實際移動一致 |
+| 旋轉平台 | 給了一個不會發生的平移 | 中心實際的位移 |
+| 移到一半、被壓住或擋住時 | 不變 | 從目前的位置算 |
+
+- 平台停在端點時，新值就是「另一端 − 這一端」：狀態 0 時指向狀態 1 的位置，狀態 1 時指回原位。
+- dx = dy = 0 的平台撥開關也不會動，值是 0（forest_bonus_2 有兩個這種平台坐在滑輪上，會被滑輪帶著走）。其他機關的 `travel` 仍是 0。
+- 實測（`ego3_check.py --live`：每個平台直接切換它的組，跑到停下為止），215 個平台：
+  - 190 個一致。163 個的實際位移和切換前的 `travel` 相差不到 2.7 px，停下後的 `travel` 也指回起點（誤差最多 1.6 px）；另外 27 個的 `travel` 是 0，實際也沒動。
+  - 25 個被擋住：forest_bonus_2 的 24 個只走了約 7 或 16 px 就停，forest_bonus_1 的 129 完全沒動。抽查其中 5 個，都碰到箱子、重箱或其他平台；遊戲裡滑軌的上限和 `travel` 一致（例如 −1、−1.546、−4 m）。
+  - 開始時是狀態 0 的 222 個平台裡，207 個就在擺放位置。其餘 15 個是被上面的東西壓得沿滑軌偏了 1.2–3.1 px，或是坐在滑輪上的 dx = dy = 0 平台。
+
+#### ego3 的機關角度
+
+ego_obs_v2 的 ego3 在 6 個機關欄位各加兩個輸入，共 12 維，放在最後的 `steps_remaining_fraction` 前面：
+
+| 欄位 | 意思 |
+|---|---|
+| `angle` | 機關現在的角度減去開場時的角度，除以 π（−1～1）。開場角度取關卡擷取的 `collision_reference_pose`；翹翹板、吊台、滑輪、窗戶這些即時讀取的零件取 0，因為關卡把它們水平擺放。球是圓的，固定是 0 |
+| `turn` | 有 `dtheta` 的旋轉平台，現在撥動開關後還要轉多少，除以 π：狀態 0 時轉到「開場角度 − dtheta」，狀態 1 時轉回開場角度。其他機關是 0 |
+
+- 角度的方向和遊戲（Box2D）相同：在地圖上順時針為正。實測 forest_07 的平台 101 撥到狀態 1 後，角度從 0 變成 −π/2。
+- 看得到的例子：翹翹板的傾斜（開場約 ±0.3 rad）、旋轉平台轉到一半、吊台的擺動、被推歪的箱子、拉桿扳動的程度。
+- 實測（`ego3_check.py --live`，48 關）：
+  - 推動機關後在旁邊重新編碼，2,078 次比對裡角度不是 0 的有：箱子 661、重箱 642、拉桿 96、旋轉平台 15、翹翹板 5、吊台 1、推桿 1。全部和遊戲物體的角度相差 0.01 rad 以內。
+  - 14 個旋轉平台撥開關前的 `turn`，和實際轉的角度（−π/2）相差 0。停下後的 `turn` 指回原本的角度，誤差最多 0.009 rad（前一次量到 0.013 rad，是 forest_07 的平台 104 開場時就偏了這麼多）。
+
+#### ego3 的風扇氣流
+
+ego_obs_v2 的 ego3 再加最近 2 個風扇的氣流，每個 10 維（`wind_near0`、`wind_near1`），共 20 維，放在角度欄位後面、`steps_remaining_fraction` 前面。風扇依角色到氣流範圍的距離排序，關著的也算；附近不到 2 個風扇時，缺的那組全是 0。
+
+遊戲裡風扇怎麼吹（讀遊戲原始碼確認）：
+
+- 氣流是風扇前方的長方形感應區：從風扇本體往外 0.5 m（16 px）開始，長度是屬性 `length` m，寬度預設 2.6 m（83.2 px；forest_22 的風扇 103 設成 1.5 m）。森林關卡的 33 個風扇裡，23 個往上吹、6 個往右、4 個往左。
+- 風扇開著時，每一步對碰到感應區的角色施力 100 ×（1.2 + 0.2 sin(遊戲時間 ÷ 1000 ms)）×（1 − 角色到風扇本體的距離 ÷ length）N，方向是氣流方向，同時把角色的速度乘上 0.975。
+- 兩個角色的重量都是 29.84 N（重力 31.25 m/s²）。往上吹的氣流，推力大於重量的地方會把角色抬起來。
+
+| 欄位 | 意思 |
+|---|---|
+| `on` | 風扇開著時為 1（遊戲的判斷：`invertInput` 時反過來） |
+| `inside` | 遊戲把這個角色算在氣流裡時為 1（風扇的 `activeBodies`，也就是它會推的對象） |
+| `along` | 角色在氣流方向上的位置：靠風扇的起點是 0，末端是 1 |
+| `across` | 橫向的位置：中線是 0，兩邊邊緣是 −1、1（左右鏡像時變號） |
+| `dir.dx`、`dir.dy` | 吹的方向（單位向量，地圖座標，dy > 0 是往下） |
+| `push` | 風扇開著時，角色所在位置的推力（照上面的公式），除以角色重量再除以 4：0.25 代表推力和重量一樣大。風扇關著或超過末端時是 0 |
+| `gap.dx`、`gap.dy` | 角色到氣流範圍最近一點的位移（在範圍內是 0），和其他位移一樣除以關卡的寬、高 |
+| `length` | 氣流長度 ÷ 20 格 |
+
+- 風扇的位置、方向、氣流範圍和角色重量，每關開始時讀一次（`ego_obs_v2/winds.js`）；開關狀態和 `inside` 每一步讀（`ego_obs_v2/wind_state.js`）。
+- `push` 只看角色的中心點，不管角色在不在氣流裡，所以站在氣流旁邊時，它表示走進去會被推多大力。要看現在有沒有被推，看 `inside` 和 `on`。
+- 實測（`ego3_check.py --live`，48 關裡有風扇的 15 關、33 個風扇）。把火人靜止放在氣流中線的 30%、55%、80% 處，以及氣流旁邊（身體外框離氣流 24 px），風扇強制關一次、開一次，各走一步（8 個物理步），用 `map_check/wind_probe.js` 記錄每個物理步的速度：
+  - 氣流的長度、起點和施力方向，33 個風扇都和遊戲一致；
+  - 量到 101 個點（中線 80 個、旁邊 21 個）。另有 31 個點在地面裡或地圖外，沒有量；
+  - 風扇關著時只受重力的 96 個點：遊戲實際施的力和公式最多差 0.003 N，垂直氣流方向的力最多 0.004 N；
+  - 走完一步後的 `push` 和遊戲公式在角色當時位置的值，最多差 0.007 N；`on`、`inside` 全部和遊戲一致；
+  - 氣流旁邊的 21 個點：`inside` 都是 0，`gap` 有值，遊戲也沒有施力；
+  - 其餘 5 個點在風扇關著時也受了別的力（例如碰到平台），只比對觀測，不比對力；
+  - 推力是從角色進入氣流後的第一個物理步量的。側吹時，第二步起角色自己的水平阻力會抵掉一部分推力，見下面的限制。
+
+#### 用 ego_obs_v2 訓練與評估
+
+需要的環境和 frontier_ippo 相同，範例使用上面[組員安裝與共用](#組員安裝與共用)的 `$python`。
+
+```powershell
+# 訓練：參數和 frontier_ippo.train 完全相同，只是每個遊戲改用 LiveEgoEnv
+& $python -m ego_obs_v2.train --targets forest_14 forest_21 --review forest_12 --init <checkpoint.pt> --steps 200000 --out <輸出資料夾>
+
+# 評估：參數和 frontier_ippo.evaluate 相同
+& $python -m ego_obs_v2.evaluate <輸出資料夾> v2=<checkpoint.pt> --levels forest_14 forest_21 --episodes 4 --mode both
+
+# ego3：參數和 train_levels.py 完全相同，加 --observation ego3（不加是 ego）
+& $python -m ego_obs_v2.train_levels --levels train --observation ego3 --envs 16 --total-steps 5000000 --init-weights-from <checkpoint.pt>
+
+# 評估 ego3 或 ego 的 checkpoint：參數和 evaluate_levels.py 相同
+& $python -m ego_obs_v2.evaluate_levels <checkpoint.pt> 2 <結果.json> validation
+```
+
+- `ego_obs_v2.train` 的參數說明見 [frontier_ippo/README.md](frontier_ippo/README.md)。預設值也相同：
+  - 不給 `--init` 時，從 pure「mixed」checkpoint 開始；
+  - 不給 `--out` 時，輸出到新建的 `ippo_levels_run_frontier_日期時間`。
+- `--init` 可以用任何 354 維 ego 的 checkpoint，因為觀測名稱相同。原觀測訓練出來的模型，在有上表機關的關卡會看到新的輸入值。
+- `ego_obs_v2.train_levels` 的參數和預設值都和 `train_levels.py` 相同，但有兩個限制：
+  - `--observation` 只能是 `ego`（預設）或 `ego3`；
+  - 不能用 `--bc-demos`：`level_demos.py` 會用 features.py 重新計算錄影的觀測，算不出新觀測。
+- ego 的 `--resume`、`--init-weights-from` 可以用 `train_levels.py` 接受的同一批 checkpoint。ego3 的見下一節。
+- 兩個訓練入口都會在 `config.json`，以及每個 checkpoint 的 `run_config`，多記 4 個欄位：
+  - `observation_reader`：`'ego_obs_v2.live_parts'`；
+  - `observation_live_types`：即時讀取的機關類型；
+  - `observation_static_solids`：補進射線和格子的固定實心物；
+  - `observation_reader_sha256`：live_parts.js、static_parts.js、winds.js、wind_state.js、encoder.py、env.py、levels.py 的 sha256。
+- `--mirror-prob`（訓練）和 `--mirror`（評估）的左右鏡像，也會把 `angle`、`turn` 和氣流的 `across` 變號；氣流的 `dir.dx`、`gap.dx` 和 `travel.dx` 一樣，本來就會變號。
+- **ego_obs_v2 訓練出來的 checkpoint 一定要用 ego_obs_v2 的評估入口。** ego 用 `ego_obs_v2.evaluate` 或 `ego_obs_v2.evaluate_levels`，ego3 用 `ego_obs_v2.evaluate_levels`。`frontier_ippo.evaluate`、`team_ippo.evaluate` 和 `evaluate_levels.py` 也載入得了它，不會報錯，因為兩種觀測的名稱和環境指紋都相同，但它們餵給模型的是原觀測。
+- 反過來，用 ego_obs_v2 的評估入口評估原觀測的模型也能跑，等於讓舊模型在新觀測下測。
+
+#### 接續現有的 ego3 模型
+
+`ego_obs_v2.train_levels` 和 `ego_obs_v2.evaluate_levels` 載入原本的 ego3 checkpoint（436 維）時，會自動轉成 468 維（`ego_obs_v2/levels.py` 的 `carry`）。`--resume` 和 `--init-weights-from` 都可以用：
+
+```powershell
+# 其餘參數照原本那一輪；--resume 會保留 checkpoint 的步數，所以 --total-steps 要大於它
+& $python -m ego_obs_v2.train_levels --observation ego3 --resume <原本的 ego3 checkpoint.pt> --total-steps <大於 checkpoint 步數的值> ...
+```
+
+- 原本 436 個輸入的權重照名稱複製；新加的 32 個輸入（角度 12 個、氣流 20 個）權重從 0 開始，所以剛轉好時模型的輸出不變。
+- `travel.dx/dy` 的權重會變號：
+  - 原本的值是「屬性 dx/dy ÷ 8」，新的值是撥開關後的位移。平台停在狀態 0 的端點時（大部分平台大部分的時間），兩者剛好差一個負號。變號後，模型在這些平台上看到的和以前一樣。
+  - 停在狀態 1 或移動到一半的平台，值和以前不同，要重新學。
+- Adam 的動量跟著同樣的欄位轉換：新輸入的一階動量是 0，二階動量取同一列的平均，讓它們的第一步不會比其他輸入大。Adam 的步數、學習率、checkpoint 的步數和亂數狀態都保留，所以 `--resume` 是從原本停下的地方接著練。
+- `config.json` 和每個 checkpoint 的 `run_config` 會多記 `observation_carried_over`：轉換的檔案、新增的輸入，以及 `travel` 權重有沒有變號。
+- 轉換之外，模型還會看到新的東西，要靠訓練適應：滑輪、吊台、翹翹板進入機關欄位（6 個欄位的順序可能因此改變），射線和 9×7 格子也多了機關的實心物。room 和帶機關 room 沒有這些機關和風扇，差別只有 `travel`（狀態 1 的平台）和新的角度輸入。
+- 用假的 ego3 checkpoint（Adam 先走過 5 步）測試：
+  - 轉換後，模型在新觀測上的 actor、critic 輸出，和原模型在對應舊觀測（`travel` 變號）上的輸出相同，誤差小於 1e-5；
+  - Adam 的狀態、步數、學習率和亂數狀態都保留，之後的更新可以正常執行；
+  - 加角度之前的 ego_obs_v2 ego3（436 維，`travel` 已經是新的意思）和加氣流之前的（448 維）也會轉換，但權重不變號。
+- 用 `train_levels.py`（原觀測）接續原本的 ego3 checkpoint 和以前一樣，不受影響。
+- 實際接上遊戲的測試（只照模型出手，沒有更新權重）：
+  - `vector_env` 開 2 個遊戲，載入轉換後的假 checkpoint，在 forest_21（3 個風扇）、forest_07 和一個帶機關 room 之間換關，鏡像機率 0.5；
+  - 200 步、8 局，0 個 worker 錯誤，子程序也裝上了 ego_obs_v2，觀測是 468 維；forest_21 上氣流欄位有值（`push` 最大 0.32）；
+  - `ego_obs_v2.evaluate_levels --mirror` 在 forest_21 和帶機關 room 各跑完 1 局，結果記為 ego3。
+
+#### 檢查 checkpoint 用的是哪種觀測
+
+```powershell
+# 一個檔案、一個資料夾（底下所有 .pt），或評估程式用的 LABEL=CHECKPOINT
+& $python -m ego_obs_v2.check_checkpoint <checkpoint.pt> <資料夾> v2=<checkpoint.pt>
+
+# 不是目前版本的 ego_obs_v2 就回傳 1，適合放在評估腳本前面
+& $python -m ego_obs_v2.check_checkpoint <checkpoint.pt> --expect v2
+
+# 原觀測用 --expect ego；ego3 用 --expect v2-ego3（ego_obs_v2）或 ego3（原本的）；--json 改成輸出 JSON
+& $python -m ego_obs_v2.check_checkpoint <資料夾> --expect ego --json
+```
+
+這個工具只讀檔，不改任何東西。輸出範例：
+
+```text
+...\A_finish\checkpoints\step_001827904_u02381_initial.pt
+  觀測：ego（原本的 features.EgocentricEncoder）
+  步數：1,827,904，訓練程式：frontier_ippo.train
+  環境指紋：不同，訓練之後改過：controlled_driver.js、features.py、firewater_env.py
+  評估：python -m frontier_ippo.evaluate 或 evaluate_levels.py（用 ego_obs_v2 的評估則是在新觀測下測，和訓練時不同）
+```
+
+| 判定 | 意思 |
+|---|---|
+| ego_obs_v2 | 用 ego_obs_v2 訓練的 354 維 ego。sha256 和現在的檔案相同時標「目前版本」，不同時列出哪些檔案不同。舊版的觀測和現在不同，但 ego_obs_v2 的評估入口只能用現在的版本 |
+| ego_obs_v2＋ego3 | 用 `ego_obs_v2.train_levels --observation ego3` 訓練的 468 維 ego3，版本判斷同上。448 維的是加氣流欄位之前、436 維的是加角度欄位之前的版本，一定標成較早的版本 |
+| ego | 原本的 354 維 ego 觀測 |
+| ego3 | 原本的 436 維 ego3 觀測。ego_obs_v2 的入口載入時會轉成 468 維 |
+| ego2 等 | features.observation_of 認得的其他觀測，ego_obs_v2 不適用 |
+| 其他 | 其他觀測，例如 forest01 專用的觀測 |
+| 不一致 | run_config 記的觀測來源不認得，或欄位名稱既不是 ego 也不是 ego3 |
+| 其他格式 | 不是 IndependentPPO 的 checkpoint，例如 `firewater.lift_options.v1` |
+| 無法讀取 | torch.load 讀不了的檔案 |
+
+- 如果 ego_obs_v2 的訓練是從原觀測的 checkpoint 接續，工具會沿著 `run_config.init`（frontier_ippo）或 `weights_from`（train_levels.py）往回找，列出從第幾步開始看到新觀測。
+- 環境指紋（`workflow_utils.environment_fingerprint`）也會和現在的檔案比較，並列出不同的檔案。
+- 回傳值：有檔案無法讀取，或 `--expect` 不符時回傳 1，否則回傳 0。
+
+#### 在自己的程式裡使用 ego_obs_v2
+
+```python
+import ego_obs_v2
+ego_obs_v2.install()   # 放在入口腳本的模組最上層
+
+from ego_obs_v2 import LiveEgoEnv   # 或直接建立環境，參數和 FirewaterEnv 相同
+env = LiveEgoEnv(page, level_path=path, action_repeat=8, max_steps=600)
+```
+
+- `install()` 讓 `team_ippo.games.Game` 改建 `LiveEgoEnv`。frontier_ippo 的訓練、探索和評估都透過它建立遊戲。
+- `install()` 必須放在模組最上層：子程序會重新 import 主模組，這樣子程序也會一起換掉。
+- 透過 `workflow_utils.game_environment` 建立遊戲的程式（`train_levels.py`、`evaluate_levels.py`、`vector_env` 的子程序），要在模組最上層、import 這些程式之前呼叫 `ego_obs_v2.levels.install()`。它只在執行中的程序裡替換四個名稱，不改任何檔案：
+  - `firewater_env.FirewaterEnv` 換成 `LiveEgoEnv`；
+  - `mirror.mirror_name` 讓鏡像時 `angle`、`turn`、氣流的 `across` 變號；
+  - `features.observation_names('ego3')` 回傳 468 個名稱，`evaluate_levels.py` 才認得新的 checkpoint；
+  - `ippo_core.IndependentPPO` 換成會轉換舊 ego3 checkpoint 的子類別。
+- `ego_obs_v2.train_levels` 和 `ego_obs_v2.evaluate_levels` 就是這樣做的。
+- 自己寫的訓練入口，請把 `ego_obs_v2.tag()` 的欄位寫進 run_config，check_checkpoint 才認得出來。
+- `LiveEgoEnv` 的 `observation` 可以是 `'ego'`（預設值）或 `'ego3'`，其他值會丟出 ValueError。
+
+#### ego_obs_v2 的限制
+
+- **支援 ego 和 ego3，不支援 ego2。**
+- **直接執行 `train_levels.py`、`evaluate_levels.py` 仍是原觀測。** 要改用 `ego_obs_v2.train_levels`、`ego_obs_v2.evaluate_levels`；`install()` 只換掉 team_ippo.games 建立的環境。
+- **原本的 ego3（features.py）沒有改。** 它的 `travel` 仍是地圖屬性 dx/dy ÷ 8：方向和實際移動相反，旋轉平台也給了一個不會發生的平移。
+- **`travel` 不知道路上有沒有東西擋著。** 它指向滑軌的另一端。forest_bonus_1、forest_bonus_2 有 25 個平台被箱子、重箱或其他平台擋住，實際只走了一部分。被擋住時，同一欄的速度 `vx`、`vy` 是 0，擋住它的箱子或平台也在欄位和射線裡。
+- **`travel` 超過 8 格會被截斷。** forest_bonus_2 的平台 190、191 要往下移 19 格（608 px），`travel.dy` 停在 1，不是 2.375。平台移到剩 8 格以內後就是正確值。
+- **`angle` 是相對開場姿勢的角度。** 開場時就斜放的機關（forest_bonus_3 斜 135° 的兩個平台、forest_24_1 靠在翹翹板上的箱子 106）開場是 0，斜的形狀要從射線看。翹翹板、吊台、滑輪和窗戶由關卡水平擺放，所以它們的 `angle` 就是相對水平的傾斜。
+- **氣流只有 ego3 有，而且只給最近的 2 個風扇。** ego（354 維）仍然沒有風扇吹的方向和距離。forest_22、forest_26 各有 5 個風扇，較遠的要等角色靠近才會進到這 2 組。
+- **`push` 是風扇本身的力，不是角色實際的加速度。** 角色沒按左右鍵時，遊戲會對水平速度施加 −7 × vx N 的阻力。所以被側吹時，從第二個物理步起，實際推力會少約八分之一，而且越快抵得越多；往上吹時沒有這個阻力。風扇另外每步把角色速度乘上 0.975，這些也都沒有輸入。
+- **環境指紋分不出兩種觀測。** 環境指紋沒有包含 `ego_obs_v2/` 的檔案，所以其他訓練程式的續訓檢查分不出原觀測和 ego_obs_v2，要用 check_checkpoint 判斷。
+- **拉桿的桿身不在射線裡。** 拉桿的狀態從機關欄位讀到，這點和原觀測相同。
+- **還沒有用 ego_obs_v2（ego 或 ego3）實際訓練過，** 不知道它對通關率有沒有幫助。
+
+#### ego_obs_v2 的速度
+
+以下是加入快速步進之後的本機量測。每關各跑兩次，量測時沒有其他程式同時執行，單位是每步毫秒：
+
+| 關卡 | 原觀測 | ego_obs_v2 |
+|---|---|---|
+| forest_01 | 38.7、35.4 | 37.2、37.1 |
+| forest_03 | 36.0、34.4 | 37.8、36.2 |
+| forest_14 | 76.3、73.7 | 75.9、78.0 |
+
+多出的時間約 1–3 ms，在量測的雜訊範圍內。
+
+#### 重跑逐關檢查
+
+```powershell
+# 先從網頁遊戲下載關卡到 map_check/web/（這個資料夾不在 git 裡）；只要幾關時加 --levels forest_14 forest_21
+& $python map_check\collect_web.py
+
+# 動態：逐一推動每個機關，確認觀測跟著變。加 --live 檢查 ego_obs_v2，不加則檢查原觀測
+& $python map_check\observation_check.py --live forest_14 forest_21
+& $python map_check\observation_check.py --live --summary
+
+# 靜態：地形、液體、門、機關固定實心物、9×7 格子和射線
+& $python map_check\static_check.py forest_14
+& $python map_check\static_check.py --summary
+
+# 被擋住的機關：移開擋住它的物體再推（預設 forest_24_1 的翹翹板 105 和箱子 106）
+& $python map_check\blocked_check.py forest_24_1 105 106
+
+# ego3：加 --live 檢查 ego_obs_v2 的 ego3，不加則檢查原本的 ego3；也可以給變體檔案或整組變體
+& $python map_check\ego3_check.py --live forest_14 forest_21
+& $python map_check\ego3_check.py --live variants/train_devices/droom_0001.json variants/train_mix/forest_07_e001.json
+& $python map_check\ego3_check.py --live --summary
+```
+
+- 不給關卡名稱時跑全部 48 關。
+- 每關的結果寫到 `map_check/results/observation_live/`（不加 `--live` 時是 `observation/`）和 `map_check/results/static/`；`--summary` 會重寫總表的 .md 和 .json。
+- `blocked_check.py` 的結果寫到 `map_check/results/observation_live_blocked/<關卡>_<機關>.json`，總表不會改。
+- 這些檢查都不會寫入 `parsed_level/`。例外是 `ego3_check.py` 檢查變體時，會像訓練一樣把擷取的變體地圖存到 `parsed_level/variants/`（這個資料夾不在 git 裡）。
+- 動態檢查加 `--live` 時，也會用原觀測重新計算同一批狀態，並在每關的結果裡列出兩者不同的欄位（`identity`）。
+- `ego3_check.py` 的結果寫到 `map_check/results/observation_ego3_live/`（不加 `--live` 時是 `observation_ego3/`），變體寫在其中的 `variants/<組名>__<檔名>.json`；總表是 `observation_ego3_live_summary.md`（`observation_ego3_summary.md`），變體排在 48 關後面。
+- 同時開好幾個檢查程式時，遊戲偶爾會出現音效錯誤（`createBufferSource`）或逾時，該關會記成 error（5 組同時跑時 48 關錯了 29 關，2 組時偶爾錯 1、2 關；2 組再加 2 個測試用的遊戲時錯了 8 關）。單獨重跑那幾關即可。
 
 ### 其他關卡評估
 
@@ -1042,6 +1369,8 @@ V1、V2 的 4,096 步比較都使用 V2 作為評估獎勵，取樣種子 `12026
 | `firewater_env.py`、`workflow_utils.py` | 用 Playwright 開啟 Chrome，控制起點、重置回合並把兩個動作送入環境。[環境](firewater_env.py) · [共用流程](workflow_utils.py) |
 | `controlled_driver.js`、`firewater_state_reader.js` | 控制原版物理幀並讀取角色、物件和機關狀態。[固定步進](controlled_driver.js) · [狀態讀取](firewater_state_reader.js) |
 | `features.py`、`parsed_level/level_map.json` | 編碼 108 維觀測，計算共享獎勵與過池事件。[觀測與獎勵](features.py) · [原版關卡地圖](parsed_level/level_map.json) |
+| `ego_obs_v2/` | 看得到所有會動機關的 ego（354 維）和 ego3（468 維）觀測，含訓練、評估、接續舊 ego3 模型和 checkpoint 檢查入口。[說明](#ego_obs_v2-觀測與逐關檢查) |
+| `map_check/` | 48 個森林關卡和網頁版的逐關比對，以及觀測的靜態和動態檢查。[總表](map_check/results/summary.md) · [說明](#ego_obs_v2-觀測與逐關檢查) |
 | `pool_demonstrations.py` | 收集原始起點的成功過池示範，訓練指定角色的 actor。[過池示範](pool_demonstrations.py) |
 | `plot_training.py` | 讀取訓練 CSV 並輸出曲線。[繪圖](plot_training.py) |
 | `verify_env.py`、`environment_validation_summary.json` | 環境驗收入口與已保存的固定步進驗收摘要。[驗收入口](verify_env.py) · [驗收摘要](environment_validation_summary.json) |

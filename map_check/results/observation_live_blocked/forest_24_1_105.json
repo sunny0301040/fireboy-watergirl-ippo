@@ -1,0 +1,1041 @@
+{
+ "level": "forest_24_1",
+ "device": [
+  "roman",
+  105
+ ],
+ "blocker": [
+  "box",
+  106
+ ],
+ "rest": {
+  "device": {
+   "id": 105,
+   "type": "roman",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "joint.A",
+     2
+    ],
+    [
+     "joint.B",
+     0
+    ]
+   ],
+   "reader_reads": "joint.A",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  "blocker": {
+   "id": 106,
+   "type": "box",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 1.7
+  },
+  "inspect": {
+   "bodies": [
+    {
+     "angle": 0.28638225038009696,
+     "awake": true,
+     "touching": [
+      "box @1092,859",
+      "box @1092,859",
+      "ground"
+     ]
+    }
+   ],
+   "joint": {
+    "angle": null,
+    "lower": 0,
+    "upper": 0,
+    "limit_enabled": false
+   }
+  }
+ },
+ "control": [
+  {
+   "poke": {
+    "kind": "kick",
+    "w": -3.0
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "angles": [
+    [
+     0.289
+    ],
+    [
+     0.2856
+    ]
+   ],
+   "moved": false,
+   "others_moved": [
+    [
+     "box",
+     106,
+     5.7
+    ]
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "w": 3.0
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "angles": [
+    [
+     0.289
+    ],
+    [
+     0.286
+    ]
+   ],
+   "moved": false,
+   "others_moved": [
+    [
+     "box",
+     106,
+     4.6
+    ]
+   ]
+  }
+ ],
+ "release": {
+  "removed": {
+   "removed": [
+    "SetActive(false)"
+   ]
+  },
+  "angles": [
+   [
+    0.289
+   ],
+   [
+    0.2851
+   ]
+  ],
+  "moved": false,
+  "others_moved": [],
+  "trace": [
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   },
+   {
+    "bodies": [
+     {
+      "path": "joint.A",
+      "real_angle": 0.2851,
+      "observed_angle": 0.2851,
+      "position_error_px": 0.0,
+      "angle_error_rad": 0.0
+     }
+    ],
+    "ray_shape_error_px": 0.0
+   }
+  ],
+  "worst": {
+   "position_error_px": 0.0,
+   "angle_error_rad": 0.0,
+   "ray_shape_error_px": 0.0,
+   "observed_every_step": true
+  },
+  "after": {
+   "bodies": [
+    {
+     "angle": 0.2851093447623589,
+     "awake": false,
+     "touching": [
+      "ground"
+     ]
+    }
+   ],
+   "joint": {
+    "angle": null,
+    "lower": 0,
+    "upper": 0,
+    "limit_enabled": false
+   }
+  }
+ },
+ "moves_removed": {
+  "removed": [
+   "SetActive(false)"
+  ]
+ },
+ "settled": {
+  "bodies": [
+   {
+    "angle": 0.2851093447623589,
+    "awake": false,
+    "touching": [
+     "ground"
+    ]
+   }
+  ],
+  "joint": {
+   "angle": null,
+   "lower": 0,
+   "upper": 0,
+   "limit_enabled": false
+  }
+ },
+ "moves": [
+  {
+   "poke": {
+    "kind": "kick",
+    "w": -3.0
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "angles": [
+    [
+     0.2851
+    ],
+    [
+     -0.2852
+    ]
+   ],
+   "moved": true,
+   "others_moved": [],
+   "row": {
+    "id": 105,
+    "type": "roman",
+    "moved_px": 0.3,
+    "turned_rad": 0.57,
+    "moving_body": "joint.A",
+    "state_before": 0,
+    "state_after": 0,
+    "state_changed": false,
+    "only_state": false,
+    "reader_reads": "joint.A",
+    "reader_position_error_px": 0.0,
+    "reader_follows_motion": true,
+    "reader_angle_error_rad": 0.0,
+    "in_rays": true,
+    "ray_shape_error_px": 0.0,
+    "observer": [
+     864,
+     800
+    ],
+    "obs_changed": {
+     "device_slots": 1,
+     "rays": 5,
+     "other": []
+    },
+    "real_rays_changed": true
+   },
+   "problems": [],
+   "observation_change": {
+    "ego_obs_v2": {
+     "device_slots": 1,
+     "rays": 5
+    },
+    "features.py": {
+     "device_slots": 0,
+     "rays": 0
+    }
+   },
+   "trace": [
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.1149,
+       "observed_angle": -0.1149,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2863,
+       "observed_angle": -0.2863,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2856,
+       "observed_angle": -0.2856,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2853,
+       "observed_angle": -0.2853,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": -0.2852,
+       "observed_angle": -0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    }
+   ],
+   "worst": {
+    "position_error_px": 0.0,
+    "angle_error_rad": 0.0,
+    "ray_shape_error_px": 0.0,
+    "observed_every_step": true
+   }
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "w": 3.0
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "angles": [
+    [
+     -0.2852
+    ],
+    [
+     0.2852
+    ]
+   ],
+   "moved": true,
+   "others_moved": [],
+   "row": {
+    "id": 105,
+    "type": "roman",
+    "moved_px": 0.3,
+    "turned_rad": 0.57,
+    "moving_body": "joint.A",
+    "state_before": 0,
+    "state_after": 0,
+    "state_changed": false,
+    "only_state": false,
+    "reader_reads": "joint.A",
+    "reader_position_error_px": 0.0,
+    "reader_follows_motion": true,
+    "reader_angle_error_rad": 0.0,
+    "in_rays": true,
+    "ray_shape_error_px": 0.0,
+    "observer": [
+     864,
+     800
+    ],
+    "obs_changed": {
+     "device_slots": 1,
+     "rays": 5,
+     "other": []
+    },
+    "real_rays_changed": true
+   },
+   "problems": [],
+   "observation_change": {
+    "ego_obs_v2": {
+     "device_slots": 1,
+     "rays": 5
+    },
+    "features.py": {
+     "device_slots": 0,
+     "rays": 0
+    }
+   },
+   "trace": [
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.1148,
+       "observed_angle": 0.1148,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2862,
+       "observed_angle": 0.2862,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2855,
+       "observed_angle": 0.2855,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2853,
+       "observed_angle": 0.2853,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    },
+    {
+     "bodies": [
+      {
+       "path": "joint.A",
+       "real_angle": 0.2852,
+       "observed_angle": 0.2852,
+       "position_error_px": 0.0,
+       "angle_error_rad": 0.0
+      }
+     ],
+     "ray_shape_error_px": 0.0
+    }
+   ],
+   "worst": {
+    "position_error_px": 0.0,
+    "angle_error_rad": 0.0,
+    "ray_shape_error_px": 0.0,
+    "observed_every_step": true
+   }
+  }
+ ],
+ "seconds": 16.9
+}
