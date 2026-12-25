@@ -802,7 +802,17 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
 & $python level_variants.py make probe_devices3 --edits 0 --device-rooms 40 --mix devices3 --exclude probe_devices train_devices probe_devices2 train_devices2 --seed dev3probe1 --workers 8
 ```
 
-`probe_devices3` 保留 25／32（1／2／3／4 層：2／15／3／5），其中 14 個有滑輪；刷掉的 7 個裡有 5 個含滑輪，多半是跟樓梯段的位置衝突。還沒有生成 `train_devices3`。
+```powershell
+& $python level_variants.py make train_devices3 --edits 0 --device-rooms 480 --mix devices3 --exclude probe_devices train_devices probe_devices2 train_devices2 probe_devices3 --seed dev3 --workers 12
+```
+
+| 組別 | 用途 | 保留 | 1／2／3／4 層 | 有滑輪的房間 |
+|---|---|---:|---:|---:|
+| `train_devices3` | 訓練 | 199／308 | 8／86／67／38 | 75 |
+| `probe_devices3` | 只用來量泛化 | 25／32 | 2／15／3／5 | 14 |
+
+- `train_devices3` 的 480 個候選，排除重複和鏡像後剩 308 個。
+- `probe_devices3` 刷掉的 7 個裡有 5 個含滑輪，多半是跟樓梯段的位置衝突。
 
 ego3_check 抽了 4 個有滑輪的房間（droom_0000、0001、0005、0031），兩種觀測都是 0 個格子問題，但**兩種觀測看滑輪的結果不一樣**：
 
@@ -812,6 +822,21 @@ ego3_check 抽了 4 個有滑輪的房間（droom_0000、0001、0005、0031）�
 | `ego_obs_v2` 的 ego3（`--live`） | 是，位置誤差 0 px | 是 | 是 |
 
 所以有滑輪的房間要用 `ego_obs_v2` 的 ego3 訓練和評估。原本的 ego3 看不到滑輪板，也就看不到 B 有沒有升起。
+
+#### 用新房間續訓（2026-12-26 開始，進行中）
+
+從上面 1,500 萬步的 ego3 模型接著練 500 萬步。改用 `ego_obs_v2` 的 ego3，入口會把 checkpoint 自動轉成 468 維。
+
+- 關卡：36 個訓練關卡 × 10、`train_mix`、`train_devices`、`train_devices2`、`train_devices3`。
+- 新開兩個選項：兩成的局從機關旁出發，一半的局左右鏡像。
+- run 資料夾：`ippo_levels_run_20261226_021440_520898`。
+- 開始時每秒約 159 步，500 萬步約 9 小時。
+
+```powershell
+& $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --device-start-prob 0.2 --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2032 --init-weights-from ippo_levels_run_20261223_205027_324751/checkpoints/step_005000000_u02442_final.pt
+```
+
+評估要用 `python -m ego_obs_v2.evaluate_levels`。
 
 #### 還沒做到的
 
