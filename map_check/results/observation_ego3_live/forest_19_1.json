@@ -1,0 +1,1226 @@
+{
+ "level": "forest_19_1",
+ "file": "forest/levels/forest_19_1.json",
+ "live": true,
+ "devices": [
+  {
+   "id": 100,
+   "type": "ball",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 101,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 102,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 103,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 104,
+   "type": "platform",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 105,
+   "type": "platform",
+   "group": 1,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 106,
+   "type": "pusher",
+   "group": 2,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "button",
+     2
+    ]
+   ],
+   "reader_reads": "button",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 107,
+   "type": "platform",
+   "group": 2,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 108,
+   "type": "hanging",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "platform",
+     2
+    ],
+    [
+     "joint.A",
+     2
+    ]
+   ],
+   "reader_reads": "platform",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 109,
+   "type": "hanging",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "platform",
+     2
+    ],
+    [
+     "joint.A",
+     2
+    ]
+   ],
+   "reader_reads": "platform",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 110,
+   "type": "lever",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "body",
+     2
+    ]
+   ],
+   "reader_reads": "body",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 111,
+   "type": "lever",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "body",
+     2
+    ]
+   ],
+   "reader_reads": "body",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 112,
+   "type": "lever",
+   "group": 1,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "body",
+     2
+    ]
+   ],
+   "reader_reads": "body",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  }
+ ],
+ "spots": {
+  "devices": 13,
+  "by_type": {
+   "ball": 1,
+   "platform": 6,
+   "pusher": 1,
+   "hanging": 2,
+   "lever": 3
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 78,
+  "problems": []
+ },
+ "platform_start": [
+  [
+   101,
+   0.0
+  ],
+  [
+   102,
+   0.0
+  ],
+  [
+   103,
+   0.0
+  ],
+  [
+   104,
+   0.0
+  ],
+  [
+   105,
+   0.0
+  ],
+  [
+   107,
+   0.0
+  ]
+ ],
+ "pokes": [
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 100
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "ball",
+     "moved_px": 88.0,
+     "turned_rad": 0.084,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      188,
+      372
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "press",
+    "role": "fireboy",
+    "x": 64,
+    "y": 839.4,
+    "device": 106
+   },
+   "applied": {
+    "placed": [
+     64,
+     839.4
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 106,
+     "type": "pusher",
+     "moved_px": 19.4,
+     "turned_rad": 0.0,
+     "moving_body": "button",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "button",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      64,
+      842
+     ],
+     "obs_changed": {
+      "device_slots": 15,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 107,
+     "type": "platform",
+     "moved_px": 42.7,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      528,
+      731
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 108
+   },
+   "applied": {
+    "kicked": 2
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 108,
+     "type": "hanging",
+     "moved_px": 45.4,
+     "turned_rad": 0.316,
+     "moving_body": "platform",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "platform",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      795,
+      246
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": -0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 109
+   },
+   "applied": {
+    "kicked": 2
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 109,
+     "type": "hanging",
+     "moved_px": 54.5,
+     "turned_rad": 0.311,
+     "moving_body": "platform",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "platform",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      413,
+      102
+     ],
+     "obs_changed": {
+      "device_slots": 4,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": -0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "lever",
+    "device": 110
+   },
+   "applied": {
+    "flipped": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 101,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      272,
+      298
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 102,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      272,
+      426
+     ],
+     "obs_changed": {
+      "device_slots": 5,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 103,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      246
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 104,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      374
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 110,
+     "type": "lever",
+     "moved_px": 5.4,
+     "turned_rad": 1.198,
+     "moving_body": "body",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "body",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": false,
+     "observer": [
+      576,
+      65
+     ],
+     "obs_changed": {
+      "device_slots": 10,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": -0.3814,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "lever",
+    "device": 111
+   },
+   "applied": {
+    "flipped": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 101,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      272,
+      298
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 102,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      272,
+      426
+     ],
+     "obs_changed": {
+      "device_slots": 5,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 103,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      246
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 104,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      1168,
+      374
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 111,
+     "type": "lever",
+     "moved_px": 5.4,
+     "turned_rad": 1.198,
+     "moving_body": "body",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "body",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": false,
+     "observer": [
+      1152,
+      833
+     ],
+     "obs_changed": {
+      "device_slots": 10,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.3814,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "lever",
+    "device": 112
+   },
+   "applied": {
+    "flipped": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 105,
+     "type": "platform",
+     "moved_px": 51.2,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      90,
+      720
+     ],
+     "obs_changed": {
+      "device_slots": 6,
+      "rays": 1,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 112,
+     "type": "lever",
+     "moved_px": 5.4,
+     "turned_rad": 1.198,
+     "moving_body": "body",
+     "state_before": 0,
+     "state_after": 1,
+     "state_changed": true,
+     "only_state": false,
+     "reader_reads": "body",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "reader_angle_error_rad": 0.0,
+     "in_rays": false,
+     "observer": [
+      160,
+      513
+     ],
+     "obs_changed": {
+      "device_slots": 7,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true,
+     "angle_check": {
+      "angle": 0.3814,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "switch": 106,
+   "type": "pusher",
+   "group": 2,
+   "acted": [
+    107
+   ],
+   "same_group": [
+    107
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  },
+  {
+   "switch": 110,
+   "type": "lever",
+   "group": 5,
+   "acted": [
+    101,
+    102,
+    103,
+    104
+   ],
+   "same_group": [
+    101,
+    102,
+    103,
+    104
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  },
+  {
+   "switch": 111,
+   "type": "lever",
+   "group": 5,
+   "acted": [
+    101,
+    102,
+    103,
+    104
+   ],
+   "same_group": [
+    101,
+    102,
+    103,
+    104
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  },
+  {
+   "switch": 112,
+   "type": "lever",
+   "group": 1,
+   "acted": [
+    105
+   ],
+   "same_group": [
+    105
+   ],
+   "moved_without_state_change": [],
+   "acted_not_linked": [],
+   "linked_not_acted": []
+  }
+ ],
+ "travel": [
+  {
+   "id": 101,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -4,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 18,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    128.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    128.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.002,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 102,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": -4,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 18,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    128.0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    128.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.0,
+   "error_px": 0.0,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 103,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": 4,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 18,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    -128.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -128.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.002,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 104,
+   "group": 5,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": 4,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform",
+     "platform",
+     "platform",
+     "platform"
+    ]
+   },
+   "steps": 18,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    -128.3
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -128.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.002,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 105,
+   "group": 1,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": -3,
+   "dy": 0,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    96.3,
+    0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    96.0,
+    0.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.003,
+   "error_px": 0.3,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  },
+  {
+   "id": 107,
+   "group": 2,
+   "initial_state": 0,
+   "state_before": 0,
+   "dx": 0,
+   "dy": 3,
+   "dtheta": null,
+   "applied": {
+    "switched": [
+     "platform"
+    ]
+   },
+   "steps": 15,
+   "still_moving": false,
+   "moved_px": [
+    0,
+    -96.0
+   ],
+   "turned_rad": 0.0,
+   "ego3_travel_px": [
+    0.0,
+    -96.0
+   ],
+   "cos_to_ego3_travel": 1.0,
+   "length_ratio": 1.0,
+   "error_px": 0.0,
+   "started_at_rest": true,
+   "back_error_px": 0.0,
+   "turn": null
+  }
+ ],
+ "winds": null,
+ "same_as_ego": {
+  "snapshots": 42,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "platform": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    107
+   ],
+   "hanging": [
+    108,
+    109
+   ],
+   "lever": [
+    110,
+    111,
+    112
+   ],
+   "ball": [
+    100
+   ],
+   "pusher": [
+    106
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 169,
+  "slot_fills": 252,
+  "never_in_slots": []
+ },
+ "seconds": 49.1
+}

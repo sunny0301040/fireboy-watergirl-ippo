@@ -1,0 +1,858 @@
+{
+ "level": "train_mix__forest_26_e000",
+ "file": "variants/train_mix/forest_26_e000.json",
+ "live": true,
+ "devices": [
+  {
+   "id": 100,
+   "type": "wind",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 101,
+   "type": "wind",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 102,
+   "type": "wind",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0
+  },
+  {
+   "id": 103,
+   "type": "wind",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  },
+  {
+   "id": 104,
+   "type": "wind",
+   "group": 5,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 0.0
+  }
+ ],
+ "spots": {
+  "devices": 5,
+  "by_type": {
+   "wind": 5
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 25,
+  "problems": []
+ },
+ "platform_start": [],
+ "pokes": [
+  {
+   "poke": {
+    "kind": "group",
+    "group": 5
+   },
+   "applied": {
+    "switched": [
+     "wind",
+     "wind",
+     "wind",
+     "wind",
+     "wind"
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      456,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 101,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      688,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 102,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0,
+     "observer": [
+      624,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 103,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      560,
+      816
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    },
+    {
+     "id": 104,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 0.0,
+     "observer": [
+      624,
+      432
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": [
+       "wind_near0.on",
+       "wind_near0.push"
+      ]
+     },
+     "real_rays_changed": false,
+     "angle_check": {
+      "angle": 0.0,
+      "turn": 0.0,
+      "problems": []
+     }
+    }
+   ]
+  }
+ ],
+ "links": [],
+ "travel": [],
+ "winds": {
+  "weight_n": 29.837,
+  "fans": [
+   {
+    "id": 100,
+    "length_px": 320.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 10,
+    "dir": [
+     -1.0,
+     0.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       424,
+       624
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -89.143,
+       0.0
+      ],
+      "formula_n": 89.143,
+      "formula_after_step_n": 80.566,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3661,
+       "across": -0.2269,
+       "push": 0.675,
+       "gap.dx": -0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       344,
+       624
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -55.701,
+       0.0
+      ],
+      "formula_n": 55.701,
+      "formula_after_step_n": 50.045,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5912,
+       "across": -0.2269,
+       "push": 0.4193,
+       "gap.dx": -0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       264,
+       624
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "beside",
+      "along": 0.8,
+      "at": [
+       264,
+       523
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 14.504,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.8,
+       "across": 1.0,
+       "push": 0.1215,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0532
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 101,
+    "length_px": 224.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 7,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       688,
+       797
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -87.581
+      ],
+      "formula_n": 87.581,
+      "formula_after_step_n": 76.224,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3786,
+       "across": 0.0,
+       "push": 0.6387,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       688,
+       741
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       688,
+       685
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "beside",
+      "along": 0.3,
+      "at": [
+       768,
+       797
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 70.351,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.2554,
+       "across": 1.0,
+       "push": 0.5894,
+       "gap.dx": -0.0304,
+       "gap.dy": -0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 102,
+    "length_px": 320.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 10,
+    "dir": [
+     1.0,
+     0.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       816,
+       624
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       87.129,
+       -0.0
+      ],
+      "formula_n": 87.129,
+      "formula_after_step_n": 77.364,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3641,
+       "across": 0.2269,
+       "push": 0.6482,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       896,
+       624
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       51.918,
+       -0.0
+      ],
+      "formula_n": 51.918,
+      "formula_after_step_n": 46.113,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5882,
+       "across": 0.2269,
+       "push": 0.3864,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       976,
+       624
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "beside",
+      "along": 0.8,
+      "at": [
+       976,
+       523
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 12.709,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.8,
+       "across": -1.0,
+       "push": 0.1065,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0532
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 103,
+    "length_px": 224.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 7,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       560,
+       797
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -75.158
+      ],
+      "formula_n": 75.158,
+      "formula_after_step_n": 66.487,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3615,
+       "across": 0.0,
+       "push": 0.5571,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       560,
+       741
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       560,
+       685
+      ],
+      "skipped": "in the ground or off the map"
+     },
+     {
+      "kind": "beside",
+      "along": 0.3,
+      "at": [
+       480,
+       797
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       0.0
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 57.993,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.2554,
+       "across": -1.0,
+       "push": 0.4859,
+       "gap.dx": 0.0304,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     }
+    ]
+   },
+   {
+    "id": 104,
+    "length_px": 320.0,
+    "start_px": 16.0,
+    "width_px": 83.2,
+    "length_m": 10,
+    "dir": [
+     0.0,
+     -1.0
+    ],
+    "force_turned_as_stream": true,
+    "points": [
+     {
+      "kind": "axis",
+      "along": 0.3,
+      "at": [
+       624,
+       384
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -71.151
+      ],
+      "formula_n": 71.151,
+      "formula_after_step_n": 65.644,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.3397,
+       "across": 0.0,
+       "push": 0.55,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.55,
+      "at": [
+       624,
+       304
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -42.143
+      ],
+      "formula_n": 42.143,
+      "formula_after_step_n": 40.328,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.5617,
+       "across": 0.0,
+       "push": 0.3379,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "axis",
+      "along": 0.8,
+      "at": [
+       624,
+       224
+      ],
+      "free": true,
+      "push_step": 1,
+      "game_force_n": [
+       -0.0,
+       -15.343
+      ],
+      "formula_n": 15.343,
+      "formula_after_step_n": 16.631,
+      "game_inside": true,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 1.0,
+       "along": 0.7859,
+       "across": 0.0,
+       "push": 0.1393,
+       "gap.dx": 0.0,
+       "gap.dy": 0.0
+      },
+      "problems": []
+     },
+     {
+      "kind": "beside",
+      "along": 0.8,
+      "at": [
+       704,
+       224
+      ],
+      "free": false,
+      "push_step": 1,
+      "game_force_n": [
+       0.0,
+       -29.837
+      ],
+      "formula_n": 0.0,
+      "formula_after_step_n": 10.461,
+      "game_inside": false,
+      "game_blows": true,
+      "slot": 0,
+      "observation": {
+       "on": 1.0,
+       "inside": 0.0,
+       "along": 0.8106,
+       "across": 1.0,
+       "push": 0.0877,
+       "gap.dx": -0.0301,
+       "gap.dy": -0.0
+      },
+      "problems": []
+     }
+    ]
+   }
+  ],
+  "points": 14,
+  "problems": []
+ },
+ "same_as_ego": {
+  "snapshots": 10,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "wind": [
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 0,
+  "slot_fills": 50,
+  "never_in_slots": []
+ },
+ "seconds": 12.9
+}

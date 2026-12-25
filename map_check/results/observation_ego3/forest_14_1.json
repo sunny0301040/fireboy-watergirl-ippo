@@ -1,0 +1,221 @@
+{
+ "level": "forest_14_1",
+ "live": false,
+ "devices": [
+  {
+   "id": 100,
+   "type": "wind",
+   "group": 2,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 1,
+   "real_bodies": [
+    [
+     "sprite",
+     0
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": false
+  },
+  {
+   "id": 101,
+   "type": "box",
+   "group": null,
+   "bound": true,
+   "reader_body": true,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "sprite",
+     2
+    ]
+   ],
+   "reader_reads": "sprite",
+   "reader_position_error_px": 0.0,
+   "in_rays": true,
+   "ray_shape_error_px": 1.3
+  },
+  {
+   "id": 102,
+   "type": "roman",
+   "group": null,
+   "bound": true,
+   "reader_body": false,
+   "raw_state": 0,
+   "real_bodies": [
+    [
+     "joint.A",
+     2
+    ],
+    [
+     "joint.B",
+     0
+    ]
+   ],
+   "in_rays": false
+  }
+ ],
+ "spots": {
+  "devices": 2,
+  "by_type": {
+   "wind": 1,
+   "box": 1
+  },
+  "fallback_spot": [],
+  "not_in_slots": [],
+  "slot_checks": 4,
+  "problems": []
+ },
+ "platform_start": null,
+ "pokes": [
+  {
+   "poke": {
+    "kind": "kick",
+    "vx": 160,
+    "device": 101
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 101,
+     "type": "box",
+     "moved_px": 22.3,
+     "turned_rad": 0.025,
+     "moving_body": "sprite",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": true,
+     "ray_shape_error_px": 1.3,
+     "observer": [
+      1097,
+      98
+     ],
+     "obs_changed": {
+      "device_slots": 2,
+      "rays": 3,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "kick",
+    "w": 3.0,
+    "device": 102
+   },
+   "applied": {
+    "kicked": 1
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 102,
+     "type": "roman",
+     "moved_px": 0.3,
+     "turned_rad": 0.668,
+     "moving_body": "joint.A",
+     "state_before": 0,
+     "state_after": 0,
+     "state_changed": false,
+     "only_state": false,
+     "reader_follows_motion": false,
+     "reader_reads": null,
+     "in_rays": false,
+     "observer": [
+      848,
+      312
+     ],
+     "obs_changed": {
+      "device_slots": 0,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": true
+    }
+   ]
+  },
+  {
+   "poke": {
+    "kind": "group",
+    "group": 2
+   },
+   "applied": {
+    "switched": [
+     "wind"
+    ]
+   },
+   "steps": 6,
+   "level_ended": false,
+   "moved": [
+    {
+     "id": 100,
+     "type": "wind",
+     "moved_px": 0.0,
+     "turned_rad": 0.0,
+     "moving_body": "sprite",
+     "state_before": 1,
+     "state_after": 0,
+     "state_changed": true,
+     "only_state": true,
+     "reader_reads": "sprite",
+     "reader_position_error_px": 0.0,
+     "reader_follows_motion": true,
+     "in_rays": false,
+     "observer": [
+      80,
+      592
+     ],
+     "obs_changed": {
+      "device_slots": 1,
+      "rays": 0,
+      "other": []
+     },
+     "real_rays_changed": false
+    }
+   ]
+  }
+ ],
+ "links": [],
+ "travel": [],
+ "same_as_ego": {
+  "snapshots": 14,
+  "differing_values": 0,
+  "max_abs_diff": 0.0,
+  "differing_names": {}
+ },
+ "slots": {
+  "seen": {
+   "wind": [
+    100
+   ],
+   "box": [
+    101
+   ]
+  },
+  "flag_errors": [],
+  "travel_errors": [],
+  "link_present": 0,
+  "slot_fills": 28,
+  "never_in_slots": [
+   [
+    102,
+    "roman"
+   ]
+  ]
+ },
+ "seconds": 8.7
+}
