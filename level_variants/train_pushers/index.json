@@ -1,0 +1,240 @@
+{
+ "description": "Pusher cooperation test (level_evaluation/pushers/make_sets.py): the rooms of train_devices with at most 2 storeys whose puzzles are only pusher gates and whose links are stairs or lifts, with at least one pusher gate or lift. The files stay in their own set.",
+ "source": "variants/train_devices",
+ "seed": "dev1",
+ "kinds": {
+  "1 storey, 1 pusher gate": 29,
+  "2 storeys, lift": 8,
+  "2 storeys, 1 pusher gate": 8,
+  "2 storeys, 1 pusher gate, lift": 6,
+  "2 storeys, 2 pusher gates, lift": 3,
+  "2 storeys, 2 pusher gates": 2
+ },
+ "kept": {
+  "variants/train_devices/droom_0003.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/train_devices/droom_0007.json": {
+   "fireboy": 63.0,
+   "watergirl": 70.0
+  },
+  "variants/train_devices/droom_0010.json": {
+   "fireboy": 63.0,
+   "watergirl": 72.0
+  },
+  "variants/train_devices/droom_0018.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/train_devices/droom_0021.json": {
+   "fireboy": 63.0,
+   "watergirl": 70.0
+  },
+  "variants/train_devices/droom_0025.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0040.json": {
+   "fireboy": 56.0,
+   "watergirl": 57.0
+  },
+  "variants/train_devices/droom_0043.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0049.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0061.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0076.json": {
+   "fireboy": 72.0,
+   "watergirl": 65.0
+  },
+  "variants/train_devices/droom_0095.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0121.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0123.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0128.json": {
+   "fireboy": 59.0,
+   "watergirl": 58.0
+  },
+  "variants/train_devices/droom_0137.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/train_devices/droom_0139.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0161.json": {
+   "fireboy": 65.0,
+   "watergirl": 72.0
+  },
+  "variants/train_devices/droom_0179.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0183.json": {
+   "fireboy": 71.0,
+   "watergirl": 70.0
+  },
+  "variants/train_devices/droom_0186.json": {
+   "fireboy": 58.0,
+   "watergirl": 59.0
+  },
+  "variants/train_devices/droom_0190.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0192.json": {
+   "fireboy": 53.0,
+   "watergirl": 60.0
+  },
+  "variants/train_devices/droom_0198.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/train_devices/droom_0199.json": {
+   "fireboy": 55.0,
+   "watergirl": 62.0
+  },
+  "variants/train_devices/droom_0201.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0204.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0225.json": {
+   "fireboy": 69.0,
+   "watergirl": 70.0
+  },
+  "variants/train_devices/droom_0257.json": {
+   "fireboy": 65.0,
+   "watergirl": 72.0
+  },
+  "variants/train_devices/droom_0259.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0261.json": {
+   "fireboy": 69.0,
+   "watergirl": 68.0
+  },
+  "variants/train_devices/droom_0289.json": {
+   "fireboy": 59.0,
+   "watergirl": 56.0
+  },
+  "variants/train_devices/droom_0294.json": {
+   "fireboy": 62.0,
+   "watergirl": 55.0
+  },
+  "variants/train_devices/droom_0313.json": {
+   "fireboy": 67.0,
+   "watergirl": 74.0
+  },
+  "variants/train_devices/droom_0331.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0351.json": {
+   "fireboy": 62.0,
+   "watergirl": 55.0
+  },
+  "variants/train_devices/droom_0354.json": {
+   "fireboy": 72.0,
+   "watergirl": 65.0
+  },
+  "variants/train_devices/droom_0369.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0395.json": {
+   "fireboy": 65.0,
+   "watergirl": 72.0
+  },
+  "variants/train_devices/droom_0401.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0419.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0424.json": {
+   "fireboy": 62.0,
+   "watergirl": 55.0
+  },
+  "variants/train_devices/droom_0426.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0449.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/train_devices/droom_0473.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/train_devices/droom_0477.json": {
+   "fireboy": 69.0,
+   "watergirl": 66.0
+  },
+  "variants/train_devices/droom_0484.json": {
+   "fireboy": 70.0,
+   "watergirl": 63.0
+  },
+  "variants/train_devices/droom_0494.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0500.json": {
+   "fireboy": 68.0,
+   "watergirl": 69.0
+  },
+  "variants/train_devices/droom_0503.json": {
+   "fireboy": 60.0,
+   "watergirl": 61.0
+  },
+  "variants/train_devices/droom_0506.json": {
+   "fireboy": 68.0,
+   "watergirl": 69.0
+  },
+  "variants/train_devices/droom_0560.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0570.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0582.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/train_devices/droom_0590.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/train_devices/droom_0591.json": {
+   "fireboy": 65.0,
+   "watergirl": 72.0
+  }
+ },
+ "rejected": {}
+}

@@ -1,0 +1,45 @@
+{
+ "description": "Pusher cooperation test (level_evaluation/pushers/make_sets.py): the rooms of probe_devices with at most 2 storeys whose puzzles are only pusher gates and whose links are stairs or lifts, with at least one pusher gate or lift. The files stay in their own set.",
+ "source": "variants/probe_devices",
+ "seed": "devprobe1",
+ "kinds": {
+  "1 storey, 1 pusher gate": 5,
+  "2 storeys, 1 pusher gate, lift": 2,
+  "2 storeys, 2 pusher gates": 1
+ },
+ "kept": {
+  "variants/probe_devices/droom_0001.json": {
+   "fireboy": 28.0,
+   "watergirl": 29.0
+  },
+  "variants/probe_devices/droom_0012.json": {
+   "fireboy": 70.0,
+   "watergirl": 71.0
+  },
+  "variants/probe_devices/droom_0022.json": {
+   "fireboy": 29.0,
+   "watergirl": 28.0
+  },
+  "variants/probe_devices/droom_0041.json": {
+   "fireboy": 25.0,
+   "watergirl": 32.0
+  },
+  "variants/probe_devices/droom_0044.json": {
+   "fireboy": 68.0,
+   "watergirl": 69.0
+  },
+  "variants/probe_devices/droom_0047.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  },
+  "variants/probe_devices/droom_0048.json": {
+   "fireboy": 57.0,
+   "watergirl": 56.0
+  },
+  "variants/probe_devices/droom_0051.json": {
+   "fireboy": 32.0,
+   "watergirl": 25.0
+  }
+ },
+ "rejected": {}
+}
