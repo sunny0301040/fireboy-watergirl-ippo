@@ -823,20 +823,59 @@ ego3_check 抽了 4 個有滑輪的房間（droom_0000、0001、0005、0031）�
 
 所以有滑輪的房間要用 `ego_obs_v2` 的 ego3 訓練和評估。原本的 ego3 看不到滑輪板，也就看不到 B 有沒有升起。
 
-#### 用新房間續訓（2026-12-26 開始，進行中）
+#### 用新房間續訓（2026-12-26）
 
 從上面 1,500 萬步的 ego3 模型接著練 500 萬步。改用 `ego_obs_v2` 的 ego3，入口會把 checkpoint 自動轉成 468 維。
 
 - 關卡：36 個訓練關卡 × 10、`train_mix`、`train_devices`、`train_devices2`、`train_devices3`。
 - 新開兩個選項：兩成的局從機關旁出發，一半的局左右鏡像。
 - run 資料夾：`ippo_levels_run_20261226_021440_520898`。
-- 開始時每秒約 159 步，500 萬步約 9 小時。
+- 跑滿 500 萬步，平均每秒約 171 步，0 個 worker 錯誤。最終 checkpoint 是 `checkpoints/step_005000000_u02442_final.pt`（不進 git）。
 
 ```powershell
 & $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --device-start-prob 0.2 --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2032 --init-weights-from ippo_levels_run_20261223_205027_324751/checkpoints/step_005000000_u02442_final.pt
 ```
 
 評估要用 `python -m ego_obs_v2.evaluate_levels`。
+
+結果如下：
+- 「新模型」是這次的模型，「上一輪」是起點那個 1,500 萬步的模型。兩者都用 `ego_obs_v2` 的觀測評估。
+- validation 每關 20 局，probe 系列每個房間 2 局，最多 1200 步。
+- 「路徑進度」是兩個角色離門最近時，走完的路徑比例的平均。
+- 「機關組」是有被觸發過的機關組比例。
+- 沒有跑 test。
+
+| 評估組 | 新模型成功 | 上一輪成功 | 新模型死亡 | 上一輪死亡 | 新模型路徑進度 | 上一輪路徑進度 | 新模型機關組 | 上一輪機關組 |
+|---|---|---|---|---|---|---|---|---|
+| validation（6 關） | 0/120 | 0/120 | 2% | 0% | 0.310 | 0.305 | 0.008 | 0.007 |
+| probe_devices | 15/96 | 13/96 | 25% | 21% | 0.507 | 0.525 | 0.651 | 0.638 |
+| probe_devices2 | 7/104 | 2/104 | 49% | 49% | 0.375 | 0.354 | 0.466 | 0.469 |
+| probe_devices3（含滑輪） | 0/50 | 0/50 | 66% | 72% | 0.292 | 0.283 | 0.337 | 0.246 |
+| probe（新模型） | 64/310 | — | 31% | — | 0.576 | — | — | — |
+
+舊觀測下的上一輪結果：probe 64/310（路徑進度 0.573），probe_devices 14/96，validation 0/120（路徑進度 0.307）。
+
+validation 逐關（新模型／上一輪的路徑進度）：
+
+| 關卡 | 新模型 | 上一輪 |
+|---|---|---|
+| forest_05 | 0.163 | 0.151 |
+| forest_13 | 0.545 | 0.533 |
+| forest_13_1 | 0.547 | 0.534 |
+| forest_21 | 0.116 | 0.112 |
+| forest_25 | 0.247 | 0.251 |
+| forest_25_1 | 0.242 | 0.248 |
+
+結論：
+- 新房間上有小幅進步：
+  - probe_devices2 成功 2 → 7 局；
+  - probe_devices3 觸發的機關組 0.246 → 0.337，死亡也略少。
+- 但 probe_devices3 還是 0 成功，滑輪房完全沒過。
+- validation 仍是 0/120，路徑進度幾乎沒變（0.305 → 0.310），卡在同樣的地方。
+- 舊的 probe 也沒有退步（64/310 對 64/310）。
+- 光加新房間、從機關旁出發和鏡像，500 萬步不足以解開 validation 的卡關。
+
+結果檔在 `level_evaluation/variants/dev3_*.json`（新模型）與 `base3_*.json`（上一輪）。評估做法：每份呼叫 `ego_obs_v2.evaluate_levels`，16 份同時跑，共 96 份，約 3.5 小時。
 
 #### 還沒做到的
 
