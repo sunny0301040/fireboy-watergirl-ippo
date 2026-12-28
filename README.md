@@ -892,7 +892,7 @@ validation 逐關（新模型／上一輪的路徑進度）：
 - train_devices 有 40 局打開了全部機關組，卻只有 20 局過關：打開之後沒有接著讓另一個人通過。
 - 成功的局幾乎都只用了一組機關。
 
-#### V11 獎勵與機關起點課程（2026-12-28 開始，進行中）
+#### V11 獎勵與機關起點課程（2026-12-28）
 
 V8 的走路距離獎勵是雙向的：離門遠一格就扣 0.1。要先折回去開機關時，這段路會扣分，打開機關卻只拿 0.2，所以模型學會停在門前。
 
@@ -915,6 +915,44 @@ V11（`--reward-condition generic_device_group_best_reward_v11`）有兩處和 V
 ```powershell
 & $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --reward-condition generic_device_group_best_reward_v11 --near-door-prob 0.15 --scatter-prob 0.1 --device-start-prob 0.3 --device-curriculum --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2033 --init-weights-from ippo_levels_run_20261226_021440_520898/checkpoints/step_005000000_u02442_final.pt
 ```
+
+跑滿 500 萬步，平均每秒約 174 步，0 個 worker 錯誤，訓練中成功 1537 局。從機關旁出發的局只成功約 4%，半徑擴大過的關卡有 42 個，但最遠只到 9 格：「通關才擴大」對多組機關的房間太嚴。
+
+另外加了 `--device-advance pass`（預設 `clear`）：該組機關被打開過，而且另一個角色離門近了 `DEVICE_PASS_TILES`（4）格，也算進步。冒煙測試中，有一局沒通關但打開了機關、另一人前進 7 格，半徑照規則擴大；另一人前進了但機關沒開的局則不算。這次的正式訓練沒有用它。
+
+評估方式和上面一樣，不跑 test。V11 是這次的模型，「上一輪」是它的起點：
+
+| 評估組 | V11 成功 | 上一輪成功 | V11 機關組 | 上一輪機關組 | V11 路徑進度 | 上一輪路徑進度 |
+|---|---|---|---|---|---|---|
+| validation | 0/120 | 0/120 | **0.145** | 0.008 | 0.322 | 0.310 |
+| probe | 54/310 | 64/310 | 0.051 | 0.044 | 0.569 | 0.576 |
+| probe_devices | 14/96 | 15/96 | 0.679 | 0.651 | 0.521 | 0.507 |
+| probe_devices2 | 2/104 | 7/104 | 0.536 | 0.466 | 0.378 | 0.375 |
+| probe_devices3 | 1/50 | 0/50 | 0.258 | 0.337 | 0.302 | 0.292 |
+| train_devices（抽樣） | 22/124 | 20/124 | 0.546 | 0.477 | 0.480 | 0.483 |
+| train_devices2（抽樣） | 3/134 | 3/134 | 0.346 | 0.298 | 0.270 | 0.265 |
+| train_devices3（抽樣） | 2/134 | 2/134 | 0.377 | 0.319 | 0.319 | 0.298 |
+| 36 個訓練關卡 | 6/72 | 10/72 | — | — | — | — |
+
+- V11 讓模型更常去開機關：validation 從 0.008 升到 0.145，其中 forest_05 從 0.017 升到 0.617（路徑進度 0.163 → 0.242），訓練房間也各升約 0.05–0.07。
+- 但過關沒有變多。probe 少了 10 局，訓練關卡少了 4 局（forest_26、03_1 沒過）：往回走不扣分後，模型比較少直接走向門口。
+- 結果檔：`level_evaluation/variants/v11_*.json`、`level_evaluation/train_check/v11_*.json`。
+
+#### validation 卡關診斷（V11 模型）
+
+`python -m ego_obs_v2.diagnose_levels` 是用新觀測跑的 `diagnose_levels.py`；原本的那支會把 468 維的 checkpoint 當成舊觀測。每關 10 局，摘要在 `level_evaluation/diag_v11_validation.json`（不含軌跡）。位置是（列, 行），以格計：
+
+| 關卡 | 死亡 | 機關組啟動 | 停在哪裡 | 卡住的原因 |
+|---|---:|---:|---|---|
+| forest_05 | 0 | 63%（共 3 組） | Fireboy (18,16) 8 局、Watergirl (12,22) | 第 2、3 組會開了，但第 0 組（拉桿在中央豎井 (10,13)，平台在 (13.5,18)）從沒拉過，兩人都停在它旁邊 |
+| forest_13／13_1 | 0 | 7%（共 6 組） | 兩人都在 (22,28)，幾乎每局 | 直立閘門（第 4 組）擋住往門的路。控制它的推桿一個在上層 (8,16.5)，一個在閘門後面 (24,25)：要一人留在上層壓著，另一人才過得去，過去後再壓閘門後的推桿換人 |
+| forest_21 | 0 | 不計（只有風扇） | Fireboy (11,35)、Watergirl (10,4)，Watergirl 幾乎沒動（0.03） | 三個風扇都由最下層的拉桿控制，兩人卻都在上層。`CooperationTracker` 只算控制平台的機關組，所以這關的機關使用沒有被記到 |
+| forest_25／25_1 | 1 | 0%（共 2 組） | 兩人都在 (7,30)、(7,31) 的上層平台邊緣 | 往下的路要經過吊掛平台或右側直井（有拉桿控制的風扇）；訓練裡幾乎沒有吊掛平台 |
+
+結論：
+- 下一種最該補的房間是「跨層推桿閘門」：上層推桿控制下層閘門，閘門後還有一個推桿讓人換手。它直接對應 2 個 validation 關卡（forest_13、13_1）。
+- 其次是「拉桿在另一層控制風扇」，對應 forest_21、25。
+- `CooperationTracker` 也要把風扇組算進去，否則看不到 forest_21 的機關使用。
 
 #### 還沒做到的
 
