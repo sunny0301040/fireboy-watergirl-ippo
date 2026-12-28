@@ -68,7 +68,8 @@ def device_start(env,rng,radius=DEVICE_START_TILES):
     walk to its door). The episode limit follows the farther role's walking distance to its door, as for near-door
     starts. With a radius above DEVICE_START_TILES (the device curriculum), each role takes a tile in the ring between
     radius-DEVICE_START_TILES and radius tiles (Chebyshev) from its anchor, or anywhere within radius if the ring has none.
-    Returns (obs, snapshot), or None when the level has no such group or no tile fits."""
+    Returns (obs, snapshot), or None when the level has no such group or no tile fits. env.device_pick keeps the group's
+    platform ids and the role placed by its platforms (the partner), for the 'pass' rule of the device curriculum."""
     import numpy as np
     from cooperation import CONTROLLERS
     from features import ROLES,level_grid
@@ -76,7 +77,8 @@ def device_start(env,rng,radius=DEVICE_START_TILES):
     for e in env.level['entities']:
         g=(e.get('properties') or {}).get('group')
         if g is not None and e['type'] in CONTROLLERS+('platform',):
-            members.setdefault(g,{'controller':[],'platform':[]})['platform' if e['type']=='platform' else 'controller'].append(e['authored_center'])
+            m=members.setdefault(g,{'controller':[],'platform':[],'ids':[]});m['platform' if e['type']=='platform' else 'controller'].append(e['authored_center'])
+            if e['type']=='platform':m['ids'].append(e['id'])
     groups=[v for v in members.values() if v['controller'] and v['platform']]
     if not groups:return None
     group=rng.choice(groups);operator=rng.choice(ROLES)
@@ -90,7 +92,12 @@ def device_start(env,rng,radius=DEVICE_START_TILES):
         if radius>DEVICE_START_TILES and (ok&(far>=radius-DEVICE_START_TILES)).any():ok&=far>=radius-DEVICE_START_TILES
         r,c=rng.choice(list(zip(*np.nonzero(ok))));farthest=max(farthest,float(d[r,c]))
         spots[role]=((c+.5)*grid.tile,(r+.5)*grid.tile-16.-4.)
+    env.device_pick={'ids':list(group['ids']),'partner':next(r for r in ROLES if r!=operator)}
     return _restart_at(env,spots,farthest)
+
+
+# Device curriculum, 'pass' rule: the partner must end at least this many walking tiles closer to its door than it started.
+DEVICE_PASS_TILES=4
 
 
 def _restart_at(env,spots,farthest):
@@ -136,7 +143,10 @@ def _worker(conn,index,config,weights,reach,device_reach):
             moved=device_start(env,rng,radius)
             if moved:
                 tiles=[t for t in _path_tiles(env,moved[1]).values() if math.isfinite(t)]
-                return moved[0],new_episode(env,moved[1],near=max(tiles,default=0.),kind='device',radius=radius if config['device_curriculum'] else None)
+                episode=new_episode(env,moved[1],near=max(tiles,default=0.),kind='device',radius=radius if config['device_curriculum'] else None)
+                pick=getattr(env,'device_pick',None);state={d['id']:d.get('raw_state') for d in moved[1]['devices']}
+                if pick:episode.update(pick=pick,pick_start={i:state.get(i) for i in pick['ids']},opened=False)
+                return moved[0],episode
             obs,info=env.reset();snapshot=info['snapshot']
         elif config['scatter_prob'] and draw_start>=1-config['scatter_prob']:
             moved=near_door_start(env,0.,rng,scatter=True)
@@ -178,6 +188,9 @@ def _worker(conn,index,config,weights,reach,device_reach):
                     next_obs,reward,terminated,truncated,info=env.step(mirror.actions(data) if episode['mirrored'] else data);next_obs=seen(next_obs)
                     episode['return']+=reward
                     for role,tiles in _path_tiles(env,info['snapshot']).items():episode['closest'][role]=min(episode['closest'][role],tiles)
+                    if episode.get('pick') and not episode['opened']:
+                        state={d['id']:d.get('raw_state') for d in info['snapshot']['devices']}
+                        episode['opened']=any(i in state and state[i]!=v for i,v in episode['pick_start'].items())
                     message={'final_obs':next_obs,'reward':reward,'terminated':terminated,'truncated':truncated,'episode':None}
                     if terminated or truncated:
                         message['episode']={'level':episode['level'],'return':episode['return'],'steps':info['episode_steps'],
@@ -193,6 +206,13 @@ def _worker(conn,index,config,weights,reach,device_reach):
                         if episode['radius'] is not None:
                             # Device curriculum: a clear from a device start moves this level's start radius out, a failure back in.
                             k=levels.index(episode['level']);won=message['episode']['success']
+                            if config['device_advance']=='pass' and episode.get('pick'):
+                                # 'pass': the group was switched and the partner got DEVICE_PASS_TILES closer to its door.
+                                partner=episode['pick']['partner']
+                                passed=episode['start'][partner]-episode['closest'][partner]>=DEVICE_PASS_TILES
+                                won=won or (episode['opened'] and passed)
+                                message['episode']['device_note']=f"opened={episode['opened']}, partner gained {episode['start'][partner]-episode['closest'][partner]:.0f} tiles"
+                            message['episode']['device_advanced']=bool(won)
                             device_reach[k]=min(config['device_max'],device_reach[k]+config['device_step']) if won else max(DEVICE_START_TILES,device_reach[k]-config['device_back'])
                         on_level+=1
                         if on_level>=config['level_switch_every']:
@@ -217,13 +237,13 @@ class GameWorkers:
     def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every,
                  near_door_prob=0.,near_door_start=8.,near_door_step=4.,near_door_back=1.,near_door_mix=0.,
                  near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.,device_start_prob=0.,
-                 device_curriculum=False,device_step=2.,device_back=.5,device_max=60.):
+                 device_curriculum=False,device_step=2.,device_back=.5,device_max=60.,device_advance='clear'):
         config=dict(levels=list(levels),seed=seed,max_steps=max_steps,action_repeat=action_repeat,
             reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every,
             near_door_prob=near_door_prob,near_door_step=near_door_step,near_door_back=near_door_back,near_door_mix=near_door_mix,
             near_door_min=near_door_min,near_door_max=near_door_max,
             scatter_prob=scatter_prob,mirror_prob=mirror_prob,device_start_prob=device_start_prob,
-            device_curriculum=device_curriculum,device_step=device_step,device_back=device_back,device_max=device_max)
+            device_curriculum=device_curriculum,device_step=device_step,device_back=device_back,device_max=device_max,device_advance=device_advance)
         context=mp.get_context('spawn');self.connections=[];self.processes=[]
         self.levels=list(levels);self.weights=context.Array('d',[1.]*len(self.levels),lock=False)
         # Per-level start distance (walking tiles from the doors) of near-door episodes, shared by all games.

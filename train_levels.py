@@ -58,6 +58,9 @@ def main():
                         '(first 3 tiles); a clear from a device start moves it --device-step tiles out, a failure --device-back tiles in, up to --device-max.')
     parser.add_argument('--device-step',type=float,default=2.,help='--device-curriculum: tiles added after a clear (default 2).')
     parser.add_argument('--device-back',type=float,default=.5,help='--device-curriculum: tiles removed after a failure (default 0.5).')
+    parser.add_argument('--device-advance',choices=('clear','pass'),default='clear',help='--device-curriculum: what moves the radius out: '
+                        'clear = clearing the level (default); pass = clearing it, or switching the start group while the partner (the role '
+                        'placed by its platforms) ends vector_env.DEVICE_PASS_TILES walking tiles closer to its door.')
     parser.add_argument('--device-max',type=float,default=60.,help='--device-curriculum: largest radius (default 60).')
     parser.add_argument('--scatter-prob',type=float,default=0.,help='Share of episodes that start with each role on a random standing tile anywhere along its '
                         'routes, at independent distances (vector_env.near_door_start). They do not count toward level weights or start distances. Default 0.')
@@ -126,7 +129,7 @@ def main():
             near_door_prob=args.near_door_prob,near_door_start=args.near_door_start,near_door_step=args.near_door_step,
             near_door_back=args.near_door_back,near_door_mix=args.near_door_mix,
             scatter_prob=args.scatter_prob,mirror_prob=args.mirror_prob,device_start_prob=args.device_start_prob,
-            device_curriculum=args.device_curriculum,device_step=args.device_step,device_back=args.device_back,device_max=args.device_max)
+            device_curriculum=args.device_curriculum,device_step=args.device_step,device_back=args.device_back,device_max=args.device_max,device_advance=args.device_advance)
         if args.resume or args.init_weights_from:
             source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
             if args.resume and source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from --observation.')
@@ -207,9 +210,11 @@ def main():
                             if ep.get('device_radius') is not None:
                                 summary['device_episodes']=summary.get('device_episodes',0)+1
                                 summary['device_successes']=summary.get('device_successes',0)+int(ep['success'])
+                                summary['device_advances']=summary.get('device_advances',0)+int(bool(ep.get('device_advanced')))
                                 summary['device_reach']={Path(l).parent.name+'/'+Path(l).stem:round(r,1) for l,r in zip(workers.levels,workers.device_reach) if r>3}
                             recent.append(ep['return']);recent=recent[-40:]
                             note=f", error={ep['error']}" if ep['error'] else ''
+                            if ep.get('device_note'):note+=f", {ep['device_note']}, advanced={ep.get('device_advanced')}"
                             progress='-' if ep['progress'] is None else f"{ep['progress']:.2f}"
                             print(f"Episode {episode} (game {i}, {stem}{'' if ep.get('near_door') is None else ', '+{'scatter':'scattered ','device':'at a device '}.get(ep.get('start'),'near door ')+format(ep['near_door'],'.0f')}{'' if ep.get('device_radius') is None else ', radius '+format(ep['device_radius'],'.1f')}{', mirrored' if ep.get('mirrored') else ''}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
                             episode+=1
