@@ -61,12 +61,14 @@ def near_door_start(env,reach,rng,scatter=False):
 DEVICE_START_TILES=3
 
 
-def device_start(env,rng):
+def device_start(env,rng,radius=DEVICE_START_TILES):
     """Restart around one lever/pusher -> platform group, as if the level were cut down to that device: one role
     (chosen at random) on a standing tile within DEVICE_START_TILES of one of the group's levers or pushers, the
     other within DEVICE_START_TILES of one of its platforms (each on a tile its own route reaches, so it can still
     walk to its door). The episode limit follows the farther role's walking distance to its door, as for near-door
-    starts. Returns (obs, snapshot), or None when the level has no such group or no tile fits."""
+    starts. With a radius above DEVICE_START_TILES (the device curriculum), each role takes a tile in the ring between
+    radius-DEVICE_START_TILES and radius tiles (Chebyshev) from its anchor, or anywhere within radius if the ring has none.
+    Returns (obs, snapshot), or None when the level has no such group or no tile fits."""
     import numpy as np
     from cooperation import CONTROLLERS
     from features import ROLES,level_grid
@@ -83,8 +85,9 @@ def device_start(env,rng):
     for role in ROLES:
         anchor=rng.choice(group['controller' if role==operator else 'platform'])
         r0,c0=anchor['y']/grid.tile,anchor['x']/grid.tile;d=grid.distance[role]
-        ok=grid.open&below&np.isfinite(d)&(d>=2)&(abs(rows+.5-r0)<=DEVICE_START_TILES)&(abs(cols+.5-c0)<=DEVICE_START_TILES)
+        far=np.maximum(abs(rows+.5-r0),abs(cols+.5-c0));ok=grid.open&below&np.isfinite(d)&(d>=2)&(far<=radius)
         if not ok.any():return None
+        if radius>DEVICE_START_TILES and (ok&(far>=radius-DEVICE_START_TILES)).any():ok&=far>=radius-DEVICE_START_TILES
         r,c=rng.choice(list(zip(*np.nonzero(ok))));farthest=max(farthest,float(d[r,c]))
         spots[role]=((c+.5)*grid.tile,(r+.5)*grid.tile-16.-4.)
     return _restart_at(env,spots,farthest)
@@ -106,7 +109,7 @@ def _restart_at(env,spots,farthest):
     return obs,snapshot
 
 
-def _worker(conn,index,config,weights,reach):
+def _worker(conn,index,config,weights,reach,device_reach):
     from workflow_utils import game_environment,switch_level
     from mirror import Mirror
     rng=random.Random(config['seed']*1000+index)
@@ -115,9 +118,9 @@ def _worker(conn,index,config,weights,reach):
     def draw():
         return rng.choices(levels,weights=list(weights))[0]
 
-    def new_episode(env,snapshot,near=None,frontier=False,kind='normal'):
+    def new_episode(env,snapshot,near=None,frontier=False,kind='normal',radius=None):
         start=_path_tiles(env,snapshot)
-        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start),'near':near,'frontier':frontier,'kind':kind,
+        return {'return':0.,'started':time.perf_counter(),'level':env.level_file,'start':start,'closest':dict(start),'near':near,'frontier':frontier,'kind':kind,'radius':radius,
             'mirrored':bool(config['mirror_prob']) and rng.random()<config['mirror_prob']}
 
     def seen(obs):
@@ -129,10 +132,11 @@ def _worker(conn,index,config,weights,reach):
         draw_start=rng.random() if config['near_door_prob'] or config['scatter_prob'] or config['device_start_prob'] else 1.
         device_from=config['near_door_prob']  # device starts take the slice right after the near-door one
         if config['device_start_prob'] and device_from<=draw_start<device_from+config['device_start_prob']:
-            moved=device_start(env,rng)
+            radius=device_reach[levels.index(env.level_file)] if config['device_curriculum'] else DEVICE_START_TILES
+            moved=device_start(env,rng,radius)
             if moved:
                 tiles=[t for t in _path_tiles(env,moved[1]).values() if math.isfinite(t)]
-                return moved[0],new_episode(env,moved[1],near=max(tiles,default=0.),kind='device')
+                return moved[0],new_episode(env,moved[1],near=max(tiles,default=0.),kind='device',radius=radius if config['device_curriculum'] else None)
             obs,info=env.reset();snapshot=info['snapshot']
         elif config['scatter_prob'] and draw_start>=1-config['scatter_prob']:
             moved=near_door_start(env,0.,rng,scatter=True)
@@ -180,12 +184,16 @@ def _worker(conn,index,config,weights,reach):
                             'success':bool(terminated and info['success'] is True),'gems':info['gems_collected'],
                             'switches':len(env.rewards.activated),'wall_seconds':time.perf_counter()-episode['started'],
                             'progress':1. if terminated and info['success'] is True else _progress(episode['start'],episode['closest']),'error':None,
-                            'near_door':episode['near'],'start':episode['kind'],'mirrored':episode['mirrored']}
+                            'near_door':episode['near'],'start':episode['kind'],'mirrored':episode['mirrored'],'device_radius':episode['radius']}
                         if episode['frontier']:
                             # Reverse curriculum: a clear moves this level's start further out, a failure closer. The reach settles
                             # where the clear rate is back/(step+back).
                             k=levels.index(episode['level']);won=message['episode']['success']
                             reach[k]=min(config['near_door_max'],reach[k]+config['near_door_step']) if won else max(config['near_door_min'],reach[k]-config['near_door_back'])
+                        if episode['radius'] is not None:
+                            # Device curriculum: a clear from a device start moves this level's start radius out, a failure back in.
+                            k=levels.index(episode['level']);won=message['episode']['success']
+                            device_reach[k]=min(config['device_max'],device_reach[k]+config['device_step']) if won else max(DEVICE_START_TILES,device_reach[k]-config['device_back'])
                         on_level+=1
                         if on_level>=config['level_switch_every']:
                             switch_level(env,draw());on_level=0
@@ -208,19 +216,23 @@ class GameWorkers:
 
     def __init__(self,n,*,levels,seed,max_steps,action_repeat,reward_condition,observation,level_switch_every,
                  near_door_prob=0.,near_door_start=8.,near_door_step=4.,near_door_back=1.,near_door_mix=0.,
-                 near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.,device_start_prob=0.):
+                 near_door_min=4.,near_door_max=300.,scatter_prob=0.,mirror_prob=0.,device_start_prob=0.,
+                 device_curriculum=False,device_step=2.,device_back=.5,device_max=60.):
         config=dict(levels=list(levels),seed=seed,max_steps=max_steps,action_repeat=action_repeat,
             reward_condition=reward_condition,observation=observation,level_switch_every=level_switch_every,
             near_door_prob=near_door_prob,near_door_step=near_door_step,near_door_back=near_door_back,near_door_mix=near_door_mix,
             near_door_min=near_door_min,near_door_max=near_door_max,
-            scatter_prob=scatter_prob,mirror_prob=mirror_prob,device_start_prob=device_start_prob)
+            scatter_prob=scatter_prob,mirror_prob=mirror_prob,device_start_prob=device_start_prob,
+            device_curriculum=device_curriculum,device_step=device_step,device_back=device_back,device_max=device_max)
         context=mp.get_context('spawn');self.connections=[];self.processes=[]
         self.levels=list(levels);self.weights=context.Array('d',[1.]*len(self.levels),lock=False)
         # Per-level start distance (walking tiles from the doors) of near-door episodes, shared by all games.
         self.reach=context.Array('d',[near_door_start]*len(self.levels),lock=False)
+        # Per-level start radius (tiles around the device) of device-curriculum episodes.
+        self.device_reach=context.Array('d',[float(DEVICE_START_TILES)]*len(self.levels),lock=False)
         for i in range(n):
             parent,child=context.Pipe()
-            process=context.Process(target=_worker,args=(child,i,config,self.weights,self.reach),daemon=True);process.start()
+            process=context.Process(target=_worker,args=(child,i,config,self.weights,self.reach,self.device_reach),daemon=True);process.start()
             child.close();self.connections.append(parent);self.processes.append(process)
         ready=[self._receive(i,'ready') for i in range(n)]
         self.size=ready[0]['size'];self.names=ready[0]['names'];self.observations=[r['obs'] for r in ready]

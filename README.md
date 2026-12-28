@@ -877,6 +877,45 @@ validation 逐關（新模型／上一輪的路徑進度）：
 
 結果檔在 `level_evaluation/variants/dev3_*.json`（新模型）與 `base3_*.json`（上一輪）。評估做法：每份呼叫 `ego_obs_v2.evaluate_levels`，16 份同時跑，共 96 份，約 3.5 小時。
 
+#### 訓練房間也過不了：問題在學法，不在泛化（2026-12-27）
+
+同一個新模型從出生點跑練過的房間。每組抽約 65 間，每間 2 局；36 個訓練關卡每關 2 局。結果檔在 `level_evaluation/train_check/`。
+
+| 組別 | 訓練房間成功 | 對應 probe 成功 | 訓練房間死亡 | 機關組打開比例 |
+|---|---|---|---|---|
+| devices | 20/124 | 15/96 | 28% | 0.48 |
+| devices2 | 3/134 | 7/104 | 57% | 0.30 |
+| devices3 | 2/134 | 0/50 | 48% | 0.32 |
+
+- 練過的房間沒有比沒見過的好，所以不是泛化問題。
+- 36 個訓練關卡只過 5 關（forest_07、12、26、03_1、06_1），而且都沒用到機關。有機關組的關卡，每局平均只打開 0.22 組。
+- train_devices 有 40 局打開了全部機關組，卻只有 20 局過關：打開之後沒有接著讓另一個人通過。
+- 成功的局幾乎都只用了一組機關。
+
+#### V11 獎勵與機關起點課程（2026-12-28 開始，進行中）
+
+V8 的走路距離獎勵是雙向的：離門遠一格就扣 0.1。要先折回去開機關時，這段路會扣分，打開機關卻只拿 0.2，所以模型學會停在門前。
+
+V11（`--reward-condition generic_device_group_best_reward_v11`）有兩處和 V8 不同：
+- 走路距離只在創下本局最近距離時給獎勵，往回走不扣分。死亡、每步扣分和門前獎勵都不變。
+- 每個由拉桿或推桿控制的機關組，本局第一次離開初始狀態時給 1.0（`DEVICE_GROUP_REWARD`），每局每組只給一次。原本每個開關的 0.2 保留。
+
+用房間的解法在遊戲裡重播 10 間房檢查過：走路獎勵沒有出現負值，機關組獎勵每局都不超過房間裡的組數。
+
+機關起點課程（`--device-curriculum`，要搭配 `--device-start-prob`）：
+- 每個關卡各自記一個起點半徑，一開始是 3 格。
+- 從機關旁出發的局如果過關，半徑加 `--device-step`（預設 2 格）；沒過就減 `--device-back`（預設 0.5 格），最多到 `--device-max`（預設 60 格）。
+- 兩個角色各自從半徑邊緣那一圈的格子出發（以格數算的方框），所以會從機關旁逐漸退回接近出生點的位置。
+- 各關目前的半徑記在 `training_summary.json` 的 `device_reach`。
+
+冒煙測試（3 個遊戲、3,072 步）：0 個錯誤，過關後半徑從 3 擴到 6。Fireboy 的熵在 8 次更新內掉到 0.03，但用 V8 跑同樣的設定也掉到 0.09，所以是遊戲數太少、優化器剛重置造成的，不是 V11 的問題。
+
+正式訓練從上面這次的新模型接著練 500 萬步，run 資料夾是 `ippo_levels_run_20261228_155049_164385`：
+
+```powershell
+& $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --reward-condition generic_device_group_best_reward_v11 --near-door-prob 0.15 --scatter-prob 0.1 --device-start-prob 0.3 --device-curriculum --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2033 --init-weights-from ippo_levels_run_20261226_021440_520898/checkpoints/step_005000000_u02442_final.pt
+```
+
 #### 還沒做到的
 
 - **吊掛平台**：量到的物理如下：

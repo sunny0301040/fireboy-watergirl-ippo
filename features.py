@@ -23,8 +23,11 @@ REWARD_V7 = 'shared_switch_exit_door_reward_v7'
 REWARD_V8 = 'generic_door_distance_reward_v8'
 REWARD_V9 = 'generic_door_novelty_reward_v9'
 REWARD_V10 = 'generic_device_door_reward_v10'
-REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8, REWARD_V9, REWARD_V10)
-GENERIC_REWARDS = (REWARD_V8, REWARD_V9, REWARD_V10)
+REWARD_V11 = 'generic_device_group_best_reward_v11'
+REWARD_CONDITIONS = (REWARD_V1, REWARD_V2, REWARD_V3, REWARD_V4, REWARD_V5, REWARD_V6, REWARD_V7, REWARD_V8, REWARD_V9, REWARD_V10, REWARD_V11)
+GENERIC_REWARDS = (REWARD_V8, REWARD_V9, REWARD_V10, REWARD_V11)
+# V11: paid once per episode for each lever/pusher group whose platforms or fans first leave their starting state.
+DEVICE_GROUP_REWARD = 1.0
 EPISODE_NOVELTY_BETA = 0.02
 OBSERVATIONS = ('forest01', 'ego', 'ego2', 'ego3')
 FOREST_LEVEL_PATH = 'data/tutorials/levels/forest_01.json'
@@ -463,12 +466,22 @@ def make_encoder(level, observation='forest01'):
     return EgocentricEncoder(level, subgoals=observation == 'ego2', devices=observation == 'ego3')
 
 
+def device_group_members(level):
+    """{group: platform, wind and window ids} for every group that a lever or pusher of the level controls."""
+    objects = [e for e in (level or {}).get('entities', ()) if 'group' in (e.get('properties') or {})]
+    controlled = {e['properties']['group'] for e in objects if e['type'] in SWITCHES}
+    members = {}
+    for e in objects:
+        if e['type'] in SWITCHED and e['properties']['group'] in controlled:members.setdefault(e['properties']['group'], []).append(e['id'])
+    return members
+
+
 class DoorDistance:
     """V8 shaping: NAV_REWARD_PER_TILE for every tile of walking distance a living role gains towards its own door
     (and the same lost when it moves away), plus the V7 door-standing potential using each level's door anchor."""
 
-    def __init__(self, level, devices=False):
-        self.grid = level_grid(level)
+    def __init__(self, level, devices=False, best=False):
+        self.grid = level_grid(level);self.best = best  # V11: pay only for new closest distances, never take back
         self.routes = device_routes(level) if devices else None  # V10: distance in the live device layer
         self.reset_distances = {}
 
@@ -492,9 +505,13 @@ class DoorDistance:
             if actor.get('alive') is not True or actor.get('is_dead') is True:continue
             now = self._distance(snapshot, role)
             before = self.distance[role]
-            if math.isfinite(now) and math.isfinite(before):
+            if self.best:
+                if math.isfinite(now) and (not math.isfinite(before) or now < before):
+                    if math.isfinite(before):nav += NAV_REWARD_PER_TILE * min(NAV_STEP_CLIP_TILES, before - now)
+                    self.distance[role] = now
+            elif math.isfinite(now) and math.isfinite(before):
                 nav += NAV_REWARD_PER_TILE * max(-NAV_STEP_CLIP_TILES, min(NAV_STEP_CLIP_TILES, before - now))
-            if math.isfinite(now):self.distance[role] = now
+            if not self.best and math.isfinite(now):self.distance[role] = now
             here = self._here(actor, role)
             door += DOOR_REWARD * (here - self.at_door[role]);self.at_door[role] = here
         return nav, door
@@ -700,7 +717,10 @@ class TeamReward:
         self.lava_crossing = SafePoolCrossing(pools['fire']) if 'fire' in pools else None
         self.route = ExitRoute(level) if reward_condition in (REWARD_V5, REWARD_V7) else None
         self.novelty = PositionNovelty() if reward_condition == REWARD_V6 else None
-        self.door_distance = DoorDistance(level, devices=reward_condition == REWARD_V10) if reward_condition in GENERIC_REWARDS else None
+        self.door_distance = (DoorDistance(level, devices=reward_condition == REWARD_V10, best=reward_condition == REWARD_V11)
+                              if reward_condition in GENERIC_REWARDS else None)
+        self.group_members = device_group_members(level) if reward_condition == REWARD_V11 else {}
+        self.group_start = {};self.groups_switched = set()
         self.episode_novelty = EpisodeNovelty(self.door_distance.grid) if reward_condition == REWARD_V9 else None
         self.switch_ids = tuple(e['id'] for e in (level or {}).get('entities', ()) if e['type'] in SWITCH_TYPES)
         self.initial_switch_state = {}
@@ -728,6 +748,8 @@ class TeamReward:
             if self.episode_novelty:
                 self.episode_novelty.reset(snapshot)
             self.initial_switch_state = {d['id']: d.get('raw_state') for d in snapshot['devices'] if d['id'] in self.switch_ids}
+        if self.group_members:
+            self.group_start = {d['id']: d.get('raw_state') for d in snapshot['devices']};self.groups_switched = set()
         for role,crossing in zip(ROLES,(self.water_crossing,self.lava_crossing)):
             if crossing:
                 crossing.reset()
@@ -776,6 +798,12 @@ class TeamReward:
             parts['progress'] = progress_reward
         if self.door_distance and not terminated:
             parts['nav'], parts['door'] = self.door_distance.evaluate(snapshot)
+        if self.group_members:
+            state = {d['id']: d.get('raw_state') for d in snapshot['devices']}
+            new_groups = {g for g, ids in self.group_members.items() if g not in self.groups_switched
+                          and any(i in state and state[i] != self.group_start.get(i) for i in ids)}
+            self.groups_switched |= new_groups
+            parts['groups'] = DEVICE_GROUP_REWARD * len(new_groups)
             if self.episode_novelty:
                 parts['explore'] = self.episode_novelty.evaluate(snapshot)
         if self.reward_condition in (REWARD_V3,REWARD_V4,REWARD_V5,REWARD_V6,REWARD_V7):
