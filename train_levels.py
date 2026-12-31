@@ -17,7 +17,7 @@ import traceback
 import numpy as np
 import torch
 
-from features import REWARD_V1, REWARD_V8, REWARD_V9, REWARD_V10
+from features import REWARD_V1, REWARD_V8, REWARD_V9, REWARD_V10, REWARD_V11
 from ippo_core import IndependentPPO,ROLES,Rollout
 from vector_env import GameWorkers
 from workflow_utils import CsvLog,StopRequest,environment_fingerprint,expand_levels,new_directory,save_json_new
@@ -50,13 +50,25 @@ def main():
                         'settles where the clear rate is back/(step+back): 0.2 with the defaults, 0.5 when both are equal.')
     parser.add_argument('--near-door-mix',type=float,default=0.,help='--near-door-prob: share of near-door episodes that start at a random distance between '
                         'the minimum (4) and the current one, to keep practising the closer starts; they do not move the distance. Default 0.')
+    parser.add_argument('--device-start-prob',type=float,default=0.,help='Share of episodes that start around one lever/pusher -> platform '
+                        'group (vector_env.device_start): one role next to a lever or pusher, the other next to a platform of the same group, '
+                        'like a short level cut out around that device. Levels without such groups start normally. They do not count toward '
+                        'level weights or start distances. Default 0.')
+    parser.add_argument('--device-curriculum',action='store_true',help='--device-start-prob: each level keeps its own start radius around the device '
+                        '(first 3 tiles); a clear from a device start moves it --device-step tiles out, a failure --device-back tiles in, up to --device-max.')
+    parser.add_argument('--device-step',type=float,default=2.,help='--device-curriculum: tiles added after a clear (default 2).')
+    parser.add_argument('--device-back',type=float,default=.5,help='--device-curriculum: tiles removed after a failure (default 0.5).')
+    parser.add_argument('--device-advance',choices=('clear','pass'),default='clear',help='--device-curriculum: what moves the radius out: '
+                        'clear = clearing the level (default); pass = clearing it, or switching the start group while the partner (the role '
+                        'placed by its platforms) ends vector_env.DEVICE_PASS_TILES walking tiles closer to its door.')
+    parser.add_argument('--device-max',type=float,default=60.,help='--device-curriculum: largest radius (default 60).')
     parser.add_argument('--scatter-prob',type=float,default=0.,help='Share of episodes that start with each role on a random standing tile anywhere along its '
                         'routes, at independent distances (vector_env.near_door_start). They do not count toward level weights or start distances. Default 0.')
     parser.add_argument('--mirror-prob',type=float,default=0.,help='Share of episodes played left-right mirrored (mirror.py): the policy sees the flipped level '
                         'and its actions are flipped back. Default 0.')
     parser.add_argument('--lr-final-fraction',type=float,default=1.,help='Lower the learning rate linearly over the run to this fraction of its start value (default 1: constant).')
-    parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V10,REWARD_V1),default=REWARD_V8,
-        help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, V10 = V8 with device-aware walking distance (levers, pushers, platforms, fans, pulleys), or V1.')
+    parser.add_argument('--reward-condition',choices=(REWARD_V8,REWARD_V9,REWARD_V10,REWARD_V11,REWARD_V1),default=REWARD_V8,
+        help='V8 door distance (default), V9 = V8 plus a per-episode novelty bonus for entering rarely visited tiles, V10 = V8 with device-aware walking distance (levers, pushers, platforms, fans, pulleys), V11 = V8 that pays only for new closest door distances (a detour to a device costs nothing) plus DEVICE_GROUP_REWARD once per episode for each device group switched, or V1.')
     parser.add_argument('--entropy-coef',type=float,help='PPO entropy bonus (default 0.01, or the checkpoint value).')
     parser.add_argument('--entropy-final',type=float,help='Change the entropy bonus linearly over the run to this value (default: constant), so the policy can settle, e.g. to stand still at a door.')
     parser.add_argument('--seed',type=int,default=2026)
@@ -76,12 +88,19 @@ def main():
     if args.entropy_coef is not None and args.entropy_coef<0:parser.error('--entropy-coef must be nonnegative.')
     if not 0<=args.near_door_prob<=1 or not 0<=args.near_door_mix<=1 or args.near_door_step<0 or args.near_door_back<0:
         parser.error('--near-door-prob and --near-door-mix must be between 0 and 1; --near-door-step and --near-door-back nonnegative.')
-    if args.scatter_prob<0 or args.near_door_prob+args.scatter_prob>1:parser.error('--scatter-prob must be nonnegative, and at most 1 together with --near-door-prob.')
+    if args.scatter_prob<0 or args.device_start_prob<0 or args.near_door_prob+args.scatter_prob+args.device_start_prob>1:
+        parser.error('--scatter-prob and --device-start-prob must be nonnegative, and at most 1 together with --near-door-prob.')
     if not 0<=args.mirror_prob<=1:parser.error('--mirror-prob must be between 0 and 1.')
     if args.entropy_final is not None and args.entropy_final<0:parser.error('--entropy-final must be nonnegative.')
     if not 0<args.lr_final_fraction<=1:parser.error('--lr-final-fraction must be above 0 and at most 1.')
     if args.bc_pretrain_updates<0 or args.bc_coef<0:parser.error('--bc-pretrain-updates and --bc-coef must be nonnegative.')
     args.levels=expand_levels(args.levels)
+    if args.device_curriculum and not args.device_start_prob:parser.error('--device-curriculum needs --device-start-prob.')
+    if args.device_step<0 or args.device_back<0 or args.device_max<3:parser.error('--device-step and --device-back must be nonnegative, --device-max at least 3.')
+    if args.device_start_prob:
+        # Device starts cut a training level down to one device: only training levels may be cut, never held-out ones.
+        held=set(expand_levels(['validation','test']))&set(args.levels)
+        if held:parser.error('--device-start-prob: held-out levels in --levels: '+', '.join(sorted(held)))
     torch.set_num_threads(1);random.seed(args.seed);np.random.seed(args.seed%(2**32));torch.manual_seed(args.seed)
 
     out=new_directory('ippo_levels_run');summary_path=out/'training_summary.json'
@@ -109,7 +128,8 @@ def main():
             reward_condition=args.reward_condition,observation=args.observation,level_switch_every=args.level_switch_every,
             near_door_prob=args.near_door_prob,near_door_start=args.near_door_start,near_door_step=args.near_door_step,
             near_door_back=args.near_door_back,near_door_mix=args.near_door_mix,
-            scatter_prob=args.scatter_prob,mirror_prob=args.mirror_prob)
+            scatter_prob=args.scatter_prob,mirror_prob=args.mirror_prob,device_start_prob=args.device_start_prob,
+            device_curriculum=args.device_curriculum,device_step=args.device_step,device_back=args.device_back,device_max=args.device_max,device_advance=args.device_advance)
         if args.resume or args.init_weights_from:
             source,data=IndependentPPO.load(args.resume or args.init_weights_from,device='cpu',restore_rng=bool(args.resume))
             if args.resume and source.feature_names!=workers.names:raise ValueError('Checkpoint observation schema differs from --observation.')
@@ -183,14 +203,20 @@ def main():
                             for kind in [ep.get('start')]*bool(ep.get('start'))+['mirrored']*bool(ep.get('mirrored')):
                                 count=kinds.setdefault(kind,{'episodes':0,'successes':0})
                                 count['episodes']+=1;count['successes']+=int(ep['success'])
-                            if ep.get('near_door') is not None and ep.get('start')!='scatter':
+                            if ep.get('near_door') is not None and ep.get('start') not in ('scatter','device'):
                                 summary['near_door_episodes']=summary.get('near_door_episodes',0)+1
                                 summary['near_door_successes']=summary.get('near_door_successes',0)+int(ep['success'])
                                 summary['near_door_reach']={Path(l).stem:round(r,1) for l,r in zip(workers.levels,workers.reach)}
+                            if ep.get('device_radius') is not None:
+                                summary['device_episodes']=summary.get('device_episodes',0)+1
+                                summary['device_successes']=summary.get('device_successes',0)+int(ep['success'])
+                                summary['device_advances']=summary.get('device_advances',0)+int(bool(ep.get('device_advanced')))
+                                summary['device_reach']={Path(l).parent.name+'/'+Path(l).stem:round(r,1) for l,r in zip(workers.levels,workers.device_reach) if r>3}
                             recent.append(ep['return']);recent=recent[-40:]
                             note=f", error={ep['error']}" if ep['error'] else ''
+                            if ep.get('device_note'):note+=f", {ep['device_note']}, advanced={ep.get('device_advanced')}"
                             progress='-' if ep['progress'] is None else f"{ep['progress']:.2f}"
-                            print(f"Episode {episode} (game {i}, {stem}{'' if ep.get('near_door') is None else ', '+('scattered ' if ep.get('start')=='scatter' else 'near door ')+format(ep['near_door'],'.0f')}{', mirrored' if ep.get('mirrored') else ''}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
+                            print(f"Episode {episode} (game {i}, {stem}{'' if ep.get('near_door') is None else ', '+{'scatter':'scattered ','device':'at a device '}.get(ep.get('start'),'near door ')+format(ep['near_door'],'.0f')}{'' if ep.get('device_radius') is None else ', radius '+format(ep['device_radius'],'.1f')}{', mirrored' if ep.get('mirrored') else ''}): return={ep['return']:.3f}, progress={progress}, gems={ep['gems']}, success={ep['success']}{note}",flush=True)
                             episode+=1
                         if not stop.requested and collected+len(in_flight)<target:launch(i)
                 merged={role:Rollout.concatenate([b[role] for b in buffers]) for role in ROLES}

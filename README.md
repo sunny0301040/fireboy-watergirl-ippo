@@ -704,6 +704,270 @@ validation 和 test 關卡維持原本的分法，生成時都不碰。
   - 沒看過的帶機關 room 通關從 10% 升到 15%，訓練中也從 10% 升到 12%，方向是對的，但只有 96 局、一個種子，幅度還小。
   - 其他能力沒有因此退步，原版 validation 也還是沒有起色。原版關卡的機關組合（多組連動、風、球、滑輪）和這些固定樣板差距仍大。
 
+### validation 卡關診斷與第二批機關 room（2026-12-26）
+
+#### 卡在哪裡
+
+`diagnose_levels.py` 現在可以用任何觀測（ego、ego3），步數上限跟 checkpoint 一致。每局會記下：
+
+- 最遠走到哪一格、在哪裡死；
+- 最常停下的格子附近 5 格內有哪些機關組（group）；
+- 每組有沒有被打開過（`cooperation.py` 的摘要多了 `groups_activated`）。
+
+`stall_report.py` 把這些整理成表；加 `--train` 會連訓練關卡一起看，並列出各類機關的使用率。
+
+```powershell
+& $python diagnose_levels.py --checkpoint CHECKPOINT --levels validation --episodes 10 --no-trace --output level_evaluation/diag_validation.json
+& $python stall_report.py level_evaluation/diag_validation.json --train level_evaluation/diag_train.json
+```
+
+上面 1,500 萬步的最終模型，validation 每關 10 局、訓練關卡每關 4 局：
+
+| validation 關卡 | 機關組 | 打開過的比例 | 路徑進度 |
+|---|---:|---:|---:|
+| forest_05 | 3 | 0% | 0.17 |
+| forest_13／13_1 | 6 | 2% | 約 0.54 |
+| forest_25／25_1 | 2 | 0% | 約 0.25 |
+| forest_21 | 0 | — | 0.21／0.02 |
+
+- validation 沒有死亡，只是停在第一個需要機關的地方。
+- 訓練關卡上，各類機關組被打開的比例也只有 4–8%。
+- 從出生點能通關的訓練關卡（forest_07、12、26、03_1、06_1、12_1）都不需要拉桿或推桿。
+
+結論：模型幾乎沒學會用機關，問題出在學法，不是關卡不夠多。所以接下來的改動都是讓模型更常碰到機關、更容易嘗到打開機關的好處。
+
+#### 評估多了子目標
+
+`evaluate_levels.py` 的摘要多兩項：
+
+- `path_milestones`：路徑進度到 25%／50%／75% 的局數比例；
+- `groups_activated`：每局打開過的機關組比例（平均）。
+
+通關率是 0 時，可以用這兩項看出有沒有進步。
+
+#### 從機關旁出發
+
+`train_levels.py --device-start-prob P`：比例 P 的局一開始就把一個角色放在拉桿或推桿 3 格內，另一個放在同組平台附近。兩個位置都必須是角色自己走得到的格子，步數上限跟出口附近出發一樣。
+
+- 只用在訓練關卡和變體上；`--levels` 含 validation 或 test 時直接報錯。
+- 這仍是純 IPPO：只換起點，不用示範。
+- 這類局不算進出口附近出發的統計，日誌標成 `at a device`。
+
+#### 第二批機關 room（`--mix devices2`）
+
+全部生成在新資料夾。組員推桿實驗用的 `train_devices`（56 個訓練房間）和 `probe_devices`（8 個測試房間）沒有動，舊種子生成的房間也完全相同（57/57）。
+
+- **兩三個機關連動（`--chained P`，或 mix 內）**：
+  - `lever_pusher`：拉桿開第一道門，推桿要有人壓著，第二道門才會開。
+  - `hold_bridge`：一人壓推桿讓橋留在綠池上，另一人過橋後去壓對面的推桿換人。
+- **只有一個角色碰得到的開關**：`solo_bridge` 的拉桿在一池只有自己能走的液體後面（水給 Watergirl、火給 Fireboy）。拉了才放下橋給另一人。
+- **一開始關著的上吹風扇**：`fan_lift` 連接兩層。下方和上方各有一個推桿，有人壓著風扇才會吹，被吹的人會飄上去。
+
+```powershell
+& $python level_variants.py make probe_devices2 --edits 0 --device-rooms 80 --mix devices2 --exclude probe_devices train_devices --seed dev2probe1 --workers 6
+& $python level_variants.py make train_devices2 --edits 0 --device-rooms 473 --mix devices2 --exclude probe_devices train_devices probe_devices2 --seed dev2 --workers 12
+```
+
+| 組別 | 用途 | 保留 | 1／2／3／4 層 | 新機關出現的房間數 |
+|---|---|---:|---:|---|
+| `train_devices2` | 訓練 | 401／473 | 23／195／89／94 | fan_lift 255、hold_bridge 168、lever_pusher 157、solo_bridge 152 |
+| `probe_devices2` | 只用來量泛化 | 52／66 | 13／23／7／9 | fan_lift 27、lever_pusher 25、hold_bridge 24、solo_bridge 14 |
+
+`map_check/ego3_check.py` 抽 8 個 `probe_devices2` 房間（含四種新機關），原觀測和 `--live` 都是 0 個問題。
+
+#### 滑輪（`--mix devices3`，`pulley_box`）
+
+先在測試房間量了滑輪的物理：
+
+- 兩個角色一樣重。所以一人站一邊，滑輪不會動；落下的衝力會讓另一邊滑走。
+- 箱子比角色重：箱子在一邊時，另一邊站兩個人也不會下沉。
+
+`pulley_box` 依這個設計：
+
+- 一池 8 格寬、跳不過的綠池，滑輪的 B 板平放在池面上。
+- 只踩 B 的話，B 會沉下去，人會掉進池子。
+- 把箱子從 3 格高台推到 2 格高的 A 板上，A 會降到地面、B 升高 2 格。之後兩人可以踩著 B 跳過去。
+- A 右邊有一格矮牆擋住箱子，不讓它被踢下 A。
+- 整組機關都在第 12 欄右邊、下一段推桿（w−9）左邊，所以搭升降梯或風扇上來的人有地方等，過池後的停點也不會壓到推桿。
+
+驗證結果：
+
+- 腳本解法 8/8 通關（含左右鏡像）。
+- 拿掉箱子後，3 個房間 × 3 種走法（踩上 B、從高台助跑、從矮牆助跑）全部死亡，證明機關確實是必要的。
+- 另一個角色站在 A 上也能讓 B 升起，這是合法的另一種解法。
+
+`devices3` = `devices2` 再加 3 份 `pulley_box`；`devices2` 維持原樣，跟已生成的兩組一致。
+
+```powershell
+& $python level_variants.py make probe_devices3 --edits 0 --device-rooms 40 --mix devices3 --exclude probe_devices train_devices probe_devices2 train_devices2 --seed dev3probe1 --workers 8
+```
+
+```powershell
+& $python level_variants.py make train_devices3 --edits 0 --device-rooms 480 --mix devices3 --exclude probe_devices train_devices probe_devices2 train_devices2 probe_devices3 --seed dev3 --workers 12
+```
+
+| 組別 | 用途 | 保留 | 1／2／3／4 層 | 有滑輪的房間 |
+|---|---|---:|---:|---:|
+| `train_devices3` | 訓練 | 199／308 | 8／86／67／38 | 75 |
+| `probe_devices3` | 只用來量泛化 | 25／32 | 2／15／3／5 | 14 |
+
+- `train_devices3` 的 480 個候選，排除重複和鏡像後剩 308 個。
+- `probe_devices3` 刷掉的 7 個裡有 5 個含滑輪，多半是跟樓梯段的位置衝突。
+
+ego3_check 抽了 4 個有滑輪的房間（droom_0000、0001、0005、0031），兩種觀測都是 0 個格子問題，但**兩種觀測看滑輪的結果不一樣**：
+
+| 觀測 | 有讀到滑輪板 | 滑輪板移動 54 px 後跟著動 | 出現在射線裡 |
+|---|---|---|---|
+| 原本的 ego3（`train_levels.py --observation ego3`） | 否 | 否 | 否 |
+| `ego_obs_v2` 的 ego3（`--live`） | 是，位置誤差 0 px | 是 | 是 |
+
+所以有滑輪的房間要用 `ego_obs_v2` 的 ego3 訓練和評估。原本的 ego3 看不到滑輪板，也就看不到 B 有沒有升起。
+
+#### 用新房間續訓（2026-12-26）
+
+從上面 1,500 萬步的 ego3 模型接著練 500 萬步。改用 `ego_obs_v2` 的 ego3，入口會把 checkpoint 自動轉成 468 維。
+
+- 關卡：36 個訓練關卡 × 10、`train_mix`、`train_devices`、`train_devices2`、`train_devices3`。
+- 新開兩個選項：兩成的局從機關旁出發，一半的局左右鏡像。
+- run 資料夾：`ippo_levels_run_20261226_021440_520898`。
+- 跑滿 500 萬步，平均每秒約 171 步，0 個 worker 錯誤。最終 checkpoint 是 `checkpoints/step_005000000_u02442_final.pt`（不進 git）。
+
+```powershell
+& $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --near-door-prob 0.2 --scatter-prob 0.1 --device-start-prob 0.2 --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2032 --init-weights-from ippo_levels_run_20261223_205027_324751/checkpoints/step_005000000_u02442_final.pt
+```
+
+評估要用 `python -m ego_obs_v2.evaluate_levels`。
+
+結果如下：
+- 「新模型」是這次的模型，「上一輪」是起點那個 1,500 萬步的模型。兩者都用 `ego_obs_v2` 的觀測評估。
+- validation 每關 20 局，probe 系列每個房間 2 局，最多 1200 步。
+- 「路徑進度」是兩個角色離門最近時，走完的路徑比例的平均。
+- 「機關組」是有被觸發過的機關組比例。
+- 沒有跑 test。
+
+| 評估組 | 新模型成功 | 上一輪成功 | 新模型死亡 | 上一輪死亡 | 新模型路徑進度 | 上一輪路徑進度 | 新模型機關組 | 上一輪機關組 |
+|---|---|---|---|---|---|---|---|---|
+| validation（6 關） | 0/120 | 0/120 | 2% | 0% | 0.310 | 0.305 | 0.008 | 0.007 |
+| probe_devices | 15/96 | 13/96 | 25% | 21% | 0.507 | 0.525 | 0.651 | 0.638 |
+| probe_devices2 | 7/104 | 2/104 | 49% | 49% | 0.375 | 0.354 | 0.466 | 0.469 |
+| probe_devices3（含滑輪） | 0/50 | 0/50 | 66% | 72% | 0.292 | 0.283 | 0.337 | 0.246 |
+| probe（新模型） | 64/310 | — | 31% | — | 0.576 | — | — | — |
+
+舊觀測下的上一輪結果：probe 64/310（路徑進度 0.573），probe_devices 14/96，validation 0/120（路徑進度 0.307）。
+
+validation 逐關（新模型／上一輪的路徑進度）：
+
+| 關卡 | 新模型 | 上一輪 |
+|---|---|---|
+| forest_05 | 0.163 | 0.151 |
+| forest_13 | 0.545 | 0.533 |
+| forest_13_1 | 0.547 | 0.534 |
+| forest_21 | 0.116 | 0.112 |
+| forest_25 | 0.247 | 0.251 |
+| forest_25_1 | 0.242 | 0.248 |
+
+結論：
+- 新房間上有小幅進步：
+  - probe_devices2 成功 2 → 7 局；
+  - probe_devices3 觸發的機關組 0.246 → 0.337，死亡也略少。
+- 但 probe_devices3 還是 0 成功，滑輪房完全沒過。
+- validation 仍是 0/120，路徑進度幾乎沒變（0.305 → 0.310），卡在同樣的地方。
+- 舊的 probe 也沒有退步（64/310 對 64/310）。
+- 光加新房間、從機關旁出發和鏡像，500 萬步不足以解開 validation 的卡關。
+
+結果檔在 `level_evaluation/variants/dev3_*.json`（新模型）與 `base3_*.json`（上一輪）。評估做法：每份呼叫 `ego_obs_v2.evaluate_levels`，16 份同時跑，共 96 份，約 3.5 小時。
+
+#### 訓練房間也過不了：問題在學法，不在泛化（2026-12-27）
+
+同一個新模型從出生點跑練過的房間。每組抽約 65 間，每間 2 局；36 個訓練關卡每關 2 局。結果檔在 `level_evaluation/train_check/`。
+
+| 組別 | 訓練房間成功 | 對應 probe 成功 | 訓練房間死亡 | 機關組打開比例 |
+|---|---|---|---|---|
+| devices | 20/124 | 15/96 | 28% | 0.48 |
+| devices2 | 3/134 | 7/104 | 57% | 0.30 |
+| devices3 | 2/134 | 0/50 | 48% | 0.32 |
+
+- 練過的房間沒有比沒見過的好，所以不是泛化問題。
+- 36 個訓練關卡只過 5 關（forest_07、12、26、03_1、06_1），而且都沒用到機關。有機關組的關卡，每局平均只打開 0.22 組。
+- train_devices 有 40 局打開了全部機關組，卻只有 20 局過關：打開之後沒有接著讓另一個人通過。
+- 成功的局幾乎都只用了一組機關。
+
+#### V11 獎勵與機關起點課程（2026-12-28）
+
+V8 的走路距離獎勵是雙向的：離門遠一格就扣 0.1。要先折回去開機關時，這段路會扣分，打開機關卻只拿 0.2，所以模型學會停在門前。
+
+V11（`--reward-condition generic_device_group_best_reward_v11`）有兩處和 V8 不同：
+- 走路距離只在創下本局最近距離時給獎勵，往回走不扣分。死亡、每步扣分和門前獎勵都不變。
+- 每個由拉桿或推桿控制的機關組，本局第一次離開初始狀態時給 1.0（`DEVICE_GROUP_REWARD`），每局每組只給一次。原本每個開關的 0.2 保留。
+
+用房間的解法在遊戲裡重播 10 間房檢查過：走路獎勵沒有出現負值，機關組獎勵每局都不超過房間裡的組數。
+
+機關起點課程（`--device-curriculum`，要搭配 `--device-start-prob`）：
+- 每個關卡各自記一個起點半徑，一開始是 3 格。
+- 從機關旁出發的局如果過關，半徑加 `--device-step`（預設 2 格）；沒過就減 `--device-back`（預設 0.5 格），最多到 `--device-max`（預設 60 格）。
+- 兩個角色各自從半徑邊緣那一圈的格子出發（以格數算的方框），所以會從機關旁逐漸退回接近出生點的位置。
+- 各關目前的半徑記在 `training_summary.json` 的 `device_reach`。
+
+冒煙測試（3 個遊戲、3,072 步）：0 個錯誤，過關後半徑從 3 擴到 6。Fireboy 的熵在 8 次更新內掉到 0.03，但用 V8 跑同樣的設定也掉到 0.09，所以是遊戲數太少、優化器剛重置造成的，不是 V11 的問題。
+
+正式訓練從上面這次的新模型接著練 500 萬步，run 資料夾是 `ippo_levels_run_20261228_155049_164385`：
+
+```powershell
+& $python -m ego_obs_v2.train_levels --levels train train train train train train train train train train variants/train_mix variants/train_devices variants/train_devices2 variants/train_devices3 --observation ego3 --envs 16 --total-steps 5000000 --reward-condition generic_device_group_best_reward_v11 --near-door-prob 0.15 --scatter-prob 0.1 --device-start-prob 0.3 --device-curriculum --mirror-prob 0.5 --lr-final-fraction 0.3 --entropy-coef 0.01 --entropy-final 0.003 --checkpoint-every 100 --seed 2033 --init-weights-from ippo_levels_run_20261226_021440_520898/checkpoints/step_005000000_u02442_final.pt
+```
+
+跑滿 500 萬步，平均每秒約 174 步，0 個 worker 錯誤，訓練中成功 1537 局。從機關旁出發的局只成功約 4%，半徑擴大過的關卡有 42 個，但最遠只到 9 格：「通關才擴大」對多組機關的房間太嚴。
+
+另外加了 `--device-advance pass`（預設 `clear`）：該組機關被打開過，而且另一個角色離門近了 `DEVICE_PASS_TILES`（4）格，也算進步。冒煙測試中，有一局沒通關但打開了機關、另一人前進 7 格，半徑照規則擴大；另一人前進了但機關沒開的局則不算。這次的正式訓練沒有用它。
+
+評估方式和上面一樣，不跑 test。V11 是這次的模型，「上一輪」是它的起點：
+
+| 評估組 | V11 成功 | 上一輪成功 | V11 機關組 | 上一輪機關組 | V11 路徑進度 | 上一輪路徑進度 |
+|---|---|---|---|---|---|---|
+| validation | 0/120 | 0/120 | **0.145** | 0.008 | 0.322 | 0.310 |
+| probe | 54/310 | 64/310 | 0.051 | 0.044 | 0.569 | 0.576 |
+| probe_devices | 14/96 | 15/96 | 0.679 | 0.651 | 0.521 | 0.507 |
+| probe_devices2 | 2/104 | 7/104 | 0.536 | 0.466 | 0.378 | 0.375 |
+| probe_devices3 | 1/50 | 0/50 | 0.258 | 0.337 | 0.302 | 0.292 |
+| train_devices（抽樣） | 22/124 | 20/124 | 0.546 | 0.477 | 0.480 | 0.483 |
+| train_devices2（抽樣） | 3/134 | 3/134 | 0.346 | 0.298 | 0.270 | 0.265 |
+| train_devices3（抽樣） | 2/134 | 2/134 | 0.377 | 0.319 | 0.319 | 0.298 |
+| 36 個訓練關卡 | 6/72 | 10/72 | — | — | — | — |
+
+- V11 讓模型更常去開機關：validation 從 0.008 升到 0.145，其中 forest_05 從 0.017 升到 0.617（路徑進度 0.163 → 0.242），訓練房間也各升約 0.05–0.07。
+- 但過關沒有變多。probe 少了 10 局，訓練關卡少了 4 局（forest_26、03_1 沒過）：往回走不扣分後，模型比較少直接走向門口。
+- 結果檔：`level_evaluation/variants/v11_*.json`、`level_evaluation/train_check/v11_*.json`。
+
+#### validation 卡關診斷（V11 模型）
+
+`python -m ego_obs_v2.diagnose_levels` 是用新觀測跑的 `diagnose_levels.py`；原本的那支會把 468 維的 checkpoint 當成舊觀測。每關 10 局，摘要在 `level_evaluation/diag_v11_validation.json`（不含軌跡）。位置是（列, 行），以格計：
+
+| 關卡 | 死亡 | 機關組啟動 | 停在哪裡 | 卡住的原因 |
+|---|---:|---:|---|---|
+| forest_05 | 0 | 63%（共 3 組） | Fireboy (18,16) 8 局、Watergirl (12,22) | 第 2、3 組會開了，但第 0 組（拉桿在中央豎井 (10,13)，平台在 (13.5,18)）從沒拉過，兩人都停在它旁邊 |
+| forest_13／13_1 | 0 | 7%（共 6 組） | 兩人都在 (22,28)，幾乎每局 | 直立閘門（第 4 組）擋住往門的路。控制它的推桿一個在上層 (8,16.5)，一個在閘門後面 (24,25)：要一人留在上層壓著，另一人才過得去，過去後再壓閘門後的推桿換人 |
+| forest_21 | 0 | 不計（只有風扇） | Fireboy (11,35)、Watergirl (10,4)，Watergirl 幾乎沒動（0.03） | 三個風扇都由最下層的拉桿控制，兩人卻都在上層。`CooperationTracker` 只算控制平台的機關組，所以這關的機關使用沒有被記到 |
+| forest_25／25_1 | 1 | 0%（共 2 組） | 兩人都在 (7,30)、(7,31) 的上層平台邊緣 | 往下的路要經過吊掛平台或右側直井（有拉桿控制的風扇）；訓練裡幾乎沒有吊掛平台 |
+
+結論：
+- 下一種最該補的房間是「跨層推桿閘門」：上層推桿控制下層閘門，閘門後還有一個推桿讓人換手。它直接對應 2 個 validation 關卡（forest_13、13_1）。
+- 其次是「拉桿在另一層控制風扇」，對應 forest_21、25。
+- `CooperationTracker` 也要把風扇組算進去，否則看不到 forest_21 的機關使用。
+
+#### 還沒做到的
+
+- **吊掛平台**：量到的物理如下：
+  - 寬約 3 格，質量約是角色的 2 倍；
+  - 用 160 px 的繩子吊著，平台繞中心轉；
+  - 傾斜角度：沒設 `fullRotation` 時，Box2D 關節限制在 ±76.5°；原版設了 `fullRotation`（forest_02、forest_12），關節不設角度限制（`enableLimit` 為 false），可以整圈轉；
+  - 從平台起跳只有約 1.5 格遠。
+
+  兩種設定、六種擺法都試過（兩塊或三塊、高 1 或 2 格、長繩或短繩，以及在每塊上等平台停穩），腳本都過不了：踩偏一點平台就斜到把人倒進池子。所以沒有放進生成器。
+- **側吹風扇**：風扇本體 3 格高，橫著放會擋住路，試的版本 0/3，已拿掉。
+- **組員的 `plan_control.py`** 還不在任何遠端分支上。目前都用本分支的解法播放器驗證，等它推上來後要用它重驗全部新房間。
+- **方向問題**（模型只會往左走）：用鏡像混合訓練（`--mirror-prob`）處理，不另外多生成門在右邊的房間。
+- **`plan_demos.py`**（依解法錄示範、DAgger、行為複製預訓練）已寫好並做過小測試，但這不是純 IPPO，所以沒有拿來訓練。錄好的 `train_devices` 示範在 `plan_demonstrations/`（不進 git）。
+
 ### ego_obs_v2 觀測與逐關檢查
 
 `ego_obs_v2/` 是 ego（354 維）和 ego3 觀測（`features.EgocentricEncoder`）的補強版：

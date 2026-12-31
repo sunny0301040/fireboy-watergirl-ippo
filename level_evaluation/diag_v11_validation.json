@@ -1,0 +1,2972 @@
+{
+ "source": "ippo_levels_run_20261228_155049_164385/checkpoints/step_005000000_u02442_final.pt",
+ "observation": "ego3",
+ "argmax": false,
+ "episodes_per_level": 10,
+ "max_steps": 1200,
+ "levels": [
+  {
+   "level": "forest/levels/forest_05.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 2,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 127,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 33,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 45.0,
+       "best_step": 660,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        24
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 50,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 53.0,
+       "best_step": 25,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 32,
+       "devices_near_best": [
+        "lever"
+       ],
+       "groups_near_best": {
+        "2": true,
+        "3": true
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 42.0,
+       "best_step": 350,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 57,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 2,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 149,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 17,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 43.0,
+       "best_step": 279,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 53,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false,
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 31,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 52,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 43.0,
+       "best_step": 716,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 45,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false,
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 48.0,
+       "best_step": 559,
+       "steps": 1201,
+       "best_cell": [
+        17,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 21,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 43.0,
+       "best_step": 1104,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 35,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false,
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 2,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 76,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 55,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 43.0,
+       "best_step": 580,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 42,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false,
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 25,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 50,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": false,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 47.0,
+       "best_step": 886,
+       "steps": 1201,
+       "best_cell": [
+        15,
+        21
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 21,
+       "devices_near_best": [
+        "platform"
+       ],
+       "groups_near_best": {
+        "2": false,
+        "0": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 115,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 42,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 44.0,
+       "best_step": 442,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        23
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 31,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false,
+        "2": true
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 1,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 19,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 53,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 42.0,
+       "best_step": 613,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 52,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2",
+      "3"
+     ],
+     "assists": 2,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 61.0,
+       "best_tiles": 49.0,
+       "best_step": 30,
+       "steps": 1201,
+       "best_cell": [
+        18,
+        16
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 24,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "2": true,
+        "3": true,
+        "0": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 62.0,
+       "best_tiles": 42.0,
+       "best_step": 177,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        22
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 63,
+       "devices_near_best": [],
+       "groups_near_best": {
+        "0": false
+       }
+      }
+     }
+    }
+   ],
+   "groups": {
+    "2": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "0": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "3": {
+     "controllers": 1,
+     "platforms": 1
+    }
+   },
+   "devices": [
+    "lever",
+    "platform",
+    "pulley"
+   ]
+  },
+  {
+   "level": "forest/levels/forest_13.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 28.0,
+       "best_step": 34,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 16,
+       "devices_near_best": [
+        "platform"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 573,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 7,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 251,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 96,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 38,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 294,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 38,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 669,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 36,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 83,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 1030,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 177,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 37,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 16,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 129,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 15,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 354,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 344,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 50,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 524,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 27.0,
+       "best_step": 1135,
+       "steps": 1201,
+       "best_cell": [
+        23,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 2,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "2": true,
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 42,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    }
+   ],
+   "groups": {
+    "3": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "1": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "2": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "5": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "0": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "4": {
+     "controllers": 2,
+     "platforms": 1
+    }
+   },
+   "devices": [
+    "box",
+    "lever",
+    "platform",
+    "pusher"
+   ]
+  },
+  {
+   "level": "forest/levels/forest_13_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 40,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 110,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 37,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 363,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 39,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 14,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 119,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 43,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 136,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 36,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 164,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 421,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 39,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 37,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 17,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 189,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 36,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 430,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 6,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 66,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 3,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 248,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 18,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [
+      "2"
+     ],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 57.0,
+       "best_tiles": 26.0,
+       "best_step": 462,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      },
+      "watergirl": {
+       "start_tiles": 49.0,
+       "best_tiles": 22.0,
+       "best_step": 99,
+       "steps": 1201,
+       "best_cell": [
+        22,
+        28
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 12,
+       "devices_near_best": [
+        "platform",
+        "pusher"
+       ],
+       "groups_near_best": {
+        "4": false
+       }
+      }
+     }
+    }
+   ],
+   "groups": {
+    "3": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "1": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "2": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "5": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "0": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "4": {
+     "controllers": 2,
+     "platforms": 1
+    }
+   },
+   "devices": [
+    "box",
+    "lever",
+    "platform",
+    "pusher"
+   ]
+  },
+  {
+   "level": "forest/levels/forest_21.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 58.0,
+       "best_step": 826,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 12,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 57.0,
+       "best_step": 5,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        4
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 13,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 153,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 13,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 56.0,
+       "best_step": 6,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        5
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 16,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 796,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 12,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 56.0,
+       "best_step": 7,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        5
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 110,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 57.0,
+       "best_step": 8,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        4
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 104,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 57.0,
+       "best_step": 9,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        4
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 14,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 58.0,
+       "best_step": 30,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 16,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 56.0,
+       "best_step": 7,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        5
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 731,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 12,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 56.0,
+       "best_step": 6,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        5
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 13,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 48,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 14,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 57.0,
+       "best_step": 8,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        4
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 15,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 58.0,
+       "best_step": 436,
+       "steps": 1201,
+       "best_cell": [
+        12,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 14,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 57.0,
+       "best_step": 8,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        4
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 16,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 73.0,
+       "best_tiles": 59.0,
+       "best_step": 44,
+       "steps": 1201,
+       "best_cell": [
+        11,
+        35
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 13,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 58.0,
+       "best_tiles": 56.0,
+       "best_step": 7,
+       "steps": 1201,
+       "best_cell": [
+        10,
+        5
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 12,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    }
+   ],
+   "groups": {},
+   "devices": [
+    "box",
+    "lever",
+    "pulley"
+   ]
+  },
+  {
+   "level": "forest/levels/forest_25.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 61.0,
+       "best_step": 42,
+       "steps": 1201,
+       "best_cell": [
+        6,
+        29
+       ],
+       "best_on_model_route": false,
+       "cells_after_best": 8,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 287,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 61.0,
+       "best_step": 305,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        29
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 70,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 79,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 27,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 61.0,
+       "best_step": 42,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        29
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 8,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 468,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 393,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 50,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 215,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 164,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 61.0,
+       "best_step": 191,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        29
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 8,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 265,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 138,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 269,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 13,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 713,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 50,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 61.0,
+       "best_step": 103,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        29
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 337,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      }
+     }
+    }
+   ],
+   "groups": {
+    "3": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "0": {
+     "controllers": 1,
+     "platforms": 1
+    }
+   },
+   "devices": [
+    "hanging",
+    "lever",
+    "platform",
+    "pusher"
+   ]
+  },
+  {
+   "level": "forest/levels/forest_25_1.json",
+   "episodes": [
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 99,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 476,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 59.0,
+       "best_step": 401,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 403,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 122,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 172,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": true,
+     "steps": 59,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 68.0,
+       "best_step": 44,
+       "steps": 60,
+       "best_cell": [
+        5,
+        24
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 4,
+       "devices_near_best": [],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 60.0,
+       "best_step": 43,
+       "steps": 60,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 5,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 59.0,
+       "best_step": 65,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 711,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 72,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 117,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 31,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 9,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 85,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 12,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 33,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 182,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 47,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 99,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    },
+    {
+     "success": false,
+     "died": false,
+     "steps": 1200,
+     "groups_activated": [],
+     "assists": 0,
+     "death_cell": {
+      "fireboy": null,
+      "watergirl": null
+     },
+     "roles": {
+      "fireboy": {
+       "start_tiles": 78.0,
+       "best_tiles": 60.0,
+       "best_step": 50,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        30
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 10,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      },
+      "watergirl": {
+       "start_tiles": 80.0,
+       "best_tiles": 59.0,
+       "best_step": 342,
+       "steps": 1201,
+       "best_cell": [
+        7,
+        31
+       ],
+       "best_on_model_route": true,
+       "cells_after_best": 11,
+       "devices_near_best": [
+        "hanging"
+       ],
+       "groups_near_best": {}
+      }
+     }
+    }
+   ],
+   "groups": {
+    "3": {
+     "controllers": 1,
+     "platforms": 1
+    },
+    "0": {
+     "controllers": 1,
+     "platforms": 1
+    }
+   },
+   "devices": [
+    "hanging",
+    "lever",
+    "platform",
+    "pusher"
+   ]
+  }
+ ]
+}
